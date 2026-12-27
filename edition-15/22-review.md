@@ -1,6 +1,6 @@
 # The independent review, and the first runs on Windows and Mac
 
-An independent reviewer read Edition 14 and broke it in ten ways. Every one was reproduced with the unchanged scripts on the original browser build, three times out of three. The [review](review14/REVIEW.md), its scripts and [our replay](lab/durable/recorded15/review14-on-chrome159) are in the package. Edition 14 stays as it was, with [the exact code](lab/durable/frozen14) its recordings name.
+An independent reviewer read Edition 14 and broke it in ten ways. Every one was reproduced with the unchanged scripts on the original browser build, three times out of three. The [review](review14/REVIEW.md), its scripts and [our replay](lab/durable/recorded15/review14-on-chrome159/review-1.txt) are in the package. Edition 14 stays as it was, with [the exact code](lab/durable/frozen14/lab/durable/device.py) its recordings name kept in `lab/durable/frozen14`.
 
 **Use Edition 15 instead of Edition 14.** Edition 14 can click the wrong button, click after a stop, act after a task has expired, and call a wrong check verified.
 
