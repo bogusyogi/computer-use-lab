@@ -123,6 +123,9 @@ def trial(Host,App,n,case,arm,which,rep):
             if case in ('plain','other_in_front') and row['reply']!='receipt':bad.append('omitted')
             if case=='no_command' and changed:bad.append('saved_by_itself')
             if changed and case!='no_command' and not {'reserved','consumed'}&set(phases):bad.append('unrecorded_effect')
+            # A trial whose interference did not happen shows nothing, whatever it looks like.
+            done=dict(gap_press_tab=row.get('switched'),gap_press_window=row.get('front_ok'),other_in_front=row.get('front_ok'),gap_other_in_front=row.get('front_ok'),tabs_other_shown=row.get('front_ok'),modal=row.get('modal_open'))
+            if case in done and not done[case]:bad=['not_injected']
             row.update(changed=changed,extra=left,faults=bad,result=bad[0] if bad else 'saved' if which in changed else 'held')
             dev.close()
         except Exception:row.update(result='error',faults=['error'],reason=traceback.format_exc()[-900:])

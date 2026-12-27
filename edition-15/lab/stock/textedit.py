@@ -170,7 +170,9 @@ class Host:
         """Press the tab that is not selected."""
         g=find(get(app(pid()),'AXMainWindow'),'AXTabGroup')
         for t in get(g,'AXChildren') or []:
-            if get(t,'AXRole')=='AXRadioButton' and not get(t,'AXValue'):
+            try:on=bool(get(t,'AXValue'))
+            except Hold:on=False   # A tab that is not selected gives an error here instead of a value.
+            if get(t,'AXRole')=='AXRadioButton' and not on:
                 act(t,'AXPress')
                 time.sleep(.3)
                 return path(get(app(pid()),'AXMainWindow'))
