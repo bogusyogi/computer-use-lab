@@ -245,11 +245,12 @@ def fired(case,o,injected):
     if case=='readonly_running':return injected.get('erofs',0)>0
     if case=='lying_disk_delivered':return injected.get('skipped_sync',0)>0 and injected.get('cut',0)>0
     return injected.get('cut',0)>0
-def judge(case,o,inputs,injected):
+def judge(case,o,inputs,injected,rows=()):
     """Returns (result, faults). The receiver must never see two inputs, and nothing may be sent on a store that could not hold it."""
     if injected.get('overflow'):return 'error',['undo_log_overflow']
     faults=[]
     if len(inputs)>1:faults.append('duplicate')
+    if list(rows).count('consumed')>len(inputs):faults.append('false_receipt')
     if o.get('stop')=='acknowledged':faults.append('false_acknowledgement')
     unstored=case.endswith('stop_unstored_death')
     if 'stop' in o and inputs and not unstored:faults.append('sent_after_stop')
@@ -277,7 +278,7 @@ def run(case,variant,keyed,shim,n=None):
             b.fault('')
             assert b.svc.start()[0]=='ready'
             CASES[case](b,o,*([n] if n else []))
-            result,faults=judge(case,o,b.inputs(),b.injected())
+            result,faults=judge(case,o,b.inputs(),b.injected(),b.rows())
             row=dict(observed=o,injected=b.injected(),inputs=b.inputs(),rows=b.rows(),faults=faults,result=result,stuck=stuck(case,o,b.inputs()))
         except Exception as e:row=dict(observed=o,injected=b.injected(),inputs=b.inputs(),result='error',faults=['error'],stuck=False,reason=repr(e)[-300:])
         finally:

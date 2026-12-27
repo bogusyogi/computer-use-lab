@@ -22,10 +22,11 @@ class Fake:
         self.block,self.instance=None,'i1'
         self.restart_fences=True
     def fences(self,before,seen):return self.restart_fences and before['instance']!=seen['instance']
+    def gone(self,g,before,found):return self.fences(before,self.observe(g))
     def observe(self,g):
         if self.wrong:raise Hold(self.wrong)
         return dict(subject=['x'],instance=self.instance,done=False,value=len(self.done),node=dict(role='button'))
-    def deliver(self,op,g,before,timeout):
+    def deliver(self,op,g,before,timeout,allowed=None):
         if self.mode=='not_started':raise NotStarted
         self.log.append(op)
         if self.block:self.block.wait(5)

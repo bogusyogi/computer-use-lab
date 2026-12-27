@@ -140,9 +140,9 @@ def late_landing(r,t):
     c.update(one_effect=r.effects()==1,no_receipt='receipt' not in r.writer(t+'-a','z').status())
     c.update(then_accepted=r.attempt(t+'-b','b')=='confirmed',two_effects=r.effects()==2)
     return c,2
-SCENARIOS=dict(same_authorization=(same_authorization,('guarded','request_only')),new_authorization=(new_authorization,('guarded','binding_identity')),
+SCENARIOS=dict(same_authorization=(same_authorization,('guarded','effect_per_operation')),new_authorization=(new_authorization,('guarded','binding_identity')),
     new_authorization_behind_held=(new_authorization_behind_held,('guarded','no_object_lock')),two_writes=(two_writes,('guarded','task_wide_slot')),
-    decided_stays_spent=(decided_stays_spent,('guarded','reissue')),decided_blocks_object=(decided_blocks_object,('guarded','no_suspect')),late_landing=(late_landing,('guarded',)))
+    decided_stays_spent=(decided_stays_spent,('guarded','reissue')),decided_blocks_object=(decided_blocks_object,('guarded','no_suspect')),late_landing=(late_landing,('guarded','no_follow')))
 def main(out,mode,repeats,shard=0,shards_=1):
     driver=dict(browser='click',gtk='gtk')[mode]
     plan=[(rep,name,arm) for rep in range(int(repeats)) for name,(_,arms) in SCENARIOS.items() for arm in arms]

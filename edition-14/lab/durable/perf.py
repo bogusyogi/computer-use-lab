@@ -16,7 +16,7 @@ class Receiver:
     def __init__(self,answers=True):self.answers,self.done,self.asked=answers,set(),0
     def fences(self,a,b):return False
     def observe(self,g):return dict(subject=[g['write']['binding']['object']],instance='one',done=False,value=0,node=dict(role='button'))
-    def deliver(self,op,g,before,timeout):
+    def deliver(self,op,g,before,timeout,allowed=None):
         if self.answers:self.done.add(op)
         return self.outcome(op,g,before,False)
     def outcome(self,op,g,before,cancel):

@@ -13,7 +13,7 @@ class Receiver:
     source,rule,rule_rev,op,deliver_kind,impacts='demo','demo.count','1','invoke','typed',[]
     count,answers=0,False
     def observe(self,g):return dict(subject=['item'],instance='one',done=False,value=self.count,node=dict(role='button'))
-    def deliver(self,op,g,before,timeout):
+    def deliver(self,op,g,before,timeout,allowed=None):
         self.count+=1
         return self.outcome(op,g,before,False)
     def outcome(self,op,g,before,cancel):

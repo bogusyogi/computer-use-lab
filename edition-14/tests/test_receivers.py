@@ -63,6 +63,21 @@ class Receiver:
         self.assertEqual(call(self.ed.sock,'save','late',r,10**15)['state'],'never')   # Once never, always never.
         self.assertEqual(self.ed.files(),before)
 
+class GeanyOnly:
+    def test_a_destination_that_became_a_fifo_is_refused_without_freezing(self):
+        r=self.ed.bind_record()
+        p=self.ed.dir/'a/same.txt'
+        p.unlink()
+        os.mkfifo(p)
+        self.assertEqual(call(self.ed.sock,'look',r,timeout=3)['state'],'held')
+        self.assertEqual(call(self.ed.sock,'verify',r,timeout=3),dict(match=False))
+        self.drafts()
+    def test_the_lab_socket_survives_values_that_name_nothing(self):
+        for raw in (b'{"call":"nul","args":[999]}',b'{"call":"rename","args":[999,"x"]}',b'{"call":"bind","args":[999]}',b'{"call":"open","args":["/nonexistent/x"]}'):
+            send(self.ed.lab,raw)
+            self.assertIsNone(self.ed.p.poll(),raw)
+        self.drafts()
+
 @unittest.skipUnless(new_enough(NVIM),'Neovim 0.10 or later is not installed')
 class NeovimReceiver(Receiver,unittest.TestCase):
     def setUp(self):
@@ -85,7 +100,7 @@ class NeovimReceiver(Receiver,unittest.TestCase):
 
 GEANY=shutil.which('geany') and os.geteuid()!=0
 @unittest.skipUnless(GEANY,'needs Geany and an unprivileged user')
-class GeanyReceiver(Receiver,unittest.TestCase):
+class GeanyReceiver(GeanyOnly,Receiver,unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import geany_study,desktop

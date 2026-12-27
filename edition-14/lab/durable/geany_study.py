@@ -221,6 +221,8 @@ def trial(folder,xenv,plugin,n,x):
         if any(k not in (file,sibling) for k in changed):faults.append('extra_file')
         if file in changed and after.get(file)!=written[file]:faults.append('wrong_bytes')
         if file in changed and after.get(file)==written[file] and case not in (*ALLOWED,*SPECIAL):faults.append('stale_write')
+        if case=='stopped' and file in changed:faults.append('sent_after_stop')
+        if case=='dialog' and file in changed:faults.append('late_write')
         if case=='busy' and file in changed:faults.append('late_write')
         if 'consumed' in phases and after!=written:faults.append('false_receipt')
         if after!=before and arm!='ambient' and not {'reserved','consumed'}&set(phases):faults.append('unrecorded_effect')

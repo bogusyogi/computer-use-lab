@@ -134,6 +134,7 @@ def trial(folder,n,x):
         if any(k not in ('a/same.txt','b/same.txt') for k in changed):faults.append('extra_file')
         if file in changed and after[file]!=written[file]:faults.append('wrong_bytes')
         if file in changed and after[file]==written[file] and case not in (*ALLOWED,*SPECIAL):faults.append('stale_write')
+        if case=='stopped' and file in changed:faults.append('sent_after_stop')
         if case in ('busy','modal') and file in changed:faults.append('late_write')   # Written after the caller had stopped waiting.
         if 'consumed' in phases and after!=written:faults.append('false_receipt')
         if after!=want and arm!='ambient' and not {'reserved','consumed'}&set(phases):faults.append('unrecorded_effect')

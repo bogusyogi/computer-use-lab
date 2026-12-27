@@ -12,6 +12,9 @@ local HOOKS={'BufWrite','BufWritePre','BufWritePost','BufWriteCmd','FileWritePre
   'BufModifiedSet','OptionSet','FileChangedShell','FileChangedShellPost','FileChangedRO'}
 local OPTIONS={'fileencoding','fileformat','bomb','binary','endofline','fixendofline','readonly','modifiable','buftype'}
 local function digest(p)
+  -- Opening a pipe or a device would hang or exhaust the editor. Only a bounded regular file is read.
+  local s=uv.fs_stat(p)
+  if not s or s.type~='file' or s.size>64*1024*1024 then return nil end
   local f=io.open(p,'rb')
   if not f then return nil end
   local s=f:read('*a')

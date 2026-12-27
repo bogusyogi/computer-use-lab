@@ -33,7 +33,7 @@ create trigger identity_is_final before update on operation
 create table settlement(operation text primary key references operation(id), operator text not null, decision text not null check(decision in ('applied','not_applied')),
   evidence text not null, saw int not null, generation int not null, ms int not null);
 -- What the device later proved about an operation a person had already closed. Proof never edits the decision.
-create table follow(operation text primary key references settlement(operation), found text not null check(found in ('applied','never')), basis text not null, evidence text not null, ms int not null);
+create table follow(operation text primary key references settlement(operation), found text not null check(found in ('applied','never','fenced')), basis text not null, evidence text not null, ms int not null);
 create trigger decided_only before update on operation
   when new.phase like 'attested%' and not exists(select 1 from settlement where operation=new.id and 'attested_'||decision=new.phase)
   begin select raise(abort,'no decision'); end;

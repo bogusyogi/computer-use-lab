@@ -7,6 +7,7 @@
 #include <gio/gio.h>
 #include <gio/gunixsocketaddress.h>
 #include <json-glib/json-glib.h>
+#include <fcntl.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -20,12 +21,21 @@ static const char *skip; /* negative controls only: the one guard to leave out *
 
 static int on(const char *guard) { return !skip || !strstr(skip, guard); }
 static char *sha_bytes(const char *p, gsize n) { return g_compute_checksum_for_data(G_CHECKSUM_SHA256, (const guchar *)p, n); }
+/* Opening a pipe would block the main loop for ever and a device could fill memory. Only a bounded regular file is read. */
+#define LARGEST (64 * 1024 * 1024)
 static char *sha_file(const char *path) {
-  char *data = NULL;
-  gsize n = 0;
-  if (!g_file_get_contents(path, &data, &n, NULL)) return g_strdup("");
-  char *h = sha_bytes(data, n);
-  g_free(data);
+  int fd = g_open(path, O_RDONLY | O_NONBLOCK, 0);
+  struct stat s;
+  if (fd < 0) return g_strdup("");
+  if (fstat(fd, &s) || !S_ISREG(s.st_mode) || s.st_size > LARGEST) { close(fd); return g_strdup(""); }
+  GChecksum *sum = g_checksum_new(G_CHECKSUM_SHA256);
+  guchar chunk[65536];
+  ssize_t n;
+  gint64 total = 0;
+  while ((n = read(fd, chunk, sizeof chunk)) > 0 && (total += n) <= LARGEST) g_checksum_update(sum, chunk, n);
+  close(fd);
+  char *h = g_strdup(n ? "" : g_checksum_get_string(sum));
+  g_checksum_free(sum);
   return h;
 }
 static char *text_of(GeanyDocument *doc) { return sci_get_contents(doc->editor->sci, -1); }
@@ -273,9 +283,14 @@ static char *lab_call(const char *call, JsonArray *a) {
   for (guint i = 0; i < G_N_ELEMENTS(shapes); i++)
     if (!strcmp(call, shapes[i][0])) known = fits(a, shapes[i][1]);
   if (!known) return g_strdup("{\"error\":\"unknown_call\"}");
+  static const char *needs_document[] = {"nul", "rename", "bind", "select", "edit", "reload", "close"};
+  for (guint i = 0; i < G_N_ELEMENTS(needs_document); i++)
+    if (!strcmp(call, needs_document[i]) && !document_find_by_id(json_array_get_int_element(a, 0))) return g_strdup("null");
   if (!strcmp(call, "busy")) { g_timeout_add(20, busy, GINT_TO_POINTER((int)json_array_get_int_element(a, 0))); return g_strdup("true"); }
   if (!strcmp(call, "open")) {
-    GeanyDocument *doc = document_open_file(json_array_get_string_element(a, 0), FALSE, NULL, NULL);
+    const char *wanted = json_array_get_string_element(a, 0);
+    GeanyDocument *doc = g_file_test(wanted, G_FILE_TEST_IS_REGULAR) ? document_open_file(wanted, FALSE, NULL, NULL) : NULL;
+    if (!doc) return g_strdup("null");
     life(doc->id);
     return g_strdup_printf("%u", doc->id);
   }

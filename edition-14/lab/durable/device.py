@@ -117,12 +117,27 @@ class Device:
         """A person closed this operation. Keep asking the target what really happened, and record it beside the decision."""
         with self.ledger.lock:
             said=self.ledger.db.execute('select decision from settlement where operation=?',(r['id'],)).fetchone()[0]
-        found=self.proof(r,said=='not_applied')   # Ask a receiver that can cancel to make sure it never applies.
+        # The stored driver and binding are used, not the current grant, which may have been retired or changed.
+        before=json.loads(r['before'])
+        d=self.drivers.get(before['driver'])
+        if not d:return
+        g=self.grants.get(r['task'])
+        gw=dict(write=dict(binding=json.loads(r['binding'])),record=None,exclusive=False)
+        if g and g['driver']==before['driver'] and r['requirement'] in g['writes'] and self.unchanged_task(r['task']):gw=self.bound(g,r['requirement'])
+        try:found=d.outcome(r['id'],gw,before,said=='not_applied')   # A receiver that can cancel makes sure it never applies.
+        except Exception as e:found=dict(state='unknown',basis='driver_unavailable')
         kind=dict(applied='applied',never='never',refused='never').get(found['state'])
+        if not kind:
+            try:kind='fenced' if d.gone(gw,before,found) else None
+            except Exception:kind=None
         if not kind:return
-        with self.ledger.tx() as db:
-            if db.execute('insert or ignore into follow values(?,?,?,?,?)',(r['id'],kind,found['basis'],canon(found.get('evidence',{})),self.ledger.now(db))).rowcount:
-                self.ledger.log(db,r['task'],'followed',dict(op=r['id'],found=kind,agrees=(kind=='applied')==(said=='applied')))
+        with self.ledger.tx() as db:self.record_follow(db,r,kind,found['basis'],found.get('evidence',{}))
+    def record_follow(self,db,r,kind,basis,evidence):
+        """Device proof about a decided operation, kept beside the decision and never editing it."""
+        if db.execute('insert or ignore into follow values(?,?,?,?,?)',(r['id'],kind,basis,canon(evidence),self.ledger.now(db))).rowcount:
+            self.ledger.log(db,r['task'],'followed',dict(op=r['id'],found=kind))
+    def unchanged_task(self,task):
+        with self.ledger.lock:return self.unchanged(self.ledger.task(self.ledger.db,task))
     def may_decide(self,name,task):return name in self.grants.get(task,{}).get('operators',())
     def fresh_enough(self,db,row,saw):return saw==self.ledger.held_version(db,row['id'],row['task'])
     def operator(self,name,q):
@@ -137,9 +152,10 @@ class Device:
                 held=[dict(operation=r['id'],task=r['task'],saw=self.ledger.held_version(self.ledger.db,r['id'],r['task']),basis=self.waits.get(r['id'],{}).get('basis','not_checked'),
                            binding=json.loads(r['binding'])) for r in self.ledger.reserved(self.ledger.db) if self.may_decide(name,r['task'])]
                 wrong=[dict(operation=r['id'],task=r['task'],decision=r['decision'],found=r['found']) for r in self.ledger.db.execute(
-                    "select o.id,o.task,s.decision,f.found from follow f join settlement s using(operation) join operation o on o.id=f.operation where (f.found='applied')<>(s.decision='applied')")
+                    "select o.id,o.task,s.decision,f.found from follow f join settlement s using(operation) join operation o on o.id=f.operation where f.found<>'fenced' and (f.found='applied')<>(s.decision='applied')")
                     if self.may_decide(name,r['task'])]
-            return dict(held=held,contradicted=wrong)
+                blocking=[dict(operation=r['id'],task=r['task'],driver=json.loads(r['before'])['driver']) for r in self.ledger.unproven(self.ledger.db) if self.may_decide(name,r['task'])]
+            return dict(held=held,contradicted=wrong,blocking=blocking)
         e=q.get('evidence') if type(q)==dict else None
         if (type(q)!=dict or set(q)!={'verb','operation','saw','decision','evidence'} or q['verb']!='settle' or q['decision'] not in ('applied','not_applied') or type(q['operation'])!=str or type(q['saw'])!=int
             or type(e)!=dict or set(e)!={'kind','statement'} or e['kind'] not in ('inspection','receiver_history','external_record') or type(e['statement'])!=str or not 20<=len(e['statement'])<=2000):
@@ -169,8 +185,9 @@ class Device:
     def suspect(self,db,binding,seen,driver):
         """True while an input that a person closed could still arrive. Only the driver that sent it can rule that out."""
         for r in self.ledger.outstanding(db,self.ledger.resource(binding,None)):
-            old=self.grants.get(r['task'])
-            if not old or old['driver']!=driver or not self.fenced(driver,json.loads(r['before']),seen):return True
+            before=json.loads(r['before'])
+            if before['driver']!=driver or not self.fenced(driver,before,seen):return True
+            self.record_follow(db,r,'fenced','target_replaced',{})
         return False
     def fenced(self,driver,before,seen):return self.drivers[driver].fences(before,seen)
     def settle(self,op,task,rid,found,live=False):
@@ -296,6 +313,9 @@ class Device:
                    (task,q['request_id'],principal,q['method'],d,self.ledger.generation))
         self.prune(db,task)
         return t,None
+    def sender(self,task):
+        """Handed to the driver, which asks it at the last moment before an input leaves."""
+        return lambda:not self.stopped_late(task)
     def halt(self,task):self.halted.add(task)
     def prune(self,db,task):self.ledger.prune(db,task,self.grants[task].get('request_cap',64))
     def live(self,db,t):
@@ -399,6 +419,8 @@ class Device:
                     t=self.ledger.task(db,task)
                 self.views.pop(task,None)
                 pending=[r['id'] for r in self.ledger.operations(db,task) if r['phase']=='reserved']
+                # A person closing an operation did not recall its input. Until the device knows, it may still land.
+                pending+=[r['id'] for r in self.ledger.unproven(db) if r['task']==task]
                 return dict(**self.head(t),request_id=rid,lease_epoch=t['lease'],queue_blocked=True,release='pending' if pending else 'released',in_flight=pending)
         except Refuse as e:return failure(rid,str(e))
         except (sqlite3.Error,Stale):
@@ -454,7 +476,7 @@ class Device:
             if (fresh['subject'],fresh['instance'])!=(seen['subject'],seen['instance']) or fresh['done']:raise Refuse('changed')
             self.hook('before_reserve',task)
             op='op-'+secrets.token_hex(8)
-            try:self.book(op,t,g,w,rid,fresh,(principal,digest(q)))
+            try:self.book(op,t,g,w,rid,dict(fresh,driver=g['driver']),(principal,digest(q)))
             except BaseException:
                 self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.
                 raise
@@ -463,7 +485,7 @@ class Device:
         try:
             self.hook('reserved',task)
             # This process has sent nothing yet, so a stop that arrived after admission can still win.
-            found=dict(state='never',basis='stopped_before_send',evidence={}) if self.stopped_late(task) else d.deliver(op,gw,fresh,min(q['deadline_ms'],10000)/1000)
+            found=dict(state='never',basis='stopped_before_send',evidence={}) if self.stopped_late(task) else d.deliver(op,gw,fresh,min(q['deadline_ms'],10000)/1000,allowed=self.sender(task))
             self.hook('delivered',task)
         except NotStarted:found=dict(state='never',basis='never_started',evidence={})
         except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))

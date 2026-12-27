@@ -77,6 +77,15 @@ class PruneEverything(Device):
         db.execute('drop trigger if exists keep_request')
         cap=self.grants[task].get('request_cap',64)
         db.execute('delete from request where task=? and rowid not in (select rowid from request where task=? order by rowid desc limit ?)',(task,task,cap))
+class QueuedSend(Device):
+    """Guard removed: the last check, made where the input leaves."""
+    def sender(self,task):return None
+class EffectPerOperation(Device):
+    """Guard removed: one authorization, one effect. The task's own spent slot is still counted."""
+    ledger_type=PerRequest
+class NoFollow(Device):
+    """Guard removed: the device keeps looking at what a person closed."""
+    def follow_up(self,r):pass
 class Unlocked(Ledger):
     def resource(self,binding,op):return op
 class NoObjectLock(Device):
@@ -123,4 +132,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop,no_stop_retry=NoStopRetry,task_wide_slot=TaskWideSlot,any_write_verifies=AnyWriteVerifies,forget_in_flight=ForgetInFlight,prune_everything=PruneEverything)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop,no_stop_retry=NoStopRetry,task_wide_slot=TaskWideSlot,any_write_verifies=AnyWriteVerifies,forget_in_flight=ForgetInFlight,prune_everything=PruneEverything,queued_send=QueuedSend,effect_per_operation=EffectPerOperation,no_follow=NoFollow)

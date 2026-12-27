@@ -27,4 +27,13 @@ def held(store):
                             basis=basis,intervention=step,instruction=text,blocks='every write to the same object',stopped=bool(r['revoked']),binding=json.loads(r['binding'])))
         return out
     finally:db.close()
-if __name__=='__main__':print(json.dumps(held(sys.argv[1]),indent=1))
+def blocking(store):
+    """Operations a person closed whose input is not yet ruled out. Each one blocks new writes to its object."""
+    db=sqlite3.connect(f'file:{store}?mode=ro',uri=True)
+    db.row_factory=sqlite3.Row
+    try:
+        return [dict(operation=r['id'],task=r['task'],driver=json.loads(r['before'])['driver'],binding=json.loads(r['binding']),
+                     clears='when the device has proof, or the driver can show its target was replaced')
+                for r in db.execute("select o.* from operation o left join follow f on f.operation=o.id where o.phase in ('attested_applied','attested_not_applied') and f.operation is null order by o.rowid")]
+    finally:db.close()
+if __name__=='__main__':print(json.dumps(dict(held=held(sys.argv[1]),blocking=blocking(sys.argv[1])),indent=1))

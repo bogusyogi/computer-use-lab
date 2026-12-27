@@ -8,6 +8,9 @@ import json,socket,time,urllib.request
 from device import Hold,NotStarted
 
 class Driver:
+    def gone(self,g,before,found):
+        """Whether the input sent while the target was as in before is now ruled out. Used only for operations a person closed."""
+        return self.fences(before,self.observe(g))
     def fences(self,before,seen):
         """True only if input sent while the target was as in before can no longer arrive now that it is as in seen.
         A restart is not enough by itself. Each driver has to have a reason, and the default is that it has none."""
@@ -16,8 +19,12 @@ class Driver:
 class Lane:
     """One worker thread per target. A call that times out while still queued is withdrawn, so it cannot run later."""
     def __init__(self):self.pool=ThreadPoolExecutor(1)
-    def run(self,fn,*args,timeout):
-        f=self.pool.submit(fn,*args)
+    def run(self,fn,*args,timeout,allowed=None):
+        def work():
+            # A call can wait here behind another one. A stop acknowledged meanwhile must still win.
+            if allowed and not allowed():raise NotStarted
+            return fn(*args)
+        f=self.pool.submit(work)
         try:return f.result(timeout)
         except TimeoutError:
             if f.cancel():raise NotStarted from None
@@ -50,7 +57,9 @@ class Page(Driver):
             with urllib.request.urlopen(self.endpoint+'/json/version',timeout=5) as r:
                 self.browser_id=json.load(r)['webSocketDebuggerUrl'].rsplit('/',1)[1]   # One per browser process.
         return self.page
-    def ask(self,js,arg=None,timeout=5):return self.lane.run(lambda:self.live().evaluate(js,arg),timeout=timeout)
+    def ask(self,js,arg=None,timeout=5,allowed=None):return self.lane.run(lambda:self.live().evaluate(js,arg),timeout=timeout,allowed=allowed)
+    def gone(self,g,before,found):
+        return found['basis']=='receiver_restarted' if self.keyed else super().gone(g,before,found)
     def observe(self,g):
         v=self.ask('()=>look()',timeout=10)
         b=g['write']['binding']
@@ -61,8 +70,8 @@ class Page(Driver):
         role=dict(role='radio',group='Legend position',name=dict(state='known',value='Right'),selected=dict(state='known',value=done)) if b['verb']=='select' else dict(
             role='button',name=dict(state='known',value=v['object']),properties=dict(count=dict(state='known',value=v['count'])))
         return dict(subject=subject,instance=v['instance'],browser=self.browser_id,done=done,value=v['count'],node=role)
-    def deliver(self,op,g,before,timeout):
-        if self.keyed:return self.read(self.ask('([o,b,i])=>submit(o,b,i)',[op,g['write']['binding'],before['instance']],timeout))
+    def deliver(self,op,g,before,timeout,allowed=None):
+        if self.keyed:return self.read(self.ask('([o,b,i])=>submit(o,b,i)',[op,g['write']['binding'],before['instance']],timeout,allowed))
         # Real input cannot carry the binding. Name, revision and lifetime are checked just before the click.
         # The remaining gap needs exclusivity. A call that outlived its deadline must not click when the target wakes up.
         end=time.monotonic()+timeout
@@ -73,9 +82,10 @@ class Page(Driver):
                 self.unsent.add(op)
                 raise NotStarted
             if self.check_target and (v['object'],v['revision'],v['instance'])!=(b['object'],b['revision'],before['instance']):return False
+            if allowed and not allowed():raise NotStarted   # Looking took time.
             (page.get_by_role('button',name=b['object'],exact=True) if self.by_name else page.locator('#control')).click(timeout=max(1,1000*(end-time.monotonic())))   # Zero would mean no limit.
             return True
-        if not self.lane.run(press,timeout=timeout+1):return dict(state='refused',basis='receiver_refused',evidence={})
+        if not self.lane.run(press,timeout=timeout+1,allowed=allowed):return dict(state='refused',basis='receiver_refused',evidence={})
         return after_send(lambda:self.outcome(op,g,before,False))
     def read(self,r):
         if r['state']=='applied':return dict(state='applied',basis='receiver_record',evidence=r['record'])
@@ -115,22 +125,22 @@ class Counter(Driver):
     def __init__(self,path):
         self.path=path
         self.lane=Lane()
-    def ask(self,*args,timeout=5):
+    def ask(self,*args,timeout=5,allowed=None):
         def go():
             with socket.socket(socket.AF_UNIX) as s:
                 s.settimeout(timeout)
                 s.connect(self.path)
                 s.sendall(json.dumps(args).encode()+b'\n')
                 return json.loads(s.makefile().readline())
-        return self.lane.run(go,timeout=timeout+1)
+        return self.lane.run(go,timeout=timeout+1,allowed=allowed)
     def observe(self,g):
         name=g['write']['binding']['object']
         v=self.ask('look',name)
         if v is None:raise Hold('subject')
         return dict(subject=[name],instance=v['instance'],done=False,value=v['value'],
                     node=dict(role='button',name=dict(state='known',value=name),properties=dict(count=dict(state='known',value=v['value']))))
-    def deliver(self,op,g,before,timeout):
-        if self.ask('press',g['write']['binding']['object'],before['instance'],timeout=timeout)=='stale':
+    def deliver(self,op,g,before,timeout,allowed=None):
+        if self.ask('press',g['write']['binding']['object'],before['instance'],timeout=timeout,allowed=allowed)=='stale':
             return dict(state='refused',basis='receiver_refused',evidence={})
         # AT-SPI acknowledges the call, not the click. Look for the result briefly, then let the reconciler finish.
         end=time.monotonic()+self.settle_s
@@ -153,7 +163,8 @@ class FileCounter(Driver):
     def observe(self,g):
         n=len(self.lines())
         return dict(subject=[g['write']['binding']['object']],instance=self.path,done=False,value=n,node=dict(role='button'))
-    def deliver(self,op,g,before,timeout):
+    def deliver(self,op,g,before,timeout,allowed=None):
+        if allowed and not allowed():raise NotStarted
         with open(self.path,'a') as f:f.write(op+'\n')
         return self.outcome(op,g,before,False)
     def outcome(self,op,g,before,cancel):
