@@ -23,7 +23,7 @@ def main(out,cohort,runs,shard=0,shards_=1):
             r=dict(id=n,variant='guarded',limit=limit,marks={})
             zero=time.monotonic()
             def mark(k):return lambda:r['marks'].__setitem__(k,round(1000*(time.monotonic()-zero)))
-            d.before_click,d.at_admit,d.at_click=mark('settled'),mark('checked'),mark('admitted')
+            d.before_click,d.at_admit,d.at_click=mark('ready'),mark('checked'),mark('admitted')
             real=d.deliver
             def deliver(*a,**k):
                 mark('deliver')()
