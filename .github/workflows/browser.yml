@@ -1,0 +1,31 @@
+name: browser
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [browser/**, .github/workflows/browser.yml]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: The library as published, at one fixed commit
+        run: |
+          git init -q rightkit; cd rightkit; git remote add origin https://github.com/bogusyogi/rightkit
+          git fetch -q --depth 1 origin 73e65420874358927ca69615bdbc1f333cf5140a; git checkout -q FETCH_HEAD; git apply ../browser/rules.patch
+          rustup toolchain install 1.98.0 --profile minimal; rustup override set 1.98.0 --path ..
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
+      - run: cd browser; cargo build --release
+      - run: |
+          mkdir -p out; export RIGHTKIT_CHROME_FOR_TESTING=/opt/c/chrome-linux64/chrome
+          for r in today target blind best; do echo "== $r"; RK_RULES=$r ./browser/target/release/browserbench out/$r.json pilot $r 5; done 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser
+          path: out

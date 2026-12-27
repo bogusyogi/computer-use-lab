@@ -1,0 +1,57 @@
+diff --git a/crates/rightkit-browser/src/page.rs b/crates/rightkit-browser/src/page.rs
+index f9b26b6..d1599f0 100644
+--- a/crates/rightkit-browser/src/page.rs
++++ b/crates/rightkit-browser/src/page.rs
+@@ -1497,8 +1497,52 @@ impl BrowserPage {
+ 
+     /// Caller holds the lane.
+     async fn click_n(&self, target: &Target, count: i64) -> Result<()> {
++        // Benchmark only: RK_RULES picks what is checked between the pointer's arrival and the press.
++        // target looks at the element again. blind holds the very node and lets no other element have the press. best does both.
++        let rules = std::env::var("RK_RULES").unwrap_or_default();
++        let again = matches!(rules.as_str(), "target" | "best");
++        let hold = matches!(rules.as_str(), "blind" | "best");
+         let (x, y) = self.point_of(target).await?;
++        if !hold {
++            return self.press_at(target, x, y, count, again).await;
++        }
++        let Some(sel) = self.resolve(target).await? else {
++            return self.press_at(target, x, y, count, again).await;
++        };
++        const HOLD: &str = r#"(()=>{const e=document.querySelector(__SEL__),n=s=>(s||'').trim().toLowerCase();
++            if(!e)return 'gone';const label=e.getAttribute('aria-label'),shown=e.innerText;
++            if(label&&n(shown)&&n(label)!==n(shown))return 'its two names disagree';
++            const h=window.__rkHold={e,other:false};
++            h.f=v=>{if(!e.isConnected||!(v.target===e||e.contains(v.target))){h.other=true;v.preventDefault();v.stopImmediatePropagation()}};
++            h.k=['pointerdown','mousedown','pointerup','mouseup','click'];h.k.forEach(k=>window.addEventListener(k,h.f,true));return 'held'})()"#;
++        const FREE: &str = "(()=>{const h=window.__rkHold;if(!h)return false;h.k.forEach(k=>window.removeEventListener(k,h.f,true));delete window.__rkHold;return h.other})()";
++        let held = self.eval_internal(&HOLD.replace("__SEL__", &js(&sel))).await?;
++        if held.as_str() != Some("held") {
++            return Err(BrowserError::NotInteractable(format!(
++                "{sel} ({})",
++                held.as_str().unwrap_or("not held")
++            )));
++        }
++        let sent = self.press_at(target, x, y, count, again).await;
++        let other = self.eval_internal(FREE).await?;
++        sent?;
++        if other.as_bool() == Some(true) {
++            return Err(BrowserError::NotInteractable(
++                "another element was in its place, and got nothing".into(),
++            ));
++        }
++        Ok(())
++    }
++    async fn press_at(&self, target: &Target, x: f64, y: f64, count: i64, again: bool) -> Result<()> {
+         self.move_to(x, y).await?;
++        if again && !matches!(target, Target::Point(..)) {
++            let (x2, y2) = self.point_of(target).await?;
++            if (x2 - x).abs() > 1.0 || (y2 - y).abs() > 1.0 {
++                return Err(BrowserError::NotInteractable(
++                    "it moved when the pointer arrived".into(),
++                ));
++            }
++        }
+         for n in 1..=count {
+             self.mouse_event(
+                 DispatchMouseEventType::MousePressed,
