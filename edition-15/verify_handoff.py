@@ -16,7 +16,8 @@ files={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() an
 ensure(files-{'SHA256SUMS'}==set(now),('unlisted or missing',files^set(now)))
 print('SHA256SUMS',len(now),'matched')
 # Edition 12 is history. These documents and builders moved on. Everything else, every recording included, must be unchanged.
-MOVED={'README.md','START-HERE.md','NEXT.md','REPRODUCE.md','Verification.md','Computer-Use.html','verify_handoff.py','tools/render.py','tools/shell.html'}
+# Edition 15 added two optional reply fields to the wire format, in its chapter and in the schema built from it.
+MOVED={'02-contract.md','examples/Core.schema.json','README.md','START-HERE.md','NEXT.md','REPRODUCE.md','Verification.md','Computer-Use.html','verify_handoff.py','tools/render.py','tools/shell.html'}
 for name in ('supplement/Edition12.sha256','supplement/Edition12-handoff.sha256'):
     old=listed(name)
     changed={path for path,digest in old.items() if sha(path)!=digest}
