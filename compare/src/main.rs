@@ -370,7 +370,7 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         }
         "no_effect" => {
             let b = button("Dead")?;
-            // Every written rule set asks for proof beyond the call's own return. Today's plain act does not.
+            // The other rule sets ask for proof beyond the call's own return. Today's plain act does not.
             if variant == "act" && experiment::rules() == experiment::Rules::Today {
                 let r = a.act(&snap.id, Some(&b.id), Action::Press, &opts);
                 let res = if r.as_ref().is_ok_and(ActOutcome::done) { "reported_done" } else { "reported_unproven" };

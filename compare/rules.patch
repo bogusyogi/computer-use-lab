@@ -184,9 +184,9 @@ index 0000000..3372e4f
 +//! Benchmark only. The same engine under three sets of rules, chosen by RK_RULES, so every arm runs one binary.
 +//!
 +//! today   the published engine, unchanged
-+//! target  the written design: bind the exact effect, check it again against live state just before the native call, record the
++//! target  rule set A: bind the exact effect, check it again against live state just before the native call, record the
 +//!         step as in flight first, treat an unclear result as unknown and never send it again, stop between native calls
-+//! blind   the separately built lab: one admission per operation under one lock with stop, two names must agree, the caller's
++//! blind   rule set B, from Edition 15 of this repository: one admission per operation under one lock with stop, two names must agree, the caller's
 +//!         last look (such as a file revision) comes just before the admission, unclear results stay held
 +//! best    target and blind together, with an admission for every native call
 +use std::collections::HashSet;
@@ -216,7 +216,7 @@ index 0000000..3372e4f
 +    pub expires: Option<Instant>,
 +    /// One wish of a person. It is spent by the first operation that is sent for it.
 +    pub wish: Option<String>,
-+    /// The caller's own last look, for things the engine cannot know. Used by blind and best only: the design has no such rule.
++    /// The caller's own last look, for things the engine cannot know. Used by blind and best only.
 +    pub last_look: Option<Look>,
 +}
 +#[derive(Default)]
@@ -255,7 +255,7 @@ index 0000000..3372e4f
 +    }
 +    let mut s = state();
 +    if !first && r == Rules::Blind {
-+        return Ok(()); // One operation was admitted once. The lab never had an operation made of many inputs.
++        return Ok(()); // One operation was admitted once. Edition 15 has no operation made of many inputs.
 +    }
 +    if s.stopped {
 +        return Err("stopped before it was sent".into());
