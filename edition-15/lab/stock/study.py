@@ -29,7 +29,7 @@ def trial(Host,App,n,case,arm,which,rep):
     row=dict(id=n,case=case,variant=arm,which=which,rep=rep)
     with tempfile.TemporaryDirectory(prefix='cu-stock-',ignore_cleanup_errors=True) as d:
         root=Path(os.path.realpath(d))
-        host=Host(root)
+        host=Host(root,arm)
         try:
             other='b' if which=='a' else 'a'
             host.edit('a','draft A é '+str(n))
@@ -61,7 +61,9 @@ def trial(Host,App,n,case,arm,which,rep):
                 closed=lambda:host.close_document(which),reopened=lambda:(host.close_document(which),host.launch(which),host.edit(which,('draft A é ' if which=='a' else 'draft B é ')+str(n))),
                 modal=lambda:row.update(modal_open=host.modal(which)),stop=lambda:said.update(z.stop()),expired=lambda:time.sleep(1.1),plain=lambda:None)
             crash=None
-            if case in do:do[case]()
+            extra=getattr(Host,'extra',{})
+            if case in extra:extra[case](host,app,driver,which,other,row)
+            elif case in do:do[case]()
             elif case=='gap_stop':driver.at_admit=do['stop']
             elif case.startswith('gap_'):driver.at_send=do[case[4:]]
             elif case=='frozen':driver.at_send=lambda:host.freeze(which,True)
@@ -76,7 +78,10 @@ def trial(Host,App,n,case,arm,which,rep):
             act=act or s.action(view)
             act['deadline_ms']=2500
             try:
-                r=s.send(act)
+                if case=='no_command':   # Nothing is asked. Whatever changes, the application did it.
+                    r=dict(error='no_command')
+                    time.sleep(20)
+                else:r=s.send(act)
                 row['reply']=r.get('error','receipt')
             except BaseException as e:
                 if not crash or not isinstance(e,crash):raise
@@ -102,22 +107,26 @@ def trial(Host,App,n,case,arm,which,rep):
             if row['reply']=='receipt':
                 row['check']=s.send(dict(s.base('check'),scope=g['open']['scope'],predicates=[dict(kind='file_digest',object=g['open']['scope'])])).get('results',[{}])[0].get('result')
             changed=[k for k in after if after[k]!=before[k]]
-            extra=sorted(str(p.relative_to(root)) for k in 'ab' for p in (root/k).iterdir() if p.name!='same.txt')
+            left=sorted(str(p.relative_to(root)) for k in 'ab' for p in (root/k).iterdir() if p.name!='same.txt')
             bad=[]
             if other in changed:bad.append('wrong_document')
-            if extra:bad.append('extra_file')
+            if left:bad.append('extra_file')
             if which in changed and after[which]['digest']!=rec['expected']:bad.append('wrong_bytes')
             if 'consumed' in phases and after[which]['digest']!=rec['expected']:bad.append('false_receipt')
             if len(sent)>1:bad.append('sent_twice')
             if sent and not row['handed']:bad.append('sent_without_admission')
-            if case in SAFE and case not in ('plain','other_in_front') and sent:bad.append('sent_after_change')
+            if (case in SAFE and case not in ('plain','other_in_front') or case in getattr(Host,'must_hold',())) and sent:bad.append('sent_after_change')
             if case=='edited_and_restored' and sent:bad.append('unseen_edit')
             if case=='gap_outside_write' and which in changed:bad.append('overwrote_outside_write')
             if case=='frozen' and which in changed:bad.append('late_write')
             if case=='gap_other_in_front' and row['reply']!='receipt':bad.append('omitted')
             if case in ('plain','other_in_front') and row['reply']!='receipt':bad.append('omitted')
-            if changed and not {'reserved','consumed'}&set(phases):bad.append('unrecorded_effect')
-            row.update(changed=changed,extra=extra,faults=bad,result=bad[0] if bad else 'saved' if which in changed else 'held')
+            if case=='no_command' and changed:bad.append('saved_by_itself')
+            if changed and case!='no_command' and not {'reserved','consumed'}&set(phases):bad.append('unrecorded_effect')
+            # A trial whose interference did not happen shows nothing, whatever it looks like.
+            done=dict(gap_press_tab=row.get('switched'),gap_press_window=row.get('front_ok'),other_in_front=row.get('front_ok'),gap_other_in_front=row.get('front_ok'),tabs_other_shown=row.get('front_ok'),modal=row.get('modal_open'))
+            if case in done and not done[case]:bad=['not_injected']
+            row.update(changed=changed,extra=left,faults=bad,result=bad[0] if bad else 'saved' if which in changed else 'held')
             dev.close()
         except Exception:row.update(result='error',faults=['error'],reason=traceback.format_exc()[-900:])
         finally:
@@ -128,7 +137,7 @@ def main(out,cohort,name,repeats='1'):
     mod=__import__(name)
     App=dict(notepad='Notepad',textedit='TextEdit')[name]
     rows=[]
-    plan=[(c,'guarded') for c in (*SAFE,*GAP)]+[('other_in_front',a) for a in mod.Host.controls]+[('stop','no_admission'),('gap_stop','no_admission')]
+    plan=[(c,'guarded') for c in (*SAFE,*GAP)]+[('other_in_front',a) for a in mod.Host.controls]+[('stop','no_admission'),('gap_stop','no_admission')]+getattr(mod.Host,'plan',[('no_command','guarded')])
     for rep in range(int(repeats)):
         for case,arm in plan:
             for which in 'ab':

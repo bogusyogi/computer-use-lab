@@ -65,7 +65,7 @@ class Host:
     """The lab's own hands. The device never gets these."""
     ending='\r\n'
     controls=dict(front_key=Keys,by_title=ByTitle)
-    def __init__(self,folder):
+    def __init__(self,folder,arm='guarded'):
         self.dir,self.p,self.h=folder,{},{}
         self.path={}
         for n,s in (('a','one'),('b','two')):
