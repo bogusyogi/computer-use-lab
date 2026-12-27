@@ -51,8 +51,8 @@ async fn main() {
     let mut rows: Vec<Value> = vec![];
     for case in CASES {
         let random = case.ends_with("random");
-        for rep in 0..(if random { repeats * 20 } else { repeats }) {
-            let wait = if random { 1 + (rep * 7) % 40 } else { 0 };
+        for rep in 0..(if random { repeats * 40 } else { repeats }) {
+            let wait = if random { 1 + rep % 16 } else { 0 };
             let p = session.new_page(&format!("{base}/?case={case}&wait={wait}")).await.expect("page");
             let seen = p.observe().await.expect("observe");
             let node = seen.nodes.iter().find(|x| x.role == "button" && x.name == "Open report").map(|x| x.node_ref.clone());
