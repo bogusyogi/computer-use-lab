@@ -109,7 +109,7 @@ class Ledger:
         db.execute('update meta set clock_ms=max(clock_ms,?)',(time.time_ns()//10**6,))
         return db.execute('select clock_ms from meta').fetchone()[0]
     def close(self):
-        self.db.close()
+        with self.lock:self.db.close()   # Waits for a request thread that is inside a transaction.
         self.owner.close()
     # Rows
     def task(self,db,id):return db.execute('select * from task where id=?',(id,)).fetchone()

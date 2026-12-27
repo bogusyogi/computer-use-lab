@@ -1,6 +1,7 @@
 -- Receiver for one save route, loaded inside a private Neovim. It checks a whole driver record and writes in one
 -- synchronous turn of the editor's main loop, so nothing inside this editor can run between the check and the write.
--- The host binds. The driver may look, save, settle and verify. No caller text is ever evaluated.
+-- The host binds. The driver gets its own socket (CU_SOCKET) that answers look, save, settle and verify and nothing else.
+-- Neovim's RPC server, which can run anything, stays with the host. The device is never told its path.
 local A,uv,fn=vim.api,vim.uv,vim.fn
 local cmd,buf_call,autocmds=vim.cmd,A.nvim_buf_call,A.nvim_get_autocmds   -- Taken before any other code can replace them.
 local skip={}   -- Negative controls only. Names the guards to leave out.
@@ -82,6 +83,8 @@ local function check(r)
   if on('format') and (o.bomb or o.binary or o.readonly or o.buftype~='' or not o.endofline or o.fileformat~='unix' or (o.fileencoding~='' and o.fileencoding~='utf-8')
     or o.backup or o.writebackup or o.undofile or o.patchmode~='') then return 'format' end
   if on('hooks') and (#r.hooks.allowed>0 or #hooks(b)>0) then return 'hooks' end
+  local m=A.nvim_get_mode().mode
+  if m:sub(1,1)=='r' or m:sub(1,1)=='c' then return 'modal' end   -- A prompt is waiting. Saving inside it is not qualified.
   local now=identity(A.nvim_buf_get_name(b))
   if on('destination') and (not now or now.type~='file' or now.links~=1 or not same(now,r.destination.identity) or digest(r.destination.path)~=r.destination.before) then return 'destination' end
 end
@@ -121,9 +124,31 @@ function CU.settle(op,cancel,life)
   return {state='never'}
 end
 function CU.verify(r)return {match=digest(r.destination.path)==r.serialization.bytes} end
-_G.CU=setmetatable({},{__metatable=false,__newindex=function()error('fixed')end,__index=function(_,k)
-  local f=CU[k]
-  -- One JSON string in, one JSON string out.
-  return f and function(s)return vim.json.encode(f(unpack(vim.json.decode(s))))end
-end})
+local ARITY={look=1,save=2,settle=3,verify=1}
+local function answer(line)
+  local ok,q=pcall(vim.json.decode,line)
+  if not ok or type(q)~='table' or type(q.call)~='string' or type(q.args)~='table' then return {error='malformed'} end
+  local n=rawget(ARITY,q.call)
+  if not n or #q.args~=n then return {error='unknown_call'} end
+  local good,r=pcall(CU[q.call],unpack(q.args))
+  return good and r or {error='failed'}
+end
+if vim.env.CU_SOCKET then
+  local server=uv.new_pipe(false)
+  assert(server:bind(vim.env.CU_SOCKET))
+  assert(uv.fs_chmod(vim.env.CU_SOCKET,384))
+  server:listen(8,function()
+    local c,buffer=uv.new_pipe(false),''
+    server:accept(c)
+    c:read_start(function(err,data)
+      if err or not data or #buffer+#data>65536 then return c:close() end
+      buffer=buffer..data
+      local line=buffer:match('^(.-)\n')
+      if not line then return end
+      c:read_stop()
+      -- Editor state is only safe to touch on the main loop. One request for each connection.
+      vim.schedule(function()c:write(vim.json.encode(answer(line))..'\n',function()c:close()end)end)
+    end)
+  end)
+end
 _G.CU_HOST={bind=function(b)return vim.json.encode(bind(b))end}   -- The lab host uses this over its own connection. A real device would keep it off this socket.

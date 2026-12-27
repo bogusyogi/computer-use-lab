@@ -5,7 +5,7 @@ python3 -B shards.py SCRIPT OUTPUT SHARDS [ARGS...]   runs SCRIPT PART ARGS... S
 import hashlib,json,subprocess as sp,sys,tempfile
 from collections import Counter
 from pathlib import Path
-CORE='ledger.py device.py link.py drivers.py receiver.html runner.py weakened.py harness.py oracle.py lines.py desktop.py gtk_host.py shards.py attention.py editor.py editor.lua'.split()
+CORE='ledger.py device.py link.py drivers.py receiver.html runner.py weakened.py harness.py oracle.py lines.py desktop.py gtk_host.py shards.py attention.py editor.py editor.lua geany.py'.split()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def sources(*more):return {n:sha(Path(__file__).with_name(n)) for n in (*CORE,*more)}
 def merge(parts):

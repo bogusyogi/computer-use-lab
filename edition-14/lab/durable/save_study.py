@@ -6,7 +6,6 @@ Python reads every file itself. The editor's and the device's own reports are ne
 import hashlib,json,os,platform,signal,subprocess as sp,sys,tempfile,threading,time
 from pathlib import Path
 import attention
-from editor import call
 from harness import HERE,Service,Script,grant,wait
 DRAFTS=('alpha',"cafe\u0301 'quoted' \"x\"",'Δ 漢字 👩🏾‍🔬')
 NVIM=os.environ.get('CU_NVIM','nvim')
@@ -41,14 +40,16 @@ class Nvim:
         for n in 'ab':
             (self.dir/n).mkdir(parents=True)
             (self.dir/n/'same.txt').write_text('L\n')
-        self.server=str(Path(folder)/'nvim.sock')
+        self.server=str(Path(folder)/'nvim.sock')   # Lab host only.
+        self.sock=str(Path(folder)/'driver.sock')
         self.skip=skip
         self.start()
     def start(self):
-        if os.path.exists(self.server):os.unlink(self.server)
-        env=dict(PATH='/usr/bin:/bin',HOME=str(self.home),TMPDIR=str(self.home),LC_ALL='C.UTF-8',CU_SKIP=self.skip)
+        for p in (self.server,self.sock):
+            if os.path.exists(p):os.unlink(p)
+        env=dict(PATH='/usr/bin:/bin',HOME=str(self.home),TMPDIR=str(self.home),LC_ALL='C.UTF-8',CU_SKIP=self.skip,CU_SOCKET=self.sock)
         self.p=sp.Popen([NVIM,'--headless','-u','NONE','-i','NONE','-n','--noplugin','--listen',self.server,'-c','luafile '+str(HERE/'editor.lua')],env=env,cwd=self.home,stdin=sp.DEVNULL,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
-        assert wait(lambda:os.path.exists(self.server),10)
+        assert wait(lambda:os.path.exists(self.server) and os.path.exists(self.sock),10)
         self.lua(SETUP,str(self.dir),self.draft)
     def lua(self,code,*args,timeout=10):
         """Host only. Runs lab code inside the private editor and returns JSON."""
@@ -87,7 +88,7 @@ def trial(folder,n,x):
         record=ed.bind(which)
         g=task(n,record,which)
         t=g['open']['scope']
-        svc=Service(folder,[g],dict(editor=dict(kind='editor',socket=ed.server)))
+        svc=Service(folder,[g],dict(editor=dict(kind='editor',socket=ed.sock)))
         svc.start()
         s=Script(svc.client(),g,'a')
         s.open()

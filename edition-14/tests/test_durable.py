@@ -172,7 +172,7 @@ class DeviceTests(Case):
             HELD.validate(dict(record_version=1,operation='o',task='t',principal='p',request='r',since_ms=1,basis=basis,intervention=step,instruction=text,blocks='x',stopped=False,
                                binding=grant('item','fake')['open']['requirements'][0]['binding']))
         used=set()
-        for f in ('drivers.py','editor.py','device.py'):used|={b for b in attention.NEED if f"'{b}'" in (LAB/f).read_text()}
+        for f in ('drivers.py','geany.py','editor.py','device.py'):used|={b for b in attention.NEED if f"'{b}'" in (LAB/f).read_text()}
         self.assertEqual(used-{'not_checked'},set(attention.NEED)-{'not_checked'})   # The operator list may say it too.
     def test_only_a_withdrawn_or_refused_call_frees_the_slot(self):
         for mode,error,basis in (('not_started','not_sent','never_started'),('refused','receiver_refused','receiver_refused')):
@@ -289,6 +289,24 @@ class DeviceTests(Case):
         b.d.settle=bad
         b.driver.done[b.driver.log[1]]=True
         self.until(lambda:[r[0] for r in b.rows()]==['reserved','consumed'])
+
+    def test_close_waits_for_a_driver_call_still_running(self):
+        """Closing the database under a thread that uses it crashed the process at exit."""
+        b=Bed(Fake('unknown'))
+        self.addCleanup(b.tmp.cleanup)
+        s=b.script()
+        s.open()
+        s.attempt()
+        inside,free=threading.Event(),threading.Event()
+        def slow(*a):
+            inside.set()
+            free.wait(8)
+            return dict(state='unknown',basis='no_authoritative_absence',evidence={})
+        b.driver.outcome=slow
+        self.assertTrue(inside.wait(3))
+        threading.Timer(6,free.set).start()   # Longer than the old five second limit.
+        b.d.close()
+        self.assertFalse(b.d.janitor.is_alive())
 
 class ControlTests(Case):
     """Each control must fail on the guard it removes."""
@@ -408,10 +426,29 @@ def new_enough(exe):
     return tuple(int(x) for x in v.lstrip('v').split('.')[:2])>=(0,10)
 @unittest.skipUnless(new_enough(NVIM),'Neovim 0.10 or later is not installed. Set CU_NVIM.')
 class EditorTests(unittest.TestCase):
+    def test_the_driver_socket_answers_only_the_four_receiver_calls(self):
+        os.environ['CU_NVIM']=NVIM
+        import save_study
+        from geany import call
+        with tempfile.TemporaryDirectory() as d:
+            ed=save_study.Nvim(d,'x')
+            try:
+                r=ed.bind('A')
+                self.assertEqual(call(ed.sock,'look',r)['state'],'bound')
+                for name,args in (('bind',[1]),('nvim_exec_lua',['vim.cmd("qa!")',[]]),('__index',[]),('look',[r,r]),('save',['op'])):
+                    with self.assertRaises(RuntimeError,msg=name):call(ed.sock,name,*args)
+                with socket.socket(socket.AF_UNIX) as s:   # The msgpack-RPC that the lab uses means nothing here.
+                    s.settimeout(3)
+                    s.connect(ed.sock)
+                    s.sendall(b'\x94\x00\x01\xadnvim_get_mode\x90\n')
+                    self.assertEqual(json.loads(s.makefile().readline()),dict(error='malformed'))
+                self.assertEqual(os.stat(ed.sock).st_mode&0o777,0o600)
+                self.assertEqual(call(ed.sock,'look',r)['state'],'bound')
+            finally:ed.close()
     def test_record_is_strict_and_save_is_once(self):
         os.environ['CU_NVIM']=NVIM
         import save_study
-        from editor import call
+        from geany import call
         schema=Draft202012Validator(json.loads((ROOT/'examples/DriverRecord.schema.json').read_text()))
         with tempfile.TemporaryDirectory() as d:
             ed=save_study.Nvim(d,"it's \"x\" \\ é")
@@ -421,13 +458,13 @@ class EditorTests(unittest.TestCase):
                 self.assertFalse(schema.is_valid(dict(r,hooks=dict(allowed=['BufWritePre::*']))))
                 self.assertFalse(schema.is_valid(dict(r,extra=1)))
                 life=r['recipient']['instance']
-                self.assertEqual(call(ed.server,'settle','op-0',False,'other')['state'],'lost')
-                self.assertEqual(call(ed.server,'settle','op-0',False,life)['state'],'never')
-                self.assertEqual(call(ed.server,'save','op-0',r)['state'],'never')
-                self.assertEqual(call(ed.server,'save','op-1',r)['state'],'applied')
+                self.assertEqual(call(ed.sock,'settle','op-0',False,'other')['state'],'lost')
+                self.assertEqual(call(ed.sock,'settle','op-0',False,life)['state'],'never')
+                self.assertEqual(call(ed.sock,'save','op-0',r)['state'],'never')
+                self.assertEqual(call(ed.sock,'save','op-1',r)['state'],'applied')
                 (ed.dir/'a/same.txt').write_text('later\n')
-                self.assertEqual(call(ed.server,'save','op-1',r)['state'],'applied')
+                self.assertEqual(call(ed.sock,'save','op-1',r)['state'],'applied')
                 self.assertEqual((ed.dir/'a/same.txt').read_text(),'later\n')
-                self.assertEqual(call(ed.server,'save','op-2',r)['state'],'refused')
+                self.assertEqual(call(ed.sock,'save','op-2',r)['state'],'refused')
             finally:ed.close()
 if __name__=='__main__':unittest.main()

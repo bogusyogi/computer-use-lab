@@ -61,7 +61,8 @@ class Service:
     def finish(self):
         if self.p and self.p.poll() is None:
             self.p.stdin.close()
-            assert self.p.wait(20)==0
+            code=self.p.wait(20)
+            assert code==0,(code,(self.dir/'service.log').read_text()[-900:])
     def client(self,who='alice',timeout=30):return Client(self.path,TOKENS[who],timeout)
     def rows(self,task):
         if not self.store.exists():return []

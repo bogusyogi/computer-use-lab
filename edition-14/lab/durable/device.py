@@ -63,7 +63,7 @@ class Device:
         self.janitor.start()
     def close(self):
         self.closing.set()
-        self.janitor.join(5)
+        self.janitor.join()   # Every driver call has its own deadline. The database must not close under this thread.
         self.ledger.close()
     def who(self,known,token):
         if not isinstance(token,str):return None
@@ -92,6 +92,7 @@ class Device:
         now=time.monotonic()
         with self.ledger.lock:pending=[dict(r) for r in (*self.ledger.reserved(self.ledger.db),*self.ledger.unproven(self.ledger.db)) if r['id'] not in self.flying]
         for r in pending:
+            if self.closing.is_set():return
             wait=self.waits.get(r['id'],dict(at=0,step=.05))
             if now<wait['at']:continue
             try:self.look_again(r)

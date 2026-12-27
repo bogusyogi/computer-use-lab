@@ -1,5 +1,5 @@
 """A disposable desktop: private Xorg, session bus and AT-SPI. Refuses to run as root."""
-import os,random,secrets,shutil,subprocess as sp,tempfile,time
+import contextlib,os,random,secrets,shutil,subprocess as sp,tempfile,time
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,6 +36,26 @@ def private(script,*args):
                 if sp.run(['xdpyinfo'],stdout=sp.DEVNULL,stderr=sp.DEVNULL,**k).returncode==0:break
                 time.sleep(.05)
             with child(['dbus-run-session','--',GI,'-B',str(script),*map(str,args)],**k) as p:raise SystemExit(p.wait())
+@contextlib.contextmanager
+def display():
+    """A private Xorg for a lab program that needs a screen but no session bus. Yields its environment."""
+    if os.geteuid()==0:raise SystemExit('run as an unprivileged user')
+    with tempfile.TemporaryDirectory(prefix='cu-x-') as home:
+        home=Path(home)
+        (home/'runtime').mkdir(mode=0o700)
+        (home/'auth').touch(mode=0o600)
+        n=next(n for n in random.SystemRandom().sample(range(111,990),64) if not os.path.exists(f'/tmp/.X{n}-lock') and not os.path.exists(f'/tmp/.X11-unix/X{n}'))
+        env=dict(HOME=str(home),TMPDIR=str(home),PATH='/usr/bin:/bin',LC_ALL='C.UTF-8',DISPLAY=f':{n}',XAUTHORITY=str(home/'auth'),XDG_RUNTIME_DIR=str(home/'runtime'),GDK_BACKEND='x11',GSETTINGS_BACKEND='memory',NO_AT_BRIDGE='1')
+        shutil.copyfile(HERE.parent/'native/dummy.conf',home/'dummy.conf')
+        k=dict(cwd=home,env=env)
+        sp.run(['xauth','-q'],input=f'add :{n} . {secrets.token_hex(16)}\n',text=True,check=True,**k)
+        with child(['/usr/lib/xorg/Xorg',f':{n}','-config',str(home/'dummy.conf'),'-logfile',str(home/'x.log'),'-auth',str(home/'auth'),'-nolisten','tcp','-noreset','-novtswitch','-sharevts'],
+                   stdout=sp.DEVNULL,stderr=sp.DEVNULL,stdin=sp.DEVNULL,**k) as x:
+            for _ in range(200):
+                if x.poll() is not None:raise SystemExit('private display failed')
+                if sp.run(['xdpyinfo'],stdout=sp.DEVNULL,stderr=sp.DEVNULL,**k).returncode==0:break
+                time.sleep(.05)
+            yield env
 def atspi():
     """Raw AT-SPI calls on the private bus. Never attaches to an ambient desktop."""
     home=Path.cwd()

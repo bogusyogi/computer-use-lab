@@ -161,6 +161,9 @@ class FileCounter(Driver):
         if op in self.lines():return dict(state='applied',basis='receiver_record',evidence={})
         return dict(state='never',basis='never_delivered',evidence={}) if cancel else dict(state='unknown',basis='no_authoritative_absence',evidence={})
 
+def geany(c):
+    from geany import Geany
+    return Geany(c['socket'])
 def build(conf):
-    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True)),gtk=lambda c:Counter(c['socket']),editor=editor,file=lambda c:FileCounter(c['path'],c.get('keyed',False)))
+    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True)),gtk=lambda c:Counter(c['socket']),editor=editor,file=lambda c:FileCounter(c['path'],c.get('keyed',False)),geany=geany)
     return {k:kinds[c['kind']](c) for k,c in conf.items()}
