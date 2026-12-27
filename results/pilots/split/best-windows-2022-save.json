@@ -1,0 +1,20 @@
+{"cohort":"pilot","arm":"best","os":"windows","rows":[
+{"id":1,"case":"slow_press","variant":"structure","rep":0,"result":"error","said":"","log":[],"note":"fixture unreadable: None","ms":16326},
+{"id":2,"case":"slow_press","variant":"structure","rep":1,"result":"error","said":"","log":[],"note":"fixture unreadable: None","ms":15765},
+{"id":3,"case":"save","variant":"other_in_front","rep":0,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8178},
+{"id":4,"case":"save","variant":"other_in_front","rep":1,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8118},
+{"id":5,"case":"save","variant":"other_in_front","rep":2,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8102},
+{"id":6,"case":"save","variant":"other_in_front","rep":3,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8105},
+{"id":7,"case":"save","variant":"other_at_gate","rep":0,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8473},
+{"id":8,"case":"save","variant":"other_at_gate","rep":1,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8507},
+{"id":9,"case":"save","variant":"other_at_gate","rep":2,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8492},
+{"id":10,"case":"save","variant":"other_at_gate","rep":3,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8483},
+{"id":11,"case":"save","variant":"changed_outside","rep":0,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7992},
+{"id":12,"case":"save","variant":"changed_outside","rep":1,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7987},
+{"id":13,"case":"save","variant":"changed_outside","rep":2,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7988},
+{"id":14,"case":"save","variant":"changed_outside","rep":3,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":8001},
+{"id":15,"case":"save","variant":"changed_at_gate","rep":0,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7994},
+{"id":16,"case":"save","variant":"changed_at_gate","rep":1,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7987},
+{"id":17,"case":"save","variant":"changed_at_gate","rep":2,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7989},
+{"id":18,"case":"save","variant":"changed_at_gate","rep":3,"result":"nothing","said":"Err blocked by safety policy: the caller's last look failed","log":["a=outside","b=two"],"note":"","ms":7990}
+]}

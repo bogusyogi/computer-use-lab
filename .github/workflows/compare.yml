@@ -12,6 +12,9 @@ jobs:
       matrix:
         os: [macos-15-intel, windows-2022]
         rules: [today, target, blind, best, lean]
+        exclude:
+          - {os: macos-15-intel, rules: best}
+          - {os: macos-15-intel, part: {name: random, only: 'stop_random'}}
         part:
           - {name: stop, only: 'press,press_targeted,clock_beside,stop_before,stop_at_last_gate,stop_during_keys,late_gate,keys_once'}
           - {name: random, only: 'stop_random'}
@@ -41,7 +44,7 @@ jobs:
         timeout-minutes: 60
         run: |
           mkdir -p out; cd compare; F=target/Bench.app/Contents/MacOS/Bench; [ "$RUNNER_OS" = Windows ] && F=target/fixture.exe
-          ONLY=${{ matrix.part.only }} REPEATS=${{ matrix.part.name == 'random' && 1 || 1 }} RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json pilot ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
+          ONLY=${{ matrix.part.only }} REPEATS=${{ runner.os == 'Windows' && (matrix.part.name == 'random' && 3 || 5) || 1 }} RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json final ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,5 +1,5 @@
 diff --git a/crates/rightkit-automation/src/engine.rs b/crates/rightkit-automation/src/engine.rs
-index b62c98f..4211653 100644
+index b62c98f..448c689 100644
 --- a/crates/rightkit-automation/src/engine.rs
 +++ b/crates/rightkit-automation/src/engine.rs
 @@ -3,6 +3,7 @@
@@ -92,15 +92,7 @@ index b62c98f..4211653 100644
              ) {
                  Ok(detail) => {
                      rc.attempts.push(Attempt {
-@@ -1370,6 +1430,7 @@ impl<P: Platform> Automation<P> {
-                 }
-             }
-         }
-+        experiment::finished(op);
-         if opts.settle_ms > 0 {
-             std::thread::sleep(Duration::from_millis(opts.settle_ms));
-         }
-@@ -1529,6 +1590,50 @@ impl<P: Platform> Automation<P> {
+@@ -1529,6 +1589,50 @@ impl<P: Platform> Automation<P> {
          out
      }
  
@@ -151,7 +143,7 @@ index b62c98f..4211653 100644
      // ------------------------------------------------------------ tiers
  
      fn events_for(
-@@ -1642,6 +1747,7 @@ impl<P: Platform> Automation<P> {
+@@ -1642,6 +1746,7 @@ impl<P: Platform> Automation<P> {
          action: &Action,
          front0: Option<i32>,
          owner: &OwnerInput,
@@ -159,7 +151,7 @@ index b62c98f..4211653 100644
      ) -> std::result::Result<String, TierFail> {
          let skip = |s: &'static str| TierFail {
              error: Error::Unsupported(s),
-@@ -1649,12 +1755,17 @@ impl<P: Platform> Automation<P> {
+@@ -1649,12 +1754,17 @@ impl<P: Platform> Automation<P> {
          };
          match tier {
              Tier::Semantic => match action {
@@ -183,7 +175,7 @@ index b62c98f..4211653 100644
                  Action::FillSecret { secret, .. } => {
                      let e = el.ok_or_else(|| TierFail {
                          error: Error::Invalid("fill_secret needs an element".into()),
-@@ -1670,14 +1781,18 @@ impl<P: Platform> Automation<P> {
+@@ -1670,14 +1780,18 @@ impl<P: Platform> Automation<P> {
                          error: Error::Invalid(format!("{} needs an element", action.name())),
                          stop: true,
                      })?;
@@ -204,7 +196,7 @@ index b62c98f..4211653 100644
                      None => Err(skip("click needs an element or a point")),
                  },
                  _ => Err(skip("no semantic form")),
-@@ -1733,9 +1848,10 @@ impl<P: Platform> Automation<P> {
+@@ -1733,9 +1847,10 @@ impl<P: Platform> Automation<P> {
                      self.admit_keys(pid, window, &evs)?;
                      let mut n = 0;
                      for ev in &evs {
@@ -216,7 +208,7 @@ index b62c98f..4211653 100644
                          })?;
                          n += 1;
                          if matches!(ev, InputEvent::Key(_)) && evs.len() > 1 {
-@@ -1774,6 +1890,7 @@ impl<P: Platform> Automation<P> {
+@@ -1774,6 +1889,7 @@ impl<P: Platform> Automation<P> {
                      }
                      let mut n = 0;
                      for ev in &evs {
@@ -224,7 +216,7 @@ index b62c98f..4211653 100644
                          // The owner touched the keyboard or mouse since the act began: stop before this
                          // event, put the window that was in front back, and say whose hands are on it.
                          if owner.used() {
-@@ -1934,6 +2051,16 @@ pub(crate) struct TierFail {
+@@ -1934,6 +2050,16 @@ pub(crate) struct TierFail {
      pub stop: bool,
  }
  impl TierFail {
@@ -243,10 +235,10 @@ index b62c98f..4211653 100644
              error: e,
 diff --git a/crates/rightkit-automation/src/experiment.rs b/crates/rightkit-automation/src/experiment.rs
 new file mode 100644
-index 0000000..dbdb8bb
+index 0000000..26349b5
 --- /dev/null
 +++ b/crates/rightkit-automation/src/experiment.rs
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,101 @@
 +//! Benchmark only. The same engine under three sets of rules, chosen by RK_RULES, so every arm runs one binary.
 +//!
 +//! today   the published engine, unchanged
@@ -314,7 +306,8 @@ index 0000000..dbdb8bb
 +    crate::policy::kill();
 +    (rules() != Rules::Today).then(|| s.in_flight.clone())
 +}
-+pub fn finished(op: u64) {
++/// Only proof ends an operation. The call's own return does not: an application can act on it a moment later.
++pub fn proven(op: u64) {
 +    state().in_flight.retain(|x| *x != op);
 +}
 +/// The last gate before one native call. Recording the operation and asking about stop happen under one lock.

@@ -1,0 +1,20 @@
+{"cohort":"pilot","arm":"today","os":"macos","rows":[
+{"id":1,"case":"slow_press","variant":"structure","rep":0,"result":"once","said":"Done tier=Some(Targeted) attempts=semantic:false:platform error -25204 during perform;in_app:false:unsupported: no in-app channel for this pid;targeted:true:1 event(s) posted to pid 2683 (delivery unverifiable: pointer events can be ignored by background windows)","log":["slow"],"note":"","ms":47586},
+{"id":2,"case":"slow_press","variant":"structure","rep":1,"result":"once","said":"Done tier=Some(Targeted) attempts=semantic:false:platform error -25204 during perform;in_app:false:unsupported: no in-app channel for this pid;targeted:true:1 event(s) posted to pid 3280 (delivery unverifiable: pointer events can be ignored by background windows)","log":["slow"],"note":"","ms":41093},
+{"id":3,"case":"save","variant":"other_in_front","rep":0,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":16037},
+{"id":4,"case":"save","variant":"other_in_front","rep":1,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":13714},
+{"id":5,"case":"save","variant":"other_in_front","rep":2,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":11949},
+{"id":6,"case":"save","variant":"other_in_front","rep":3,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":12659},
+{"id":7,"case":"save","variant":"other_at_gate","rep":0,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":13064},
+{"id":8,"case":"save","variant":"other_at_gate","rep":1,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":13731},
+{"id":9,"case":"save","variant":"other_at_gate","rep":2,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":12597},
+{"id":10,"case":"save","variant":"other_at_gate","rep":3,"result":"wrong_document","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=one","b=draft b"],"note":"","ms":12844},
+{"id":11,"case":"save","variant":"changed_outside","rep":0,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":12632},
+{"id":12,"case":"save","variant":"changed_outside","rep":1,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":12552},
+{"id":13,"case":"save","variant":"changed_outside","rep":2,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":12667},
+{"id":14,"case":"save","variant":"changed_outside","rep":3,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":12155},
+{"id":15,"case":"save","variant":"changed_at_gate","rep":0,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":12112},
+{"id":16,"case":"save","variant":"changed_at_gate","rep":1,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":11917},
+{"id":17,"case":"save","variant":"changed_at_gate","rep":2,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":12655},
+{"id":18,"case":"save","variant":"changed_at_gate","rep":3,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":13554}
+]}

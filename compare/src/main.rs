@@ -277,7 +277,7 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         // On macOS the main window is asked for through accessibility, because the window list hides titles and lists helpers.
         let t = if MAC { Target::app(f.pid) } else { Target::window(f.pid, window(&a, f.pid, "Bench main")?) };
         match a.snapshot(t, LIMITS) {
-            Ok(s) if s.root.count() > 12 && s.window_id.is_some() => break Target::window(f.pid, s.window_id.unwrap()),
+            Ok(s) if s.root.count() > if case == "slow_press" { 3 } else { 12 } && s.window_id.is_some() => break Target::window(f.pid, s.window_id.unwrap()),
             other if Instant::now() > end => return Err(format!("fixture unreadable: {:?}", other.err())),
             _ => ms(150),
         }

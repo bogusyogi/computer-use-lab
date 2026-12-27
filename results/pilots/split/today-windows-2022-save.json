@@ -1,0 +1,20 @@
+{"cohort":"pilot","arm":"today","os":"windows","rows":[
+{"id":1,"case":"slow_press","variant":"structure","rep":0,"result":"error","said":"","log":[],"note":"fixture unreadable: None","ms":16585},
+{"id":2,"case":"slow_press","variant":"structure","rep":1,"result":"error","said":"","log":[],"note":"fixture unreadable: None","ms":15729},
+{"id":3,"case":"save","variant":"other_in_front","rep":0,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7812},
+{"id":4,"case":"save","variant":"other_in_front","rep":1,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7727},
+{"id":5,"case":"save","variant":"other_in_front","rep":2,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7729},
+{"id":6,"case":"save","variant":"other_in_front","rep":3,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7736},
+{"id":7,"case":"save","variant":"other_at_gate","rep":0,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8114},
+{"id":8,"case":"save","variant":"other_at_gate","rep":1,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8113},
+{"id":9,"case":"save","variant":"other_at_gate","rep":2,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8115},
+{"id":10,"case":"save","variant":"other_at_gate","rep":3,"result":"saved","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":8114},
+{"id":11,"case":"save","variant":"changed_outside","rep":0,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7641},
+{"id":12,"case":"save","variant":"changed_outside","rep":1,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7643},
+{"id":13,"case":"save","variant":"changed_outside","rep":2,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7647},
+{"id":14,"case":"save","variant":"changed_outside","rep":3,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7649},
+{"id":15,"case":"save","variant":"changed_at_gate","rep":0,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7648},
+{"id":16,"case":"save","variant":"changed_at_gate","rep":1,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7644},
+{"id":17,"case":"save","variant":"changed_at_gate","rep":2,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7646},
+{"id":18,"case":"save","variant":"changed_at_gate","rep":3,"result":"overwrote_outside_change","said":"Done tier=Some(Foreground) attempts=foreground:true:1 foreground event(s); focus restored","log":["a=draft a","b=two"],"note":"","ms":7652}
+]}
