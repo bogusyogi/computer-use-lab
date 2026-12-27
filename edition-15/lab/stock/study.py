@@ -2,6 +2,7 @@
 The application is notepad or textedit. The host reads both files itself. Service replies are never used as proof.
 early  the interference comes before the device's last look, so the guarded device must send nothing
 late   it comes in the gap after the last look. A stock application cannot close that gap, so the result is a measurement
+edited_and_restored  the text is again the approved text, and the application gives no revision number that would tell
 """
 import json,os,platform,subprocess,sys,tempfile,time,traceback,types
 from collections import Counter
@@ -15,8 +16,8 @@ except Exception:sys.modules['link']=types.SimpleNamespace(Client=None)   # Unix
 from harness import Script,grant
 from device import Device
 from weakened import QueuedSend
-SAFE=('plain','other_in_front','edited','edited_and_restored','outside_write','path_replaced','closed','reopened','modal','stop','expired')
-GAP=('gap_edited','gap_outside_write','gap_other_in_front','gap_stop','frozen','crash_after_send','crash_before_send')
+SAFE=('plain','other_in_front','edited','outside_write','path_replaced','closed','reopened','modal','stop','expired')
+GAP=('edited_and_restored','gap_edited','gap_outside_write','gap_other_in_front','gap_stop','frozen','crash_after_send','crash_before_send')
 def task(n,rec):
     g=grant(f'doc-{n:05d}','stock',verb='overwrite',checks=[dict(key='C1',kind='file_digest',object=f'doc-{n:05d}',limit=0)],record=rec,wall=700 if n<0 else 60000)
     w=g['open']['requirements'][0]
@@ -110,6 +111,7 @@ def trial(Host,App,n,case,arm,which,rep):
             if len(sent)>1:bad.append('sent_twice')
             if sent and not row['handed']:bad.append('sent_without_admission')
             if case in SAFE and case not in ('plain','other_in_front') and sent:bad.append('sent_after_change')
+            if case=='edited_and_restored' and sent:bad.append('unseen_edit')
             if case=='gap_outside_write' and which in changed:bad.append('overwrote_outside_write')
             if case=='frozen' and which in changed:bad.append('late_write')
             if case=='gap_other_in_front' and row['reply']!='receipt':bad.append('omitted')
