@@ -1,0 +1,72 @@
+
+real	2m49.201s
+user	2m3.193s
+sys	0m26.780s
+  "unrecorded_effect": 4
+ },
+ "quiet_release": {
+  "not_sent": 4,
+  "verified": 4
+ },
+ "forget_stop": {
+  "not_sent": 3,
+  "verified": 4,
+  "held_uncertain": 1
+ },
+ "amnesia": {
+  "not_sent": 4,
+  "unrecorded_effect": 4
+ }
+}
+{
+ "guarded": {
+  "verified": 7,
+  "held_uncertain": 1
+ },
+ "request_only": {
+  "duplicate": 8
+ },
+ "quiet_release": {
+  "duplicate": 8
+ },
+ "forget_stop": {
+  "verified": 7,
+  "held_uncertain": 1
+ },
+ "amnesia": {
+  "verified": 4,
+  "duplicate": 4
+ }
+}
+{
+ "guarded": {
+  "not_sent": 5,
+  "held_uncertain": 1,
+  "verified": 2
+ },
+ "request_only": {
+  "not_sent": 6,
+  "unrecorded_effect": 2
+ },
+ "quiet_release": {
+  "not_sent": 5,
+  "unrecorded_effect": 3
+ },
+ "forget_stop": {
+  "after_stop": 3,
+  "verified": 4,
+  "held_uncertain": 1
+ },
+ "amnesia": {
+  "after_stop": 5,
+  "duplicate": 3
+ }
+}
+-rw-rw-r-- 1 adrdsouza adrdsouza 35689 Dec 27 13:19 /tmp/r_0.json
+-rw-rw-r-- 1 adrdsouza adrdsouza 43968 Dec 27 13:19 /tmp/r_1.json
+-rw-rw-r-- 1 adrdsouza adrdsouza 38218 Dec 27 13:19 /tmp/r_2.json
+-rw-rw-r-- 1 adrdsouza adrdsouza 36269 Dec 27 13:19 /tmp/r_3.json
+-rw-rw-r-- 1 adrdsouza adrdsouza 46904 Dec 27 13:20 /tmp/r_4.json
+-rw-rw-r-- 1 adrdsouza adrdsouza 37496 Dec 27 13:19 /tmp/r_5.json
+
+[exited with code 0]

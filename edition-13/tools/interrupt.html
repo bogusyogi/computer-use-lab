@@ -1,0 +1,69 @@
+<div class="lab" id="interrupt" aria-label="Illustrated interruption decisions">
+<div class="labhead"><div class="kicker"><i></i> What if a signal changes?</div><span>Simulation only</span></div>
+<div class="settings">
+<label>Choose a situation
+<select id="interruptionCase">
+<option value="speech">A voice correction</option>
+<option value="view">A buffered capture</option>
+<option value="focus">A sharing indicator</option>
+<option value="frame">A remote desktop</option>
+<option value="edge">A held modifier</option>
+<option value="motion">An interrupted drag</option>
+<option value="host">A coding assistant</option>
+<option value="history">A shorter context</option>
+</select></label>
+<fieldset><legend>Compare paths</legend><div>
+<label><input type="radio" name="path7" value="normal">Expected</label>
+<label><input type="radio" name="path7" value="fault" checked>Interrupted</label>
+</div></fieldset>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<h4 id="scenario7"></h4>
+<ol class="rail7">
+<li><span>01 &nbsp; Observed</span><b id="input7"></b></li>
+<li><span>02 &nbsp; Check</span><b id="guard7"></b></li>
+<li><span>03 &nbsp; Decision</span><b id="result7"></b></li>
+</ol>
+<p id="reason7"></p>
+</div>
+<div class="next7"><span>Next safe step</span><strong id="next7"></strong></div>
+</div>
+<script>
+(()=>{
+const f=id=>document.getElementById(id);
+const cases={
+speech:['“Save and do not send.”',
+['All samples arrived','Final text is intact','Keep the negation','The utterance can enter intent resolution. A valid final cannot supply a sensitive action approval.','Check the save destination.'],
+['“Save and do … send”','Audio gap before “send”','Withdraw preview','The missing samples could contain “not.” Ignore late finals from this damaged utterance, even if the transcript numbering looks complete.','Hold input and obtain a clean instruction.']],
+view:['A chart needs one permitted color sample.',
+['Protected source','Iteration 12 matches 12','Use the region','The source and region are authorized. Protection was in place before capture and the current frame proves the expected exclusions.','Read the color locally.'],
+['Buffered frame 11','Iteration 12 required','Discard the frame','The filter changed after this frame entered the pool. Do not run OCR, store it, or forward it to a model.','Wait for current exclusion proof.']],
+focus:['The document and sharing indicator have the same process ID.',
+['Document is active','AX confirms target','Keep the binding','The focused element, its document and the plan agree. A matching process ID alone could not establish that.','Recheck ownership before input.'],
+['Indicator is on top','AX request times out','Withhold typing','Stacking order cannot identify the keyboard destination. No click should be used to guess which window is active.','Recover focus evidence or hand over.']],
+frame:['A remote app displays a small canvas control.',
+['Frame 87 in scope','Fresh after input','Resolve target','The frame belongs to the current transform and lease. Resolving the point still requires verification of the intended effect.','Check the hit target and authority.'],
+['Point from frame 87','Gap through frame 90','Reject the point','New pixels at the same coordinates may belong to another control. A current frame cannot repair the old point.','Acquire a fresh observation and rebind.']],
+edge:['The operator stops a keyboard gesture.',
+['Agent held Shift','Ownership still clear','Release Shift only','The device has evidence of its own unmatched down transition. No extra keystroke or unrelated release is needed.','Verify the release and remain stopped.'],
+['Agent held Shift','Human also holds Shift','Quarantine input','An unconditional release could interfere with the person. The original input may already have affected the application.','Report the conflict and wait for recovery.']],
+motion:['One approved drag contains four scheduled segments.',
+['All segments finished','Delivery recorded','Verify the effect','Completion of every segment proves delivery only. Check the destination independently.','Read the resulting object state.'],
+['Segments 0 and 2 done','1 uncertain, 3 unsent','Reconcile','Two completions cannot tell us which two segments ran. Keep the reservation and do not replay a guessed suffix.','Read authoritative state before another write.']],
+host:['A delegated coding assistant returns its next tool call.',
+['Catalog unchanged','Paired trace matches','Validate proposal','The trusted adapter has checked the complete exchange. Process confinement and device authorization are separate checks.','Pass one proposal to the device gate.'],
+['Extra shell tool','Catalog differs','Freeze delegation','This confined worker is allowed only the pinned declarations. A filtered prompt cannot remove the process’s other privileges.','Check confinement and reconcile pending input.']],
+history:['The planner prepares a shorter history while the task continues.',
+['Latest turn replayed','Lease and cursor agree','Switch at boundary','The candidate has caught up to the same live task. The device keeps all grants and reservations.','Resume from unmet requirements.'],
+['Intent changed','Candidate is stale','Discard candidate','The user corrected the task during preparation. No earlier proposal or cached context can authorize the old action.','Rebuild from the current checkpoint.']]
+};
+function refresh(){
+const fault=f('interrupt').querySelector('input:checked').value==='fault';
+const data=cases[f('interruptionCase').value];
+f('scenario7').textContent=data[0];
+['input7','guard7','result7','reason7','next7'].forEach((id,i)=>f(id).textContent=data[fault?2:1][i]);
+f('interrupt').dataset.fault=String(fault);
+}
+f('interrupt').addEventListener('change',refresh);refresh();
+})();
+</script>

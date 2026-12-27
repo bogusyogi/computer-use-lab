@@ -1,0 +1,5120 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "newer\n",
+        "two\n"
+      ],
+      "result": "newer"
+    },
+    {
+      "id": 1,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 2,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 3,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 4,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 5,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 6,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 7,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 8,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 9,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 10,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "result": "error",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": 11,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 12,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 13,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 14,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 15,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "newer\n",
+        "two\n"
+      ],
+      "result": "newer"
+    },
+    {
+      "id": 16,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 17,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 18,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 19,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 20,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 21,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 22,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 23,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 24,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "result": "error",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": 25,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 26,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 27,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 28,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 29,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 30,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 31,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 32,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 33,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "café\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 34,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 35,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": true,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 36,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": "stale",
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "result": "none"
+    },
+    {
+      "id": 37,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "newer\n",
+        "two\n"
+      ],
+      "result": "newer"
+    },
+    {
+      "id": 38,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 39,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "old_initial": [
+        "enabled"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled"
+      ],
+      "old_flags": [
+        "enabled"
+      ],
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 40,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 41,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "gaps": 0,
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled"
+          ],
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "candidates": [
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        },
+        {
+          "raw": 2,
+          "unique": 2,
+          "states": [
+            [
+              "enabled"
+            ],
+            [
+              "enabled",
+              "showing",
+              "visible"
+            ]
+          ]
+        }
+      ],
+      "old_initial": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "same_ref": false,
+      "fresh_flags": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "old_label": null,
+      "last": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one",
+        "x11": "same.txt - one  — Kate",
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "enabled",
+            "focused",
+            "showing",
+            "visible"
+          ],
+          [
+            "enabled"
+          ]
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    }
+  ],
+  "summary": {
+    "newer": 3,
+    "A": 15,
+    "B": 13,
+    "error": 2,
+    "none": 9
+  }
+}

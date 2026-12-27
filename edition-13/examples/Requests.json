@@ -1,0 +1,124 @@
+[
+  {
+    "v": 3,
+    "method": "open",
+    "request_id": "r79",
+    "versions": [
+      3
+    ],
+    "operating_profile": "standard",
+    "mode": "direct",
+    "placement": "current",
+    "scope": "chart42",
+    "perception": {
+      "profile": "adaptive",
+      "ceiling": "region",
+      "remote_images": false
+    },
+    "planner": {
+      "mode": "auto",
+      "priority": "privacy"
+    },
+    "disclosure": [],
+    "interaction": "foreground_allowed",
+    "requirements": [
+      {
+        "key": "R2",
+        "kind": "selected",
+        "object": "chart42",
+        "group": "Legend position",
+        "value": "Right",
+        "limit": 1,
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      },
+      {
+        "key": "R3",
+        "kind": "visible_without_clipping",
+        "object": "chart42.legend",
+        "limit": 0
+      }
+    ],
+    "budget": {
+      "dispatches": 1,
+      "wall_ms": 30000,
+      "max_prompts": 2
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "method": "observe",
+    "request_id": "r80",
+    "surface": "work:tab4:frame0",
+    "scope": "chart42"
+  },
+  {
+    "v": 3,
+    "method": "act",
+    "request_id": "r81",
+    "session": "ws7",
+    "task": "chart42",
+    "intent_rev": 3,
+    "lease_epoch": 8,
+    "policy_rev": "p17",
+    "surface": "work:tab4:frame0",
+    "view_epoch": 31,
+    "snapshot": "s92",
+    "requirement": "R2",
+    "op": {
+      "kind": "select",
+      "ref": "s92:e7"
+    },
+    "expect": {
+      "kind": "selected",
+      "object": "chart42",
+      "group": "Legend position",
+      "value": "Right"
+    },
+    "deadline_ms": 2500,
+    "allowance_id": "a42"
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "method": "check",
+    "request_id": "r83",
+    "scope": "chart42",
+    "predicates": [
+      {
+        "kind": "visible_without_clipping",
+        "object": "chart42.legend"
+      }
+    ]
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "method": "status",
+    "request_id": "r84",
+    "original_request_id": "r81"
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "method": "stop",
+    "request_id": "r85"
+  }
+]

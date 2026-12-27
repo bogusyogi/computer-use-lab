@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Computer use across models and harnesses · Edition 12</title>
+<style>[[STYLE]]</style></head>
+<body id="top"><div id="progress"></div>
+<details class="menu"><summary>Contents · Computer use</summary><nav>[[NAV]]</nav></details>
+<main><aside>
+<header><svg width="41" height="41" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="#076356" stroke-width="2"><rect x="1" y="1" width="40" height="40" rx="11"/><path d="M11 11H20V30H31M20 20H30"/><g fill="#076356"><circle cx="11" cy="11" r="2"/><circle cx="30" cy="20" r="2"/><circle cx="31" cy="30" r="2"/></g></svg><b>Computer use<br>Edition 12</b></header>
+<input type="search" placeholder="Find a topic" id="search" aria-label="Search chapters">
+<div id="matches" aria-live="polite"></div><nav>[[NAV]]</nav>
+<div class="asfoot">26 projects · 46 papers<br>2 held-out editors</div>
+</aside><article>[[BODY]]</article></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+all('table').forEach(t=>{
+ const cols=Array.from(t.querySelectorAll('th'),el=>el.textContent);
+ t.querySelectorAll('tbody tr').forEach(r=>Array.from(r.cells).forEach((c,i)=>c.dataset.key=cols[i]));
+});
+const sections=all('.part'),links=all('aside nav a');
+function update(){
+ let cur=0;
+ sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<130)cur=i;});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=sections.length-1;
+ links.forEach((el,i)=>el.classList.toggle('active',cur===i));
+ $('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';
+}
+addEventListener('scroll',update,{passive:true});update();
+all('.menu a').forEach(a=>a.addEventListener('click',()=>$('.menu').open=false));
+const input=$('#search'),results=$('#matches');
+const index=all('article h1,article h2,article h3').map(h=>{
+ const section=h.parentElement.cloneNode(true);
+ section.querySelectorAll('script,section,style,.lab,.chapter-list').forEach(child=>child.remove());
+ return {title:h.innerText.replace(/\n/g,' '), body:section.textContent.toLowerCase(),id:h.parentElement.id,chapter:h.closest('.part').id.replace(/^c/,'')}
+});
+input.addEventListener('input',()=>{
+ const q=input.value.toLowerCase().trim();
+ results.replaceChildren();
+ if(!q)return;
+ const found=index.filter(x=>x.body.includes(q)).sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q)));
+ if(!found.length){results.textContent='No matching sections';return}
+ found.forEach(x=>{
+  let a=document.createElement('a');a.href='#'+x.id;a.textContent=(x.chapter==='intro'?'00':x.chapter)+' · '+x.title;
+  a.addEventListener('click',()=>{input.value='';results.replaceChildren()});results.append(a);
+ });
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&results.firstElementChild)results.firstElementChild.click()});
+})();
+</script></body></html>

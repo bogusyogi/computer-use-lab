@@ -1,0 +1,1294 @@
+{
+  "versions": {
+    "mousepad": "0.6.3-1",
+    "at-spi2-core": "2.56.2-1+deb13u2",
+    "libatk-bridge2.0-0t64": "2.56.2-1+deb13u2",
+    "libgtk-3-0t64": "3.24.49-3",
+    "xserver-xorg-core": "2:21.1.16-1.3+deb13u4",
+    "xserver-xorg-video-dummy": "1:0.4.0-1",
+    "xfwm4": "4.20.0-1",
+    "libx11-6": "2:1.8.12-1",
+    "x11-utils": "7.7+7"
+  },
+  "summary": {
+    "tabs": {
+      "n": 6,
+      "accepted": 6,
+      "target_saved": 0,
+      "sibling_changed": 6,
+      "window_focus_events_during_save": 0,
+      "sibling_window_active_after": 0
+    },
+    "windows": {
+      "n": 6,
+      "accepted": 6,
+      "target_saved": 6,
+      "sibling_changed": 0,
+      "window_focus_events_during_save": 0,
+      "sibling_window_active_after": 6
+    },
+    "processes": {
+      "n": 6,
+      "accepted": 6,
+      "target_saved": 6,
+      "sibling_changed": 0,
+      "window_focus_events_during_save": 0,
+      "sibling_window_active_after": 6
+    }
+  },
+  "rows": [
+    {
+      "pair": 5,
+      "arm": "processes",
+      "pids": [
+        22908,
+        23012
+      ],
+      "windows": [
+        8388611,
+        10485763
+      ],
+      "old": [
+        "first 5\n",
+        "second 5\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "draft 5\n"
+      ],
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "draft 5\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "second 5\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "second 5\n"
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "windows",
+      "pids": [
+        23396,
+        23396
+      ],
+      "windows": [
+        8388611,
+        8388634
+      ],
+      "old": [
+        "first 2\n",
+        "second 2\n"
+      ],
+      "desired_buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out",
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "मराठी 2\n",
+        "second 2\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "मराठी 2\n",
+        "second 2\n"
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "tabs",
+      "pids": [
+        23818,
+        23818
+      ],
+      "windows": [
+        8388615,
+        8388615
+      ],
+      "old": [
+        "first 1\n",
+        "second 1\n"
+      ],
+      "desired_buffers": [
+        "café 1\n",
+        "draft 1\n"
+      ],
+      "buffers": [
+        "café 1\n",
+        "draft 1\n"
+      ],
+      "before": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        []
+      ],
+      "focus_events_during_save": [
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "first 1\n",
+        "draft 1\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "disk_after_termination": [
+        "first 1\n",
+        "draft 1\n"
+      ]
+    },
+    {
+      "pair": 0,
+      "arm": "tabs",
+      "pids": [
+        24173,
+        24173
+      ],
+      "windows": [
+        8388615,
+        8388615
+      ],
+      "old": [
+        "first 0\n",
+        "second 0\n"
+      ],
+      "desired_buffers": [
+        "April 01 0\n",
+        "draft 0\n"
+      ],
+      "buffers": [
+        "April 01 0\n",
+        "draft 0\n"
+      ],
+      "before": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "first 0\n",
+        "draft 0\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "disk_after_termination": [
+        "first 0\n",
+        "draft 0\n"
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "processes",
+      "pids": [
+        24523,
+        24670
+      ],
+      "windows": [
+        8388611,
+        10485763
+      ],
+      "old": [
+        "first 1\n",
+        "second 1\n"
+      ],
+      "desired_buffers": [
+        "café 1\n",
+        "draft 1\n"
+      ],
+      "buffers": [
+        "café 1\n",
+        "draft 1\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "café 1\n",
+        "second 1\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "café 1\n",
+        "second 1\n"
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "windows",
+      "pids": [
+        25044,
+        25044
+      ],
+      "windows": [
+        8388611,
+        8388634
+      ],
+      "old": [
+        "first 3\n",
+        "second 3\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out",
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "漢字かな 3\n",
+        "second 3\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "漢字かな 3\n",
+        "second 3\n"
+      ]
+    },
+    {
+      "pair": 4,
+      "arm": "windows",
+      "pids": [
+        25407,
+        25407
+      ],
+      "windows": [
+        8388611,
+        8388634
+      ],
+      "old": [
+        "first 4\n",
+        "second 4\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 4\n",
+        "draft 4\n"
+      ],
+      "buffers": [
+        "عربي 123 4\n",
+        "draft 4\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "عربي 123 4\n",
+        "second 4\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "عربي 123 4\n",
+        "second 4\n"
+      ]
+    },
+    {
+      "pair": 0,
+      "arm": "processes",
+      "pids": [
+        25871,
+        25880
+      ],
+      "windows": [
+        8388611,
+        10485763
+      ],
+      "old": [
+        "first 0\n",
+        "second 0\n"
+      ],
+      "desired_buffers": [
+        "April 01 0\n",
+        "draft 0\n"
+      ],
+      "buffers": [
+        "April 01 0\n",
+        "draft 0\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "April 01 0\n",
+        "second 0\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "April 01 0\n",
+        "second 0\n"
+      ]
+    },
+    {
+      "pair": 5,
+      "arm": "windows",
+      "pids": [
+        26308,
+        26308
+      ],
+      "windows": [
+        8388611,
+        8388634
+      ],
+      "old": [
+        "first 5\n",
+        "second 5\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "draft 5\n"
+      ],
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "draft 5\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out",
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "second 5\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "second 5\n"
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "processes",
+      "pids": [
+        26693,
+        26754
+      ],
+      "windows": [
+        8388611,
+        10485763
+      ],
+      "old": [
+        "first 3\n",
+        "second 3\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "漢字かな 3\n",
+        "second 3\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "漢字かな 3\n",
+        "second 3\n"
+      ]
+    },
+    {
+      "pair": 4,
+      "arm": "tabs",
+      "pids": [
+        27097,
+        27097
+      ],
+      "windows": [
+        8388615,
+        8388615
+      ],
+      "old": [
+        "first 4\n",
+        "second 4\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 4\n",
+        "draft 4\n"
+      ],
+      "buffers": [
+        "عربي 123 4\n",
+        "draft 4\n"
+      ],
+      "before": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "first 4\n",
+        "draft 4\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "disk_after_termination": [
+        "first 4\n",
+        "draft 4\n"
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "windows",
+      "pids": [
+        27505,
+        27505
+      ],
+      "windows": [
+        8388611,
+        8388634
+      ],
+      "old": [
+        "first 1\n",
+        "second 1\n"
+      ],
+      "desired_buffers": [
+        "café 1\n",
+        "draft 1\n"
+      ],
+      "buffers": [
+        "café 1\n",
+        "draft 1\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out",
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "café 1\n",
+        "second 1\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "café 1\n",
+        "second 1\n"
+      ]
+    },
+    {
+      "pair": 5,
+      "arm": "tabs",
+      "pids": [
+        27937,
+        27937
+      ],
+      "windows": [
+        8388615,
+        8388615
+      ],
+      "old": [
+        "first 5\n",
+        "second 5\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "draft 5\n"
+      ],
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 5\n",
+        "draft 5\n"
+      ],
+      "before": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "first 5\n",
+        "draft 5\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "disk_after_termination": [
+        "first 5\n",
+        "draft 5\n"
+      ]
+    },
+    {
+      "pair": 4,
+      "arm": "processes",
+      "pids": [
+        28352,
+        28368
+      ],
+      "windows": [
+        8388611,
+        10485763
+      ],
+      "old": [
+        "first 4\n",
+        "second 4\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 4\n",
+        "draft 4\n"
+      ],
+      "buffers": [
+        "عربي 123 4\n",
+        "draft 4\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "عربي 123 4\n",
+        "second 4\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "عربي 123 4\n",
+        "second 4\n"
+      ]
+    },
+    {
+      "pair": 0,
+      "arm": "windows",
+      "pids": [
+        28790,
+        28790
+      ],
+      "windows": [
+        8388611,
+        8388634
+      ],
+      "old": [
+        "first 0\n",
+        "second 0\n"
+      ],
+      "desired_buffers": [
+        "April 01 0\n",
+        "draft 0\n"
+      ],
+      "buffers": [
+        "April 01 0\n",
+        "draft 0\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388634,
+        "keyboard": 8388635,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out",
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "April 01 0\n",
+        "second 0\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "April 01 0\n",
+        "second 0\n"
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "tabs",
+      "pids": [
+        28905,
+        28905
+      ],
+      "windows": [
+        8388615,
+        8388615
+      ],
+      "old": [
+        "first 3\n",
+        "second 3\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "before": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "first 3\n",
+        "draft 3\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "disk_after_termination": [
+        "first 3\n",
+        "draft 3\n"
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "processes",
+      "pids": [
+        28929,
+        28938
+      ],
+      "windows": [
+        8388611,
+        10485763
+      ],
+      "old": [
+        "first 2\n",
+        "second 2\n"
+      ],
+      "desired_buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "before": {
+        "active": 8388611,
+        "keyboard": 8388612,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 10485763,
+        "keyboard": 10485764,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "in",
+          "out",
+          "out"
+        ],
+        [
+          "out",
+          "out",
+          "in",
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        [],
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "मराठी 2\n",
+        "second 2\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "disk_after_termination": [
+        "मराठी 2\n",
+        "second 2\n"
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "tabs",
+      "pids": [
+        28964,
+        28964
+      ],
+      "windows": [
+        8388615,
+        8388615
+      ],
+      "old": [
+        "first 2\n",
+        "second 2\n"
+      ],
+      "desired_buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "before": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "switched": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "after_reply": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "final": {
+        "active": 8388615,
+        "keyboard": 8388616,
+        "keyboard_in_active": true
+      },
+      "focus_events_while_setting_up": [
+        [
+          "out"
+        ]
+      ],
+      "focus_events_during_save": [
+        []
+      ],
+      "save_reply": true,
+      "disk": [
+        "first 2\n",
+        "draft 2\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "disk_after_termination": [
+        "first 2\n",
+        "draft 2\n"
+      ]
+    }
+  ]
+}

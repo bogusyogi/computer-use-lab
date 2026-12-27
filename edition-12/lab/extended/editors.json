@@ -1,0 +1,345 @@
+{
+  "summary": {
+    "featherpad": 17,
+    "pluma": 15
+  },
+  "observed": {
+    "featherpad": [
+      {
+        "role": "frame",
+        "label": "[scratch]/first.txt",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Text",
+          "EditableText"
+        ],
+        "value": "one\n"
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Text",
+          "EditableText"
+        ],
+        "value": ""
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Text",
+          "EditableText"
+        ],
+        "value": "two\n"
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Text",
+          "EditableText"
+        ],
+        "value": ""
+      },
+      {
+        "role": "page tab list",
+        "label": "first.txt",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Selection"
+        ],
+        "selected": "first.txt"
+      },
+      {
+        "role": "page tab",
+        "label": "first.txt",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "page tab",
+        "label": "second.txt",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "menu bar",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save/Restore Session",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save As",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save All Files",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save with Encoding",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "frame",
+        "label": "Replacement",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action"
+        ]
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Text",
+          "EditableText"
+        ],
+        "value": ""
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Action",
+          "Text",
+          "EditableText"
+        ],
+        "value": ""
+      }
+    ],
+    "pluma": [
+      {
+        "role": "frame",
+        "label": "first.txt (~) - Pluma",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Collection"
+        ]
+      },
+      {
+        "role": "menu bar",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Selection",
+          "Collection"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save",
+        "interfaces": [
+          "Accessible",
+          "Action",
+          "Component",
+          "Selection",
+          "Collection"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save As...",
+        "interfaces": [
+          "Accessible",
+          "Action",
+          "Component",
+          "Selection",
+          "Collection"
+        ]
+      },
+      {
+        "role": "menu item",
+        "label": "Save All",
+        "interfaces": [
+          "Accessible",
+          "Action",
+          "Component",
+          "Selection",
+          "Collection"
+        ]
+      },
+      {
+        "role": "page tab list",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Selection",
+          "Collection"
+        ],
+        "selected": "Documents"
+      },
+      {
+        "role": "page tab",
+        "label": "Documents",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Collection"
+        ]
+      },
+      {
+        "role": "page tab list",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Selection",
+          "Collection"
+        ],
+        "selected": "first.txt"
+      },
+      {
+        "role": "page tab",
+        "label": "first.txt",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Collection"
+        ]
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "EditableText",
+          "Text",
+          "Collection"
+        ],
+        "value": "one"
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "EditableText",
+          "Text",
+          "Collection"
+        ],
+        "value": "one"
+      },
+      {
+        "role": "page tab",
+        "label": "second.txt",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Collection"
+        ]
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "EditableText",
+          "Text",
+          "Collection"
+        ],
+        "value": "two"
+      },
+      {
+        "role": "text",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "EditableText",
+          "Text",
+          "Collection"
+        ],
+        "value": "two"
+      },
+      {
+        "role": "page tab list",
+        "label": "",
+        "interfaces": [
+          "Accessible",
+          "Component",
+          "Selection",
+          "Collection"
+        ],
+        "selected": null
+      }
+    ]
+  }
+}

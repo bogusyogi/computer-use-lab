@@ -1,0 +1,64 @@
+<div class="lab" id="gateDemo" aria-label="Compare policy decisions">
+<div class="labhead"><div class="kicker"><i></i> Can this action proceed?</div><span>Simulation only</span></div>
+<div class="settings">
+<label>Situation<select id="gateCase">
+<option value="private">New chart editor</option>
+<option value="scroll">Scroll a list</option>
+<option value="share">Bound file share</option>
+<option value="unbound">Recipient conflict</option>
+<option value="ambiguous">Two reports</option>
+<option value="unknown">Unknown effect</option>
+<option value="protected">Protected prompt</option>
+<option value="expired">Expired rule</option>
+<option value="qualified">Qualified editor</option>
+<option value="sandbox">Disposable preview</option>
+</select></label>
+<label>Operating profile<select id="gateMode"><option value="standard">Standard</option><option value="strict">Strict</option><option value="isolated">Isolated</option></select></label>
+<label>Operator permission<select id="gateConsent"><option value="plan">Plan only</option><option value="step">Step approved</option><option value="denied">Out of scope</option></select></label>
+<label>Prompts left<select id="gateBudget"><option value="1">One</option><option value="0">None</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="strip">
+<div class="unit"><span>01 &nbsp; RISK</span><strong id="gateRisk"></strong><small id="gateRiskText"></small></div>
+<div class="unit"><span>02 &nbsp; CERTAINTY</span><strong id="gateCertainty"></strong><small id="gateProofText"></small></div>
+<div class="unit"><span>03 &nbsp; AUTHORITY</span><strong id="gateAuthority"></strong><small id="gateAuthorityText"></small></div>
+</div>
+<div class="data"><b id="gateVerdict"></b><span id="gateWhy"></span></div>
+</div>
+</div>
+<script>
+(()=>{
+const get=id=>document.getElementById(id), set=(id,v)=>get(id).textContent=v;
+const data=[[GATE_TABLE]];
+const title=s=>s[0].toUpperCase()+s.slice(1).replace('_',' ');
+function change(){
+  const demo=get('gateCase').value, mode=get('gateMode').value, consent=get('gateConsent').value, n=get('gateBudget').value;
+  const g=data[[demo,mode,consent,n].join('/')];
+  set('gateRisk',g.risk==='unknown'?'Unknown':'Class '+g.risk);
+  set('gateRiskText',g.risk===1?'Bounded local effect':g.risk===2?'External access':'No automatic input');
+  set('gateCertainty',title(g.certainty));
+  set('gateProofText',title(g.evidence_basis)+' evidence');
+  set('gateAuthority',g.authority==='approval_required'?'Approval needed':title(g.authority));
+  set('gateAuthorityText',g.prompt_kind==='none'?'No prompt':'Prompt for '+g.prompt_kind);
+  const labels={allow:'Act',hand_over:'Hand over',ask:g.prompt_kind==='approval'?'Ask to approve':'Clarify',investigate:'Investigate',hold:'Hold',deny:'Deny'};
+  set('gateVerdict',labels[g.decision]);
+  const why={
+    ordinary_context:'The standard control has a bounded local effect and a live readback. This assumes ordinary application behavior. No app-specific rule is needed.',
+    rule_matched:'A current rule and live checks cover the edit. Reserve one effect, then verify the change.',
+    sandbox_bound:'The isolated session confines this operation to disposable state. Check containment again before dispatch.',
+    typed_binding:'The trusted command binds the resource and recipient. Consume the exact one-use approval at dispatch.',
+    exact_approval_required:'Show the exact resource and recipient through trusted review. Wait for one-use approval.',
+    insufficient_proof:mode==='strict'&&['private','scroll'].includes(demo)?'A conventional pattern is insufficient in Strict. This example has exhausted stronger sources.':'The effect is still unbounded after permitted checks. Return control and verify the resulting state before resuming.',
+    distinct_read_available:'Recipient evidence conflicts. Query the approved address book before deciding whether to request consent.',
+    operator_choice:'Two reports fit the request. Ask which report to use. The answer grants no authority to share it.',
+    isolation_boundary:'Sharing would cross the network boundary of the disposable session. No transfer is allowed.',
+    protected:'The operator owns this protected surface. Do not capture it or send input.',
+    outside_scope:'The effect falls outside the authorized plan. The device refuses the action.',
+    budget_hold:'No prompt slots remain. Leave the requirement open and show passive status.'
+  };
+  set('gateWhy',why[g.reason]||'Pause for an independent review.');
+  get('gateDemo').dataset.hold=String(g.decision!=='allow');
+}
+['gateCase','gateMode','gateConsent','gateBudget'].forEach(id=>get(id).addEventListener('change',change));change();
+})()
+</script>

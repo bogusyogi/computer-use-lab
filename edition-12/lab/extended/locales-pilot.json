@@ -1,0 +1,5587 @@
+{
+  "summary": {
+    "observed": 10
+  },
+  "rows": [
+    {
+      "app": "kate",
+      "lang": "C",
+      "menus": [
+        {
+          "label": "File",
+          "entries": [
+            [
+              "menu item",
+              "New"
+            ],
+            [
+              "menu item",
+              "New Window"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Open…"
+            ],
+            [
+              "menu item",
+              "Open Recent"
+            ],
+            [
+              "menu item",
+              "Open With"
+            ],
+            [
+              "menu item",
+              "Open Folder..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save"
+            ],
+            [
+              "menu item",
+              "Save As…"
+            ],
+            [
+              "menu item",
+              "Save As with Encoding…"
+            ],
+            [
+              "menu item",
+              "Save Copy As…"
+            ],
+            [
+              "menu item",
+              "Save All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Reload"
+            ],
+            [
+              "menu item",
+              "Reload All"
+            ],
+            [
+              "menu item",
+              "Print/Export"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close"
+            ],
+            [
+              "menu item",
+              "Close Other"
+            ],
+            [
+              "menu item",
+              "Close All"
+            ],
+            [
+              "menu item",
+              "Close Orphaned"
+            ],
+            [
+              "menu item",
+              "Close Window"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "File Actions"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Quit"
+            ]
+          ]
+        },
+        {
+          "label": "Edit",
+          "entries": [
+            [
+              "menu item",
+              "Undo"
+            ],
+            [
+              "menu item",
+              "Redo"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Cut"
+            ],
+            [
+              "menu item",
+              "Copy"
+            ],
+            [
+              "menu item",
+              "Copy as HTML"
+            ],
+            [
+              "menu item",
+              "Copy File Location"
+            ],
+            [
+              "menu item",
+              "Paste"
+            ],
+            [
+              "menu item",
+              "Paste Selection"
+            ],
+            [
+              "menu item",
+              "Paste From File"
+            ],
+            [
+              "menu item",
+              "Swap with Clipboard Contents"
+            ],
+            [
+              "menu item",
+              "Clipboard History Paste"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Input Modes"
+            ],
+            [
+              "menu item",
+              "Overwrite Mode"
+            ],
+            [
+              "menu item",
+              "Read Only Mode"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Find…"
+            ],
+            [
+              "menu item",
+              "Find Variants"
+            ],
+            [
+              "menu item",
+              "Replace…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Find in Files"
+            ],
+            [
+              "menu item",
+              "Find in Files Variants"
+            ]
+          ]
+        },
+        {
+          "label": "Selection",
+          "entries": [
+            [
+              "menu item",
+              "Select All"
+            ],
+            [
+              "menu item",
+              "Deselect"
+            ],
+            [
+              "menu item",
+              "Block Selection Mode"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Toggle Comment"
+            ],
+            [
+              "menu item",
+              "Join Lines"
+            ],
+            [
+              "menu item",
+              "Capitalization"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Clean Indentation"
+            ],
+            [
+              "menu item",
+              "Convert Indentation to Spaces"
+            ],
+            [
+              "menu item",
+              "Convert Indentation to Tabs"
+            ],
+            [
+              "menu item",
+              "Format Indentation"
+            ],
+            [
+              "menu item",
+              "Align On…"
+            ],
+            [
+              "menu item",
+              "Apply Word Wrap"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Add Caret above Cursor"
+            ],
+            [
+              "menu item",
+              "Add Caret below Cursor"
+            ],
+            [
+              "menu item",
+              "Add Cursors to Line Ends"
+            ],
+            [
+              "menu item",
+              "Find and Select Next Occurrence"
+            ],
+            [
+              "menu item",
+              "Find and Select All Occurrences"
+            ]
+          ]
+        },
+        {
+          "label": "View",
+          "entries": [
+            [
+              "menu item",
+              "Split View"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Tool Views"
+            ],
+            [
+              "menu item",
+              "Sidebar Buttons"
+            ],
+            [
+              "menu item",
+              "Focus Toolview"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Enlarge Font"
+            ],
+            [
+              "menu item",
+              "Shrink Font"
+            ],
+            [
+              "menu item",
+              "Reset Font Size"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Word Wrap"
+            ],
+            [
+              "menu item",
+              "Borders"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Code Folding"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Auto Reload Document"
+            ],
+            [
+              "menu item",
+              "Show Non-Printable Spaces"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Full Screen Mode"
+            ],
+            [
+              "menu item",
+              "Force RTL Direction"
+            ]
+          ]
+        },
+        {
+          "label": "Go",
+          "entries": [
+            [
+              "menu item",
+              "Quick Open"
+            ],
+            [
+              "menu item",
+              "Last Used Views"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Line…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Previous Document"
+            ],
+            [
+              "menu item",
+              "Next Document"
+            ],
+            [
+              "menu item",
+              "Show Active Document"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Next Tab"
+            ],
+            [
+              "menu item",
+              "Previous Tab"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Previous Location"
+            ],
+            [
+              "menu item",
+              "Go to Next Location"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Previous Editing Location"
+            ],
+            [
+              "menu item",
+              "Go to Next Editing Location"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Previous Modified Line"
+            ],
+            [
+              "menu item",
+              "Go to Next Modified Line"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Matching Bracket"
+            ],
+            [
+              "menu item",
+              "Select to Matching Bracket"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Bookmarks"
+            ]
+          ]
+        },
+        {
+          "label": "Projects",
+          "entries": [
+            [
+              "menu item",
+              "Activate Previous Project"
+            ],
+            [
+              "menu item",
+              "Activate Next Project"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Lookup"
+            ],
+            [
+              "menu item",
+              "Go To…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close Project"
+            ],
+            [
+              "menu item",
+              "Close All Projects"
+            ],
+            [
+              "menu item",
+              "Close Orphaned Projects"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Project TODOs"
+            ]
+          ]
+        },
+        {
+          "label": "LSP Client",
+          "entries": [
+            [
+              "menu item",
+              "Go to Definition"
+            ],
+            [
+              "menu item",
+              "Go to Declaration"
+            ],
+            [
+              "menu item",
+              "Go to Type Definition"
+            ],
+            [
+              "menu item",
+              "Find References"
+            ],
+            [
+              "menu item",
+              "Find Implementations"
+            ],
+            [
+              "menu item",
+              "Switch Source Header"
+            ],
+            [
+              "menu item",
+              "Expand Macro"
+            ],
+            [
+              "menu item",
+              "Highlight"
+            ],
+            [
+              "menu item",
+              "Symbol Info"
+            ],
+            [
+              "menu item",
+              "Search and Go to Symbol"
+            ],
+            [
+              "menu item",
+              "Format"
+            ],
+            [
+              "menu item",
+              "Rename"
+            ],
+            [
+              "menu item",
+              "Code Action"
+            ],
+            [
+              "menu item",
+              "Expand Selection"
+            ],
+            [
+              "menu item",
+              "Shrink Selection"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close All Dynamic Reference Tabs"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Restart LSP Server"
+            ],
+            [
+              "menu item",
+              "Restart All LSP Servers"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "More Options"
+            ]
+          ]
+        },
+        {
+          "label": "Sessions",
+          "entries": [
+            [
+              "menu item",
+              "New Session"
+            ],
+            [
+              "menu item",
+              "Recent Sessions"
+            ],
+            [
+              "menu item",
+              "All Sessions"
+            ],
+            [
+              "menu item",
+              "Manage Sessions..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save Session"
+            ],
+            [
+              "menu item",
+              "Save Session As..."
+            ]
+          ]
+        },
+        {
+          "label": "Tools",
+          "entries": [
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Mode"
+            ],
+            [
+              "menu item",
+              "Highlighting"
+            ],
+            [
+              "menu item",
+              "Indentation"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Encoding"
+            ],
+            [
+              "menu item",
+              "Add Byte Order Mark (BOM)"
+            ],
+            [
+              "menu item",
+              "End of Line"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Show Terminal Panel"
+            ],
+            [
+              "menu item",
+              "Focus Terminal Panel"
+            ],
+            [
+              "menu item",
+              "Split Terminal Vertically"
+            ],
+            [
+              "menu item",
+              "Split Terminal Horizontally"
+            ],
+            [
+              "menu item",
+              "New Terminal Tab"
+            ],
+            [
+              "menu item",
+              "Pipe to Terminal"
+            ],
+            [
+              "menu item",
+              "Synchronize Terminal with Current Document"
+            ],
+            [
+              "menu item",
+              "Run Current Document"
+            ],
+            [
+              "menu item",
+              "Filter Through Command..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Scripts"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Switch to Command Line"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Invoke Code Completion"
+            ],
+            [
+              "menu item",
+              "Word Completion"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Spelling"
+            ],
+            [
+              "menu item",
+              "External Tools"
+            ],
+            [
+              "menu item",
+              "Diagnostics View"
+            ],
+            [
+              "menu item",
+              "Text to Speech"
+            ]
+          ]
+        },
+        {
+          "label": "Settings",
+          "entries": [
+            [
+              "menu item",
+              "Application Style"
+            ],
+            [
+              "menu item",
+              "Window Color Scheme"
+            ],
+            [
+              "menu item",
+              "Editor Color Theme"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Show Menubar"
+            ],
+            [
+              "menu item",
+              "Toolbars Shown"
+            ],
+            [
+              "menu item",
+              "Show Statusbar"
+            ],
+            [
+              "menu item",
+              "Show Tabs"
+            ],
+            [
+              "menu item",
+              "Show Path in Titlebar"
+            ],
+            [
+              "menu item",
+              "Show Navigation Bar"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Configure Language…"
+            ],
+            [
+              "menu item",
+              "Configure Keyboard Shortcuts…"
+            ],
+            [
+              "menu item",
+              "Configure Toolbars…"
+            ],
+            [
+              "menu item",
+              "Configure Kate…"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "entries": []
+        },
+        {
+          "label": "Help",
+          "entries": [
+            [
+              "menu item",
+              "Kate Handbook"
+            ],
+            [
+              "menu item",
+              "What's This?"
+            ],
+            [
+              "menu item",
+              "Find Action…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Welcome Page"
+            ],
+            [
+              "menu item",
+              "Report Bug…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Donate"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "About Kate"
+            ],
+            [
+              "menu item",
+              "About KDE"
+            ]
+          ]
+        }
+      ],
+      "n": 219,
+      "status": "observed"
+    },
+    {
+      "app": "geany",
+      "lang": "de_DE",
+      "menus": [
+        {
+          "label": "Datei",
+          "entries": [
+            [
+              "menu item",
+              "Neu"
+            ],
+            [
+              "menu",
+              "Neu (aus Vorlage)"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Öffnen…"
+            ],
+            [
+              "menu item",
+              "Markierte Datei öffnen"
+            ],
+            [
+              "menu",
+              "Zuletzt geöffnet"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Speichern"
+            ],
+            [
+              "menu item",
+              "Speichern unter…"
+            ],
+            [
+              "menu item",
+              "Alle speichern"
+            ],
+            [
+              "menu item",
+              "Neu laden"
+            ],
+            [
+              "menu",
+              "Neu laden als"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Eigenschaften"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Seiteneigenschaften"
+            ],
+            [
+              "menu item",
+              "Drucken…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Schließen"
+            ],
+            [
+              "menu item",
+              "Inaktive Dateien schließen"
+            ],
+            [
+              "menu item",
+              "Alle schließen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Beenden"
+            ]
+          ]
+        },
+        {
+          "label": "Bearbeiten",
+          "entries": [
+            [
+              "menu item",
+              "Rückgängig"
+            ],
+            [
+              "menu item",
+              "Wiederholen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ausschneiden"
+            ],
+            [
+              "menu item",
+              "Kopieren"
+            ],
+            [
+              "menu item",
+              "Einfügen"
+            ],
+            [
+              "menu item",
+              "Löschen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alles markieren"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Kommandos"
+            ],
+            [
+              "menu",
+              "Format"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Kommentare einfügen"
+            ],
+            [
+              "menu",
+              "Datum einfügen"
+            ],
+            [
+              "menu",
+              "\"include <...>\" einfügen"
+            ],
+            [
+              "menu item",
+              "Alternatives Leerzeichen einfügen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Einstellungen"
+            ],
+            [
+              "menu item",
+              "Plugin-Einstellungen"
+            ]
+          ]
+        },
+        {
+          "label": "Suchen",
+          "entries": [
+            [
+              "menu item",
+              "Suchen…"
+            ],
+            [
+              "menu item",
+              "Nächstes"
+            ],
+            [
+              "menu item",
+              "Vorheriges"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "In Dateien suchen…"
+            ],
+            [
+              "menu item",
+              "Ersetzen…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Nächste Nachricht"
+            ],
+            [
+              "menu item",
+              "Vorherige Nachricht"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zur nächsten Markierung springen"
+            ],
+            [
+              "menu item",
+              "Zur vorherigen Markierung springen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Gehe zu Zeile…"
+            ],
+            [
+              "menu",
+              "Weitere"
+            ]
+          ]
+        },
+        {
+          "label": "Ansicht",
+          "entries": [
+            [
+              "menu item",
+              "Schriftart ändern…"
+            ],
+            [
+              "menu item",
+              "Farbschemata…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Markierungsrand anzeigen"
+            ],
+            [
+              "check menu item",
+              "Zeilennummern anzeigen"
+            ],
+            [
+              "check menu item",
+              "Leerzeichen anzeigen"
+            ],
+            [
+              "check menu item",
+              "Zeilenenden anzeigen"
+            ],
+            [
+              "check menu item",
+              "Zeige Einrückungshinweise"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Vollbild"
+            ],
+            [
+              "menu item",
+              "Zusätzliche Infofenster ein-/ausblenden"
+            ],
+            [
+              "check menu item",
+              "Meldungsfenster anzeigen"
+            ],
+            [
+              "check menu item",
+              "Werkzeugleiste anzeigen"
+            ],
+            [
+              "check menu item",
+              "Seitenleiste anzeigen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ansicht vergrößern"
+            ],
+            [
+              "menu item",
+              "Ansicht verkleinern"
+            ],
+            [
+              "menu item",
+              "Normale Größe"
+            ]
+          ]
+        },
+        {
+          "label": "Dokument",
+          "entries": [
+            [
+              "check menu item",
+              "Visueller Zeilenumbruch"
+            ],
+            [
+              "check menu item",
+              "Automatischer Zeilenumbruch"
+            ],
+            [
+              "check menu item",
+              "Automatische Einrückung benutzen"
+            ],
+            [
+              "menu",
+              "Art der Einrückung"
+            ],
+            [
+              "menu",
+              "Einzugsbreite"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Nur Lesen"
+            ],
+            [
+              "check menu item",
+              "Unicode BOM schreiben"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Dateityp festlegen"
+            ],
+            [
+              "menu",
+              "Zeichenkodierung festlegen"
+            ],
+            [
+              "menu",
+              "Zeilenenden festlegen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Klonen"
+            ],
+            [
+              "menu item",
+              "Leerzeichen am Zeilenende entfernen"
+            ],
+            [
+              "menu item",
+              "Tabulatoren durch Leerzeichen ersetzen"
+            ],
+            [
+              "menu item",
+              "Leerzeichen durch Tabulatoren ersetzen…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alle einklappen"
+            ],
+            [
+              "menu item",
+              "Alle ausklappen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alle Markierungen entfernen"
+            ],
+            [
+              "menu item",
+              "Alle Fehlermarkierungen entfernen"
+            ]
+          ]
+        },
+        {
+          "label": "Projekt",
+          "entries": [
+            [
+              "menu item",
+              "Neu…"
+            ],
+            [
+              "menu item",
+              "Neu aus Ordner..."
+            ],
+            [
+              "menu item",
+              "Öffnen…"
+            ],
+            [
+              "menu",
+              "Zuletzt geöffnete Projekte"
+            ],
+            [
+              "menu item",
+              "Schließen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Standardeinrückung anwenden"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Eigenschaften"
+            ]
+          ]
+        },
+        {
+          "label": "Erstellen",
+          "entries": [
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Make"
+            ],
+            [
+              "menu item",
+              "Make (eigenes Target)…"
+            ],
+            [
+              "menu item",
+              "Make Objekt-Datei"
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Nächster Fehler"
+            ],
+            [
+              "menu item",
+              "Vorheriger Fehler"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ausführen"
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Kommandos zum Erstellen konfigurieren"
+            ]
+          ]
+        },
+        {
+          "label": "Werkzeuge",
+          "entries": [
+            [
+              "menu item",
+              "Einstellungen erneut laden"
+            ],
+            [
+              "menu",
+              "Konfigurationsdateien"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Farb-Wähler"
+            ],
+            [
+              "menu item",
+              "Wörter zählen"
+            ],
+            [
+              "menu item",
+              "Symbole laden…"
+            ]
+          ]
+        },
+        {
+          "label": "Hilfe",
+          "entries": [
+            [
+              "menu item",
+              "Hilfe"
+            ],
+            [
+              "menu item",
+              "Tastenkürzel"
+            ],
+            [
+              "menu item",
+              "Debug-Meldungen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Webseite"
+            ],
+            [
+              "menu item",
+              "Wiki"
+            ],
+            [
+              "menu item",
+              "Einen Fehler berichten…"
+            ],
+            [
+              "menu item",
+              "Spenden…"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Info"
+            ]
+          ]
+        }
+      ],
+      "n": 140,
+      "status": "observed"
+    },
+    {
+      "app": "kate",
+      "lang": "de_DE",
+      "menus": [
+        {
+          "label": "Datei",
+          "entries": [
+            [
+              "menu item",
+              "Neu"
+            ],
+            [
+              "menu item",
+              "Neues Fenster"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Öffnen …"
+            ],
+            [
+              "menu item",
+              "Zuletzt geöffnete Dateien"
+            ],
+            [
+              "menu item",
+              "Öffnen mit"
+            ],
+            [
+              "menu item",
+              "Open Folder..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Speichern"
+            ],
+            [
+              "menu item",
+              "Speichern unter …"
+            ],
+            [
+              "menu item",
+              "Save As with Encoding…"
+            ],
+            [
+              "menu item",
+              "Save Copy As…"
+            ],
+            [
+              "menu item",
+              "Alle speichern"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Erneut laden"
+            ],
+            [
+              "menu item",
+              "Alle neu laden"
+            ],
+            [
+              "menu item",
+              "Print/Export"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Schließen"
+            ],
+            [
+              "menu item",
+              "Andere schließen"
+            ],
+            [
+              "menu item",
+              "Alle schließen"
+            ],
+            [
+              "menu item",
+              "Verwaiste schließen"
+            ],
+            [
+              "menu item",
+              "Fenster schließen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Datei-Aktionen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Beenden"
+            ]
+          ]
+        },
+        {
+          "label": "Bearbeiten",
+          "entries": [
+            [
+              "menu item",
+              "Rückgängig"
+            ],
+            [
+              "menu item",
+              "Wiederherstellen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ausschneiden"
+            ],
+            [
+              "menu item",
+              "Kopieren"
+            ],
+            [
+              "menu item",
+              "Als HTML kopieren"
+            ],
+            [
+              "menu item",
+              "Copy File Location"
+            ],
+            [
+              "menu item",
+              "Einfügen"
+            ],
+            [
+              "menu item",
+              "Auswahl einfügen"
+            ],
+            [
+              "menu item",
+              "Paste From File"
+            ],
+            [
+              "menu item",
+              "Mit Inhalt der Zwischenablage tauschen"
+            ],
+            [
+              "menu item",
+              "Einfügen aus Zwischenablageverlauf"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Eingabemodi"
+            ],
+            [
+              "menu item",
+              "Überschreiben-Modus"
+            ],
+            [
+              "menu item",
+              "Nur-Lesen-Modus"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Suchen …"
+            ],
+            [
+              "menu item",
+              "Suchaktionen"
+            ],
+            [
+              "menu item",
+              "Ersetzen …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "In Dateien suchen"
+            ],
+            [
+              "menu item",
+              "Suchaktionen in Dateien"
+            ]
+          ]
+        },
+        {
+          "label": "Auswahl",
+          "entries": [
+            [
+              "menu item",
+              "Alles auswählen"
+            ],
+            [
+              "menu item",
+              "Auswahl aufheben"
+            ],
+            [
+              "menu item",
+              "Blockauswahlmodus"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Kommentar ein-/ausschalten"
+            ],
+            [
+              "menu item",
+              "Zeilen zusammenführen"
+            ],
+            [
+              "menu item",
+              "Großschreibung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Einrückungen bereinigen"
+            ],
+            [
+              "menu item",
+              "Convert Indentation to Spaces"
+            ],
+            [
+              "menu item",
+              "Convert Indentation to Tabs"
+            ],
+            [
+              "menu item",
+              "Einrücken"
+            ],
+            [
+              "menu item",
+              "Align On…"
+            ],
+            [
+              "menu item",
+              "Zeilenumbruch hinzufügen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Cursor oberhalb hinzufügen"
+            ],
+            [
+              "menu item",
+              "Cursor unterhalb hinzufügen"
+            ],
+            [
+              "menu item",
+              "Cursor an Zeilenenden hinzufügen"
+            ],
+            [
+              "menu item",
+              "Nächstes Vorkommen suchen und auswählen"
+            ],
+            [
+              "menu item",
+              "Alle Vorkommen suchen und auswählen"
+            ]
+          ]
+        },
+        {
+          "label": "Ansicht",
+          "entries": [
+            [
+              "menu item",
+              "Geteilte Ansicht"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Werkzeugansichten"
+            ],
+            [
+              "menu item",
+              "Seitenleisten-Knöpfe"
+            ],
+            [
+              "menu item",
+              "Werkzeugansicht aktivieren"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Schrift vergrößern"
+            ],
+            [
+              "menu item",
+              "Schrift verkleinern"
+            ],
+            [
+              "menu item",
+              "Schriftgröße zurücksetzen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zeilenumbruch"
+            ],
+            [
+              "menu item",
+              "Randbereiche"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Quelltextausblendung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Dokument automatisch neu laden"
+            ],
+            [
+              "menu item",
+              "Nicht druckbare Leerzeichen anzeigen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Vollbildmodus"
+            ],
+            [
+              "menu item",
+              "RTL-Zeilenrichtung erzwingen"
+            ]
+          ]
+        },
+        {
+          "label": "Gehe zu",
+          "entries": [
+            [
+              "menu item",
+              "Schnellöffner"
+            ],
+            [
+              "menu item",
+              "Zuletzt verwendete Ansichten"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Gehe zu Zeile …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Vorheriges Dokument"
+            ],
+            [
+              "menu item",
+              "Nächstes Dokument"
+            ],
+            [
+              "menu item",
+              "Aktives Dokument anzeigen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Nächstes Unterfenster"
+            ],
+            [
+              "menu item",
+              "Vorheriges Unterfenster"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zur vorherigen Position gehen"
+            ],
+            [
+              "menu item",
+              "Zur nächsten Position gehen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zur vorherigen Bearbeitungsposition gehen"
+            ],
+            [
+              "menu item",
+              "Zur nächsten Bearbeitungsposition gehen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zur vorherigen geänderten Zeile gehen"
+            ],
+            [
+              "menu item",
+              "Zur nächsten geänderten Zeile gehen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zur passenden Klammer"
+            ],
+            [
+              "menu item",
+              "Bis zur passenden Klammer markieren"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Lesezeichen"
+            ]
+          ]
+        },
+        {
+          "label": "Projekte",
+          "entries": [
+            [
+              "menu item",
+              "Activate Previous Project"
+            ],
+            [
+              "menu item",
+              "Activate Next Project"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Nachschlagen"
+            ],
+            [
+              "menu item",
+              "Gehe zu …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Projekt schließen"
+            ],
+            [
+              "menu item",
+              "Close All Projects"
+            ],
+            [
+              "menu item",
+              "Close Orphaned Projects"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Project TODOs"
+            ]
+          ]
+        },
+        {
+          "label": "LSP-Client",
+          "entries": [
+            [
+              "menu item",
+              "Zur Definition gehen"
+            ],
+            [
+              "menu item",
+              "Zur Deklaration gehen"
+            ],
+            [
+              "menu item",
+              "Zur Typ-Definition gehen"
+            ],
+            [
+              "menu item",
+              "Referenzen suchen"
+            ],
+            [
+              "menu item",
+              "Implementation suchen"
+            ],
+            [
+              "menu item",
+              "Header-Quelltext wechseln"
+            ],
+            [
+              "menu item",
+              "Makro erweitern"
+            ],
+            [
+              "menu item",
+              "Hervorhebung"
+            ],
+            [
+              "menu item",
+              "Symbolinformation"
+            ],
+            [
+              "menu item",
+              "Suchen und zum Symbol gehen"
+            ],
+            [
+              "menu item",
+              "Format"
+            ],
+            [
+              "menu item",
+              "Umbenennen"
+            ],
+            [
+              "menu item",
+              "Quelltext-Aktion"
+            ],
+            [
+              "menu item",
+              "Auswahl erweitern"
+            ],
+            [
+              "menu item",
+              "Auswahl verkleinern"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alle Unterfenster mit dynamischen Referenzen schließen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "LSP-Server neu starten"
+            ],
+            [
+              "menu item",
+              "Alle LSP-Server neu starten"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Weitere Einstellungen"
+            ]
+          ]
+        },
+        {
+          "label": "Sitzungen",
+          "entries": [
+            [
+              "menu item",
+              "Neue Sitzung"
+            ],
+            [
+              "menu item",
+              "Zuletzt geöffnete Sitzungen"
+            ],
+            [
+              "menu item",
+              "Alle Sitzungen"
+            ],
+            [
+              "menu item",
+              "Sitzungen verwalten ..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Sitzung speichern"
+            ],
+            [
+              "menu item",
+              "Sitzung speichern als ..."
+            ]
+          ]
+        },
+        {
+          "label": "Extras",
+          "entries": [
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Modus"
+            ],
+            [
+              "menu item",
+              "Hervorhebung"
+            ],
+            [
+              "menu item",
+              "Einrückung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Kodierung"
+            ],
+            [
+              "menu item",
+              "Byte-Reihenfolge-Markierung (BOM) hinzufügen"
+            ],
+            [
+              "menu item",
+              "Zeilenende"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Terminalleiste anzeigen"
+            ],
+            [
+              "menu item",
+              "Terminalleiste aktivieren"
+            ],
+            [
+              "menu item",
+              "Terminal senkrecht teilen"
+            ],
+            [
+              "menu item",
+              "Terminal waagerecht teilen"
+            ],
+            [
+              "menu item",
+              "Neues Terminal-Unterfenster"
+            ],
+            [
+              "menu item",
+              "An Terminal weitergeben"
+            ],
+            [
+              "menu item",
+              "Terminal mit aktuellem Dokument abgleichen"
+            ],
+            [
+              "menu item",
+              "Aktuelles Dokument ausführen"
+            ],
+            [
+              "menu item",
+              "Filtern durch Befehl ..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Skripte"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Auf Befehlszeile umschalten"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Quelltextvervollständigung aufrufen"
+            ],
+            [
+              "menu item",
+              "Wortvervollständigung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Rechtschreibung"
+            ],
+            [
+              "menu item",
+              "Externe Programme"
+            ],
+            [
+              "menu item",
+              "Fehlerdiagnose"
+            ],
+            [
+              "menu item",
+              "Sprachausgabe"
+            ]
+          ]
+        },
+        {
+          "label": "Einstellungen",
+          "entries": [
+            [
+              "menu item",
+              "Anwendungs-Stil"
+            ],
+            [
+              "menu item",
+              "Fenster-Farbschema"
+            ],
+            [
+              "menu item",
+              "Farbschema des Editors"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Menüleiste anzeigen"
+            ],
+            [
+              "menu item",
+              "Angezeigte Werkzeugleisten"
+            ],
+            [
+              "menu item",
+              "Statusleiste anzeigen"
+            ],
+            [
+              "menu item",
+              "Reiter anzeigen"
+            ],
+            [
+              "menu item",
+              "Pfad in der Titelleiste anzeigen"
+            ],
+            [
+              "menu item",
+              "Navigationsleiste anzeigen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Sprache einrichten …"
+            ],
+            [
+              "menu item",
+              "Tastaturkurzbefehle festlegen …"
+            ],
+            [
+              "menu item",
+              "Werkzeugleisten einrichten …"
+            ],
+            [
+              "menu item",
+              "Kate einrichten …"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "entries": []
+        },
+        {
+          "label": "Hilfe",
+          "entries": [
+            [
+              "menu item",
+              "Handbuch zu Kate"
+            ],
+            [
+              "menu item",
+              "Was ist das?"
+            ],
+            [
+              "menu item",
+              "Aktion suchen ..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Willkommen-Seite"
+            ],
+            [
+              "menu item",
+              "Probleme oder Wünsche berichten …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Spenden"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Über Kate"
+            ],
+            [
+              "menu item",
+              "Über KDE"
+            ]
+          ]
+        }
+      ],
+      "n": 219,
+      "status": "observed"
+    },
+    {
+      "app": "mousepad",
+      "lang": "de_DE",
+      "menus": [
+        {
+          "label": "Datei",
+          "entries": [
+            [
+              "menu item",
+              "Neu"
+            ],
+            [
+              "menu item",
+              "Neues Fenster"
+            ],
+            [
+              "menu",
+              "Neu aus Vorlage"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Öffnen …"
+            ],
+            [
+              "menu",
+              "Zuletzt geöffnet"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Speichern"
+            ],
+            [
+              "menu item",
+              "Speichern unter …"
+            ],
+            [
+              "menu item",
+              "Alle speichern"
+            ],
+            [
+              "menu item",
+              "Neu laden"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Drucken …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Reiter abtrennen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Reiter schließen"
+            ],
+            [
+              "menu item",
+              "Fenster schließen"
+            ],
+            [
+              "menu item",
+              "Beenden"
+            ]
+          ]
+        },
+        {
+          "label": "Bearbeiten",
+          "entries": [
+            [
+              "menu item",
+              "Rückgängig"
+            ],
+            [
+              "menu item",
+              "Wiederholen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ausschneiden"
+            ],
+            [
+              "menu item",
+              "Kopieren"
+            ],
+            [
+              "menu item",
+              "Einfügen"
+            ],
+            [
+              "menu",
+              "Spezielles Einfügen"
+            ],
+            [
+              "menu item",
+              "Auswahl löschen"
+            ],
+            [
+              "menu item",
+              "Zeile löschen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alles auswählen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Umwandeln"
+            ],
+            [
+              "menu",
+              "Verschieben"
+            ],
+            [
+              "menu item",
+              "Zeile/Auswahl verdoppeln"
+            ],
+            [
+              "menu item",
+              "Einzug erhöhen"
+            ],
+            [
+              "menu item",
+              "Einzug verringern"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Einstellungen …"
+            ]
+          ]
+        },
+        {
+          "label": "Suchen",
+          "entries": [
+            [
+              "menu item",
+              "Suchen"
+            ],
+            [
+              "menu item",
+              "Nächstes suchen"
+            ],
+            [
+              "menu item",
+              "Vorheriges suchen"
+            ],
+            [
+              "menu item",
+              "Suchen und Ersetzen …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Inkrementelle Suche"
+            ],
+            [
+              "menu item",
+              "Alle hervorheben"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Gehen zu …"
+            ]
+          ]
+        },
+        {
+          "label": "Ansicht",
+          "entries": [
+            [
+              "menu item",
+              "Schrift auswählen …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Farbschema"
+            ],
+            [
+              "menu item",
+              "Zeilennummern"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Menüleiste"
+            ],
+            [
+              "menu item",
+              "Werkzeugleiste"
+            ],
+            [
+              "menu item",
+              "Statusleiste"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Vollbild"
+            ]
+          ]
+        },
+        {
+          "label": "Dokument",
+          "entries": [
+            [
+              "menu item",
+              "Zeilenumbruch"
+            ],
+            [
+              "menu item",
+              "Automatisch einrücken"
+            ],
+            [
+              "menu",
+              "Tabulatorweite"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Dateityp"
+            ],
+            [
+              "menu",
+              "Zeilenende"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Unicode-BOM einfügen"
+            ],
+            [
+              "menu item",
+              "Ansichtsmodus"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Vorheriger Reiter"
+            ],
+            [
+              "menu item",
+              "Nächster Reiter"
+            ]
+          ]
+        },
+        {
+          "label": "Hilfe",
+          "entries": [
+            [
+              "menu item",
+              "Inhalt"
+            ],
+            [
+              "menu item",
+              "Info"
+            ]
+          ]
+        }
+      ],
+      "n": 71,
+      "status": "observed"
+    },
+    {
+      "app": "pluma",
+      "lang": "de_DE",
+      "menus": [
+        {
+          "label": "Datei",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Neu"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Öffnen …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Speichern"
+            ],
+            [
+              "menu item",
+              "Speichern unter …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zurücksetzen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Druckvorschau"
+            ],
+            [
+              "menu item",
+              "Drucken …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "1.  first.txt"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Schließen"
+            ],
+            [
+              "menu item",
+              "Beenden"
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        },
+        {
+          "label": "Bearbeiten",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Rückgängig"
+            ],
+            [
+              "menu item",
+              "Wiederherstellen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ausschneiden"
+            ],
+            [
+              "menu item",
+              "Kopieren"
+            ],
+            [
+              "menu item",
+              "Einfügen"
+            ],
+            [
+              "menu item",
+              "Löschen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alles auswählen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Groß-/Kleinschreibung ändern"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Einstellungen"
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        },
+        {
+          "label": "Darstellung",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "check menu item",
+              "Werkzeugleiste"
+            ],
+            [
+              "check menu item",
+              "Statusleiste"
+            ],
+            [
+              "check menu item",
+              "Seitenleiste"
+            ],
+            [
+              "check menu item",
+              "Fußleiste"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Vollbild"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Hervorhebungsmodus"
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        },
+        {
+          "label": "Suchen",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Suchen …"
+            ],
+            [
+              "menu item",
+              "Weitersuchen"
+            ],
+            [
+              "menu item",
+              "Rückwärts suchen"
+            ],
+            [
+              "menu item",
+              "Fortlaufende Suche …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Ersetzen …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Hervorhebung zurücksetzen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zur Zeile gehen …"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        },
+        {
+          "label": "Werkzeuge",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "entries": []
+        },
+        {
+          "label": "",
+          "entries": []
+        },
+        {
+          "label": "Dokumente",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Alle speichern"
+            ],
+            [
+              "menu item",
+              "Alle schließen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Vorheriges Dokument"
+            ],
+            [
+              "menu item",
+              "Nächstes Dokument"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "In neues Fenster verschieben"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "first.txt"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        },
+        {
+          "label": "Hilfe",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Inhalt"
+            ],
+            [
+              "menu item",
+              "Über"
+            ],
+            [
+              "menu item",
+              "Leer"
+            ]
+          ]
+        }
+      ],
+      "n": 139,
+      "status": "observed"
+    },
+    {
+      "app": "pluma",
+      "lang": "C",
+      "menus": [
+        {
+          "label": "File",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "New"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Open..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save"
+            ],
+            [
+              "menu item",
+              "Save As..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Revert"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Print Preview"
+            ],
+            [
+              "menu item",
+              "Print..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "1.  first.txt"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close"
+            ],
+            [
+              "menu item",
+              "Quit"
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "label": "Edit",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Undo"
+            ],
+            [
+              "menu item",
+              "Redo"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Cut"
+            ],
+            [
+              "menu item",
+              "Copy"
+            ],
+            [
+              "menu item",
+              "Paste"
+            ],
+            [
+              "menu item",
+              "Delete"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Select All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Change Case"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Preferences"
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "label": "View",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "check menu item",
+              "Toolbar"
+            ],
+            [
+              "check menu item",
+              "Statusbar"
+            ],
+            [
+              "check menu item",
+              "Side Pane"
+            ],
+            [
+              "check menu item",
+              "Bottom Pane"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Fullscreen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Highlight Mode"
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "label": "Search",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Find..."
+            ],
+            [
+              "menu item",
+              "Find Next"
+            ],
+            [
+              "menu item",
+              "Find Previous"
+            ],
+            [
+              "menu item",
+              "Incremental Search..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Replace..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Clear Highlight"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Line..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "label": "Tools",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "entries": []
+        },
+        {
+          "label": "",
+          "entries": []
+        },
+        {
+          "label": "Documents",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Save All"
+            ],
+            [
+              "menu item",
+              "Close All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Previous Document"
+            ],
+            [
+              "menu item",
+              "Next Document"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Move to New Window"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "first.txt"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "label": "Help",
+          "entries": [
+            [
+              "tear off menu item",
+              ""
+            ],
+            [
+              "menu item",
+              "Contents"
+            ],
+            [
+              "menu item",
+              "About"
+            ],
+            [
+              "menu item",
+              "Empty"
+            ]
+          ]
+        }
+      ],
+      "n": 139,
+      "status": "observed"
+    },
+    {
+      "app": "featherpad",
+      "lang": "de_DE",
+      "menus": [
+        {
+          "label": "Datei",
+          "entries": [
+            [
+              "menu item",
+              "Neu"
+            ],
+            [
+              "menu item",
+              "Öffnen"
+            ],
+            [
+              "menu item",
+              "Kürzlich bearbeitet"
+            ],
+            [
+              "menu item",
+              "Sitzung Speichern/Wiederherstellen"
+            ],
+            [
+              "menu item",
+              "Seitenleiste"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Starte"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Registerkarte abtrennen"
+            ],
+            [
+              "menu item",
+              "Letzte aktive Registerkarte"
+            ],
+            [
+              "menu item",
+              "Nächste Registerkarte"
+            ],
+            [
+              "menu item",
+              "Vorherige Registerkarte"
+            ],
+            [
+              "menu item",
+              "Letzte Registerkarte"
+            ],
+            [
+              "menu item",
+              "Erste Registerkarte"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Neu laden"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Speichern"
+            ],
+            [
+              "menu item",
+              "Speichern unter"
+            ],
+            [
+              "menu item",
+              "Alle Dateien speichern"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Speichern mit Kodierung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Drucken"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Dokument Eigenschaften"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Schließen"
+            ],
+            [
+              "menu item",
+              "Beenden"
+            ]
+          ]
+        },
+        {
+          "label": "Bearbeiten",
+          "entries": [
+            [
+              "menu item",
+              "Bearbeiten"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Rückgängig"
+            ],
+            [
+              "menu item",
+              "Wiederholen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Auschneiden"
+            ],
+            [
+              "menu item",
+              "Kopieren"
+            ],
+            [
+              "menu item",
+              "Einfügen"
+            ],
+            [
+              "menu item",
+              "Löschen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Alles auswählen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Tabs in Leerzeichen"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zu Großbuchstaben"
+            ],
+            [
+              "menu item",
+              "Umwandeln in Kleinbuchstaben"
+            ],
+            [
+              "menu item",
+              "Zur Anfangsgröße"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Sortiere Zeilen"
+            ],
+            [
+              "menu item",
+              "Sortierreihenfolge umkehren"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Rechtschreibprüfung"
+            ],
+            [
+              "menu item",
+              "Benutzerwörterbuch"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Datum und Uhrzeit einfügen"
+            ]
+          ]
+        },
+        {
+          "label": "Optionen",
+          "entries": [
+            [
+              "menu item",
+              "Zeilennummern"
+            ],
+            [
+              "menu item",
+              "Zeilenumbruch"
+            ],
+            [
+              "menu item",
+              "Auto-Einrückung"
+            ],
+            [
+              "menu item",
+              "Syntax-Hervorhebung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Kodierung"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Schriftart"
+            ],
+            [
+              "menu item",
+              "Einstellungen"
+            ]
+          ]
+        },
+        {
+          "label": "Suchen",
+          "entries": [
+            [
+              "menu item",
+              "Suchen"
+            ],
+            [
+              "menu item",
+              "Ersetzen"
+            ],
+            [
+              "menu item",
+              "Springe zu"
+            ]
+          ]
+        },
+        {
+          "label": "Hilfe",
+          "entries": [
+            [
+              "menu item",
+              "Hilfe"
+            ],
+            [
+              "menu item",
+              "Über"
+            ]
+          ]
+        }
+      ],
+      "n": 68,
+      "status": "observed"
+    },
+    {
+      "app": "featherpad",
+      "lang": "C",
+      "menus": [
+        {
+          "label": "File",
+          "entries": [
+            [
+              "menu item",
+              "New"
+            ],
+            [
+              "menu item",
+              "Open"
+            ],
+            [
+              "menu item",
+              "Recently Modified"
+            ],
+            [
+              "menu item",
+              "Save/Restore Session"
+            ],
+            [
+              "menu item",
+              "Side-Pane"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Run"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Detach Tab"
+            ],
+            [
+              "menu item",
+              "Last Active Tab"
+            ],
+            [
+              "menu item",
+              "Next Tab"
+            ],
+            [
+              "menu item",
+              "Previous Tab"
+            ],
+            [
+              "menu item",
+              "Last Tab"
+            ],
+            [
+              "menu item",
+              "First Tab"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Reload"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save"
+            ],
+            [
+              "menu item",
+              "Save As"
+            ],
+            [
+              "menu item",
+              "Save All Files"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save with Encoding"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Print"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Document Properties"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close"
+            ],
+            [
+              "menu item",
+              "Quit"
+            ]
+          ]
+        },
+        {
+          "label": "Edit",
+          "entries": [
+            [
+              "menu item",
+              "Edit"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Undo"
+            ],
+            [
+              "menu item",
+              "Redo"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Cut"
+            ],
+            [
+              "menu item",
+              "Copy"
+            ],
+            [
+              "menu item",
+              "Paste"
+            ],
+            [
+              "menu item",
+              "Delete"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Select All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Text Tabs to Spaces"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "To Upper Case"
+            ],
+            [
+              "menu item",
+              "To Lower Case"
+            ],
+            [
+              "menu item",
+              "To Start Case"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Sort Lines"
+            ],
+            [
+              "menu item",
+              "Sort Lines Reversely"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Check Spelling"
+            ],
+            [
+              "menu item",
+              "User Dictionary"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Paste Date and Time"
+            ]
+          ]
+        },
+        {
+          "label": "Options",
+          "entries": [
+            [
+              "menu item",
+              "Line Numbers"
+            ],
+            [
+              "menu item",
+              "Wrap Lines"
+            ],
+            [
+              "menu item",
+              "Auto-Indentation"
+            ],
+            [
+              "menu item",
+              "Syntax Highlighting"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Encoding"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Font"
+            ],
+            [
+              "menu item",
+              "Preferences"
+            ]
+          ]
+        },
+        {
+          "label": "Search",
+          "entries": [
+            [
+              "menu item",
+              "Find"
+            ],
+            [
+              "menu item",
+              "Replace"
+            ],
+            [
+              "menu item",
+              "Jump to"
+            ]
+          ]
+        },
+        {
+          "label": "Help",
+          "entries": [
+            [
+              "menu item",
+              "Help"
+            ],
+            [
+              "menu item",
+              "About"
+            ]
+          ]
+        }
+      ],
+      "n": 68,
+      "status": "observed"
+    },
+    {
+      "app": "mousepad",
+      "lang": "C",
+      "menus": [
+        {
+          "label": "File",
+          "entries": [
+            [
+              "menu item",
+              "New"
+            ],
+            [
+              "menu item",
+              "New Window"
+            ],
+            [
+              "menu",
+              "New From Template"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Open..."
+            ],
+            [
+              "menu",
+              "Open Recent"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save"
+            ],
+            [
+              "menu item",
+              "Save As..."
+            ],
+            [
+              "menu item",
+              "Save All"
+            ],
+            [
+              "menu item",
+              "Reload"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Print..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Detach Tab"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close Tab"
+            ],
+            [
+              "menu item",
+              "Close Window"
+            ],
+            [
+              "menu item",
+              "Quit"
+            ]
+          ]
+        },
+        {
+          "label": "Edit",
+          "entries": [
+            [
+              "menu item",
+              "Undo"
+            ],
+            [
+              "menu item",
+              "Redo"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Cut"
+            ],
+            [
+              "menu item",
+              "Copy"
+            ],
+            [
+              "menu item",
+              "Paste"
+            ],
+            [
+              "menu",
+              "Paste Special"
+            ],
+            [
+              "menu item",
+              "Delete Selection"
+            ],
+            [
+              "menu item",
+              "Delete Line"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Select All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Convert"
+            ],
+            [
+              "menu",
+              "Move"
+            ],
+            [
+              "menu item",
+              "Duplicate Line / Selection"
+            ],
+            [
+              "menu item",
+              "Increase Indent"
+            ],
+            [
+              "menu item",
+              "Decrease Indent"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Preferences..."
+            ]
+          ]
+        },
+        {
+          "label": "Search",
+          "entries": [
+            [
+              "menu item",
+              "Find"
+            ],
+            [
+              "menu item",
+              "Find Next"
+            ],
+            [
+              "menu item",
+              "Find Previous"
+            ],
+            [
+              "menu item",
+              "Find and Replace..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Incremental Search"
+            ],
+            [
+              "menu item",
+              "Highlight All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to..."
+            ]
+          ]
+        },
+        {
+          "label": "View",
+          "entries": [
+            [
+              "menu item",
+              "Select Font..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Color Scheme"
+            ],
+            [
+              "menu item",
+              "Line Numbers"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Menubar"
+            ],
+            [
+              "menu item",
+              "Toolbar"
+            ],
+            [
+              "menu item",
+              "Statusbar"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Fullscreen"
+            ]
+          ]
+        },
+        {
+          "label": "Document",
+          "entries": [
+            [
+              "menu item",
+              "Word Wrap"
+            ],
+            [
+              "menu item",
+              "Auto Indent"
+            ],
+            [
+              "menu",
+              "Tab Size"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Filetype"
+            ],
+            [
+              "menu",
+              "Line Ending"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Write Unicode BOM"
+            ],
+            [
+              "menu item",
+              "Viewer Mode"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Previous Tab"
+            ],
+            [
+              "menu item",
+              "Next Tab"
+            ]
+          ]
+        },
+        {
+          "label": "Help",
+          "entries": [
+            [
+              "menu item",
+              "Contents"
+            ],
+            [
+              "menu item",
+              "About"
+            ]
+          ]
+        }
+      ],
+      "n": 71,
+      "status": "observed"
+    },
+    {
+      "app": "geany",
+      "lang": "C",
+      "menus": [
+        {
+          "label": "File",
+          "entries": [
+            [
+              "menu item",
+              "New"
+            ],
+            [
+              "menu",
+              "New (with Template)"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Open..."
+            ],
+            [
+              "menu item",
+              "Open Selected File"
+            ],
+            [
+              "menu",
+              "Recent Files"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Save"
+            ],
+            [
+              "menu item",
+              "Save As..."
+            ],
+            [
+              "menu item",
+              "Save All"
+            ],
+            [
+              "menu item",
+              "Reload"
+            ],
+            [
+              "menu",
+              "Reload As"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Properties"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Page Setup"
+            ],
+            [
+              "menu item",
+              "Print..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Close"
+            ],
+            [
+              "menu item",
+              "Close Other Documents"
+            ],
+            [
+              "menu item",
+              "Close All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Quit"
+            ]
+          ]
+        },
+        {
+          "label": "Edit",
+          "entries": [
+            [
+              "menu item",
+              "Undo"
+            ],
+            [
+              "menu item",
+              "Redo"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Cut"
+            ],
+            [
+              "menu item",
+              "Copy"
+            ],
+            [
+              "menu item",
+              "Paste"
+            ],
+            [
+              "menu item",
+              "Delete"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Select All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Commands"
+            ],
+            [
+              "menu",
+              "Format"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Insert Comments"
+            ],
+            [
+              "menu",
+              "Insert Date"
+            ],
+            [
+              "menu",
+              "Insert \"include <...>\""
+            ],
+            [
+              "menu item",
+              "Insert Alternative White Space"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Preferences"
+            ],
+            [
+              "menu item",
+              "Plugin Preferences"
+            ]
+          ]
+        },
+        {
+          "label": "Search",
+          "entries": [
+            [
+              "menu item",
+              "Find..."
+            ],
+            [
+              "menu item",
+              "Find Next"
+            ],
+            [
+              "menu item",
+              "Find Previous"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Find in Files..."
+            ],
+            [
+              "menu item",
+              "Replace..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Next Message"
+            ],
+            [
+              "menu item",
+              "Previous Message"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Next Marker"
+            ],
+            [
+              "menu item",
+              "Go to Previous Marker"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Go to Line..."
+            ],
+            [
+              "menu",
+              "More"
+            ]
+          ]
+        },
+        {
+          "label": "View",
+          "entries": [
+            [
+              "menu item",
+              "Change Font..."
+            ],
+            [
+              "menu item",
+              "Change Color Scheme..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Show Markers Margin"
+            ],
+            [
+              "check menu item",
+              "Show Line Numbers"
+            ],
+            [
+              "check menu item",
+              "Show White Space"
+            ],
+            [
+              "check menu item",
+              "Show Line Endings"
+            ],
+            [
+              "check menu item",
+              "Show Indentation Guides"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Fullscreen"
+            ],
+            [
+              "menu item",
+              "Toggle All Additional Widgets"
+            ],
+            [
+              "check menu item",
+              "Show Message Window"
+            ],
+            [
+              "check menu item",
+              "Show Toolbar"
+            ],
+            [
+              "check menu item",
+              "Show Sidebar"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Zoom In"
+            ],
+            [
+              "menu item",
+              "Zoom Out"
+            ],
+            [
+              "menu item",
+              "Normal Size"
+            ]
+          ]
+        },
+        {
+          "label": "Document",
+          "entries": [
+            [
+              "check menu item",
+              "Line Wrapping"
+            ],
+            [
+              "check menu item",
+              "Line Breaking"
+            ],
+            [
+              "check menu item",
+              "Auto-indentation"
+            ],
+            [
+              "menu",
+              "Indent Type"
+            ],
+            [
+              "menu",
+              "Indent Width"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "check menu item",
+              "Read Only"
+            ],
+            [
+              "check menu item",
+              "Write Unicode BOM"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu",
+              "Set Filetype"
+            ],
+            [
+              "menu",
+              "Set Encoding"
+            ],
+            [
+              "menu",
+              "Set Line Endings"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Clone"
+            ],
+            [
+              "menu item",
+              "Strip Trailing Spaces"
+            ],
+            [
+              "menu item",
+              "Replace Tabs with Spaces"
+            ],
+            [
+              "menu item",
+              "Replace Spaces with Tabs..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Fold All"
+            ],
+            [
+              "menu item",
+              "Unfold All"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Remove Markers"
+            ],
+            [
+              "menu item",
+              "Remove Error Indicators"
+            ]
+          ]
+        },
+        {
+          "label": "Project",
+          "entries": [
+            [
+              "menu item",
+              "New..."
+            ],
+            [
+              "menu item",
+              "New from Folder..."
+            ],
+            [
+              "menu item",
+              "Open..."
+            ],
+            [
+              "menu",
+              "Recent Projects"
+            ],
+            [
+              "menu item",
+              "Close"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Apply Default Indentation"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Properties"
+            ]
+          ]
+        },
+        {
+          "label": "Build",
+          "entries": [
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Make"
+            ],
+            [
+              "menu item",
+              "Make Custom Target..."
+            ],
+            [
+              "menu item",
+              "Make Object"
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Next Error"
+            ],
+            [
+              "menu item",
+              "Previous Error"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Execute"
+            ],
+            [
+              "menu item",
+              ""
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Set Build Commands"
+            ]
+          ]
+        },
+        {
+          "label": "Tools",
+          "entries": [
+            [
+              "menu item",
+              "Reload Configuration"
+            ],
+            [
+              "menu",
+              "Configuration Files"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Color Chooser"
+            ],
+            [
+              "menu item",
+              "Word Count"
+            ],
+            [
+              "menu item",
+              "Load Tags File..."
+            ]
+          ]
+        },
+        {
+          "label": "Help",
+          "entries": [
+            [
+              "menu item",
+              "Help"
+            ],
+            [
+              "menu item",
+              "Keyboard Shortcuts"
+            ],
+            [
+              "menu item",
+              "Debug Messages"
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "Website"
+            ],
+            [
+              "menu item",
+              "Wiki"
+            ],
+            [
+              "menu item",
+              "Report a Bug..."
+            ],
+            [
+              "menu item",
+              "Donate..."
+            ],
+            [
+              "separator",
+              ""
+            ],
+            [
+              "menu item",
+              "About"
+            ]
+          ]
+        }
+      ],
+      "n": 140,
+      "status": "observed"
+    }
+  ]
+}

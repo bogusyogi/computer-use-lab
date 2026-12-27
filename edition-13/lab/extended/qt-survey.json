@@ -1,0 +1,15250 @@
+{
+  "summary": {
+    "nodes": 992,
+    "paths": 67
+  },
+  "bus": {
+    "/": {},
+    "/MainApplication": {
+      "org.qtproject.Qt.QApplication": {
+        "setStyleSheet": [
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "setAutoSipEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "closeAllWindows": [],
+        "aboutQt": []
+      },
+      "org.qtproject.Qt.QGuiApplication": {
+        "setBadgeNumber": [
+          [
+            "x",
+            "in"
+          ]
+        ]
+      },
+      "org.qtproject.Qt.QCoreApplication": {
+        "quit": [],
+        "exit": []
+      },
+      "org.kde.Kate.Application": {
+        "openUrl": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "tokenOpenUrl": [
+          [
+            "s",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "tokenOpenUrlAt": [
+          [
+            "s",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "i",
+            "in"
+          ],
+          [
+            "i",
+            "in"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setCursor": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "i",
+            "in"
+          ],
+          [
+            "i",
+            "in"
+          ]
+        ],
+        "openInput": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "activateSession": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "activate": []
+      }
+    },
+    "/kate": {},
+    "/kate/MainWindow_1": {
+      "org.kde.kate.KateMainWindow": {
+        "showMessage": [
+          [
+            "a{sv}",
+            "in"
+          ]
+        ]
+      },
+      "org.kde.kate.KateMDI.MainWindow": {
+        "setSidebarsVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "hideToolViews": []
+      },
+      "org.kde.kate.KParts.MainWindow": {
+        "configureToolbars": []
+      },
+      "org.kde.kate.KXmlGuiWindow": {
+        "configureToolbars": [],
+        "slotStateChanged": [
+          [
+            "s",
+            "in"
+          ],
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "isToolBarVisible": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "setToolBarVisible": [
+          [
+            "s",
+            "in"
+          ],
+          [
+            "b",
+            "in"
+          ]
+        ]
+      },
+      "org.kde.kate.KMainWindow": {
+        "setCaption": [
+          [
+            "s",
+            "in"
+          ],
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setPlainCaption": [
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "appHelpActivated": [],
+        "setSettingsDirty": []
+      },
+      "org.qtproject.Qt.QMainWindow": {
+        "setAnimated": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setDockNestingEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setUnifiedTitleAndToolBarOnMac": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      },
+      "org.qtproject.Qt.QWidget": {
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setWindowModified": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setWindowTitle": [
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "setStyleSheet": [
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "setFocus": [],
+        "update": [],
+        "repaint": [],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setHidden": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "show": [],
+        "hide": [],
+        "showMinimized": [],
+        "showMaximized": [],
+        "showFullScreen": [],
+        "showNormal": [],
+        "close": [
+          [
+            "b",
+            "out"
+          ]
+        ],
+        "raise": [],
+        "lower": []
+      },
+      "org.kde.KMainWindow": {
+        "actions": [
+          [
+            "as",
+            "out"
+          ]
+        ],
+        "activateAction": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "disableAction": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "enableAction": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "actionIsEnabled": [
+          [
+            "b",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "actionToolTip": [
+          [
+            "s",
+            "out"
+          ],
+          [
+            "s",
+            "in"
+          ]
+        ],
+        "winId": [
+          [
+            "x",
+            "out"
+          ]
+        ],
+        "grabWindowToClipBoard": []
+      }
+    },
+    "/kate/MainWindow_1/actions": {
+      "org.kde.kate.KActionCollection": {}
+    },
+    "/kate/MainWindow_1/actions/open_kcommand_bar": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/options_show_statusbar": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/options_show_menubar": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_prev_tab": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_next_tab": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_quick_open": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/hamburger_menu": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_vert": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_horiz": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_vert_move_doc": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_horiz_move_doc": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_close_current_space": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_close_others": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_hide_others": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_toggle": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/go_next_split_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/go_prev_split_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/go_left_split_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/go_right_split_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/go_upward_split_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/go_downward_split_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_move_right": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_move_left": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_move_up": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_split_move_down": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/viewspace_focus_nav_bar": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/help_welcome_page": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/toggle_active_viewspace_scroll_sync": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/detach_active_view_doc": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_new": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_open": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_save_all": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_reload_all": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_copy_filepath": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_open_containing_folder": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_rename": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_delete": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_properties": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_compare": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_close_orphaned": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_close": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_close_other": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_close_all": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/reopen_latest_closed_document": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_close_window": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/file_quit": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_new_view": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/options_configure_keybinding": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/options_configure_toolbars": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/options_configure": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/help_plugins_contents": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/sessions": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/sessions_new": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/sessions_manage": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/sessions_save": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/sessions_save_as": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_history_back": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/view_history_forward": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/kate/MainWindow_1/actions/git_show_file_history": {
+      "org.qtproject.Qt.QAction": {
+        "trigger": [],
+        "hover": [],
+        "setChecked": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "toggle": [],
+        "setEnabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "resetEnabled": [],
+        "setDisabled": [
+          [
+            "b",
+            "in"
+          ]
+        ],
+        "setVisible": [
+          [
+            "b",
+            "in"
+          ]
+        ]
+      }
+    },
+    "/org": {},
+    "/org/kde": {},
+    "/org/kde/kate": {
+      "org.freedesktop.Application": {
+        "Activate": [
+          [
+            "a{sv}",
+            "in"
+          ]
+        ],
+        "Open": [
+          [
+            "as",
+            "in"
+          ],
+          [
+            "a{sv}",
+            "in"
+          ]
+        ],
+        "ActivateAction": [
+          [
+            "s",
+            "in"
+          ],
+          [
+            "av",
+            "in"
+          ],
+          [
+            "a{sv}",
+            "in"
+          ]
+        ]
+      },
+      "org.kde.KDBusService": {
+        "CommandLine": [
+          [
+            "as",
+            "in"
+          ],
+          [
+            "s",
+            "in"
+          ],
+          [
+            "a{sv}",
+            "in"
+          ],
+          [
+            "i",
+            "out"
+          ]
+        ]
+      }
+    }
+  },
+  "tree": [
+    [
+      [],
+      "application",
+      "kate"
+    ],
+    [
+      [
+        0
+      ],
+      "frame",
+      "same.txt - two"
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "tree",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "column header",
+      "1"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        3
+      ],
+      "combo box",
+      "All"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        3,
+        0
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4
+      ],
+      "check box",
+      "Errors"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        5
+      ],
+      "check box",
+      "Warnings"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        6
+      ],
+      "panel",
+      "Warning"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        6,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        6,
+        1
+      ],
+      "label",
+      "Diagnostics limit reached, ignoring further diagnostics. The limit can be configured in settings"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        6,
+        2
+      ],
+      "push button",
+      "Close"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "push button",
+      "Search"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "push button",
+      "Replace Checked"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0
+      ],
+      "push button",
+      "Next"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "push button",
+      "Stop"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        3
+      ],
+      "combo box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        3,
+        0
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        3,
+        1
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        4
+      ],
+      "combo box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        4,
+        0
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        4,
+        1
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        5
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        5,
+        0
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        5,
+        1
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        5,
+        2
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        5,
+        3
+      ],
+      "check box",
+      "..."
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        6
+      ],
+      "push button",
+      "Replace"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        7
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        7,
+        0
+      ],
+      "combo box",
+      "In Open Files"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        7,
+        0,
+        0
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        7,
+        1
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        8
+      ],
+      "check box",
+      "..."
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        9
+      ],
+      "push button",
+      "..."
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        0,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        1
+      ],
+      "label",
+      "Folder:"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        2
+      ],
+      "filler",
+      "Folder:"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        3
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        4
+      ],
+      "label",
+      "Filter:"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        5
+      ],
+      "combo box",
+      "Filter:"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        6
+      ],
+      "label",
+      "Exclude:"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        7
+      ],
+      "combo box",
+      "Exclude:"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        8
+      ],
+      "check box",
+      "Recursive"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        9
+      ],
+      "check box",
+      "Include hidden"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        10
+      ],
+      "check box",
+      "Follow symbolic links"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        11
+      ],
+      "check box",
+      "Include binary files"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        12
+      ],
+      "spin box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        10,
+        1,
+        0,
+        13
+      ],
+      "label",
+      "Size limit"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1
+      ],
+      "page tab list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "page tab",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "push button",
+      "Scroll Left"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2
+      ],
+      "push button",
+      "Scroll Right"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "page tab list",
+      "same.txt - two"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "page tab",
+      "same.txt - one"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      "page tab",
+      "same.txt - two"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2
+      ],
+      "push button",
+      "Scroll Left"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3
+      ],
+      "push button",
+      "Scroll Right"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        3
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        4
+      ],
+      "push button",
+      "+100"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        5
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        1,
+        0
+      ],
+      "push button",
+      "…"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        1,
+        1
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        1,
+        2
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      "text",
+      "same.txt - one"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        1
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        1,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        2
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        3
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        4
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        5
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        5,
+        0
+      ],
+      "panel",
+      "Note"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        5,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        5,
+        0,
+        1
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        5,
+        0,
+        2
+      ],
+      "push button",
+      "Close"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        6
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        6,
+        0
+      ],
+      "panel",
+      "Note"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        6,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        6,
+        0,
+        1
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        6,
+        0,
+        2
+      ],
+      "push button",
+      "Close"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        7
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        8
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        0
+      ],
+      "text",
+      "same.txt - two"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        1
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        1,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        2
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        3
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        4
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        5
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        5,
+        0
+      ],
+      "panel",
+      "Note"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        5,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        5,
+        0,
+        1
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        5,
+        0,
+        2
+      ],
+      "push button",
+      "Close"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        6
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        6,
+        0
+      ],
+      "panel",
+      "Note"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        6,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        6,
+        0,
+        1
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        6,
+        0,
+        2
+      ],
+      "push button",
+      "Close"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        7
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        1,
+        8
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        5
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "push button",
+      "New"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2
+      ],
+      "push button",
+      "Open…"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        4
+      ],
+      "push button",
+      "Save"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        5
+      ],
+      "push button",
+      "Save As"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        6
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        7
+      ],
+      "push button",
+      "Previous Document"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        8
+      ],
+      "push button",
+      "Next Document"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        9
+      ],
+      "push button",
+      "Show Active Document"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      "tree",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "column header",
+      "name"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1
+      ],
+      "column header",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2
+      ],
+      "tree item",
+      "one"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        3
+      ],
+      "tree item",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        4
+      ],
+      "tree item",
+      "two"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        5
+      ],
+      "tree item",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        6
+      ],
+      "tree item",
+      "same.txt"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        7
+      ],
+      "tree item",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "combo box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "list",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        3
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        4
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        5
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0,
+        0
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1
+      ],
+      "tree",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0
+      ],
+      "column header",
+      "Symbols"
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        1
+      ],
+      "tree item",
+      "No LSP server for this document."
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        2
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        3
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        5
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        2
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        2,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        3
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4
+      ],
+      "splitter",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "check box",
+      "Output"
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        1
+      ],
+      "check box",
+      "Diagnostics"
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        2
+      ],
+      "check box",
+      "Search"
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        3
+      ],
+      "check box",
+      "Project"
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4
+      ],
+      "check box",
+      "Terminal"
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        4,
+        1
+      ],
+      "grip",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "push button",
+      "1:1"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        1
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        2
+      ],
+      "push button",
+      "INSERT"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        3
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        4
+      ],
+      "button menu",
+      "Soft Tabs: 4"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        5
+      ],
+      "button menu",
+      "UTF-8"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        6
+      ],
+      "button menu",
+      "LF"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        7
+      ],
+      "button menu",
+      "Normal"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        0
+      ],
+      "push button",
+      "1:1"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        1
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        2
+      ],
+      "push button",
+      "INSERT"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        3
+      ],
+      "button menu",
+      ""
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        4
+      ],
+      "button menu",
+      "Soft Tabs: 4"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        5
+      ],
+      "button menu",
+      "UTF-8"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        6
+      ],
+      "button menu",
+      "LF"
+    ],
+    [
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        7
+      ],
+      "button menu",
+      "Normal"
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        2
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        3
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        4
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        5
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        7
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        8
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        9
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        10
+      ],
+      "menu bar",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0
+      ],
+      "menu item",
+      "File"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "New"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "New Window"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        2
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        3
+      ],
+      "menu item",
+      "Open…"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        4
+      ],
+      "menu item",
+      "Open Recent"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        4,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "menu item",
+      "No Entries"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        4,
+        0,
+        1
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        4,
+        0,
+        2
+      ],
+      "menu item",
+      "Clear List"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        5
+      ],
+      "menu item",
+      "Open With"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        5,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        6
+      ],
+      "menu item",
+      "Open Folder..."
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        7
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        8
+      ],
+      "menu item",
+      "Save"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        9
+      ],
+      "menu item",
+      "Save As…"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10
+      ],
+      "menu item",
+      "Save As with Encoding…"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      "menu item",
+      "Arabic"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-6"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "cp 1256"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        1
+      ],
+      "menu item",
+      "Baltic"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-4"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        1,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-13"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        1,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1257"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        2
+      ],
+      "menu item",
+      "Central European"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        2,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-2"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        2,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-3"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        2,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1250"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        3
+      ],
+      "menu item",
+      "Chinese Simplified"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        3,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        3,
+        0,
+        0
+      ],
+      "menu item",
+      "GB18030"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        3,
+        0,
+        1
+      ],
+      "menu item",
+      "GBK"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        3,
+        0,
+        2
+      ],
+      "menu item",
+      "GB2312"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        4
+      ],
+      "menu item",
+      "Chinese Traditional"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        4,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        4,
+        0,
+        0
+      ],
+      "menu item",
+      "Big5"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        4,
+        0,
+        1
+      ],
+      "menu item",
+      "Big5-HKSCS"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5
+      ],
+      "menu item",
+      "Cyrillic"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5,
+        0,
+        0
+      ],
+      "menu item",
+      "KOI8-R"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-5"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1251"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5,
+        0,
+        3
+      ],
+      "menu item",
+      "KOI8-U"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        5,
+        0,
+        4
+      ],
+      "menu item",
+      "IBM866"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        6
+      ],
+      "menu item",
+      "Greek"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        6,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        6,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-7"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        6,
+        0,
+        1
+      ],
+      "menu item",
+      "cp 1253"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        7
+      ],
+      "menu item",
+      "Hebrew"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        7,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        7,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-8"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        7,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-8-I"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        7,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1255"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        8
+      ],
+      "menu item",
+      "Japanese"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        8,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        8,
+        0,
+        0
+      ],
+      "menu item",
+      "sjis"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        8,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO-2022-JP"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        8,
+        0,
+        2
+      ],
+      "menu item",
+      "EUC-JP"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        9
+      ],
+      "menu item",
+      "Korean"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        9,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        9,
+        0,
+        0
+      ],
+      "menu item",
+      "EUC-KR"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        9,
+        0,
+        1
+      ],
+      "menu item",
+      "windows-949"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        10
+      ],
+      "menu item",
+      "Other"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        10,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        10,
+        0,
+        0
+      ],
+      "menu item",
+      "windows-1258"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        10,
+        0,
+        1
+      ],
+      "menu item",
+      "IBM874"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        10,
+        0,
+        2
+      ],
+      "menu item",
+      "TSCII"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        11
+      ],
+      "menu item",
+      "South-Eastern Europe"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        11,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        11,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-16"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        12
+      ],
+      "menu item",
+      "Thai"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        12,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        12,
+        0,
+        0
+      ],
+      "menu item",
+      "TIS620"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        12,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-11"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        13
+      ],
+      "menu item",
+      "Turkish"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        13,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        13,
+        0,
+        0
+      ],
+      "menu item",
+      "cp 1254"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        13,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-9"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14
+      ],
+      "menu item",
+      "Unicode"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14,
+        0,
+        0
+      ],
+      "menu item",
+      "UTF-8"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14,
+        0,
+        1
+      ],
+      "menu item",
+      "UTF-16"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14,
+        0,
+        2
+      ],
+      "menu item",
+      "utf7"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14,
+        0,
+        3
+      ],
+      "menu item",
+      "ucs2"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        14,
+        0,
+        4
+      ],
+      "menu item",
+      "ISO 10646-UCS-2"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15
+      ],
+      "menu item",
+      "Western European"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-1"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-15"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15,
+        0,
+        2
+      ],
+      "menu item",
+      "ISO 8859-14"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15,
+        0,
+        3
+      ],
+      "menu item",
+      "cp 1252"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        10,
+        0,
+        15,
+        0,
+        4
+      ],
+      "menu item",
+      "IBM850"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        11
+      ],
+      "menu item",
+      "Save Copy As…"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        12
+      ],
+      "menu item",
+      "Save All"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        13
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        14
+      ],
+      "menu item",
+      "Reload"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        15
+      ],
+      "menu item",
+      "Reload All"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        16
+      ],
+      "menu item",
+      "Print/Export"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        16,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "menu item",
+      "Print…"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        16,
+        0,
+        1
+      ],
+      "menu item",
+      "Print Preview"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        16,
+        0,
+        2
+      ],
+      "menu item",
+      "Export as HTML…"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        17
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        18
+      ],
+      "menu item",
+      "Close"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        19
+      ],
+      "menu item",
+      "Close Other"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        20
+      ],
+      "menu item",
+      "Close All"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        21
+      ],
+      "menu item",
+      "Close Orphaned"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        22
+      ],
+      "menu item",
+      "Close Window"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        23
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24
+      ],
+      "menu item",
+      "File Actions"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        0
+      ],
+      "menu item",
+      "Rename..."
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        1
+      ],
+      "menu item",
+      "Delete"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        2
+      ],
+      "menu item",
+      "Compare"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        3
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        4
+      ],
+      "menu item",
+      "Copy Location"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        5
+      ],
+      "menu item",
+      "Open Containing Folder"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        24,
+        0,
+        6
+      ],
+      "menu item",
+      "Properties"
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        25
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        0,
+        0,
+        26
+      ],
+      "menu item",
+      "Quit"
+    ],
+    [
+      [
+        0,
+        10,
+        1
+      ],
+      "menu item",
+      "Edit"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "Undo"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        1
+      ],
+      "menu item",
+      "Redo"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        2
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        3
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        4
+      ],
+      "menu item",
+      "Cut"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        5
+      ],
+      "menu item",
+      "Copy"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        6
+      ],
+      "menu item",
+      "Copy as HTML"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        7
+      ],
+      "menu item",
+      "Copy File Location"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        8
+      ],
+      "menu item",
+      "Paste"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        9
+      ],
+      "menu item",
+      "Paste Selection"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        10
+      ],
+      "menu item",
+      "Paste From File"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        11
+      ],
+      "menu item",
+      "Swap with Clipboard Contents"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        12
+      ],
+      "menu item",
+      "Clipboard History Paste"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        13
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        14
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        15
+      ],
+      "menu item",
+      "Input Modes"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        15,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        15,
+        0,
+        0
+      ],
+      "menu item",
+      "Switch to Next Input Mode"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        15,
+        0,
+        1
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        15,
+        0,
+        2
+      ],
+      "menu item",
+      "Normal"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        15,
+        0,
+        3
+      ],
+      "menu item",
+      "vi-mode"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        16
+      ],
+      "menu item",
+      "Overwrite Mode"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        17
+      ],
+      "menu item",
+      "Read Only Mode"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        18
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        19
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        20
+      ],
+      "menu item",
+      "Find…"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        21
+      ],
+      "menu item",
+      "Find Variants"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        21,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        21,
+        0,
+        0
+      ],
+      "menu item",
+      "Find Next"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        21,
+        0,
+        1
+      ],
+      "menu item",
+      "Find Previous"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        21,
+        0,
+        2
+      ],
+      "menu item",
+      "Find Selected"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        21,
+        0,
+        3
+      ],
+      "menu item",
+      "Find Selected Backwards"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        22
+      ],
+      "menu item",
+      "Replace…"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        23
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        24
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        25
+      ],
+      "menu item",
+      "Find in Files"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26
+      ],
+      "menu item",
+      "Find in Files Variants"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26,
+        0,
+        0
+      ],
+      "menu item",
+      "Go to Next Match"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26,
+        0,
+        1
+      ],
+      "menu item",
+      "Go to Previous Match"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26,
+        0,
+        2
+      ],
+      "menu item",
+      "Find in Files (in a New Tab)"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26,
+        0,
+        3
+      ],
+      "menu item",
+      "Cut Matching Lines"
+    ],
+    [
+      [
+        0,
+        10,
+        1,
+        0,
+        26,
+        0,
+        4
+      ],
+      "menu item",
+      "Copy Matching Lines"
+    ],
+    [
+      [
+        0,
+        10,
+        2
+      ],
+      "menu item",
+      "Selection"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        0
+      ],
+      "menu item",
+      "Select All"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        1
+      ],
+      "menu item",
+      "Deselect"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        2
+      ],
+      "menu item",
+      "Block Selection Mode"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        3
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        4
+      ],
+      "menu item",
+      "Toggle Comment"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        5
+      ],
+      "menu item",
+      "Join Lines"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        6
+      ],
+      "menu item",
+      "Capitalization"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        6,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        6,
+        0,
+        0
+      ],
+      "menu item",
+      "Uppercase"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        6,
+        0,
+        1
+      ],
+      "menu item",
+      "Lowercase"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        6,
+        0,
+        2
+      ],
+      "menu item",
+      "Capitalize"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        7
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        8
+      ],
+      "menu item",
+      "Clean Indentation"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        9
+      ],
+      "menu item",
+      "Convert Indentation to Spaces"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        10
+      ],
+      "menu item",
+      "Convert Indentation to Tabs"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        11
+      ],
+      "menu item",
+      "Format Indentation"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        12
+      ],
+      "menu item",
+      "Align On…"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        13
+      ],
+      "menu item",
+      "Apply Word Wrap"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        14
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        15
+      ],
+      "menu item",
+      "Add Caret above Cursor"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        16
+      ],
+      "menu item",
+      "Add Caret below Cursor"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        17
+      ],
+      "menu item",
+      "Add Cursors to Line Ends"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        18
+      ],
+      "menu item",
+      "Find and Select Next Occurrence"
+    ],
+    [
+      [
+        0,
+        10,
+        2,
+        0,
+        19
+      ],
+      "menu item",
+      "Find and Select All Occurrences"
+    ],
+    [
+      [
+        0,
+        10,
+        3
+      ],
+      "menu item",
+      "View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0
+      ],
+      "menu item",
+      "Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "Previous Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "Next Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        2
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        3
+      ],
+      "menu item",
+      "Left Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        4
+      ],
+      "menu item",
+      "Right Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        5
+      ],
+      "menu item",
+      "Upward Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        6
+      ],
+      "menu item",
+      "Downward Split View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        7
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        8
+      ],
+      "menu item",
+      "Split Vertical"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        9
+      ],
+      "menu item",
+      "Split Horizontal"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        10
+      ],
+      "menu item",
+      "Move Document to New Vertical Split"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        11
+      ],
+      "menu item",
+      "Move Document to New Horizontal Split"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        12
+      ],
+      "menu item",
+      "Toggle Orientation"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        13
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        14
+      ],
+      "menu item",
+      "Close Current View"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        15
+      ],
+      "menu item",
+      "Close Inactive Views"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        16
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        17
+      ],
+      "menu item",
+      "Hide Inactive Views"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        18
+      ],
+      "menu item",
+      "Toggle Scroll Synchronization"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        19
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        20
+      ],
+      "menu item",
+      "Move Splitter Left"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        21
+      ],
+      "menu item",
+      "Move Splitter Right"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        22
+      ],
+      "menu item",
+      "Move Splitter Up"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        0,
+        0,
+        23
+      ],
+      "menu item",
+      "Move Splitter Down"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        1
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2
+      ],
+      "menu item",
+      "Tool Views"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        0
+      ],
+      "menu item",
+      "Show Sidebars"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        1
+      ],
+      "menu item",
+      "Hide All Tool Views"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        2
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        3
+      ],
+      "menu item",
+      "Show Output"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        4
+      ],
+      "menu item",
+      "Show Diagnostics"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        5
+      ],
+      "menu item",
+      "Show Documents"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        6
+      ],
+      "menu item",
+      "Show Search"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        7
+      ],
+      "menu item",
+      "Show Projects"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        8
+      ],
+      "menu item",
+      "Show Git"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        9
+      ],
+      "menu item",
+      "Show Project"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        10
+      ],
+      "menu item",
+      "Show Terminal"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        2,
+        0,
+        11
+      ],
+      "menu item",
+      "Show Symbol Outline"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3
+      ],
+      "menu item",
+      "Sidebar Buttons"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        0
+      ],
+      "menu item",
+      "Show Output Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        1
+      ],
+      "menu item",
+      "Show Diagnostics Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        2
+      ],
+      "menu item",
+      "Show Documents Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        3
+      ],
+      "menu item",
+      "Show Search Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        4
+      ],
+      "menu item",
+      "Show Projects Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        5
+      ],
+      "menu item",
+      "Show Git Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        6
+      ],
+      "menu item",
+      "Show Project Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        7
+      ],
+      "menu item",
+      "Show Terminal Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        3,
+        0,
+        8
+      ],
+      "menu item",
+      "Show Symbol Outline Button"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4
+      ],
+      "menu item",
+      "Focus Toolview"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        0
+      ],
+      "menu item",
+      "Focus Output"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        1
+      ],
+      "menu item",
+      "Focus Diagnostics"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        2
+      ],
+      "menu item",
+      "Focus Documents"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        3
+      ],
+      "menu item",
+      "Focus Search"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        4
+      ],
+      "menu item",
+      "Focus Projects"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        5
+      ],
+      "menu item",
+      "Focus Git"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        6
+      ],
+      "menu item",
+      "Focus Project"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        7
+      ],
+      "menu item",
+      "Focus Terminal"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        4,
+        0,
+        8
+      ],
+      "menu item",
+      "Focus Symbol Outline"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        5
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        6
+      ],
+      "menu item",
+      "Enlarge Font"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        7
+      ],
+      "menu item",
+      "Shrink Font"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        8
+      ],
+      "menu item",
+      "Reset Font Size"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        9
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10
+      ],
+      "menu item",
+      "Word Wrap"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        0
+      ],
+      "menu item",
+      "Dynamic Word Wrap"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        1
+      ],
+      "menu item",
+      "Dynamic Word Wrap Indicators"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "Off"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        1,
+        0,
+        1
+      ],
+      "menu item",
+      "Follow Line Numbers"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        1,
+        0,
+        2
+      ],
+      "menu item",
+      "Always On"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        2
+      ],
+      "menu item",
+      "Static Word Wrap"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        10,
+        0,
+        3
+      ],
+      "menu item",
+      "Show Static Word Wrap Marker"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        11
+      ],
+      "menu item",
+      "Borders"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        11,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        11,
+        0,
+        0
+      ],
+      "menu item",
+      "Show Icon Border"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        11,
+        0,
+        1
+      ],
+      "menu item",
+      "Show Line Numbers"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        11,
+        0,
+        2
+      ],
+      "menu item",
+      "Show Scrollbar Marks"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        11,
+        0,
+        3
+      ],
+      "menu item",
+      "Show Scrollbar Mini-Map"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        12
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13
+      ],
+      "menu item",
+      "Code Folding"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        0
+      ],
+      "menu item",
+      "Show Folding Markers"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        1
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        2
+      ],
+      "menu item",
+      "Toggle Current Node"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        3
+      ],
+      "menu item",
+      "Toggle Contained Nodes"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        4
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        5
+      ],
+      "menu item",
+      "Fold Toplevel Nodes"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        13,
+        0,
+        6
+      ],
+      "menu item",
+      "Unfold Toplevel Nodes"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        14
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        15
+      ],
+      "menu item",
+      "Auto Reload Document"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        16
+      ],
+      "menu item",
+      "Show Non-Printable Spaces"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        17
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        18
+      ],
+      "menu item",
+      "Full Screen Mode"
+    ],
+    [
+      [
+        0,
+        10,
+        3,
+        0,
+        19
+      ],
+      "menu item",
+      "Force RTL Direction"
+    ],
+    [
+      [
+        0,
+        10,
+        4
+      ],
+      "menu item",
+      "Go"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        0
+      ],
+      "menu item",
+      "Quick Open"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        1
+      ],
+      "menu item",
+      "Last Used Views"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        2
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        3
+      ],
+      "menu item",
+      "Go to Line…"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        4
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        5
+      ],
+      "menu item",
+      "Previous Document"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        6
+      ],
+      "menu item",
+      "Next Document"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        7
+      ],
+      "menu item",
+      "Show Active Document"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        8
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        9
+      ],
+      "menu item",
+      "Next Tab"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        10
+      ],
+      "menu item",
+      "Previous Tab"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        11
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        12
+      ],
+      "menu item",
+      "Go to Previous Location"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        13
+      ],
+      "menu item",
+      "Go to Next Location"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        14
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        15
+      ],
+      "menu item",
+      "Go to Previous Editing Location"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        16
+      ],
+      "menu item",
+      "Go to Next Editing Location"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        17
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        18
+      ],
+      "menu item",
+      "Go to Previous Modified Line"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        19
+      ],
+      "menu item",
+      "Go to Next Modified Line"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        20
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        21
+      ],
+      "menu item",
+      "Go to Matching Bracket"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        22
+      ],
+      "menu item",
+      "Select to Matching Bracket"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        23
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        24
+      ],
+      "menu item",
+      "Bookmarks"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        24,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        24,
+        0,
+        0
+      ],
+      "menu item",
+      "Set Bookmark"
+    ],
+    [
+      [
+        0,
+        10,
+        4,
+        0,
+        24,
+        0,
+        1
+      ],
+      "menu item",
+      "Clear All Bookmarks"
+    ],
+    [
+      [
+        0,
+        10,
+        5
+      ],
+      "menu item",
+      "Projects"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        0
+      ],
+      "menu item",
+      "Activate Previous Project"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        1
+      ],
+      "menu item",
+      "Activate Next Project"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        2
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        3
+      ],
+      "menu item",
+      "Lookup"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        4
+      ],
+      "menu item",
+      "Go To…"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        5
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        6
+      ],
+      "menu item",
+      "Close Project"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        7
+      ],
+      "menu item",
+      "Close All Projects"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        8
+      ],
+      "menu item",
+      "Close Orphaned Projects"
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        9
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        5,
+        0,
+        10
+      ],
+      "menu item",
+      "Project TODOs"
+    ],
+    [
+      [
+        0,
+        10,
+        6
+      ],
+      "menu item",
+      "LSP Client"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        0
+      ],
+      "menu item",
+      "Go to Definition"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        1
+      ],
+      "menu item",
+      "Go to Declaration"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        2
+      ],
+      "menu item",
+      "Go to Type Definition"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        3
+      ],
+      "menu item",
+      "Find References"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        4
+      ],
+      "menu item",
+      "Find Implementations"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        5
+      ],
+      "menu item",
+      "Switch Source Header"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        6
+      ],
+      "menu item",
+      "Expand Macro"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        7
+      ],
+      "menu item",
+      "Highlight"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        8
+      ],
+      "menu item",
+      "Symbol Info"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        9
+      ],
+      "menu item",
+      "Search and Go to Symbol"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        10
+      ],
+      "menu item",
+      "Format"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        11
+      ],
+      "menu item",
+      "Rename"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        12
+      ],
+      "menu item",
+      "Code Action"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        12,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        13
+      ],
+      "menu item",
+      "Expand Selection"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        14
+      ],
+      "menu item",
+      "Shrink Selection"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        15
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        16
+      ],
+      "menu item",
+      "Close All Dynamic Reference Tabs"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        17
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        18
+      ],
+      "menu item",
+      "Restart LSP Server"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        19
+      ],
+      "menu item",
+      "Restart All LSP Servers"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        20
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21
+      ],
+      "menu item",
+      "More Options"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        0
+      ],
+      "menu item",
+      "Show selected completion documentation"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        1
+      ],
+      "menu item",
+      "Enable signature help with auto completion"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        2
+      ],
+      "menu item",
+      "Include declaration in references"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        3
+      ],
+      "menu item",
+      "Add parentheses upon function completion"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        4
+      ],
+      "menu item",
+      "Show hover information"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        5
+      ],
+      "menu item",
+      "Format on typing"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        6
+      ],
+      "menu item",
+      "Incremental document synchronization"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        7
+      ],
+      "menu item",
+      "Highlight goto location"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        8
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        9
+      ],
+      "menu item",
+      "Show Diagnostics Notifications"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        10
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        11
+      ],
+      "menu item",
+      "Show Messages"
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        12
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        6,
+        0,
+        21,
+        0,
+        13
+      ],
+      "menu item",
+      "Server Memory Usage"
+    ],
+    [
+      [
+        0,
+        10,
+        7
+      ],
+      "menu item",
+      "Sessions"
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        0
+      ],
+      "menu item",
+      "New Session"
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        1
+      ],
+      "menu item",
+      "Recent Sessions"
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        2
+      ],
+      "menu item",
+      "All Sessions"
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        3
+      ],
+      "menu item",
+      "Manage Sessions..."
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        4
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        5
+      ],
+      "menu item",
+      "Save Session"
+    ],
+    [
+      [
+        0,
+        10,
+        7,
+        0,
+        6
+      ],
+      "menu item",
+      "Save Session As..."
+    ],
+    [
+      [
+        0,
+        10,
+        8
+      ],
+      "menu item",
+      "Tools"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        0
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        1
+      ],
+      "menu item",
+      "Mode"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        2
+      ],
+      "menu item",
+      "Highlighting"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        3
+      ],
+      "menu item",
+      "Indentation"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        3,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        4
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5
+      ],
+      "menu item",
+      "Encoding"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        0
+      ],
+      "menu item",
+      "Arabic"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-6"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "cp 1256"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        1
+      ],
+      "menu item",
+      "Baltic"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-4"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        1,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-13"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        1,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1257"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        2
+      ],
+      "menu item",
+      "Central European"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        2,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-2"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        2,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-3"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        2,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1250"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        3
+      ],
+      "menu item",
+      "Chinese Simplified"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        3,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        3,
+        0,
+        0
+      ],
+      "menu item",
+      "GB18030"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        3,
+        0,
+        1
+      ],
+      "menu item",
+      "GBK"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        3,
+        0,
+        2
+      ],
+      "menu item",
+      "GB2312"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        4
+      ],
+      "menu item",
+      "Chinese Traditional"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        4,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        4,
+        0,
+        0
+      ],
+      "menu item",
+      "Big5"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        4,
+        0,
+        1
+      ],
+      "menu item",
+      "Big5-HKSCS"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5
+      ],
+      "menu item",
+      "Cyrillic"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5,
+        0,
+        0
+      ],
+      "menu item",
+      "KOI8-R"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-5"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1251"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5,
+        0,
+        3
+      ],
+      "menu item",
+      "KOI8-U"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        5,
+        0,
+        4
+      ],
+      "menu item",
+      "IBM866"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        6
+      ],
+      "menu item",
+      "Greek"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        6,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        6,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-7"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        6,
+        0,
+        1
+      ],
+      "menu item",
+      "cp 1253"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        7
+      ],
+      "menu item",
+      "Hebrew"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        7,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        7,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-8"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        7,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-8-I"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        7,
+        0,
+        2
+      ],
+      "menu item",
+      "cp 1255"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        8
+      ],
+      "menu item",
+      "Japanese"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        8,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        8,
+        0,
+        0
+      ],
+      "menu item",
+      "sjis"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        8,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO-2022-JP"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        8,
+        0,
+        2
+      ],
+      "menu item",
+      "EUC-JP"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        9
+      ],
+      "menu item",
+      "Korean"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        9,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        9,
+        0,
+        0
+      ],
+      "menu item",
+      "EUC-KR"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        9,
+        0,
+        1
+      ],
+      "menu item",
+      "windows-949"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        10
+      ],
+      "menu item",
+      "Other"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        10,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        10,
+        0,
+        0
+      ],
+      "menu item",
+      "windows-1258"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        10,
+        0,
+        1
+      ],
+      "menu item",
+      "IBM874"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        10,
+        0,
+        2
+      ],
+      "menu item",
+      "TSCII"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        11
+      ],
+      "menu item",
+      "South-Eastern Europe"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        11,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        11,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-16"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        12
+      ],
+      "menu item",
+      "Thai"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        12,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        12,
+        0,
+        0
+      ],
+      "menu item",
+      "TIS620"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        12,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-11"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        13
+      ],
+      "menu item",
+      "Turkish"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        13,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        13,
+        0,
+        0
+      ],
+      "menu item",
+      "cp 1254"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        13,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-9"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14
+      ],
+      "menu item",
+      "Unicode"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14,
+        0,
+        0
+      ],
+      "menu item",
+      "UTF-8"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14,
+        0,
+        1
+      ],
+      "menu item",
+      "UTF-16"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14,
+        0,
+        2
+      ],
+      "menu item",
+      "utf7"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14,
+        0,
+        3
+      ],
+      "menu item",
+      "ucs2"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        14,
+        0,
+        4
+      ],
+      "menu item",
+      "ISO 10646-UCS-2"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15
+      ],
+      "menu item",
+      "Western European"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15,
+        0,
+        0
+      ],
+      "menu item",
+      "ISO 8859-1"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15,
+        0,
+        1
+      ],
+      "menu item",
+      "ISO 8859-15"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15,
+        0,
+        2
+      ],
+      "menu item",
+      "ISO 8859-14"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15,
+        0,
+        3
+      ],
+      "menu item",
+      "cp 1252"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        5,
+        0,
+        15,
+        0,
+        4
+      ],
+      "menu item",
+      "IBM850"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        6
+      ],
+      "menu item",
+      "Add Byte Order Mark (BOM)"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        7
+      ],
+      "menu item",
+      "End of Line"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        7,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        7,
+        0,
+        0
+      ],
+      "menu item",
+      "UNIX"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        7,
+        0,
+        1
+      ],
+      "menu item",
+      "Windows/DOS"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        7,
+        0,
+        2
+      ],
+      "menu item",
+      "Macintosh"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        8
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        9
+      ],
+      "menu item",
+      "Show Terminal Panel"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        10
+      ],
+      "menu item",
+      "Focus Terminal Panel"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        11
+      ],
+      "menu item",
+      "Split Terminal Vertically"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        12
+      ],
+      "menu item",
+      "Split Terminal Horizontally"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        13
+      ],
+      "menu item",
+      "New Terminal Tab"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        14
+      ],
+      "menu item",
+      "Pipe to Terminal"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        15
+      ],
+      "menu item",
+      "Synchronize Terminal with Current Document"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        16
+      ],
+      "menu item",
+      "Run Current Document"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        17
+      ],
+      "menu item",
+      "Filter Through Command..."
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        18
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        19
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20
+      ],
+      "menu item",
+      "Scripts"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0
+      ],
+      "menu item",
+      "Emmet"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "Expand Abbreviation"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "Wrap with Tag"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        2
+      ],
+      "menu item",
+      "Move Cursor to Matching Tag"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        3
+      ],
+      "menu item",
+      "Select HTML/XML Tag Contents Inwards"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        4
+      ],
+      "menu item",
+      "Select HTML/XML Tag Contents Outwards"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        5
+      ],
+      "menu item",
+      "Toggle Comment"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        6
+      ],
+      "menu item",
+      "Go to Next Edit Point"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        7
+      ],
+      "menu item",
+      "Go to Previous Edit Point"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        8
+      ],
+      "menu item",
+      "Select Next Edit Point"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        9
+      ],
+      "menu item",
+      "Select Previous Edit Point"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        10
+      ],
+      "menu item",
+      "Delete Tag Under Cursor"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        11
+      ],
+      "menu item",
+      "Split or Join a Tag"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        12
+      ],
+      "menu item",
+      "Evaluate a Simple Math Expression"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        13
+      ],
+      "menu item",
+      "Decrement Number by 1"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        14
+      ],
+      "menu item",
+      "Decrement Number by 10"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        15
+      ],
+      "menu item",
+      "Decrement Number by 0.1"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        16
+      ],
+      "menu item",
+      "Increment Number by 1"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        17
+      ],
+      "menu item",
+      "Increment Number by 10"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        0,
+        0,
+        18
+      ],
+      "menu item",
+      "Increment Number by 0.1"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1
+      ],
+      "menu item",
+      "Navigation"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "Move Cursor to Previous Matching Indent"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0,
+        1
+      ],
+      "menu item",
+      "Move Cursor to Next Matching Indent"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0,
+        2
+      ],
+      "menu item",
+      "Move Cursor to Next Blank Line"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0,
+        3
+      ],
+      "menu item",
+      "Move Cursor to Previous Blank Line"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0,
+        4
+      ],
+      "menu item",
+      "Go to Next Paragraph"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        1,
+        0,
+        5
+      ],
+      "menu item",
+      "Go to Previous Paragraph"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2
+      ],
+      "menu item",
+      "Editing"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        0
+      ],
+      "menu item",
+      "Remove Trailing Spaces"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        1
+      ],
+      "menu item",
+      "Remove Leading Spaces"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        2
+      ],
+      "menu item",
+      "Remove Trailing and Leading Spaces"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        3
+      ],
+      "menu item",
+      "Join Lines"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        4
+      ],
+      "menu item",
+      "Move Lines Down"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        5
+      ],
+      "menu item",
+      "Move Lines Up"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        6
+      ],
+      "menu item",
+      "Duplicate Selected Lines Down"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        7
+      ],
+      "menu item",
+      "Duplicate Selected Lines Up"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        8
+      ],
+      "menu item",
+      "Duplicate selected text"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        9
+      ],
+      "menu item",
+      "URI-encode Selected Text"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        10
+      ],
+      "menu item",
+      "URI-decode Selected Text"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        11
+      ],
+      "menu item",
+      "Remove Empty Lines"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        12
+      ],
+      "menu item",
+      "Remove Duplicate Lines"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        13
+      ],
+      "menu item",
+      "Remove Duplicates and Sort Text Alphabetically"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        14
+      ],
+      "menu item",
+      "Sort Text Naturally"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        20,
+        0,
+        2,
+        0,
+        15
+      ],
+      "menu item",
+      "Sort Selected Text Alphabetically"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        21
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        22
+      ],
+      "menu item",
+      "Switch to Command Line"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        23
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        24
+      ],
+      "menu item",
+      "Invoke Code Completion"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        25
+      ],
+      "menu item",
+      "Word Completion"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        25,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        25,
+        0,
+        0
+      ],
+      "menu item",
+      "Reuse Word Below"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        25,
+        0,
+        1
+      ],
+      "menu item",
+      "Reuse Word Above"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        25,
+        0,
+        2
+      ],
+      "menu item",
+      "Shell Completion"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        26
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        27
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        28
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        29
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30
+      ],
+      "menu item",
+      "Spelling"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30,
+        0,
+        0
+      ],
+      "menu item",
+      "Automatic Spell Checking"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30,
+        0,
+        1
+      ],
+      "menu item",
+      "Spelling…"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30,
+        0,
+        2
+      ],
+      "menu item",
+      "Spelling (from Cursor)…"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30,
+        0,
+        3
+      ],
+      "menu item",
+      "Change Dictionary…"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        30,
+        0,
+        4
+      ],
+      "menu item",
+      "Clear Dictionary Ranges"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31
+      ],
+      "menu item",
+      "External Tools"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0
+      ],
+      "menu item",
+      "Tools"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "Compile and Run cpp"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "Google Selected Text"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0,
+        2
+      ],
+      "menu item",
+      "Insert UUID"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0,
+        3
+      ],
+      "menu item",
+      "JSON Format Full File"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0,
+        4
+      ],
+      "menu item",
+      "Search KDE API"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        0,
+        0,
+        5
+      ],
+      "menu item",
+      "Search Qt API"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        1
+      ],
+      "menu item",
+      "Git"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "git blame"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        2
+      ],
+      "menu item",
+      "Qt"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        2,
+        0,
+        0
+      ],
+      "menu item",
+      "Qt Quick 2 Preview (qmlscene)"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        3
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        31,
+        0,
+        4
+      ],
+      "menu item",
+      "Configure..."
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32
+      ],
+      "menu item",
+      "Diagnostics View"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32,
+        0,
+        0
+      ],
+      "menu item",
+      "Quick Fix"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32,
+        0,
+        1
+      ],
+      "menu item",
+      "Next Item"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32,
+        0,
+        2
+      ],
+      "menu item",
+      "Previous Item"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32,
+        0,
+        3
+      ],
+      "menu item",
+      "Clear Diagnostics Filter"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        32,
+        0,
+        4
+      ],
+      "menu item",
+      "Show Hover Info"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        33
+      ],
+      "menu item",
+      "Text to Speech"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        33,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        33,
+        0,
+        0
+      ],
+      "menu item",
+      "Say current selection or document"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        33,
+        0,
+        1
+      ],
+      "menu item",
+      "Stop current output"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        33,
+        0,
+        2
+      ],
+      "menu item",
+      "Pause current output"
+    ],
+    [
+      [
+        0,
+        10,
+        8,
+        0,
+        33,
+        0,
+        3
+      ],
+      "menu item",
+      "Resume current output"
+    ],
+    [
+      [
+        0,
+        10,
+        9
+      ],
+      "menu item",
+      "Settings"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        0
+      ],
+      "menu item",
+      "Application Style"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        0,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "menu item",
+      "Default"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        0,
+        0,
+        1
+      ],
+      "menu item",
+      "Breeze"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        0,
+        0,
+        2
+      ],
+      "menu item",
+      "Windows"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        0,
+        0,
+        3
+      ],
+      "menu item",
+      "Fusion"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        1
+      ],
+      "menu item",
+      "Window Color Scheme"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        1,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        1,
+        0,
+        0
+      ],
+      "menu item",
+      "Default"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        1,
+        0,
+        1
+      ],
+      "menu item",
+      "Breeze Classic"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        1,
+        0,
+        2
+      ],
+      "menu item",
+      "Breeze Dark"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        1,
+        0,
+        3
+      ],
+      "menu item",
+      "Breeze Light"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        2
+      ],
+      "menu item",
+      "Editor Color Theme"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        2,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        3
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        4
+      ],
+      "menu item",
+      "Show Menubar"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        5
+      ],
+      "menu item",
+      "Toolbars Shown"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        5,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        5,
+        0,
+        0
+      ],
+      "menu item",
+      "Main Toolbar"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        5,
+        0,
+        1
+      ],
+      "menu item",
+      "Hamburger Menu Toolbar"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        6
+      ],
+      "menu item",
+      "Show Statusbar"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        7
+      ],
+      "menu item",
+      "Show Tabs"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        8
+      ],
+      "menu item",
+      "Show Path in Titlebar"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        9
+      ],
+      "menu item",
+      "Show Navigation Bar"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        10
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        11
+      ],
+      "menu item",
+      "Configure Language…"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        12
+      ],
+      "menu item",
+      "Configure Keyboard Shortcuts…"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        13
+      ],
+      "menu item",
+      "Configure Toolbars…"
+    ],
+    [
+      [
+        0,
+        10,
+        9,
+        0,
+        14
+      ],
+      "menu item",
+      "Configure Kate…"
+    ],
+    [
+      [
+        0,
+        10,
+        10
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        11
+      ],
+      "menu item",
+      "Help"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0
+      ],
+      "popup menu",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        0
+      ],
+      "menu item",
+      "Kate Handbook"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        1
+      ],
+      "menu item",
+      "What's This?"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        2
+      ],
+      "menu item",
+      "Find Action…"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        3
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        4
+      ],
+      "menu item",
+      "Welcome Page"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        5
+      ],
+      "menu item",
+      "Report Bug…"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        6
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        7
+      ],
+      "menu item",
+      "Donate"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        8
+      ],
+      "separator",
+      ""
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        9
+      ],
+      "menu item",
+      "About Kate"
+    ],
+    [
+      [
+        0,
+        10,
+        11,
+        0,
+        10
+      ],
+      "menu item",
+      "About KDE"
+    ],
+    [
+      [
+        0,
+        11
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        0
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        1
+      ],
+      "push button",
+      "New"
+    ],
+    [
+      [
+        0,
+        11,
+        2
+      ],
+      "push button",
+      "Open…"
+    ],
+    [
+      [
+        0,
+        11,
+        3
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        4
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        5
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        6
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        7
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        11,
+        8
+      ],
+      "push button",
+      "Save"
+    ],
+    [
+      [
+        0,
+        11,
+        9
+      ],
+      "push button",
+      "Save As…"
+    ],
+    [
+      [
+        0,
+        11,
+        10
+      ],
+      "push button",
+      "Undo"
+    ],
+    [
+      [
+        0,
+        11,
+        11
+      ],
+      "push button",
+      "Redo"
+    ],
+    [
+      [
+        0,
+        12
+      ],
+      "tool bar",
+      ""
+    ],
+    [
+      [
+        0,
+        12,
+        0
+      ],
+      "check box",
+      ""
+    ],
+    [
+      [
+        0,
+        12,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        12,
+        2
+      ],
+      "push button",
+      "Open Menu"
+    ],
+    [
+      [
+        0,
+        13
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        13,
+        0
+      ],
+      "tree",
+      ""
+    ],
+    [
+      [
+        0,
+        13,
+        0,
+        0
+      ],
+      "column header",
+      "1"
+    ],
+    [
+      [
+        0,
+        13,
+        0,
+        1
+      ],
+      "column header",
+      "2"
+    ],
+    [
+      [
+        0,
+        13,
+        0,
+        2
+      ],
+      "column header",
+      "3"
+    ],
+    [
+      [
+        0,
+        14
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0,
+        0,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0,
+        0,
+        1,
+        0
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0,
+        0,
+        2
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        14,
+        0,
+        0,
+        2,
+        0
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        15
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        15,
+        0
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        15,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        15,
+        1,
+        0
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        15,
+        1,
+        1
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        15,
+        1,
+        2
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        16
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        16,
+        0
+      ],
+      "tree",
+      ""
+    ],
+    [
+      [
+        0,
+        16,
+        0,
+        0
+      ],
+      "column header",
+      "1"
+    ],
+    [
+      [
+        0,
+        16,
+        0,
+        1
+      ],
+      "column header",
+      "2"
+    ],
+    [
+      [
+        0,
+        16,
+        0,
+        2
+      ],
+      "column header",
+      "3"
+    ],
+    [
+      [
+        0,
+        17
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0
+      ],
+      "layered pane",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0,
+        0
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0,
+        0,
+        0
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0,
+        0,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0,
+        0,
+        1,
+        0
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0,
+        0,
+        2
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        17,
+        0,
+        0,
+        2,
+        0
+      ],
+      "scroll bar",
+      ""
+    ],
+    [
+      [
+        0,
+        18
+      ],
+      "panel",
+      ""
+    ],
+    [
+      [
+        0,
+        18,
+        0
+      ],
+      "text",
+      ""
+    ],
+    [
+      [
+        0,
+        18,
+        1
+      ],
+      "filler",
+      ""
+    ],
+    [
+      [
+        0,
+        18,
+        1,
+        0
+      ],
+      "push button",
+      ""
+    ],
+    [
+      [
+        0,
+        18,
+        1,
+        1
+      ],
+      "label",
+      ""
+    ],
+    [
+      [
+        0,
+        18,
+        1,
+        2
+      ],
+      "push button",
+      ""
+    ]
+  ]
+}

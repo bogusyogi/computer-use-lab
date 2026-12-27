@@ -1,0 +1,26 @@
+{
+  "detail_version": 1,
+  "operation": "op-gesture-8",
+  "members": [
+    {
+      "state": "done",
+      "late_ns": 0
+    },
+    {
+      "state": "uncertain",
+      "late_ns": null
+    },
+    {
+      "state": "done",
+      "late_ns": 120000
+    },
+    {
+      "state": "not_sent",
+      "late_ns": null
+    }
+  ],
+  "fault_index": 1,
+  "late_ns": 100000,
+  "cleanup": "unknown",
+  "code": "delivery_uncertain"
+}

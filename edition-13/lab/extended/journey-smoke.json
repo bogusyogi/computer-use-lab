@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "case": "loss",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    }
+  ],
+  "summary": {
+    "verified": 1
+  }
+}

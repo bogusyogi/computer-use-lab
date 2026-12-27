@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><title>Durable lab</title>
+<style>#plot{position:relative;width:160px;height:60px;overflow:hidden}#key{position:absolute;width:30px;left:0;top:5px;height:20px}</style>
+<fieldset><legend>Legend position</legend><label><input type=radio name=dir id=l checked>Left</label><label><input type=radio name=dir id=r>Right</label></fieldset>
+<div id=plot><div id=key>Key</div></div><button id=control>unassigned</button><output>0</output>
+<script>
+// Disposable target. The effect is deliberately non-idempotent. A second application would be visible.
+const inputs=[],commits=[],done={},cancelled={},queue=[];
+let object='none',revision='none',count=0,hold=false;
+const out=document.querySelector('output'),control=document.getElementById('control');
+function reset(o,r,h){if(queue.length)throw Error('undrained');object=o;revision=r;hold=h;count=0;out.textContent='0';control.textContent=o;
+ inputs.length=commits.length=0;for(const m of [done,cancelled])for(const k in m)delete m[k];
+ document.getElementById('l').checked=true;document.getElementById('key').style.left='0px';}
+function apply(op,o){if(object!==o)throw Error('late target');const before=count;count++;out.textContent=String(count);commits.push([o,op]);
+ if(o.startsWith('chart')){document.getElementById('r').checked=true;document.getElementById('key').style.left='118px';}
+ if(op)done[op]={before,after:count,object:o,revision};}
+// Contract: an operation ID applies at most once. A cancelled ID can never apply. Each call is one synchronous turn.
+window.submit=(op,b)=>{inputs.push([b.object,op]);if(done[op])return{state:'applied',record:done[op]};if(cancelled[op])return{state:'never'};
+ if(queue.some(x=>x[0]===op))return{state:'queued'};
+ if(b.object!==object||b.revision!==revision)return{state:'refused'};
+ if(hold){queue.push([op,b.object]);return{state:'queued'};}apply(op,b.object);return{state:'applied',record:done[op]};};
+window.settle=(op,cancel)=>{if(done[op])return{state:'applied',record:done[op]};const i=queue.findIndex(x=>x[0]===op);
+ if(i>=0){if(!cancel)return{state:'queued'};queue.splice(i,1);}cancelled[op]=true;return{state:'never'};};
+control.addEventListener('click',e=>{if(!e.isTrusted)throw Error('synthetic');inputs.push([object,null]);if(hold)queue.push([null,object]);else apply(null,object);});
+window.drain=()=>{hold=false;while(queue.length)apply(...queue.shift());};
+window.look=()=>({object,revision,count});
+window.fits=()=>{const p=document.getElementById('plot').getBoundingClientRect(),k=document.getElementById('key').getBoundingClientRect();return k.left>=p.left&&k.right<=p.right;};
+window.trace=()=>({object,count,inputs,commits,pending:queue.length});
+</script>

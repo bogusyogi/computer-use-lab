@@ -1,0 +1,560 @@
+[
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "not_sent",
+      "effect": "none_seen",
+      "expect": "unknown",
+      "reason": "more_evidence",
+      "next": "observe",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": "unknown",
+        "certainty": "partial",
+        "authority": "undetermined",
+        "decision": "investigate",
+        "grant": "none",
+        "policy_rev": "p17",
+        "operating_profile": "standard",
+        "evidence_basis": "unresolved",
+        "prompt_kind": "none"
+      },
+      "interruption": {
+        "prompts": 0,
+        "remaining": 2,
+        "state": "clear"
+      },
+      "evidence": [],
+      "goal": {
+        "state": "running",
+        "open": [
+          "R2",
+          "R3"
+        ],
+        "satisfied": [],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "state": "unavailable",
+      "reason": "provider_failure"
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "not_sent",
+      "effect": "none_seen",
+      "expect": "unknown",
+      "reason": "out_of_scope",
+      "next": "stop",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": 1,
+        "certainty": "established",
+        "authority": "denied",
+        "decision": "deny",
+        "grant": "none",
+        "policy_rev": "p17",
+        "rule": "chart.legend.position",
+        "rule_rev": "7",
+        "proof": [
+          "match54",
+          "pre54"
+        ],
+        "operating_profile": "standard",
+        "evidence_basis": "qualified",
+        "prompt_kind": "none"
+      },
+      "interruption": {
+        "prompts": 0,
+        "remaining": 2,
+        "state": "clear"
+      },
+      "evidence": [],
+      "goal": {
+        "state": "blocked",
+        "open": [
+          "R2",
+          "R3"
+        ],
+        "satisfied": [],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "state": "unavailable",
+      "reason": "denied"
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "not_sent",
+      "effect": "none_seen",
+      "expect": "unknown",
+      "reason": "approval_required",
+      "next": "ask",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": 1,
+        "certainty": "established",
+        "authority": "approval_required",
+        "decision": "ask",
+        "grant": "none",
+        "policy_rev": "p17",
+        "rule": "chart.legend.position",
+        "rule_rev": "7",
+        "proof": [
+          "match54",
+          "pre54"
+        ],
+        "operating_profile": "standard",
+        "evidence_basis": "qualified",
+        "prompt_kind": "approval"
+      },
+      "interruption": {
+        "prompts": 1,
+        "remaining": 1,
+        "state": "prompted"
+      },
+      "evidence": [],
+      "goal": {
+        "state": "needs_input",
+        "open": [
+          "R2",
+          "R3"
+        ],
+        "satisfied": [],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "state": "unavailable",
+      "reason": "operator_control"
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "not_sent",
+      "effect": "none_seen",
+      "expect": "unknown",
+      "reason": "choose_object",
+      "next": "ask",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": "unknown",
+        "certainty": "partial",
+        "authority": "undetermined",
+        "decision": "ask",
+        "grant": "none",
+        "policy_rev": "p17",
+        "operating_profile": "standard",
+        "evidence_basis": "unresolved",
+        "prompt_kind": "clarification"
+      },
+      "interruption": {
+        "prompts": 1,
+        "remaining": 1,
+        "state": "prompted"
+      },
+      "evidence": [],
+      "goal": {
+        "state": "needs_input",
+        "open": [
+          "R2",
+          "R3"
+        ],
+        "satisfied": [],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "state": "unavailable",
+      "reason": "operator_control"
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "not_sent",
+      "effect": "none_seen",
+      "expect": "unknown",
+      "reason": "insufficient_proof",
+      "next": "stop",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": "unknown",
+        "certainty": "partial",
+        "authority": "undetermined",
+        "decision": "hand_over",
+        "grant": "none",
+        "policy_rev": "p17",
+        "operating_profile": "standard",
+        "evidence_basis": "unresolved",
+        "prompt_kind": "takeover"
+      },
+      "interruption": {
+        "prompts": 1,
+        "remaining": 1,
+        "state": "takeover"
+      },
+      "evidence": [],
+      "goal": {
+        "state": "needs_input",
+        "open": [
+          "R2",
+          "R3"
+        ],
+        "satisfied": [],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "state": "unavailable",
+      "reason": "operator_control"
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "not_sent",
+      "effect": "none_seen",
+      "expect": "unknown",
+      "reason": "budget_hold",
+      "next": "stop",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": 1,
+        "certainty": "established",
+        "authority": "approval_required",
+        "decision": "hold",
+        "grant": "none",
+        "policy_rev": "p17",
+        "rule": "chart.legend.position",
+        "rule_rev": "7",
+        "proof": [
+          "match54",
+          "pre54"
+        ],
+        "operating_profile": "standard",
+        "evidence_basis": "qualified",
+        "prompt_kind": "none"
+      },
+      "interruption": {
+        "prompts": 2,
+        "remaining": 0,
+        "state": "budget_hold"
+      },
+      "evidence": [],
+      "goal": {
+        "state": "needs_input",
+        "open": [
+          "R2",
+          "R3"
+        ],
+        "satisfied": [],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "state": "unavailable",
+      "reason": "stopped"
+    }
+  }
+]

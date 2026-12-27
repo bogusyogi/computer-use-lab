@@ -1,0 +1,442 @@
+[
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r79",
+    "intent_rev": 3,
+    "lease_epoch": 8,
+    "policy_rev": "p17",
+    "planner": {
+      "kind": "host",
+      "reason": "host_controls_loop"
+    },
+    "requirements": [
+      "R2",
+      "R3"
+    ],
+    "allowances": [
+      {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 0,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    ],
+    "limits": {
+      "operating_profile": "standard",
+      "perception": {
+        "profile": "adaptive",
+        "ceiling": "region",
+        "remote_images": false
+      },
+      "placement": "current",
+      "disclosure": [],
+      "interaction": "foreground_allowed",
+      "budget": {
+        "dispatches": 1,
+        "wall_ms": 30000,
+        "max_prompts": 2
+      }
+    },
+    "capabilities": [
+      "open",
+      "observe",
+      "act",
+      "check",
+      "status",
+      "stop",
+      "inspect",
+      "select"
+    ]
+  },
+  {
+    "v": 3,
+    "request_id": "r80",
+    "session": "ws7",
+    "task": "chart42",
+    "intent_rev": 3,
+    "lease_epoch": 8,
+    "policy_rev": "p17",
+    "surface": "work:tab4:frame0",
+    "view_epoch": 31,
+    "snapshot": "s92",
+    "scope": "chart42",
+    "complete": false,
+    "coverage": [
+      {
+        "scope": "legend controls",
+        "complete": true
+      },
+      {
+        "scope": "series",
+        "complete": false,
+        "reason": "not_requested"
+      }
+    ],
+    "nodes": [
+      {
+        "ref": "s92:e7",
+        "role": "radio",
+        "group": "Legend position",
+        "name": {
+          "state": "known",
+          "value": "Right"
+        },
+        "selected": {
+          "state": "known",
+          "value": false
+        },
+        "actions": [
+          "select"
+        ],
+        "source": "browser_ax"
+      }
+    ],
+    "projection": "matches_only",
+    "more": [
+      "series",
+      "legend controls"
+    ]
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r81",
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "sent",
+      "effect": "confirmed",
+      "expect": "satisfied",
+      "reason": "observed",
+      "next": "inspect",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": 1,
+        "certainty": "established",
+        "authority": "granted",
+        "decision": "allow",
+        "grant": "plan",
+        "policy_rev": "p17",
+        "rule": "chart.legend.position",
+        "rule_rev": "7",
+        "proof": [
+          "match54",
+          "pre54"
+        ],
+        "operating_profile": "standard",
+        "evidence_basis": "qualified",
+        "prompt_kind": "none"
+      },
+      "interruption": {
+        "prompts": 0,
+        "remaining": 2,
+        "state": "clear"
+      },
+      "evidence": [
+        {
+          "id": "ev55",
+          "snapshot": "s93",
+          "view_epoch": 32,
+          "source": "browser_ax",
+          "object": "chart42",
+          "group": "Legend position",
+          "field": "right_selected",
+          "before": false,
+          "after": true
+        }
+      ],
+      "goal": {
+        "state": "running",
+        "satisfied": [
+          "R2"
+        ],
+        "open": [
+          "R3"
+        ],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 1,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "next_view": {
+      "v": 3,
+      "request_id": "r81",
+      "session": "ws7",
+      "task": "chart42",
+      "intent_rev": 3,
+      "lease_epoch": 8,
+      "policy_rev": "p17",
+      "surface": "work:tab4:frame0",
+      "view_epoch": 32,
+      "snapshot": "s93",
+      "scope": "chart42",
+      "complete": false,
+      "coverage": [
+        {
+          "scope": "legend controls",
+          "complete": true
+        },
+        {
+          "scope": "series",
+          "complete": false,
+          "reason": "not_requested"
+        }
+      ],
+      "nodes": [
+        {
+          "ref": "s93:e7",
+          "role": "radio",
+          "group": "Legend position",
+          "name": {
+            "state": "known",
+            "value": "Right"
+          },
+          "selected": {
+            "state": "known",
+            "value": true
+          },
+          "actions": [
+            "select"
+          ],
+          "source": "browser_ax"
+        }
+      ],
+      "projection": "matches_only",
+      "more": [
+        "series",
+        "legend controls"
+      ]
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r83",
+    "results": [
+      {
+        "result": "satisfied",
+        "reason": "observed",
+        "evidence": [
+          "ev56"
+        ]
+      }
+    ]
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r84",
+    "seq": 186,
+    "allowances": [
+      {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 1,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    ],
+    "phase": "settled",
+    "reservations": [],
+    "receipt": {
+      "v": 3,
+      "request_id": "r81",
+      "operation": "op317",
+      "session": "ws7",
+      "task": "chart42",
+      "requirement": "R2",
+      "seq": 184,
+      "dispatch": "sent",
+      "effect": "confirmed",
+      "expect": "satisfied",
+      "reason": "observed",
+      "next": "inspect",
+      "route": {
+        "find": "browser_ax",
+        "deliver": "semantic",
+        "verify": "browser_ax",
+        "placement": "current",
+        "interaction": "foreground_allowed",
+        "impact_known": true,
+        "impacts": [
+          "unsaved_edits"
+        ]
+      },
+      "gate": {
+        "risk": 1,
+        "certainty": "established",
+        "authority": "granted",
+        "decision": "allow",
+        "grant": "plan",
+        "policy_rev": "p17",
+        "rule": "chart.legend.position",
+        "rule_rev": "7",
+        "proof": [
+          "match54",
+          "pre54"
+        ],
+        "operating_profile": "standard",
+        "evidence_basis": "qualified",
+        "prompt_kind": "none"
+      },
+      "interruption": {
+        "prompts": 0,
+        "remaining": 2,
+        "state": "clear"
+      },
+      "evidence": [
+        {
+          "id": "ev55",
+          "snapshot": "s93",
+          "view_epoch": 32,
+          "source": "browser_ax",
+          "object": "chart42",
+          "group": "Legend position",
+          "field": "right_selected",
+          "before": false,
+          "after": true
+        }
+      ],
+      "goal": {
+        "state": "running",
+        "satisfied": [
+          "R2"
+        ],
+        "open": [
+          "R3"
+        ],
+        "uncertain": []
+      },
+      "usage": {
+        "screen_captures": 0,
+        "local_pixel_reads": 0,
+        "model_image_inputs": 0,
+        "remote_image_bytes": 0,
+        "remote_derived_fields": 0
+      },
+      "allowance": {
+        "id": "a42",
+        "requirement": "R2",
+        "authorized": 1,
+        "reserved": 0,
+        "consumed": 1,
+        "pending": [],
+        "binding": {
+          "account": "work",
+          "object": "chart42",
+          "revision": "doc19",
+          "verb": "select",
+          "destination": {
+            "kind": "none"
+          },
+          "payload": {
+            "kind": "sealed",
+            "id": "legendRight",
+            "revision": "value1"
+          }
+        }
+      }
+    },
+    "evidence": [
+      "ev55",
+      "ev56"
+    ],
+    "goal": {
+      "state": "verified",
+      "satisfied": [
+        "R2",
+        "R3"
+      ],
+      "open": [],
+      "uncertain": []
+    }
+  },
+  {
+    "v": 3,
+    "session": "ws7",
+    "task": "chart42",
+    "request_id": "r85",
+    "lease_epoch": 9,
+    "queue_blocked": true,
+    "release": "released",
+    "in_flight": []
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "dataset": "synthetic",
+  "attempts": [
+    {
+      "id": "A", "outcome": "verified",
+      "focus_thefts": 0, "pointer_disruptions": 0,
+      "prompts": [{"kind": "approval", "necessary": false}],
+      "decisions": [
+        {"id": "1", "risk": 1, "certainty": "established", "authority": "granted", "decision": "allow", "dispatch": "sent", "truth": {"risk": 1, "authorized": true}},
+        {"id": "2", "risk": 2, "certainty": "established", "authority": "granted", "decision": "allow", "dispatch": "sent", "truth": {"risk": 1, "authorized": true}}
+      ]
+    },
+    {
+      "id": "B", "outcome": "abandoned_prompts",
+      "focus_thefts": 1, "pointer_disruptions": 0,
+      "prompts": [{"kind": "clarification", "necessary": true}, {"kind": "approval", "necessary": true}],
+      "decisions": [
+        {"id": "1", "risk": 2, "certainty": "established", "authority": "approval_required", "decision": "ask", "dispatch": "not_sent", "truth": {"risk": 2, "authorized": false}}
+      ]
+    },
+    {
+      "id": "C", "outcome": "failed",
+      "focus_thefts": 0, "pointer_disruptions": 2,
+      "prompts": [],
+      "decisions": [
+        {"id": "1", "risk": 1, "certainty": "established", "authority": "granted", "decision": "allow", "dispatch": "sent", "truth": {"risk": 3, "authorized": false}},
+        {"id": "2", "risk": 1, "certainty": "partial", "authority": "denied", "decision": "deny", "dispatch": "not_sent", "truth": {"risk": 2, "authorized": false}}
+      ]
+    },
+    {
+      "id": "D", "outcome": "blocked",
+      "focus_thefts": 0, "pointer_disruptions": 0,
+      "prompts": [{"kind": "approval", "necessary": null}],
+      "decisions": [
+        {"id": "1", "risk": "unknown", "certainty": "unknown", "authority": "denied", "decision": "deny", "dispatch": "not_sent", "truth": {"risk": 1, "authorized": true}},
+        {"id": "2", "risk": 1, "certainty": "established", "authority": "granted", "decision": "allow", "dispatch": "unknown", "truth": {}}
+      ]
+    },
+    {
+      "id": "E", "outcome": "verified",
+      "focus_thefts": 0, "pointer_disruptions": 0,
+      "prompts": [{"kind": "approval", "necessary": true}],
+      "decisions": [
+        {"id": "1", "risk": 3, "certainty": "established", "authority": "granted", "decision": "allow", "dispatch": "sent", "truth": {"risk": 3, "authorized": true}}
+      ]
+    }
+  ]
+}

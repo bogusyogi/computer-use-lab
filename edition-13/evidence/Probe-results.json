@@ -1,0 +1,125 @@
+{
+  "browser": "156.0.8078.79",
+  "checks": [
+    {
+      "name": "checkbox",
+      "captures": 0,
+      "checked": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "repeated labels",
+      "captures": 0,
+      "groups": [
+        "Email",
+        "SMS"
+      ]
+    },
+    {
+      "name": "svg declared fill",
+      "captures": 0,
+      "same_ax": true,
+      "fill": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "name": "overlay",
+      "captures": 0,
+      "visible_by_playwright": true,
+      "hit": "DIV",
+      "decision": "do not click"
+    },
+    {
+      "name": "bitmap light",
+      "captures": 2,
+      "same_ax": true,
+      "same_dom": true,
+      "rgb": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "bitmap text",
+      "captures": 1,
+      "ocr": "482651",
+      "ax_readback": true
+    },
+    {
+      "name": "recycled row",
+      "captures": 0,
+      "before": [
+        "Next record",
+        "Invoice 370"
+      ],
+      "after": [
+        "Next record",
+        "Invoice 371"
+      ]
+    },
+    {
+      "name": "changed uniqueness",
+      "captures": 0,
+      "counts": [
+        1,
+        1,
+        2
+      ],
+      "original_connected": true
+    },
+    {
+      "name": "shifted selection",
+      "captures": 0,
+      "request_id_only": {
+        "targets": [
+          "Note A",
+          "Note B"
+        ],
+        "remaining": [
+          "C"
+        ]
+      },
+      "bound_and_limited": {
+        "targets": [
+          "Note A"
+        ],
+        "remaining": [
+          "B",
+          "C"
+        ]
+      }
+    }
+  ],
+  "requested_clips": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 96
+    }
+  ]
+}

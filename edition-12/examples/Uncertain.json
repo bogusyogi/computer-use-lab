@@ -1,0 +1,100 @@
+{
+  "v": 3,
+  "session": "ws7",
+  "task": "chart42",
+  "request_id": "r81",
+  "receipt": {
+    "v": 3,
+    "request_id": "r81",
+    "operation": "op317",
+    "session": "ws7",
+    "task": "chart42",
+    "requirement": "R2",
+    "seq": 184,
+    "dispatch": "unknown",
+    "effect": "unclear",
+    "expect": "unknown",
+    "reason": "lost_reply",
+    "next": "reconcile",
+    "route": {
+      "find": "browser_ax",
+      "deliver": "semantic",
+      "verify": "browser_ax",
+      "placement": "current",
+      "interaction": "foreground_allowed",
+      "impact_known": true,
+      "impacts": [
+        "unsaved_edits"
+      ]
+    },
+    "gate": {
+      "risk": 1,
+      "certainty": "established",
+      "authority": "granted",
+      "decision": "allow",
+      "grant": "plan",
+      "policy_rev": "p17",
+      "rule": "chart.legend.position",
+      "rule_rev": "7",
+      "proof": [
+        "match54",
+        "pre54"
+      ],
+      "operating_profile": "standard",
+      "evidence_basis": "qualified",
+      "prompt_kind": "none"
+    },
+    "interruption": {
+      "prompts": 0,
+      "remaining": 2,
+      "state": "clear"
+    },
+    "evidence": [],
+    "goal": {
+      "state": "reconciling",
+      "open": [
+        "R2",
+        "R3"
+      ],
+      "satisfied": [],
+      "uncertain": [
+        "op317"
+      ]
+    },
+    "usage": {
+      "screen_captures": 0,
+      "local_pixel_reads": 0,
+      "model_image_inputs": 0,
+      "remote_image_bytes": 0,
+      "remote_derived_fields": 0
+    },
+    "allowance": {
+      "id": "a42",
+      "requirement": "R2",
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "pending": [
+        "op317"
+      ],
+      "binding": {
+        "account": "work",
+        "object": "chart42",
+        "revision": "doc19",
+        "verb": "select",
+        "destination": {
+          "kind": "none"
+        },
+        "payload": {
+          "kind": "sealed",
+          "id": "legendRight",
+          "revision": "value1"
+        }
+      }
+    }
+  },
+  "next_view": {
+    "state": "unavailable",
+    "reason": "pending"
+  }
+}

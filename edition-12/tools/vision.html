@@ -1,0 +1,103 @@
+<div class="lab" id="boundary" aria-label="Perception profile simulation">
+<style>
+#boundary .settings{grid-template-columns:1.2fr 1fr 1fr 1fr;margin-bottom:14px}
+#boundary .grants{display:flex;gap:8px 20px;flex-wrap:wrap;padding:11px 14px;border-radius:6px;background:#eff4f0}
+#boundary .grants label{display:flex;gap:7px;align-items:center;cursor:pointer;color:var(--ink);font-weight:550;padding:2px 0}
+#boundary .grants input{margin:0;accent-color:var(--teal);width:16px;height:16px;cursor:pointer}
+#boundary .explain{color:var(--mute);font-size:14px;line-height:1.45;margin:13px 0 18px}
+#boundary .explain b{color:var(--teal)}
+#boundary .explain span{display:block;margin-top:4px}
+@media(min-width:701px) and (max-width:1140px){#boundary .settings{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#boundary .settings{grid-template-columns:1fr}#boundary .grants{flex-direction:column;gap:6px}#boundary .explain{font-size:13px}}
+</style>
+<div class="labhead"><div class="kicker"><i></i> When do pixels help?</div><span>Simulation only</span></div>
+<div class="settings">
+<label>Task<select id="example"></select></label>
+<label>Profile<select id="permission"><option value="strict" selected>Strict</option><option value="adaptive">Adaptive</option><option value="visual">Visual</option><option value="temporal">Temporal</option></select></label>
+<label>Screen limit<select id="ceiling"><option value="off" selected>Off</option><option value="region">Region</option><option value="surface">Surface</option></select></label>
+<label>Image processor<select id="processor"><option value="device">On device</option><option value="cloud">API only</option><option value="absent">Unavailable</option></select></label>
+</div>
+<div class="grants" role="group" aria-label="Independent grants for this example">
+<label><input type="checkbox" id="assetGrant">Read source image</label>
+<label><input type="checkbox" id="streamGrant">Timed local capture</label>
+<label><input type="checkbox" id="exportGrant">Send image to API</label>
+</div>
+<div class="explain"><b id="profileHint"></b><span>Each grant covers only this task. Action permissions and live checks still apply. This simulation reads no screen or file.</span></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="goal"></div>
+<div class="strip">
+<div class="unit"><span>01 &nbsp; FIND</span><strong id="findfact"></strong><small id="detailfact"></small></div>
+<svg width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><path d="M0 10H34L28 4M34 10L28 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<div class="unit"><span>02 &nbsp; ACT</span><strong id="delivery"></strong><small id="methodfact"></small></div>
+<svg width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><path d="M0 10H34L28 4M34 10L28 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<div class="unit device"><span>03 &nbsp; VERIFY</span><strong id="checkfact"></strong><small id="checkinfo"></small></div>
+</div>
+<div id="decision2"><b id="verdict"></b><span id="why"></span></div>
+<div class="data"><b>Pixel access</b><span id="meter"></span></div>
+</div>
+</div>
+<script>
+(()=>{
+const data=[
+['Named switch','Turn off weekly summaries in Email settings.','AX or UIA','Group and switch state','Toggle once','Only if currently on','State readback','Same window and group','The accessible control exposes identity, state and action. The model can be text-only.','none'],
+['Virtualized row','Select invoice 371 in a Windows grid that only exposes visible rows.','UIA item search','Find the row by key','Realize and select','Recheck after scrolling','Selection state','Read invoice identity','Use a checked action to reveal the row. Reacquire its identity before selection. A screenshot of the original viewport would still omit this row.','none'],
+['Legend setting','Set the chart legend to Right.','Named control','Chart and legend group','Select Right','Native control action','Read the setting','Same chart and group','The goal specifies a setting. Inspecting the rendered chart would answer a different question.','none'],
+['Legend clipping','Check whether the exported chart legend is visibly clipped. The PDF is rasterized.','File identity','Match the export','Read only','Open scoped artifact','Render a region','Legend and plot edge','This is a claim about the rendered file. A window screenshot would show the wrong artifact.','asset'],
+['SVG color','Read the declared fill of the signal in a web diagram.','Browser AX','Locate the graphic','Read only','Query SVG fill','DOM attribute','Declared value only','The declaration is available even if the accessibility tree omits color. This does not prove the final appearance.','none'],
+['Canvas light','Determine whether a bitmap-only indicator is red or blue. No source asset is available.','Window bounds','Locate the indicator','Read only','No input needed','Measure color','One small region','The tree and markup can be identical for the two colors. One color sample can settle this question.','crop'],
+['Scanned number','Copy the printed reference from a scanned receipt into the matching field.','Source OCR','Read one number','Set value','Check field and format','Read back text','Compare validated digits','The digits come from the source file. The target field and readback still use structure.','asset-first'],
+['Unlabelled icon','Find a custom tool identified only by its picture, then open its panel.','Icon recognition','Scoped toolbar crop','Invoke by ref','If identity is confirmed','Panel identity','Read title from tree','Vision finds a candidate. The device can still act through an existing native control after a live check. Abstain on ambiguity.','crop-first'],
+['Moving target','Check a short motion sequence for a visible jump. No telemetry is available.','Player bounds','Identify the right clip','Read only','No pointer needed','Timed samples','Bounded local sequence','A single frame cannot establish continuity. Report any gaps in sampling.','time'],
+['Unknown write','A connection dropped just after Send. Should the harness retry?','Request ID','Look up dispatch history','Block retry','Reconcile the effect','Outbox or receipt','Use authoritative state','A picture cannot establish whether the recipient got a message. Preserve the unresolved effect until delivery is established.','hold'],
+['Protected prompt','A protected system dialog denies access.','Permission check','Access denied','No input','Release control','Human handoff','Operator takes over','A different observation method cannot expand authority. No screenshot is requested.','hold']
+];
+const el=k=>document.getElementById(k), put=(id,t)=>{el(id).textContent=t};
+const hints={
+  strict:'Strict keeps screen capture off. An approved source file has its own permission.',
+  adaptive:'Adaptive tries structural evidence first and asks for a crop only for a missing fact.',
+  visual:'Visual can start with a scoped crop for a known visual task. Named controls still use structure.',
+  temporal:'Temporal also permits short local sequences for motion with a separate time-bound grant.'
+};
+data.forEach(([title],n)=>el('example').add(new Option(title,n)));
+function draw(){
+  const row=data[Number(el('example').value)], kind=row[9];
+  const profile=el('permission').value, ceiling=el('ceiling').value, engine=el('processor').value;
+  const remote=engine==='cloud', asset=kind.startsWith('asset'), time=kind==='time';
+  const picture=kind!=='none' && kind!=='hold';
+  const canScreen=profile!=='strict' && ceiling!=='off';
+  put('profileHint',hints[profile]);
+  ['goal','findfact','detailfact','delivery','methodfact','checkfact','checkinfo'].forEach((id,i)=>put(id,row[i+1]));
+  let issue='';
+  if(picture){
+    if(asset && !el('assetGrant').checked) issue='Access to this source image is missing. Screen permission cannot substitute for it.';
+    else if(time && profile!=='temporal') issue='The motion check needs a temporal profile and a bounded sampling grant.';
+    else if(!asset && !canScreen) issue=profile==='strict'?'Strict mode excludes screen capture.':'The screen limit is off. The selected profile alone cannot authorize a capture.';
+    else if(time && !el('streamGrant').checked) issue='A separate grant must bind the region, frame rate and duration.';
+    else if(engine==='absent') issue='No permitted image processor is available.';
+    else if(time && remote) issue='Timed frames stay on the device. This example requires a local processor.';
+    else if(remote && !el('exportGrant').checked) issue='Only a remote image processor is available, and sending the image is disabled.';
+  }
+  let why=row[8];
+  if(issue){
+    why=issue+' '+why;
+    put('delivery','No input');put('methodfact','Missing evidence');
+    if(kind.endsWith('first')){put('findfact','Unresolved');put('detailfact','Target or value unknown')}
+    put('checkfact','Pause');put('checkinfo','No verified result');
+  } else if(picture && !asset && !time) {
+    why=(profile==='adaptive'?'Structure leaves a gap. ':'The surface is known to require visual evidence. ')+why;
+  }
+  const hold=Boolean(issue)||kind==='hold';
+  el('boundary').dataset.hold=String(hold);
+  put('why',why);
+  put('verdict',hold?'Hold':!picture?'No pixels':time?'Timed frames':asset?'Source image':'Region only');
+  let meter='No capture or image transmission.';
+  if(picture && !hold){
+    const access=asset?'Scoped source only. No screen capture.':time?'Bounded samples from one region.':'One approved region.';
+    meter=access+(remote?' Send only the approved, filtered image to the API.':' No image leaves the device.');
+  }
+  put('meter',meter);
+}
+['example','permission','ceiling','processor','assetGrant','streamGrant','exportGrant'].forEach(id=>el(id).addEventListener('change',draw));
+draw();
+})()
+</script>

@@ -1,0 +1,178 @@
+{
+  "summary": {
+    "Auto Indent": "preferences.view.auto-indent",
+    "Line Numbers": "preferences.view.show-line-numbers",
+    "Word Wrap": "preferences.view.word-wrap"
+  },
+  "boolean_count": 32,
+  "rows": [
+    {
+      "label": "Word Wrap",
+      "attempt": 0,
+      "accepted": true,
+      "events": [
+        "preferences.view.word-wrap"
+      ],
+      "changes": {
+        "preferences.view.word-wrap": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "label": "Word Wrap",
+      "attempt": 1,
+      "accepted": true,
+      "events": [
+        "preferences.view.word-wrap"
+      ],
+      "changes": {
+        "preferences.view.word-wrap": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "label": "Word Wrap",
+      "attempt": 2,
+      "accepted": true,
+      "events": [
+        "preferences.view.word-wrap"
+      ],
+      "changes": {
+        "preferences.view.word-wrap": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "label": "Word Wrap",
+      "attempt": 3,
+      "accepted": true,
+      "events": [
+        "preferences.view.word-wrap"
+      ],
+      "changes": {
+        "preferences.view.word-wrap": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "label": "Auto Indent",
+      "attempt": 0,
+      "accepted": true,
+      "events": [
+        "preferences.view.auto-indent"
+      ],
+      "changes": {
+        "preferences.view.auto-indent": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "label": "Auto Indent",
+      "attempt": 1,
+      "accepted": true,
+      "events": [
+        "preferences.view.auto-indent"
+      ],
+      "changes": {
+        "preferences.view.auto-indent": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "label": "Auto Indent",
+      "attempt": 2,
+      "accepted": true,
+      "events": [
+        "preferences.view.auto-indent"
+      ],
+      "changes": {
+        "preferences.view.auto-indent": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "label": "Auto Indent",
+      "attempt": 3,
+      "accepted": true,
+      "events": [
+        "preferences.view.auto-indent"
+      ],
+      "changes": {
+        "preferences.view.auto-indent": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "label": "Line Numbers",
+      "attempt": 0,
+      "accepted": true,
+      "events": [
+        "preferences.view.show-line-numbers"
+      ],
+      "changes": {
+        "preferences.view.show-line-numbers": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "label": "Line Numbers",
+      "attempt": 1,
+      "accepted": true,
+      "events": [
+        "preferences.view.show-line-numbers"
+      ],
+      "changes": {
+        "preferences.view.show-line-numbers": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "label": "Line Numbers",
+      "attempt": 2,
+      "accepted": true,
+      "events": [
+        "preferences.view.show-line-numbers"
+      ],
+      "changes": {
+        "preferences.view.show-line-numbers": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "label": "Line Numbers",
+      "attempt": 3,
+      "accepted": true,
+      "events": [
+        "preferences.view.show-line-numbers"
+      ],
+      "changes": {
+        "preferences.view.show-line-numbers": [
+          true,
+          false
+        ]
+      }
+    }
+  ]
+}

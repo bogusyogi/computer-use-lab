@@ -1,0 +1,81 @@
+{
+  "browser": "159.0.8154.112",
+  "checks": [
+    {
+      "name": "checkbox",
+      "captures": 0,
+      "checked": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "repeated labels",
+      "captures": 0,
+      "groups": [
+        "Email",
+        "SMS"
+      ]
+    },
+    {
+      "name": "svg declared fill",
+      "captures": 0,
+      "same_ax": true,
+      "fill": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "name": "overlay",
+      "captures": 0,
+      "visible_by_playwright": true,
+      "hit": "DIV",
+      "decision": "do not click"
+    },
+    {
+      "name": "bitmap light",
+      "captures": 2,
+      "same_ax": true,
+      "same_dom": true,
+      "rgb": [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "bitmap text",
+      "captures": 3,
+      "ocr": "482651",
+      "ax_readback": true
+    }
+  ],
+  "requested_clips": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 96
+    }
+  ]
+}

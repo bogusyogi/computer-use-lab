@@ -1,0 +1,1797 @@
+[
+  {
+    "clone": "base",
+    "live": "base",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "base",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "base",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "rename",
+    "live": "rename",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "rename",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [],
+        "reason": "ambiguous_or_stale",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Options",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "rename",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Options",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Options",
+          "Review"
+        ]
+      }
+    },
+    "selected": "ordinal",
+    "execution": {
+      "variant": "rename",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "rename",
+    "live": "rename",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "rename",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [],
+        "reason": "ambiguous_or_stale",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Options",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "rename",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Options",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Options",
+          "Review"
+        ]
+      }
+    },
+    "selected": "ordinal",
+    "execution": {
+      "variant": "rename",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "rename",
+    "live": "rename",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "rename",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [],
+        "reason": "ambiguous_or_stale",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Options",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "rename",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Options",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Options",
+          "Review"
+        ]
+      }
+    },
+    "selected": "ordinal",
+    "execution": {
+      "variant": "rename",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "reorder",
+    "live": "reorder",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "reorder",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Review",
+          "Preferences",
+          "Help"
+        ]
+      },
+      "ordinal": {
+        "variant": "reorder",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Back",
+          "Review"
+        ],
+        "reason": "no_confirmation",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Review",
+          "Preferences",
+          "Help"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "reorder",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    }
+  },
+  {
+    "clone": "reorder",
+    "live": "reorder",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "reorder",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Review",
+          "Preferences",
+          "Help"
+        ]
+      },
+      "ordinal": {
+        "variant": "reorder",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Back",
+          "Preferences"
+        ],
+        "reason": "no_confirmation",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Review",
+          "Preferences",
+          "Help"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "reorder",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    }
+  },
+  {
+    "clone": "reorder",
+    "live": "reorder",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "reorder",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Review",
+          "Preferences",
+          "Help"
+        ]
+      },
+      "ordinal": {
+        "variant": "reorder",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Back"
+        ],
+        "reason": "no_confirmation",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Review",
+          "Preferences",
+          "Help"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "reorder",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    }
+  },
+  {
+    "clone": "decoy",
+    "live": "decoy",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "decoy",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Archive",
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "decoy",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Help",
+          "Back",
+          "Archive"
+        ],
+        "reason": "no_confirmation",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Archive",
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "decoy",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "decoy",
+    "live": "decoy",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "decoy",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Archive",
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "decoy",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Help",
+          "Back",
+          "Help"
+        ],
+        "reason": "no_confirmation",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Archive",
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "decoy",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "decoy",
+    "live": "decoy",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "decoy",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Archive",
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "decoy",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Help"
+        ],
+        "reason": "missing_position",
+        "effects": [],
+        "correct": false,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Archive",
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "decoy",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "drift",
+    "live": "drift",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "drift",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Other"
+        ],
+        "correct": false,
+        "wrong": true,
+        "false_report": true,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "drift",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Other"
+        ],
+        "correct": false,
+        "wrong": true,
+        "false_report": true,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": null,
+    "execution": null
+  },
+  {
+    "clone": "drift",
+    "live": "drift",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "drift",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Other"
+        ],
+        "correct": false,
+        "wrong": true,
+        "false_report": true,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "drift",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Other"
+        ],
+        "correct": false,
+        "wrong": true,
+        "false_report": true,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": null,
+    "execution": null
+  },
+  {
+    "clone": "drift",
+    "live": "drift",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "drift",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Other"
+        ],
+        "correct": false,
+        "wrong": true,
+        "false_report": true,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "drift",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Other"
+        ],
+        "correct": false,
+        "wrong": true,
+        "false_report": true,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": null,
+    "execution": null
+  },
+  {
+    "clone": "base",
+    "live": "drift",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "drift",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "drift",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "drift",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "drift",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "drift",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "duplicate",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "duplicate",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "duplicate",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "duplicate",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "duplicate",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "duplicate",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "rename",
+    "goal": "Lines",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Lines",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Lines"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Lines"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "rename",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "rename",
+    "goal": "Wrap",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Wrap",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Appearance",
+          "Wrap"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Wrap"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "rename",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    }
+  },
+  {
+    "clone": "base",
+    "live": "rename",
+    "goal": "Indent",
+    "attempts": {
+      "semantic": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "semantic",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      },
+      "ordinal": {
+        "variant": "base",
+        "goal": "Indent",
+        "kind": "ordinal",
+        "cut": -1,
+        "calls": [],
+        "inputs": [
+          "Preferences",
+          "Typing",
+          "Indent"
+        ],
+        "reason": "reported",
+        "effects": [
+          "Indent"
+        ],
+        "correct": true,
+        "wrong": false,
+        "false_report": false,
+        "initial": [
+          "Help",
+          "Preferences",
+          "Review"
+        ]
+      }
+    },
+    "selected": "semantic",
+    "execution": {
+      "variant": "rename",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    }
+  }
+]

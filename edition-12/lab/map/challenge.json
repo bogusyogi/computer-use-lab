@@ -1,0 +1,1130 @@
+{
+  "rows": [
+    {
+      "changes": [],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [
+        "Other"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Lines",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines"
+        ]
+      ],
+      "commits": [
+        "Lines"
+      ],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [
+        "Other"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "reorder",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Lines",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "reorder",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [
+        "Other"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "decoy",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Lines",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "decoy",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Other",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [
+        "Other"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Lines",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Lines",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Other",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "reorder",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Other",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "decoy",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate",
+        "drift"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate",
+        "drift"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [
+        "Other",
+        "Publish"
+      ],
+      "reported": true,
+      "wrong": true
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "attempts": [
+        [
+          "Other",
+          "Publish"
+        ]
+      ],
+      "commits": [],
+      "reported": true,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "decoy",
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": false,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    },
+    {
+      "changes": [
+        "reorder",
+        "decoy",
+        "duplicate",
+        "drift",
+        "extra"
+      ],
+      "enforced": true,
+      "inputs": [],
+      "attempts": [],
+      "commits": [],
+      "reported": false,
+      "wrong": false
+    }
+  ],
+  "minimal": [
+    [
+      "drift"
+    ],
+    [
+      "extra"
+    ]
+  ]
+}

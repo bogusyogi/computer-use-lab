@@ -1,0 +1,320 @@
+"""Protocol 3 device whose authority survives its own process.
+
+The host writes grants.json. Nothing on the wire can widen it. Tokens identify a principal outside the message.
+Drivers (drivers.py) deliver one operation and report its outcome. They never decide whether a slot is free.
+"""
+import hashlib,hmac,json,secrets,sqlite3,sys,threading,time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from jsonschema import Draft202012Validator
+from ledger import Ledger,Stale,canon,digest
+
+ROOT=Path(__file__).resolve().parents[2]
+SCHEMA=json.loads((ROOT/'examples/Core.schema.json').read_text())['$defs']
+METHODS=dict(open='Opened',observe='View',act='ActResult',check='Checked',status='Status',stop='Stopped')
+VALIDATORS={k:Draft202012Validator({'$defs':SCHEMA,'$ref':'#/$defs/'+k}) for k in ['Request','Error',*METHODS.values()]}
+METER=dict(screen_captures=0,local_pixel_reads=0,model_image_inputs=0,remote_image_bytes=0,remote_derived_fields=0)
+EXPECT=('kind','object','group','value')
+
+def unique(pairs):
+    r=dict(pairs)
+    if len(r)!=len(pairs):raise ValueError('duplicate field')
+    return r
+def decode(raw):
+    def invalid(_):raise ValueError('not finite')
+    if len(raw)>16384:raise ValueError('size')
+    return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+def failure(id,reason):
+    return dict(v=3,request_id=id if isinstance(id,str) and 0<len(id)<=512 else 'invalid',error=reason)
+def token_hash(token):return hashlib.sha256(token.encode()).hexdigest()
+
+class Device:
+    ledger_type=Ledger
+    def __init__(self,store,grants,drivers,hook=None):
+        self.principals=grants['principals']
+        self.grants={}
+        for g in grants['tasks']:
+            writes=[r for r in g['open']['requirements'] if r['limit']]
+            # One write per task keeps the slot arithmetic a database constraint. Refuse what is not enforced.
+            if len(writes)!=1 or writes[0]['limit']!=1 or g['open']['perception']['ceiling']!='off':raise ValueError('unsupported grant')
+            self.grants[g['open']['scope']]=dict(g,write=writes[0])
+        self.drivers=drivers
+        self.hook=hook or (lambda place,task:None)
+        self.ledger=self.ledger_type(store)
+        self.views={}      # Single use and memory only. A restart voids every handle.
+        self.flying=set()  # Operations whose delivery call has not returned in this process.
+        self.serial={k:threading.Lock() for k in self.grants}
+        self.closing=threading.Event()
+        self.reconcile()
+        self.janitor=threading.Thread(target=self.watch,daemon=True)
+        self.janitor.start()
+    def close(self):
+        self.closing.set()
+        self.janitor.join(5)
+        self.ledger.close()
+    def principal(self,token):
+        if not isinstance(token,str):return None
+        h=token_hash(token)
+        hits=[k for k,v in self.principals.items() if hmac.compare_digest(v,h)]
+        return hits[0] if len(hits)==1 else None
+
+    # Reconciliation. Reads authoritative operation state. Never sends the effect.
+    def watch(self):
+        while not self.closing.wait(.1):
+            try:self.reconcile()
+            except Exception as e:print('reconcile',type(e).__name__,file=sys.stderr,flush=True)
+    def reconcile(self):
+        with self.ledger.lock:pending=[dict(r) for r in self.ledger.reserved(self.ledger.db) if r['id'] not in self.flying]
+        for r in pending:
+            g=self.grants.get(r['task'])
+            if not g:continue
+            with self.ledger.lock:revoked=self.ledger.task(self.ledger.db,r['task'])['revoked']
+            try:found=self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),bool(revoked))
+            except Exception as e:found=dict(state='unknown',basis=type(e).__name__)
+            self.settle(r['id'],r['task'],r['request'],found)
+    def settle(self,op,task,rid,found,live=False):
+        """Idempotent. The unique phase transition decides which caller wins."""
+        with self.ledger.tx() as db:
+            row=db.execute('select * from operation where id=?',(op,)).fetchone()
+            if row['phase']!='reserved':return json.loads(row['receipt']) if row['receipt'] else None
+            if found['state']=='applied':
+                receipt=self.receipt(db,row,task,rid,found,live)
+                VALIDATORS['Receipt'].validate(receipt)
+                self.ledger.consume(db,op,found['basis'],found['evidence'],receipt)
+                return receipt
+            if found['state'] in ('never','refused'):self.ledger.release(db,op,task,found['basis'],found.get('evidence',{}))
+    # Projections
+    def head(self,t):return dict(v=3,session=t['session'],task=t['id'])
+    def versions(self,t):return dict(intent_rev=1,policy_rev=self.grants[t['id']]['policy_rev'],lease_epoch=t['lease'])
+    def allowance(self,db,task,assume=None):
+        w=self.grants[task]['write']
+        row=self.ledger.latest(db,task,w['key'])
+        phase=assume or (row['phase'] if row else 'free')
+        return dict(id='allow-'+w['key'],requirement=w['key'],authorized=1,reserved=int(phase=='reserved'),consumed=int(phase=='consumed'),
+                    pending=[row['id']] if phase=='reserved' else [],binding=w['binding'])
+    def goal(self,db,t,assume=None):
+        reqs=[r['key'] for r in self.grants[t['id']]['open']['requirements']]
+        w=self.grants[t['id']]['write']['key']
+        a=self.allowance(db,t['id'],assume)
+        facts=json.loads(t['facts'])
+        # A read made under an older lease is history. It cannot finish the task.
+        met=[r for r in reqs if (a['consumed'] if r==w else facts.get(r)==[True,t['lease']])]
+        pending=[w] if a['reserved'] else []
+        state='stopped' if t['revoked'] else 'reconciling' if pending else 'verified' if len(met)==len(reqs) else 'running'
+        return dict(state=state,satisfied=met,open=[r for r in reqs if r not in met+pending],uncertain=a['pending'])
+    def receipt(self,db,row,task,rid,found,live):
+        g=self.grants[task]
+        d=self.drivers[g['driver']]
+        seq=self.ledger.bump(db,task)
+        t=self.ledger.task(db,task)
+        goal=self.goal(db,t,'consumed')
+        return dict(**self.head(t),request_id=rid,operation=row['id'],requirement=row['requirement'],seq=seq,dispatch='sent',effect='confirmed',
+            expect='satisfied',reason='observed' if live else 'reconciled',next='stop' if t['revoked'] else 'finish' if goal['state']=='verified' else 'check',
+            route=dict(find=d.source,deliver=d.deliver_kind,verify=d.source,interaction='foreground_allowed',placement=g['open']['placement'],
+                       impact_known=True,impacts=d.impacts),
+            gate=dict(operating_profile='strict',risk=g.get('risk',1),certainty='established',authority='granted',decision='allow',
+                      grant='step' if g.get('risk',1)>1 else 'plan',policy_rev=g['policy_rev'],evidence_basis='qualified',rule=d.rule,rule_rev=d.rule_rev,
+                      proof=['driver_record',found['basis']],prompt_kind='none'),
+            interruption=dict(prompts=0,remaining=0,state='clear'),goal=goal,usage=METER.copy(),
+            evidence=[dict(found['evidence'],id='after-'+row['id'],source=d.source,snapshot='post-'+row['id'])],
+            allowance=self.allowance(db,task,'consumed'))
+    def view(self,db,t,rid,seen):
+        epoch=self.ledger.bump(db,t['id'],'epoch')
+        snap=f"v{self.ledger.generation}-{epoch}"
+        ref=snap+':target'
+        g=self.grants[t['id']]
+        free=self.allowance(db,t['id'])
+        ready=not seen['done'] and not free['reserved'] and not free['consumed']
+        self.views[t['id']]=dict(epoch=epoch,snapshot=snap,ref=ref,seen=seen)
+        return dict(**self.head(t),request_id=rid,**self.versions(t),view_epoch=epoch,snapshot=snap,scope=t['id'],surface=g['surface'],
+            complete=False,projection='matches_only',coverage=[dict(scope='bound target',complete=True),dict(scope='remaining surface',complete=False,reason='not_requested')],
+            nodes=[dict(seen['node'],ref=ref,actions=[self.drivers[g['driver']].op] if ready else [],source=self.drivers[g['driver']].source)],
+            more=['remaining surface'])
+
+    # Protocol
+    def call(self,principal,q):
+        if type(q)!=dict or not VALIDATORS['Request'].is_valid(q):return failure(q.get('request_id') if type(q)==dict else None,'malformed')
+        m,rid=q['method'],q['request_id']
+        task=q['scope'] if m=='open' else q['task']
+        g=self.grants.get(task)
+        if principal is None or not g or g['principal']!=principal:return failure(rid,'scope')
+        # Stop and status never wait for a model, driver or the serialized action queue.
+        try:
+            if m in ('stop','status','open'):result=getattr(self,m)(principal,q,task,g)
+            else:
+                with self.serial[task]:result=getattr(self,m)(principal,q,task,g)
+        except (sqlite3.Error,Stale):result=failure(rid,'ledger_unavailable')
+        VALIDATORS['Error' if 'error' in result else METHODS[m]].validate(result)
+        return result
+    def admit(self,db,principal,q,task):
+        """Returns (task row, prior request row or None). Every request identity is durable."""
+        t=self.ledger.task(db,task)
+        if q['method']!='open' and (not t or not hmac.compare_digest(q['session'],t['session'])):raise Refuse('scope')
+        d=digest(q)
+        old=db.execute('select * from request where task=? and id=?',(task,q['request_id'])).fetchone()
+        if old:
+            if old['digest']!=d or old['principal']!=principal:raise Refuse('request_id_conflict')
+            return t,old
+        db.execute('insert into request(task,id,principal,method,digest,generation) values(?,?,?,?,?,?)',
+                   (task,q['request_id'],principal,q['method'],d,self.ledger.generation))
+        return t,None
+    def live(self,db,t):
+        if t['revoked']:raise Refuse('stopped')
+        if self.ledger.now(db)>t['expires_ms']:raise Refuse('expired')
+    def note(self,task,rid,outcome):
+        with self.ledger.tx() as db:db.execute('update request set outcome=? where task=? and id=? and outcome is null',(outcome,task,rid))
+        return failure(rid,outcome)
+    def open(self,principal,q,task,g):
+        rid=q['request_id']
+        if q!=dict(g['open'],request_id=rid):return failure(rid,'unsupported_profile')
+        try:
+            with self.ledger.tx() as db:
+                t,_=self.admit(db,principal,q,task)
+                if not t:
+                    db.execute('insert into task(id,principal,session,opened,digest,lease,expires_ms) values(?,?,?,?,?,1,?)',
+                        (task,principal,'lab-'+secrets.token_hex(16),canon(g['open']),digest(g),self.ledger.now(db)+g['open']['budget']['wall_ms']))
+                    self.ledger.log(db,task,'opened',dict(request=rid))
+                    t=self.ledger.task(db,task)
+                # Reopening returns the same session, spend and revocation. It grants nothing new.
+                if t['digest']!=digest(g):raise Refuse('grant_changed')
+                o=g['open']
+                return dict(**self.head(t),request_id=rid,**self.versions(t),requirements=[r['key'] for r in o['requirements']],
+                    capabilities=[*METHODS,self.drivers[g['driver']].op],planner=dict(kind='host',reason='direct_script'),allowances=[self.allowance(db,task)],
+                    limits={k:o[k] for k in ('operating_profile','perception','placement','interaction','disclosure','budget')})
+        except Refuse as e:return failure(rid,str(e))
+    def observe(self,principal,q,task,g):
+        rid=q['request_id']
+        try:
+            with self.ledger.tx() as db:
+                t,old=self.admit(db,principal,q,task)
+                if old:raise Refuse('replayed_read')
+                self.live(db,t)
+                if (q['surface'],q['scope'])!=(g['surface'],task) or set(q)-{'v','method','request_id','session','task','surface','scope'}:raise Refuse('unsupported_projection')
+            try:seen=self.drivers[g['driver']].observe(g)
+            except Exception:raise Refuse('provider_failure')
+            with self.ledger.tx() as db:
+                t=self.ledger.task(db,task)
+                self.live(db,t)
+                return self.view(db,t,rid,seen)
+        except Refuse as e:return failure(rid,str(e))
+    def check(self,principal,q,task,g):
+        rid=q['request_id']
+        try:
+            with self.ledger.tx() as db:
+                t,old=self.admit(db,principal,q,task)
+                if old:raise Refuse('replayed_read')
+                self.live(db,t)
+                wanted=[r for r in g['open']['requirements'] if not r['limit']]
+                if q['scope']!=task or 'operation' in q or 'deadline_ms' in q or q['predicates']!=[{k:r[k] for k in (*EXPECT,'args') if k in r} for r in wanted]:raise Refuse('unsupported_predicate')
+                if not self.allowance(db,task)['consumed']:raise Refuse('write_first')
+                lease=t['lease']
+            try:results=[self.drivers[g['driver']].check(g,r) for r in wanted]
+            except Exception:raise Refuse('provider_failure')
+            with self.ledger.tx() as db:
+                t=self.ledger.task(db,task)
+                self.live(db,t)
+                facts=dict(json.loads(t['facts']),**{r['key']:[v['result']=='satisfied',lease] for r,v in zip(wanted,results)})
+                db.execute('update task set facts=? where id=?',(canon(facts),task))
+                return dict(**self.head(t),request_id=rid,results=results)
+        except Refuse as e:return failure(rid,str(e))
+    def status(self,principal,q,task,g):
+        rid=q['request_id']
+        try:
+            with self.ledger.tx() as db:
+                t,_=self.admit(db,principal,q,task)
+                a=self.allowance(db,task)
+                r=dict(**self.head(t),request_id=rid,seq=self.ledger.bump(db,task),goal=self.goal(db,t),allowances=[a],reservations=a['pending'])
+                row=self.ledger.latest(db,task,g['write']['key'])
+                phase='task'
+                if 'original_request_id' in q or 'operation' in q:
+                    if 'original_request_id' in q and 'operation' in q:raise Refuse('one_selector')
+                    if 'operation' in q:row=db.execute('select * from operation where task=? and id=?',(task,q['operation'])).fetchone()
+                    else:
+                        asked=db.execute("select * from request where task=? and id=? and method='act'",(task,q['original_request_id'])).fetchone()
+                        row=db.execute('select * from operation where id=?',(asked['op'],)).fetchone() if asked and asked['op'] else None
+                    phase='absent'
+                if row:
+                    if row['phase']=='reserved':phase='dispatching' if row['id'] in self.flying else 'reconciling'
+                    elif row['phase']=='consumed':r.update(receipt=json.loads(row['receipt']),evidence=['after-'+row['id']]);phase='settled'
+                return dict(r,phase=phase)
+        except Refuse as e:return failure(rid,str(e))
+    def stop(self,principal,q,task,g):
+        rid=q['request_id']
+        try:
+            with self.ledger.tx() as db:
+                t,_=self.admit(db,principal,q,task)
+                if not t['revoked']:
+                    db.execute('update task set revoked=1,lease=lease+1 where id=?',(task,))
+                    self.ledger.log(db,task,'stopped',dict(request=rid))
+                    t=self.ledger.task(db,task)
+                self.views.pop(task,None)
+                pending=self.allowance(db,task)['pending']
+                return dict(**self.head(t),request_id=rid,lease_epoch=t['lease'],queue_blocked=True,release='pending' if pending else 'released',in_flight=pending)
+        except Refuse as e:return failure(rid,str(e))
+    def replay(self,db,t,old,rid):
+        row=db.execute('select * from operation where id=?',(old['op'],)).fetchone() if old['op'] else None
+        if row and row['receipt']:
+            return dict(**self.head(t),request_id=rid,receipt=json.loads(row['receipt']),next_view=dict(state='unavailable',reason='replay'))
+        if row and row['phase']=='reserved':raise Refuse('uncertain_check_status')
+        if row:raise Refuse('released_use_new_request')
+        raise Refuse(old['outcome'] or ('interrupted_use_new_request' if old['generation']!=self.ledger.generation else 'in_progress'))
+    def act(self,principal,q,task,g):
+        rid=q['request_id']
+        d=self.drivers[g['driver']]
+        w=g['write']
+        try:
+            with self.ledger.tx() as db:
+                t,old=self.admit(db,principal,q,task)
+                if old:return self.replay(db,t,old,rid)
+        except Refuse as e:return failure(rid,str(e))
+        try:
+            with self.ledger.tx() as db:
+                self.live(db,t)
+                view=self.views.pop(task,None)
+                if any(self.allowance(db,task)[k] for k in ('reserved','consumed')):raise Refuse('occupied')
+                if not view:raise Refuse('observe_first')
+                expected=dict(**self.head(t),request_id=rid,method='act',**self.versions(t),surface=g['surface'],view_epoch=view['epoch'],snapshot=view['snapshot'],
+                    requirement=w['key'],allowance_id='allow-'+w['key'],op=dict(kind=d.op,ref=view['ref']),expect={k:w[k] for k in EXPECT if k in w},deadline_ms=q['deadline_ms'])
+                if q!=expected:raise Refuse('binding_mismatch')
+                spent=db.execute("select count(*) from operation where task=? and (basis is null or basis<>'never_delivered')",(task,)).fetchone()[0]
+                if spent>=g['open']['budget']['dispatches']:raise Refuse('budget_exhausted')
+            try:fresh=d.observe(g)
+            except Exception:raise Refuse('provider_failure')
+            if fresh['subject']!=view['seen']['subject'] or fresh['done']:raise Refuse('changed')
+            self.hook('before_reserve',task)
+            op='op-'+secrets.token_hex(8)
+            try:
+                with self.ledger.tx() as db:
+                    now=self.ledger.task(db,task)
+                    self.live(db,now)
+                    if now['lease']!=t['lease']:raise Refuse('stale_lease')
+                    self.flying.add(op)
+                    if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh):raise Refuse('occupied')
+            except BaseException:
+                self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.
+                raise
+        except Refuse as e:return self.note(task,rid,str(e))
+        # From here only a definite outcome may free the slot.
+        try:
+            self.hook('reserved',task)
+            found=d.deliver(op,g,fresh,min(q['deadline_ms'],10000)/1000)
+            self.hook('delivered',task)
+        except Exception as e:found=dict(state='unknown',basis=type(e).__name__)
+        finally:self.flying.discard(op)
+        receipt=self.settle(op,task,rid,found,live=True)
+        self.hook('settled',task)
+        if receipt is None:return failure(rid,'receiver_refused' if found['state']=='refused' else 'uncertain_check_status')
+        next_view=dict(state='unavailable',reason='stopped')
+        try:
+            with self.ledger.lock:stopped=self.ledger.task(self.ledger.db,task)['revoked']
+            if not stopped:
+                seen=d.observe(g)
+                with self.ledger.tx() as db:
+                    t=self.ledger.task(db,task)
+                    if not t['revoked']:next_view=self.view(db,t,rid,seen)
+        except Exception:next_view=dict(state='unavailable',reason='provider_failure')
+        # The receipt was fixed at settlement. A stop that raced the reply only removes the view.
+        if receipt['goal']['state']=='stopped':next_view=dict(state='unavailable',reason='stopped')
+        return dict(**self.head(dict(session=receipt['session'],id=task)),request_id=rid,receipt=receipt,next_view=next_view)
+class Refuse(Exception):pass
+VALIDATORS['Receipt']=Draft202012Validator({'$defs':SCHEMA,'$ref':'#/$defs/Receipt'})

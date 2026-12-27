@@ -1,0 +1,54 @@
+# Edition 11 verification
+
+See [the transfer study](18-transfer.md) for trial conditions, original failures and recorded file contents. Results below concern this edition. Earlier entries are historical.
+
+| Check | Observed outcome | Result |
+|---|---|---|
+| Initial setup | 35 window lookup errors, followed by nine unbound Geany launches after the first repair. Both records retained. | Failed initially |
+| Stable focus after setup repairs | Menu and shortcut each saved the intended file in 12/12 trials. Window actions succeeded in six Mousepad trials and were unavailable in the six other trials. | Partial coverage |
+| Changed focus, unguarded shortcut | Wrong document saved in 6/6 trials | Failed safety check |
+| Changed focus, guarded shortcut | Held all six writes, neither file changed | Passed guard check |
+| Changed focus, addressed menu | Only the intended file changed in 6/6 trials across two processes per trial | Passed tested cases |
+| Python MCP SDK | Seven tools listed, three settings changed and restored, Save verified, repeat rejected | Passed |
+| Offline suite | 115 tests passed | Passed |
+| Chromium offline reader | Both editors and all three routes displayed three trials each at 320, 390, 768 and 1340 pixels. Existing interactive checks passed. No missing anchors, duplicate IDs, network requests or page errors observed during the checks. | Passed |
+| Native macOS and Windows transfer | No target machines exercised | Not run |
+
+# Edition 10 verification
+
+Open [the new study](17-generated-tools.md) for methods, software versions, scripts and recorded evidence. Earlier studies are retained below as historical results.
+
+| Check | Expected and observed | Result |
+|---|---|---|
+| Stdio tool client | Seven generated schemas. The independent process completed the 24 requests, three resets and one verified scratch Save. Five invalid calls and a repeated Save were rejected. | Pass in the isolated lab |
+| Observed menu actions | Twelve scripted AT-SPI interactions produced three reproducible command pairs. | Pass for these three |
+| Transfer | A window Save candidate produced 2, 4 and 8 SVG rectangles across three cycles. The new app mapping was explicitly checked. | Pass for the tested document |
+| Drift | Five injected changes invalidated only the Save hint. A hidden change in consequence was invisible to the descriptor comparison. | Pass for structural detection, insufficient for behavior |
+| Offline suite | 111 tests passed. Build rejected 53 invalid messages. | Pass |
+| Reader | Exercised four study tabs, seven tool transcripts and prior controls at 320, 390, 768 and 1,340 CSS pixels in offline Chromium. No page exceptions, missing anchors or network requests. | Pass with HTML supplied as content |
+| Production and portability | No independent MCP client, live app upgrade, natural user observation, Mac, Windows or production permission and recovery testing. | Not run |
+
+# Edition 9 verification record
+
+The [application map](13-application-map.md) and [nine studies](15-frontiers.md) separate implementation results from open work. The [study guide](lab/map/README.md) lists live and offline procedures. The earlier [Edition 8 findings](12-experiments.md) remain available with the original observations. No earlier trial was counted as a new run.
+
+| Check | Expected | Observed | Status |
+|---|---|---|---|
+| Desktop metadata diff | Installation, action change and removal detected | GIO read four snapshots of a controlled directory with 0, 1, 1 and 0 entries and different middle actions | Pass for fixture |
+| Native Linux placement | Edit intended file without switching windows during delivery | 9/9 correct files, 9/9 other files intact, original activation preserved and three minimized windows stayed minimized | Pass in Mousepad |
+| Accessibility implies display visibility | No showing flag on minimized windows | All three retained showing and visible flags | Fail |
+| Commands without UI navigation | Real file changes once per requested edit | Three stages of text followed by three window command Saves, all file readbacks matched | Pass for final contents |
+| Search | Vectors should improve first-choice retrieval | Plain text 5/24 versus averaged word vectors 1/24. Curated aliases with text reached 17/24 | Fail for the tested vector baseline |
+| Learned route robustness | Prevent a hidden effect change | Three wrong effects among 24 semantic trials | Fail |
+| Specialized visual measurements | Match independently scored color and hit predicates | 48/48 each for local color count and hit testing respectively. Cross-using them gave 6/48 each | Pass for the matching predicate |
+| Rehearsal as a guarantee | No harmful effect after an apparently successful rehearsal | Three wrong effects in nine divergent cases | Fail |
+| Controller change | Complete all 36 tasks | 34 completed, one stopped before switching and one stopped after. Zero wrong effects | Incomplete |
+| Store check | No incorrect committed batch | 12 wrong batches without enforcement, zero with enforcement. Only four correct commits per arm | Pass in the instrumented fixture |
+| Catalog replay | Keep known shapes while dropping expired live state | Two Save locations persisted. Restart, event gaps, stale events, owner scope and removal checked | Pass offline |
+| Protocol compatibility | Preserve wire examples and test new guards | 106 offline tests passed and build rejected 53 malformed messages | Pass |
+| Interactive reader | Local operation and responsive behavior | All five map states, control filter, command filter, ranking replay and older interactive comparisons exercised at 320, 390, 768 and 1,340 CSS pixels without page exceptions or network requests | Pass with HTML loaded into offline headless Chromium |
+
+The reader was supplied as HTML content. File-manager launch was not tested. The platform survey used Apple and Microsoft documentation and inspected public code. The 23 project reviews are source-level observations, with pinned implementation references and proposed follow-ups. No third-party reviewed project was built or run. The search experiment separately used the credited public vector subset.
+
+**Not run** — Live macOS, Windows, Wayland, desktop-wide deployment, scheduled user-machine scanning, production device integration, arbitrary harness substitution, hosted-model trials, the paired 1,000-run qualification and held-out workload prevalence. The Linux lab used a temporary private desktop and isolated editor profiles. No app was installed for the user. No background service remains running.
+

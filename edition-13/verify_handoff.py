@@ -1,0 +1,42 @@
+"""Check archived observations without starting applications or fitting a model."""
+from pathlib import Path
+from collections import Counter
+import hashlib, json, subprocess, sys
+root=Path(__file__).resolve().parent
+def read(name):
+    return json.loads((root/'lab'/name).read_text())
+def ensure(ok,label):
+    if not ok:raise ValueError(label)
+if not __debug__:raise SystemExit('Leave assertions enabled')
+for name in ('SHA256SUMS','supplement/Edition12.sha256'):
+    lines=(root/name).read_text().splitlines()
+    for line in lines:
+        digest,path=line.split('  ',1)
+        ensure(hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path)
+    print(name,len(lines),'matched')
+for key,counts in [
+ ('subject/tabs',dict(copy_verified=12,saved=9,held=15,occupied=3,held_revision=3,wrong_tab=12,wrong_draft=9)),
+ ('subject/geany',dict(held=21,saved=12,wrong_bytes=9,stale_revision=3,replaced_subject=3,wrong_tab=6)),
+ ('subject/buffer',dict(saved=33,held=72,wrong_bytes=12,extra_write=6,stale_revision=3,wrong_tab=3,wrong_path=3)),
+ ('extended/recipients-repeat',dict(newer=3,A=15,B=15,none=9)),
+ ('extended/wordcheck',dict(saved=39,held=6)),('extended/wordcheck-key',dict(saved=6)),
+ ('extended/journey',dict(verified=9,guarded=9,unresolved=3))]:
+    rows=read(key+'.json')['rows']
+    ensure(Counter(r['result'] for r in rows)==counts,key)
+    print(key,len(rows))
+for app in ('mouse','recipients-repeat'):
+    rows=read('extended/'+app+'.json')['rows']
+    for kind in ('menu','button'):
+        trials=[r for r in rows if r['kind']==kind and r['which']=='old' and r['change']=='same' and r['acquire']!=r['dispatch']]
+        ensure(len(trials)==6,app)
+        for r in trials:
+            expected='AB'[r['dispatch']] if app=='mouse' else 'AB'[r['acquire']] if kind=='menu' else 'none'
+            ensure(r['result']==expected,(app,r['id']))
+q=read('extended/rankings.json')
+ensure(sum(len(g['questions']) for g in q['groups'])==1892,'ranking count')
+d=read('device/runs.json')
+for k in ('cli','node','mcp'):ensure(d['clients'][k]==d['clients']['python'],k)
+for k,v in d['challenges'].items():
+    ensure(len(v['trace']['commits'])==int(k in ('compete','stop_after')),k)
+subprocess.run([sys.executable,'-B','lab/paired/audit.py','lab/paired/recorded'],cwd=root,check=True)
+print('Archived evidence checks passed. No live target was run.')
