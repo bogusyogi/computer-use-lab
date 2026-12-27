@@ -437,10 +437,13 @@ class Device:
                 return dict(**self.head(t),request_id=rid,results=results)
         except Refuse as e:return failure(rid,str(e))
     def verify(self,g,key,r):
-        """One predicate against its own write's target, which must be the same live thing before and after the look."""
+        """One predicate against its own write's target, which must be the live thing that was written, before and after the look."""
         d,gw=self.drivers[g['driver']],self.bound(g,key)
+        with self.ledger.lock:wrote=[json.loads(r['before'])['instance'] for r in self.ledger.operations(self.ledger.db,g['open']['scope']) if r['requirement']==key and r['phase']=='consumed']
         try:
-            before=self.stamp(d.observe(gw))
+            seen=d.observe(gw)
+            if wrote!=[seen['instance']]:raise Hold('instance')
+            before=self.stamp(seen)
             result=d.check(gw,r)
             if self.stamp(d.observe(gw))==before:return result,before
         except Hold:pass

@@ -72,6 +72,7 @@ class Ledger:
         self.db.row_factory=sqlite3.Row
         for p in ('journal_mode=wal','synchronous='+self.durability,'foreign_keys=on','busy_timeout=2000'):self.db.execute('pragma '+p)
         self.generation=None
+        self.high=0   # The latest time this process has seen.
         if self.db.execute('pragma quick_check').fetchone()[0]!='ok':raise sqlite3.DatabaseError('store failed its integrity check')
         with self.tx(boot=True) as db:
             if not db.execute("select count(*) from sqlite_master where type='table' and name='meta'").fetchone()[0]:
@@ -106,13 +107,18 @@ class Ledger:
                 yield self.db
             except BaseException:
                 self.db.execute('rollback')
+                # Refusing an expired task rolls back too. The time it was refused at must not be forgotten with it.
+                try:
+                    if self.high:self.db.execute('update meta set clock_ms=max(clock_ms,?)',(self.high,))
+                except sqlite3.Error:pass
                 raise
             self.db.execute('commit')
     def log(self,db,task,kind,detail):
         db.execute('insert into event(generation,ms,task,kind,detail) values(?,?,?,?,?)',(self.generation,time.time_ns()//10**6,task,kind,canon(detail)))
     def now(self,db):
         """Wall clock that never runs backwards, so a rollback cannot revive an expired grant."""
-        db.execute('update meta set clock_ms=max(clock_ms,?)',(time.time_ns()//10**6,))
+        self.high=max(self.high,time.time_ns()//10**6)
+        db.execute('update meta set clock_ms=max(clock_ms,?)',(self.high,))
         return db.execute('select clock_ms from meta').fetchone()[0]
     def close(self):
         with self.lock:self.db.close()   # Waits for a request thread that is inside a transaction.
