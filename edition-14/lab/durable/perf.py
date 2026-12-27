@@ -41,9 +41,10 @@ def timed(fn):
     t=time.perf_counter()
     fn()
     return (time.perf_counter()-t)*1000
-def spread(xs):
-    xs=sorted(xs)
-    return dict(median_ms=round(statistics.median(xs),2),p95_ms=round(xs[int(len(xs)*.95)-1],2),n=len(xs))
+def spread(raw):
+    """Every sample is kept in the order it was taken, so each figure can be recomputed."""
+    xs=sorted(raw)
+    return dict(median_ms=round(statistics.median(xs),2),p95_ms=round(xs[max(0,int(len(xs)*.95)-1)],2),n=len(xs),samples_ms=[round(x,3) for x in raw])
 def measure(folder,n,held,acts=150):
     store=str(Path(folder)/f's-{n}-{held}.sqlite')
     if n:fill(store,n)
@@ -67,7 +68,8 @@ def measure(folder,n,held,acts=150):
         act=s.action(s.observe())
         admit.append(timed(lambda:s.send(act)))
         status.append(timed(lambda:s.status(act['request_id'])))
-    rate=acts/(time.perf_counter()-start)
+    elapsed=time.perf_counter()-start
+    rate=acts/elapsed
     assert len(receiver.done)==acts
     d.close()
     db=Ledger(store)
@@ -75,7 +77,7 @@ def measure(folder,n,held,acts=150):
     event_bytes=db.db.execute('select coalesce(sum(length(detail)+length(kind)+coalesce(length(task),0)+24),0) from event').fetchone()[0]
     db.db.execute('pragma wal_checkpoint(truncate)')
     db.close()
-    return dict(finished=n,held=held,act_to_receipt=spread(admit),status=spread(status),boot=spread(boots),tasks_per_second=round(rate,1),
+    return dict(finished=n,held=held,act_to_receipt=spread(admit),status=spread(status),boot=spread(boots),tasks_per_second=round(rate,1),elapsed_s=round(elapsed,3),
                 store_bytes=os.path.getsize(store),rows=sizes,event_payload_bytes=event_bytes)
 def main(out,cohort,sizes='0,1000,10000,50000'):
     with tempfile.TemporaryDirectory(prefix='cu-perf-',dir='/var/tmp') as folder:

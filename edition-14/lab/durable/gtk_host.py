@@ -79,6 +79,10 @@ class Gtk:
     def ask(self,*q):
         self.p.stdin.write(json.dumps(q)+'\n')
         return self.lines.next(15)
+    def restart(self):
+        """A new application process, so input queued in the old one is gone."""
+        self.close()
+        self.__init__(Path(self.path).parent)
     def reset(self,object,hold):self.ask('reset',object,hold)
     def drain(self):self.ask('drain')
     def trace(self):
