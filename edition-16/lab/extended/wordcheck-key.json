@@ -1,0 +1,194 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "app": "mousepad",
+      "lang": "fi_FI",
+      "cohort": "new",
+      "labels_in_index": 1409,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 45,
+      "options": [
+        {
+          "at": 3,
+          "label": "Tallenna",
+          "meanings": [
+            "record",
+            "save"
+          ],
+          "key": "t;<Alt>t:t;<Primary>s"
+        }
+      ],
+      "label": "Tallenna",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 1,
+      "app": "geany",
+      "lang": "fi_FI",
+      "cohort": "new",
+      "labels_in_index": 1896,
+      "staging": "keyboard",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 78,
+      "options": [
+        {
+          "at": 3,
+          "label": "Tallenna",
+          "meanings": [
+            "record",
+            "save"
+          ],
+          "key": "t;<Alt>t:t;<Primary>s"
+        }
+      ],
+      "label": "Tallenna",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 2,
+      "app": "pluma",
+      "lang": "fi_FI",
+      "cohort": "new",
+      "labels_in_index": 2061,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 39,
+      "options": [
+        {
+          "at": 2,
+          "label": "Tallenna",
+          "meanings": [
+            "record",
+            "save",
+            "save:"
+          ],
+          "key": "t;<Alt>t:t;<Primary>s"
+        }
+      ],
+      "label": "Tallenna",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 3,
+      "app": "mousepad",
+      "lang": "tr_TR",
+      "cohort": "new",
+      "labels_in_index": 1894,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 45,
+      "options": [
+        {
+          "at": 3,
+          "label": "Kaydet",
+          "meanings": [
+            "record",
+            "save"
+          ],
+          "key": "k;;<Primary>s"
+        }
+      ],
+      "label": "Kaydet",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 4,
+      "app": "geany",
+      "lang": "tr_TR",
+      "cohort": "new",
+      "labels_in_index": 2570,
+      "staging": "keyboard",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 78,
+      "options": [
+        {
+          "at": 3,
+          "label": "Kaydet",
+          "meanings": [
+            "record",
+            "save"
+          ],
+          "key": "k;<Alt>d:k;<Primary>s"
+        }
+      ],
+      "label": "Kaydet",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 5,
+      "app": "pluma",
+      "lang": "tr_TR",
+      "cohort": "new",
+      "labels_in_index": 2743,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 39,
+      "options": [
+        {
+          "at": 2,
+          "label": "Kaydet",
+          "meanings": [
+            "record",
+            "save"
+          ],
+          "key": "k;<Alt>d:k;<Primary>s"
+        }
+      ],
+      "label": "Kaydet",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    }
+  ],
+  "summary": {
+    "saved": 6
+  }
+}

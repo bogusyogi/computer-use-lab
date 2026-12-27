@@ -1,0 +1,7 @@
+156.0.8078.79
+{"case": "normal", "elapsed_ms": 103, "reply": "receipt", "target": 1, "other": 0, "next": "view"}
+{"case": "aria", "elapsed_ms": 105, "reply": "uncertain_check_status", "target": 0, "other": 1, "next": "view"}
+{"case": "replacement", "elapsed_ms": 90, "reply": "uncertain_check_status", "target": 0, "other": 1, "next": "view"}
+{"case": "stop", "ack": [true, 1, 0], "elapsed_ms": 86, "reply": "receipt", "target": 1, "other": 0, "next": "stopped"}
+{"case": "expiry", "elapsed_ms": 708, "reply": "receipt", "target": 1, "other": 0, "next": "expired"}
+{"case": "request_time", "elapsed_ms": 356, "reply": "receipt", "target": 1, "other": 0, "next": "view"}

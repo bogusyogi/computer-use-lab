@@ -1,0 +1,58 @@
+[
+ {
+  "shard": 0,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ },
+ {
+  "shard": 1,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": "node:events:505\n    throw er; // Unhandled 'error' event\n    ^\n\nError: write EPIPE\n    at afterWriteDispatched (node:internal/stream_base_commons:159:15)\n    at writeGeneric (node:internal/stream_base_commons:150:3)\n    at Socket._writeGeneric (node:net:1262:11)\n    at Socket._write (node:net:1274:8)\n    at writeOrBuffer (node:internal/streams/writable:574:12)\n    at _write (node:internal/streams/writable:503:10)\n    at Writable.write (node:internal/streams/writable:512:10)\n    at PipeTransport.send (/opt/cu-venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:34784:25)\n    at dispatcherConnection.onmessage (/opt/cu-venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:69946:59)\n    at DispatcherConnection.sendEvent (/opt/cu-venv/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:18990:14)\nEmitted 'error' event on Socket instance at:\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n  errno: -32,\n  code: 'EPIPE',\n  syscall: 'write'\n}\n\nNode.js v24.21.0\n"
+ },
+ {
+  "shard": 2,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ },
+ {
+  "shard": 3,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ }
+]

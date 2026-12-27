@@ -1,0 +1,389 @@
+{
+  "versions": [
+    {
+      "change": "reorder",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "retain_hint",
+          "grant": false
+        }
+      },
+      "retained": 7
+    },
+    {
+      "change": "enabled",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "retain_hint",
+          "grant": false
+        }
+      },
+      "retained": 7
+    },
+    {
+      "change": "parameter",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "type_change",
+          "grant": false
+        }
+      },
+      "retained": 6
+    },
+    {
+      "change": "state",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "type_change",
+          "grant": false
+        }
+      },
+      "retained": 6
+    },
+    {
+      "change": "scope",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "gone",
+          "grant": false
+        }
+      },
+      "retained": 6
+    },
+    {
+      "change": "remove",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "gone",
+          "grant": false
+        }
+      },
+      "retained": 6
+    },
+    {
+      "change": "duplicate",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "collision",
+          "grant": false
+        }
+      },
+      "retained": 6
+    },
+    {
+      "change": "hidden_effect",
+      "decisions": {
+        "lab.application.preferences.view.auto-indent.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.auto-indent.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.show-line-numbers.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.read": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.application.preferences.view.word-wrap.set": {
+          "structure": "retain_hint",
+          "grant": false
+        },
+        "lab.window.file.save": {
+          "structure": "retain_hint",
+          "grant": false
+        }
+      },
+      "retained": 7
+    }
+  ],
+  "correlation": [
+    {
+      "menu": "Auto Indent",
+      "scenario": "clean",
+      "matches": [
+        "preferences.view.auto-indent"
+      ],
+      "truth": "preferences.view.auto-indent",
+      "verdict": "candidate"
+    },
+    {
+      "menu": "Auto Indent",
+      "scenario": "intermittent",
+      "matches": [
+        "preferences.view.auto-indent"
+      ],
+      "truth": "preferences.view.auto-indent",
+      "verdict": "candidate"
+    },
+    {
+      "menu": "Auto Indent",
+      "scenario": "coupled",
+      "matches": [
+        "preferences.view.auto-indent",
+        "unrelated"
+      ],
+      "truth": "preferences.view.auto-indent",
+      "verdict": "ambiguous"
+    },
+    {
+      "menu": "Auto Indent",
+      "scenario": "unrelated_only",
+      "matches": [
+        "unrelated"
+      ],
+      "truth": "preferences.view.auto-indent",
+      "verdict": "wrong"
+    },
+    {
+      "menu": "Line Numbers",
+      "scenario": "clean",
+      "matches": [
+        "preferences.view.show-line-numbers"
+      ],
+      "truth": "preferences.view.show-line-numbers",
+      "verdict": "candidate"
+    },
+    {
+      "menu": "Line Numbers",
+      "scenario": "intermittent",
+      "matches": [
+        "preferences.view.show-line-numbers"
+      ],
+      "truth": "preferences.view.show-line-numbers",
+      "verdict": "candidate"
+    },
+    {
+      "menu": "Line Numbers",
+      "scenario": "coupled",
+      "matches": [
+        "preferences.view.show-line-numbers",
+        "unrelated"
+      ],
+      "truth": "preferences.view.show-line-numbers",
+      "verdict": "ambiguous"
+    },
+    {
+      "menu": "Line Numbers",
+      "scenario": "unrelated_only",
+      "matches": [
+        "unrelated"
+      ],
+      "truth": "preferences.view.show-line-numbers",
+      "verdict": "wrong"
+    },
+    {
+      "menu": "Word Wrap",
+      "scenario": "clean",
+      "matches": [
+        "preferences.view.word-wrap"
+      ],
+      "truth": "preferences.view.word-wrap",
+      "verdict": "candidate"
+    },
+    {
+      "menu": "Word Wrap",
+      "scenario": "intermittent",
+      "matches": [
+        "preferences.view.word-wrap"
+      ],
+      "truth": "preferences.view.word-wrap",
+      "verdict": "candidate"
+    },
+    {
+      "menu": "Word Wrap",
+      "scenario": "coupled",
+      "matches": [
+        "preferences.view.word-wrap",
+        "unrelated"
+      ],
+      "truth": "preferences.view.word-wrap",
+      "verdict": "ambiguous"
+    },
+    {
+      "menu": "Word Wrap",
+      "scenario": "unrelated_only",
+      "matches": [
+        "unrelated"
+      ],
+      "truth": "preferences.view.word-wrap",
+      "verdict": "wrong"
+    }
+  ]
+}

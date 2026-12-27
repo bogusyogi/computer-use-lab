@@ -1,0 +1,218 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Device-local driver record v1 for one bound document write",
+ "description": "Captured by the host when it authorizes the write. Private to the device and its driver. Never send it to a model or put it on the wire.",
+ "type": "object",
+ "required": [
+  "record_version",
+  "route",
+  "recipient",
+  "revision",
+  "destination",
+  "serialization",
+  "hooks",
+  "exclusivity",
+  "evidence",
+  "invalidation"
+ ],
+ "properties": {
+  "record_version": {
+   "const": 1
+  },
+  "route": {
+   "const": "neovim.write"
+  },
+  "recipient": {
+   "type": "object",
+   "required": [
+    "instance",
+    "buffer",
+    "lifetime",
+    "selection"
+   ],
+   "properties": {
+    "instance": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 512
+    },
+    "buffer": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "lifetime": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 512
+    },
+    "selection": {
+     "const": "explicit_buffer"
+    }
+   },
+   "additionalProperties": false
+  },
+  "revision": {
+   "type": "object",
+   "required": [
+    "tick",
+    "draft"
+   ],
+   "properties": {
+    "tick": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "draft": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "additionalProperties": false
+  },
+  "destination": {
+   "type": "object",
+   "required": [
+    "path",
+    "identity",
+    "before"
+   ],
+   "properties": {
+    "path": {
+     "type": "string",
+     "pattern": "^/",
+     "maxLength": 4096
+    },
+    "identity": {
+     "type": "object",
+     "required": [
+      "type",
+      "dev",
+      "inode",
+      "links",
+      "mode",
+      "size",
+      "mtime",
+      "real"
+     ],
+     "properties": {
+      "type": {
+       "const": "file"
+      },
+      "dev": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "inode": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "links": {
+       "const": 1
+      },
+      "mode": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "size": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "mtime": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "real": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 512
+      }
+     },
+     "additionalProperties": false
+    },
+    "before": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "additionalProperties": false
+  },
+  "serialization": {
+   "type": "object",
+   "required": [
+    "options",
+    "bytes"
+   ],
+   "properties": {
+    "options": {
+     "type": "object"
+    },
+    "bytes": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "additionalProperties": false
+  },
+  "hooks": {
+   "type": "object",
+   "required": [
+    "allowed"
+   ],
+   "properties": {
+    "allowed": {
+     "maxItems": 0,
+     "maxProperties": 0,
+     "description": "No write hooks are qualified. An empty Lua table may arrive as an empty object."
+    }
+   },
+   "additionalProperties": false
+  },
+  "exclusivity": {
+   "type": "object",
+   "required": [
+    "editor",
+    "filesystem"
+   ],
+   "properties": {
+    "editor": {
+     "const": "single_turn"
+    },
+    "filesystem": {
+     "const": "checked_not_locked"
+    }
+   },
+   "additionalProperties": false
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 512
+   },
+   "uniqueItems": true,
+   "minItems": 1
+  },
+  "invalidation": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "lifetime",
+     "revision",
+     "path",
+     "destination",
+     "format",
+     "hooks"
+    ]
+   },
+   "uniqueItems": true,
+   "minItems": 6
+  }
+ },
+ "additionalProperties": false
+}

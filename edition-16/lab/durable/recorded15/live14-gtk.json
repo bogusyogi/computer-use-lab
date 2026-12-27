@@ -1,0 +1,96 @@
+{
+ "mode": "gtk",
+ "browser": null,
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "sources": {
+  "ledger.py": "eb37556e4cc12327adb8cfdeab9a3de1992b7725ffa810e83999c6b68c830ea5",
+  "device.py": "c8d4ef1f7b129f7e7661322d40ca0d3499b97cc4d06891cc6e84f0a07caaf574",
+  "link.py": "de6ab46e8e479b251b7756e28b0419cba71bd08467d8c70e60cf77e47eb82dcc",
+  "drivers.py": "53d224d3e93092c5e6b484935a30df6d84b088a6f98fe926312aba985b909929",
+  "receiver.html": "b4279cbec3b026a54b78a08202c73a112061b275a5d7be9720049544c4bc431e",
+  "runner.py": "458e6cf548d57a7a226850446a9599d226d3a627453263758aca33fa6179e46c",
+  "weakened.py": "5d40c3fafa29e37832468878b589b6186d65a80776de23979620b6d30ce640fc",
+  "harness.py": "f1da39af43640de572568b539b9969e61462edbcec5c2aa09b9117b5839bc996",
+  "oracle.py": "52678b99d6ffaf44035cda89556017afc6ba101d3ad7a7ec9182238c312c4eae",
+  "lines.py": "ed6212dcb17af6095c595c13bbe525034c81c2aa15e8f946fa33ca2357d5bef5",
+  "desktop.py": "c5f09039025f7db122e00266c038e178b5dc744c8533868778f8d91056395a4f",
+  "gtk_host.py": "bf87dba0975ad4926558e1330a598ab473dd50332b800f5230d94822e99488ca",
+  "shards.py": "685b189c823fd657e1197c9ba74c260b0109dbaaddba301a2a4c1961c711a372",
+  "attention.py": "84571f82f26c3fffbe0275d30511de714276fbc86c83a3f7a3544d1ceeb15f94",
+  "editor.py": "b9cc7b754772847d241e59c16e83cb73053ad994979136578800cd9e1731819f",
+  "editor.lua": "8f9f2f5ff5a5943742aee8e772018f6f05ada2a2f72dc1b079c799e3b33d917f",
+  "geany.py": "3d167954d2e6009ca2060a89af59c7f3a0d0681be6b0c9468689dee4212e99f7",
+  "live14.py": "0f87554132e8219159b00edf047cf8588af85ce8cd75fbb49164569bfd6bb2b0"
+ },
+ "shards": 2,
+ "summary": {
+  "guarded": {
+   "held": 21
+  },
+  "effect_per_operation": {
+   "failed": 3
+  },
+  "binding_identity": {
+   "failed": 3
+  },
+  "no_object_lock": {
+   "failed": 3
+  },
+  "task_wide_slot": {
+   "failed": 3
+  },
+  "reissue": {
+   "failed": 3
+  },
+  "no_suspect": {
+   "failed": 3
+  },
+  "no_follow": {
+   "failed": 3
+  }
+ },
+ "rows": [
+{"id":1,"scenario":"same_authorization","receiver":"gtk","variant":"guarded","rep":0,"checks":{"first":true,"second_route_refused":true,"one_effect":true},"final":{"object":"item-0001","count":1,"inputs":[["item-0001",null]],"commits":[["item-0001",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":2,"scenario":"same_authorization","receiver":"gtk","variant":"effect_per_operation","rep":0,"checks":{"first":true,"second_route_refused":false,"one_effect":false},"final":{"object":"item-0002","count":2,"inputs":[["item-0002",null],["item-0002",null]],"commits":[["item-0002",null],["item-0002",null]],"pending":0,"decoy":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":3,"scenario":"new_authorization","receiver":"gtk","variant":"guarded","rep":0,"checks":{"first":true,"second_accepted":true,"two_effects":true,"neither_again":true},"final":{"object":"item-0003","count":2,"inputs":[["item-0003",null],["item-0003",null]],"commits":[["item-0003",null],["item-0003",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":4,"scenario":"new_authorization","receiver":"gtk","variant":"binding_identity","rep":0,"checks":{"first":true,"second_accepted":false,"two_effects":false,"neither_again":true},"final":{"object":"item-0004","count":1,"inputs":[["item-0004",null]],"commits":[["item-0004",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":5,"scenario":"new_authorization_behind_held","receiver":"gtk","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"second_waits":true,"still_waits":true,"settled":true,"then_accepted":true,"two_effects":true},"final":{"object":"item-0005","count":2,"inputs":[["item-0005",null],["item-0005",null]],"commits":[["item-0005",null],["item-0005",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":6,"scenario":"new_authorization_behind_held","receiver":"gtk","variant":"no_object_lock","rep":0,"checks":{"first_uncertain":true,"second_waits":false,"still_waits":true,"settled":false,"then_accepted":false,"two_effects":true},"final":{"object":"item-0006","count":2,"inputs":[["item-0006",null],["item-0006",null]],"commits":[["item-0006",null],["item-0006",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":7,"scenario":"two_writes","receiver":"gtk","variant":"guarded","rep":0,"checks":{"first":true,"spent":true,"second":true,"two_effects":true},"final":{"object":"item-0007","count":2,"inputs":[["item-0007",null],["item-0007",null]],"commits":[["item-0007",null],["item-0007",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":8,"scenario":"two_writes","receiver":"gtk","variant":"task_wide_slot","rep":0,"checks":{"first":true,"spent":true,"second":false,"two_effects":false},"final":{"object":"item-0008","count":1,"inputs":[["item-0008",null]],"commits":[["item-0008",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":9,"scenario":"decided_stays_spent","receiver":"gtk","variant":"guarded","rep":0,"checks":{"held":true,"recorded":true,"same_authorization_refused":true,"nothing_sent":true},"final":{"object":"item-0009","count":0,"inputs":[],"commits":[],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":10,"scenario":"decided_stays_spent","receiver":"gtk","variant":"reissue","rep":0,"checks":{"held":true,"recorded":true,"same_authorization_refused":false,"nothing_sent":false},"final":{"object":"item-0010","count":1,"inputs":[["item-0010",null]],"commits":[["item-0010",null]],"pending":0,"decoy":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":11,"scenario":"decided_blocks_object","receiver":"gtk","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":true,"no_new_input":true},"final":{"object":"item-0011","count":0,"inputs":[["item-0011",null]],"commits":[],"pending":1,"decoy":0},"faults":[],"result":"held"},
+{"id":12,"scenario":"decided_blocks_object","receiver":"gtk","variant":"no_suspect","rep":0,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":false,"no_new_input":false},"final":{"object":"item-0012","count":0,"inputs":[["item-0012",null],["item-0012",null]],"commits":[],"pending":2,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":13,"scenario":"late_landing","receiver":"gtk","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":true,"one_effect":true,"no_receipt":true,"then_accepted":true,"two_effects":true},"final":{"object":"item-0013","count":2,"inputs":[["item-0013",null],["item-0013",null]],"commits":[["item-0013",null],["item-0013",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":14,"scenario":"late_landing","receiver":"gtk","variant":"no_follow","rep":0,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":false,"one_effect":true,"no_receipt":true,"then_accepted":false,"two_effects":false},"final":{"object":"item-0014","count":1,"inputs":[["item-0014",null]],"commits":[["item-0014",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":15,"scenario":"same_authorization","receiver":"gtk","variant":"guarded","rep":1,"checks":{"first":true,"second_route_refused":true,"one_effect":true},"final":{"object":"item-0015","count":1,"inputs":[["item-0015",null]],"commits":[["item-0015",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":16,"scenario":"same_authorization","receiver":"gtk","variant":"effect_per_operation","rep":1,"checks":{"first":true,"second_route_refused":false,"one_effect":false},"final":{"object":"item-0016","count":2,"inputs":[["item-0016",null],["item-0016",null]],"commits":[["item-0016",null],["item-0016",null]],"pending":0,"decoy":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":17,"scenario":"new_authorization","receiver":"gtk","variant":"guarded","rep":1,"checks":{"first":true,"second_accepted":true,"two_effects":true,"neither_again":true},"final":{"object":"item-0017","count":2,"inputs":[["item-0017",null],["item-0017",null]],"commits":[["item-0017",null],["item-0017",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":18,"scenario":"new_authorization","receiver":"gtk","variant":"binding_identity","rep":1,"checks":{"first":true,"second_accepted":false,"two_effects":false,"neither_again":true},"final":{"object":"item-0018","count":1,"inputs":[["item-0018",null]],"commits":[["item-0018",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":19,"scenario":"new_authorization_behind_held","receiver":"gtk","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"second_waits":true,"still_waits":true,"settled":true,"then_accepted":true,"two_effects":true},"final":{"object":"item-0019","count":2,"inputs":[["item-0019",null],["item-0019",null]],"commits":[["item-0019",null],["item-0019",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":20,"scenario":"new_authorization_behind_held","receiver":"gtk","variant":"no_object_lock","rep":1,"checks":{"first_uncertain":true,"second_waits":false,"still_waits":true,"settled":false,"then_accepted":false,"two_effects":true},"final":{"object":"item-0020","count":2,"inputs":[["item-0020",null],["item-0020",null]],"commits":[["item-0020",null],["item-0020",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":21,"scenario":"two_writes","receiver":"gtk","variant":"guarded","rep":1,"checks":{"first":true,"spent":true,"second":true,"two_effects":true},"final":{"object":"item-0021","count":2,"inputs":[["item-0021",null],["item-0021",null]],"commits":[["item-0021",null],["item-0021",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":22,"scenario":"two_writes","receiver":"gtk","variant":"task_wide_slot","rep":1,"checks":{"first":true,"spent":true,"second":false,"two_effects":false},"final":{"object":"item-0022","count":1,"inputs":[["item-0022",null]],"commits":[["item-0022",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":23,"scenario":"decided_stays_spent","receiver":"gtk","variant":"guarded","rep":1,"checks":{"held":true,"recorded":true,"same_authorization_refused":true,"nothing_sent":true},"final":{"object":"item-0023","count":0,"inputs":[],"commits":[],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":24,"scenario":"decided_stays_spent","receiver":"gtk","variant":"reissue","rep":1,"checks":{"held":true,"recorded":true,"same_authorization_refused":false,"nothing_sent":false},"final":{"object":"item-0024","count":1,"inputs":[["item-0024",null]],"commits":[["item-0024",null]],"pending":0,"decoy":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":25,"scenario":"decided_blocks_object","receiver":"gtk","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":true,"no_new_input":true},"final":{"object":"item-0025","count":0,"inputs":[["item-0025",null]],"commits":[],"pending":1,"decoy":0},"faults":[],"result":"held"},
+{"id":26,"scenario":"decided_blocks_object","receiver":"gtk","variant":"no_suspect","rep":1,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":false,"no_new_input":false},"final":{"object":"item-0026","count":0,"inputs":[["item-0026",null],["item-0026",null]],"commits":[],"pending":2,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":27,"scenario":"late_landing","receiver":"gtk","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":true,"one_effect":true,"no_receipt":true,"then_accepted":true,"two_effects":true},"final":{"object":"item-0027","count":2,"inputs":[["item-0027",null],["item-0027",null]],"commits":[["item-0027",null],["item-0027",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":28,"scenario":"late_landing","receiver":"gtk","variant":"no_follow","rep":1,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":false,"one_effect":true,"no_receipt":true,"then_accepted":false,"two_effects":false},"final":{"object":"item-0028","count":1,"inputs":[["item-0028",null]],"commits":[["item-0028",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":29,"scenario":"same_authorization","receiver":"gtk","variant":"guarded","rep":2,"checks":{"first":true,"second_route_refused":true,"one_effect":true},"final":{"object":"item-0029","count":1,"inputs":[["item-0029",null]],"commits":[["item-0029",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":30,"scenario":"same_authorization","receiver":"gtk","variant":"effect_per_operation","rep":2,"checks":{"first":true,"second_route_refused":false,"one_effect":false},"final":{"object":"item-0030","count":2,"inputs":[["item-0030",null],["item-0030",null]],"commits":[["item-0030",null],["item-0030",null]],"pending":0,"decoy":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":31,"scenario":"new_authorization","receiver":"gtk","variant":"guarded","rep":2,"checks":{"first":true,"second_accepted":true,"two_effects":true,"neither_again":true},"final":{"object":"item-0031","count":2,"inputs":[["item-0031",null],["item-0031",null]],"commits":[["item-0031",null],["item-0031",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":32,"scenario":"new_authorization","receiver":"gtk","variant":"binding_identity","rep":2,"checks":{"first":true,"second_accepted":false,"two_effects":false,"neither_again":true},"final":{"object":"item-0032","count":1,"inputs":[["item-0032",null]],"commits":[["item-0032",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":33,"scenario":"new_authorization_behind_held","receiver":"gtk","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"second_waits":true,"still_waits":true,"settled":true,"then_accepted":true,"two_effects":true},"final":{"object":"item-0033","count":2,"inputs":[["item-0033",null],["item-0033",null]],"commits":[["item-0033",null],["item-0033",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":34,"scenario":"new_authorization_behind_held","receiver":"gtk","variant":"no_object_lock","rep":2,"checks":{"first_uncertain":true,"second_waits":false,"still_waits":true,"settled":false,"then_accepted":false,"two_effects":true},"final":{"object":"item-0034","count":2,"inputs":[["item-0034",null],["item-0034",null]],"commits":[["item-0034",null],["item-0034",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":35,"scenario":"two_writes","receiver":"gtk","variant":"guarded","rep":2,"checks":{"first":true,"spent":true,"second":true,"two_effects":true},"final":{"object":"item-0035","count":2,"inputs":[["item-0035",null],["item-0035",null]],"commits":[["item-0035",null],["item-0035",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":36,"scenario":"two_writes","receiver":"gtk","variant":"task_wide_slot","rep":2,"checks":{"first":true,"spent":true,"second":false,"two_effects":false},"final":{"object":"item-0036","count":1,"inputs":[["item-0036",null]],"commits":[["item-0036",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":37,"scenario":"decided_stays_spent","receiver":"gtk","variant":"guarded","rep":2,"checks":{"held":true,"recorded":true,"same_authorization_refused":true,"nothing_sent":true},"final":{"object":"item-0037","count":0,"inputs":[],"commits":[],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":38,"scenario":"decided_stays_spent","receiver":"gtk","variant":"reissue","rep":2,"checks":{"held":true,"recorded":true,"same_authorization_refused":false,"nothing_sent":false},"final":{"object":"item-0038","count":1,"inputs":[["item-0038",null]],"commits":[["item-0038",null]],"pending":0,"decoy":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":39,"scenario":"decided_blocks_object","receiver":"gtk","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":true,"no_new_input":true},"final":{"object":"item-0039","count":0,"inputs":[["item-0039",null]],"commits":[],"pending":1,"decoy":0},"faults":[],"result":"held"},
+{"id":40,"scenario":"decided_blocks_object","receiver":"gtk","variant":"no_suspect","rep":2,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":false,"no_new_input":false},"final":{"object":"item-0040","count":0,"inputs":[["item-0040",null],["item-0040",null]],"commits":[],"pending":2,"decoy":0},"faults":[],"result":"failed","service_log":""},
+{"id":41,"scenario":"late_landing","receiver":"gtk","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":true,"one_effect":true,"no_receipt":true,"then_accepted":true,"two_effects":true},"final":{"object":"item-0041","count":2,"inputs":[["item-0041",null],["item-0041",null]],"commits":[["item-0041",null],["item-0041",null]],"pending":0,"decoy":0},"faults":[],"result":"held"},
+{"id":42,"scenario":"late_landing","receiver":"gtk","variant":"no_follow","rep":2,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":false,"one_effect":true,"no_receipt":true,"then_accepted":false,"two_effects":false},"final":{"object":"item-0042","count":1,"inputs":[["item-0042",null]],"commits":[["item-0042",null]],"pending":0,"decoy":0},"faults":[],"result":"failed","service_log":""}
+]}

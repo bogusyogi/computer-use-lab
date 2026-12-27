@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>Map lab</title><div id=root></div>
+<script>
+// A disposable application with two documents in tabs, a toolbar, and a dialog. It reports its own changes, numbered, and
+// counts every save by the document it reached. The lab decides which reports get lost.
+const life=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16)).join('');
+let seq=0,serial=0;const events=[],saves=[];
+const s={tab:'a',docs:{a:'doc-a',b:'doc-b'},modal:null,layout:0,save:1,decoy:0};
+function draw(){serial++;const save=n=>`<button data-k=save${n}>Save</button>`,bar=s.layout?`<div><span><i></i>${s.save?save(1):''}</span></div>`:`<div>${s.save?save(1):''}</div>`;
+ root.innerHTML=`<nav>${Object.keys(s.docs).map(t=>`<button role=tab aria-selected=${t===s.tab} data-t=${t}>${s.docs[t]}</button>`).join('')}</nav>${bar}${s.decoy?`<footer>${save(2)}</footer>`:''}<main>${s.docs[s.tab]}</main>${s.modal?`<dialog open>${s.modal}</dialog>`:''}`;
+ for(const b of root.querySelectorAll('[data-k]'))b.onclick=()=>{if(s.modal){saves.push('blocked');return}saves.push(b.dataset.k==='save1'?s.docs[s.tab]:'copy')};}
+function change(kind,f){f();draw();events.push({seq:++seq,life,kind})}
+const CH={tab:()=>{s.tab=s.tab==='a'?'b':'a'},rename:()=>{s.docs[s.tab]+='-renamed'},replace:()=>{s.docs[s.tab]='doc-new'},modal:()=>{s.modal='Replace file?'},layout:()=>{s.layout=1},remove:()=>{s.save=0},twin:()=>{s.decoy=1}};
+window.apply=k=>change(k,CH[k]);
+window.mark=()=>({life,serial,doc:s.docs[s.tab],modal:!!s.modal,seq});   // Small enough to read before every use.
+window.list=()=>{const out=[];const go=(e,p)=>{[...e.children].forEach((c,i)=>{const q=[...p,i];out.push({path:q,tag:c.tagName,role:c.getAttribute('role'),name:c.children.length?'':c.textContent,selected:c.getAttribute('aria-selected')});go(c,q)})};go(root,[]);return{...mark(),nodes:out}};
+window.at=p=>p.reduce((e,i)=>e&&e.children[i],root)??null;
+draw();
+</script>

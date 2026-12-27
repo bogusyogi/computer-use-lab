@@ -1,0 +1,21 @@
+{
+  "key": "R7",
+  "kind": "delivered",
+  "object": "draft19",
+  "limit": 1,
+  "binding": {
+    "account": "work",
+    "object": "draft19",
+    "revision": "rev4",
+    "verb": "send",
+    "destination": {
+      "kind": "recipient_set",
+      "id": "recipients11"
+    },
+    "payload": {
+      "kind": "sealed",
+      "id": "body-and-attachments-17",
+      "revision": "p3"
+    }
+  }
+}

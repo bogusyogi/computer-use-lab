@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "app": "geany",
+      "route": "gio",
+      "case": 0,
+      "sent": false,
+      "status": "no_export"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 0,
+      "sent": true,
+      "count": 738,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 0,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "gio",
+      "case": 1,
+      "sent": false,
+      "status": "no_export"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 1,
+      "sent": true,
+      "count": 738,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 1,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "gio",
+      "case": 2,
+      "sent": false,
+      "status": "no_export"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 2,
+      "sent": true,
+      "count": 738,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 2,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    }
+  ],
+  "summary": {
+    "no_export": 3,
+    "verified": 6
+  }
+}

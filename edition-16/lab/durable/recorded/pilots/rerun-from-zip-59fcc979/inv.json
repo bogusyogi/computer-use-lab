@@ -1,0 +1,125 @@
+{
+ "queue": 16384,
+ "rows": [
+  {
+   "variant": "events",
+   "phases": [
+    {
+     "phase": "steady",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 0.0
+    },
+    {
+     "phase": "slept",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 0.001
+    },
+    {
+     "phase": "restarted",
+     "wrong_before_listing": 20,
+     "repaired": 0,
+     "wrong_after": 20,
+     "listing_ms": 0.001
+    },
+    {
+     "phase": "overflow",
+     "wrong_before_listing": 1,
+     "repaired": 0,
+     "wrong_after": 1,
+     "listing_ms": 0.001
+    }
+   ],
+   "event_lag_ms": {
+    "median": 1.133,
+    "worst": 2.174
+   },
+   "lookup_ms": 0.0047,
+   "repaired_after_overflow": null,
+   "unapproved_rows": 0,
+   "forgotten": true
+  },
+  {
+   "variant": "listing",
+   "phases": [
+    {
+     "phase": "steady",
+     "wrong_before_listing": 14,
+     "repaired": 14,
+     "wrong_after": 0,
+     "listing_ms": 14.953
+    },
+    {
+     "phase": "slept",
+     "wrong_before_listing": 20,
+     "repaired": 20,
+     "wrong_after": 0,
+     "listing_ms": 20.367
+    },
+    {
+     "phase": "restarted",
+     "wrong_before_listing": 20,
+     "repaired": 20,
+     "wrong_after": 0,
+     "listing_ms": 19.463
+    },
+    {
+     "phase": "overflow",
+     "wrong_before_listing": 19,
+     "repaired": 19,
+     "wrong_after": 0,
+     "listing_ms": 17.382
+    }
+   ],
+   "event_lag_ms": null,
+   "lookup_ms": 0.0042,
+   "repaired_after_overflow": null,
+   "unapproved_rows": 0,
+   "forgotten": true
+  },
+  {
+   "variant": "both",
+   "phases": [
+    {
+     "phase": "steady",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 1.855
+    },
+    {
+     "phase": "slept",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 1.651
+    },
+    {
+     "phase": "restarted",
+     "wrong_before_listing": 20,
+     "repaired": 20,
+     "wrong_after": 0,
+     "listing_ms": 20.703
+    },
+    {
+     "phase": "overflow",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 3.699
+    }
+   ],
+   "event_lag_ms": {
+    "median": 1.071,
+    "worst": 3.518
+   },
+   "lookup_ms": 0.0046,
+   "repaired_after_overflow": 1,
+   "unapproved_rows": 0,
+   "forgotten": true
+  }
+ ]
+}

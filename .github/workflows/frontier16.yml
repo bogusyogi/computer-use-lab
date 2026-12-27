@@ -1,0 +1,34 @@
+name: frontier16
+on:
+  push:
+    branches: [claude/edition-16]
+    paths: [edition-16/lab/frontier/**, .github/workflows/frontier16.yml]
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: handoff, run: 'handoff.py /tmp/out/handoff.json pilot 2'}
+          - {name: appmap, run: 'appmap.py /tmp/out/appmap.json pilot 2'}
+          - {name: crop, run: 'crop.py /tmp/out/crop.json pilot 5'}
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup-linux.sh
+      - run: |
+          set -o pipefail
+          pip install -q pillow==11.3.0; mkdir -p /tmp/out; cd edition-16/lab/frontier
+          python3 -B ${{ matrix.run }} 2>&1 | tee /tmp/out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: /tmp/out

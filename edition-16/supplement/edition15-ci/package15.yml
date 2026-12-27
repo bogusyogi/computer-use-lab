@@ -1,0 +1,33 @@
+name: package15
+on:
+  push:
+    branches: [claude/edition-15]
+    paths: [.github/package15]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup-linux.sh
+      - run: |
+          set -eo pipefail
+          pip install -q numpy scikit-learn mcp
+          mkdir -p /tmp/out; cd edition-15
+          python3 -B tools/render.py 2>&1 | tee /tmp/out/render.txt
+          mkdir -p lab/durable/recorded15/reader; python3 -B tools/check_reader.py lab/durable/recorded15/reader/reader.json > /tmp/out/reader.txt
+          python3 -B -m unittest discover -s tests 2>&1 | tee /tmp/out/tests.txt
+          python3 -B tools/package.py /tmp/out/Computer-Use-Edition-15.zip | tee /tmp/out/package.txt
+          mkdir /tmp/fresh; cd /tmp/fresh; unzip -q /tmp/out/Computer-Use-Edition-15.zip; cd Computer-Use-Edition-15
+          python3 -B verify_handoff.py 2>&1 | tee /tmp/out/verify.txt
+          python3 -B -m unittest discover -s tests 2>&1 | tail -4 | tee /tmp/out/fresh-tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: package
+          path: /tmp/out
