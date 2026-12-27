@@ -2,7 +2,7 @@ name: linux15
 on:
   push:
     branches: [claude/edition-15]
-    paths: [edition-15/**, .github/setup-linux.sh, .github/workflows/linux15.yml, '!edition-15/**/recorded15/**']
+    paths: [.github/workflows/linux15.yml]   # Full recordings, started on purpose.
 permissions:
   contents: read
 concurrency:
@@ -26,7 +26,6 @@ jobs:
           - {name: clickwait, run: 'cd edition-15/lab/durable && python3 -B shards.py clickwait.py /tmp/out/k.json 4 edition15-final 1600'}
           - {name: late, run: 'cd edition-15/lab/durable && python3 -B late_checks.py /tmp/out/c.json edition15-final 20'}
           - {name: storage, run: 'cd edition-15/lab/durable && sudo -E env PATH=$PATH python3 -B storage_study.py /tmp/out/st.json edition15-final 3'}
-          - {name: campaign, run: 'cd edition-15/lab/durable && python3 -B campaign.py freeze /tmp/out/campaign && python3 -B campaign.py run /tmp/out/campaign 4 && python3 -B audit.py /tmp/out/campaign'}
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90

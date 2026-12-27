@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edition: [edition-14, edition-15]
-        copy: [1, 2, 3]
+        edition: [edition-15]
+        copy: [1, 2, 3, 4, 5, 6]
     name: ${{ matrix.edition }}-${{ matrix.copy }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
