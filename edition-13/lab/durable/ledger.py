@@ -3,7 +3,7 @@
 One process owns the store at a time (flock, released by the kernel at death).
 Every boot is a new generation. A stale generation can neither admit nor settle.
 """
-import fcntl,hashlib,json,sqlite3,threading,time
+import fcntl,hashlib,json,os,sqlite3,threading,time
 from contextlib import contextmanager
 
 VERSION=1
@@ -50,11 +50,8 @@ class Stale(Exception):pass
 
 class Ledger:
     def __init__(self,path):
-        self.owner=open(str(path)+'.lock','a')
-        try:fcntl.flock(self.owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError:
-            self.owner.close()
-            raise Busy('another process owns this store')
+        self.owner=self.claim(path)
+        os.close(os.open(path,os.O_CREAT|os.O_RDWR,0o600))   # The journal holds sessions. SQLite gives its side files the same mode.
         self.lock=threading.RLock()
         self.db=sqlite3.connect(path,isolation_level=None,check_same_thread=False)
         self.db.row_factory=sqlite3.Row
@@ -77,6 +74,13 @@ class Ledger:
             # Any view or lease issued before this boot is void.
             db.execute('update task set lease=lease+1')
             self.log(db,None,'boot',{})
+    def claim(self,path):
+        owner=open(str(path)+'.lock','a')
+        try:fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            owner.close()
+            raise Busy('another process owns this store')
+        return owner
     @contextmanager
     def tx(self,boot=False):
         with self.lock:

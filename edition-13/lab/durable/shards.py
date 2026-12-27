@@ -2,9 +2,12 @@
 
 python3 -B shards.py SCRIPT OUTPUT SHARDS [ARGS...]   runs SCRIPT PART ARGS... SHARD SHARDS and keeps no row out.
 """
-import json,subprocess as sp,sys,tempfile
+import hashlib,json,subprocess as sp,sys,tempfile
 from collections import Counter
 from pathlib import Path
+CORE='ledger.py device.py link.py drivers.py receiver.html runner.py weakened.py harness.py oracle.py lines.py gtk_host.py shards.py'.split()
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def sources(*more):return {n:sha(Path(__file__).with_name(n)) for n in (*CORE,*more)}
 def merge(parts):
     head={k:v for k,v in parts[0].items() if k not in ('rows','summary')}
     assert all({k:v for k,v in p.items() if k not in ('rows','summary')}==head for p in parts),'shards ran under different conditions'
@@ -21,7 +24,7 @@ def main(script,out,n,*args):
             print('shard exit codes',codes,file=sys.stderr)
             if parts:Path(out+'.partial').write_text(json.dumps(parts))
             raise SystemExit(1)
-        data=merge(parts)
+        data=dict(merge(parts),sources=sources(Path(script).name))
     if any('variant' in r for r in data['rows']):
         data['summary']={v:dict(Counter(r['result'] for r in data['rows'] if r['variant']==v)) for v in dict.fromkeys(r['variant'] for r in data['rows'])}
     with Path(out).open('x') as f:

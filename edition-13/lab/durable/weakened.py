@@ -1,26 +1,22 @@
-"""Isolated negative controls. Each class removes one guard. Never import this from a real service."""
-import os
+"""Isolated negative controls. Each class removes one guard and keeps the others. Never import this from a real service."""
+import sqlite3,os
 from ledger import Ledger,digest
 from device import Device
 class PerRequest(Ledger):
-    """Deduplicates request IDs only. The effect key carries the operation."""
     def effect(self,binding,op):return digest([binding,op])
     def resource(self,binding,op):return op
 class RequestOnly(Device):
+    """Guard removed: one effect, one operation. Only request IDs are deduplicated. Accounting still reports the truth."""
     ledger_type=PerRequest
-    def allowance(self,db,task,assume=None):
-        a=super().allowance(db,task,assume)
-        # The balance also forgets anything the current request did not do.
-        return a if assume else dict(a,reserved=0,consumed=0,pending=[])
+    def occupied(self,db,task):return False
 class QuietRelease(Device):
-    """Treats an unchanged screen as proof that nothing was sent."""
+    """Guard removed: absence must be proved. An unchanged screen or a queued write frees the slot."""
     def settle(self,op,task,rid,found,live=False):
         if found['state'] in ('unknown','queued'):found=dict(state='never',basis='never_delivered',evidence={})
         return super().settle(op,task,rid,found,live)
 class ForgetStop(Device):
-    """Keeps revocation in memory. A restart loses it."""
+    """Guard removed: revocation is durable. A restart loses it."""
     def __init__(self,store,*a,**k):
-        import sqlite3
         if os.path.exists(store):
             db=sqlite3.connect(store)
             if db.execute("select count(*) from sqlite_master where name='task'").fetchone()[0]:
@@ -30,9 +26,19 @@ class ForgetStop(Device):
             db.close()
         super().__init__(store,*a,**k)
 class Amnesia(Device):
-    """Edition 12 behavior. A fresh table on every start."""
+    """Guard removed: the store itself is kept. This is Edition 12 behaviour on a fresh store, so it loses spend and stop together."""
     def __init__(self,store,*a,**k):
         for s in ('','-wal','-shm'):
             if os.path.exists(str(store)+s):os.unlink(str(store)+s)
         super().__init__(store,*a,**k)
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia)
+class AnyPrincipal(Device):
+    """Guard removed: the task belongs to one principal."""
+    def call(self,principal,q):
+        g=self.grants.get(q.get('scope') if q.get('method')=='open' else q.get('task')) if type(q)==dict else None
+        return super().call(g['principal'] if g else principal,q)
+class Unowned(Ledger):
+    def claim(self,path):return open(str(path)+'.lock','a')
+class NoOwner(Device):
+    """Guard removed: one process owns the store."""
+    ledger_type=Unowned
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner)
