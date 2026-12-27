@@ -1,0 +1,35 @@
+name: review14-replay
+on:
+  push:
+    branches: [claude/edition-15]
+    paths: [edition-15/review14/**, .github/workflows/review14.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay unchanged Edition 14 code on Chrome 159.0.8154.112
+        run: |
+          set -eo pipefail
+          pip install -q playwright==1.63.0 jsonschema==4.26.0
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip
+          unzip -q /tmp/c.zip -d /opt/c || sudo unzip -q /tmp/c.zip -d /opt/c
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          export CU_CHROMIUM=/opt/c/chrome-linux64/chrome
+          cp -r edition-15/review14 /tmp/r; cd /tmp/r; sha256sum -c SHA256SUMS
+          mkdir /tmp/out; $CU_CHROMIUM --version | tee /tmp/out/browser.txt
+          for i in 1 2 3; do for s in review projections facts; do python3 -B $s.py 2>&1 | tee /tmp/out/$s-$i.txt; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay
+          path: /tmp/out
