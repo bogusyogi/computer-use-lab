@@ -2,7 +2,7 @@ name: linux15
 on:
   push:
     branches: [claude/edition-15]
-    paths: [.github/workflows/linux15.yml]   # Full recordings, started on purpose.
+    paths: [.github/workflows/linux15.yml]   # Full recordings, started on purpose. Final code.
 permissions:
   contents: read
 concurrency:
@@ -24,6 +24,8 @@ jobs:
           - {name: neovim, run: 'cd edition-15/lab/durable && python3 -B shards.py save_study.py /tmp/out/n.json 4'}
           - {name: geany, run: 'cd edition-15/lab/durable && python3 -B shards.py geany_study.py /tmp/out/g.json 3 edition15-final'}
           - {name: clickwait, run: 'cd edition-15/lab/durable && python3 -B shards.py clickwait.py /tmp/out/k.json 4 edition15-final 1600'}
+          - {name: clickload, run: 'cd edition-15/lab/durable && python3 -B shards.py clickload.py /tmp/out/cl.json 4 edition15-final 1200'}
+          - {name: campaign, run: 'pip install -q numpy scikit-learn mcp && cd edition-15/lab/durable && python3 -B campaign.py freeze /tmp/out/campaign && python3 -B campaign.py run /tmp/out/campaign 4 && python3 -B audit.py /tmp/out/campaign'}
           - {name: late, run: 'cd edition-15/lab/durable && python3 -B late_checks.py /tmp/out/c.json edition15-final 20'}
           - {name: storage, run: 'cd edition-15/lab/durable && sudo -E env PATH=$PATH python3 -B storage_study.py /tmp/out/st.json edition15-final 3'}
     name: ${{ matrix.name }}
