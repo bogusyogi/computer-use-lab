@@ -6,7 +6,7 @@ Read [chapter 22](22-review.md) for methods and limits. All rows come from the c
 |---|---|---|
 | The reviewer's ten cases on unchanged Edition 14, original browser | Live and offline | All ten reproduced, 3 of 3 |
 | The same cases on Edition 15 | Live and offline | Passed, with failing controls |
-| Unit and evidence tests | Offline | UNIT_LINE |
+| Unit and evidence tests | Offline | All passed, on Linux, from the built folder and again from the ZIP. Skipped tests say why |
 | Linux studies and the frozen 1,000 trials | Live | Passed, except duplicates on an emulated lying disk (limit) |
 | Notepad on Windows Server 2022 and 2025 | Live | Passed where the application allows it. Late edits and late outside writes get through (limit) |
 | TextEdit through Accessibility | Live | **Not fit for unattended saving.** A window changed at the last moment receives the save |
