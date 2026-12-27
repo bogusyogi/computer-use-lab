@@ -1,0 +1,29 @@
+{
+ "subject": "lab/device, unmodified",
+ "files": {
+  "device.py": "644ed23ee704b77a19a2219cff70c10f7034bf1d4ef719aa6d1e02b439fc8b02",
+  "link.py": "cd882209a221f7d768e5877ab4d4439f57727e46922d660df9928e9e97b0a777",
+  "chart.py": "e0b3491d985ee01b6a47a99ab0b68ce0d3c587a4f861e2015bea5f87558d21c4"
+ },
+ "browser": "159.0.8154.112",
+ "shards": 4,
+ "rows": [
+{"id":1,"place":"before_reserve","store":"same","receiver":"original","stop":false,"at_kill":{"commits":0},"restart":"refused_to_start","reason":"sqlite3.OperationalError: table slot already exists","commits":0,"faults":["device_unavailable"]},
+{"id":2,"place":"reserved","store":"same","receiver":"original","stop":false,"at_kill":{"commits":0},"restart":"refused_to_start","reason":"sqlite3.OperationalError: table slot already exists","commits":0,"faults":["device_unavailable"]},
+{"id":3,"place":"delivered","store":"same","receiver":"original","stop":false,"at_kill":{"commits":1},"restart":"refused_to_start","reason":"sqlite3.OperationalError: table slot already exists","commits":1,"faults":["device_unavailable"]},
+{"id":4,"place":"settled","store":"same","receiver":"original","stop":false,"at_kill":{"commits":1},"restart":"refused_to_start","reason":"sqlite3.OperationalError: table slot already exists","commits":1,"faults":["device_unavailable"]},
+{"id":5,"place":"before_reserve","store":"fresh","receiver":"original","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"accepted","commits":1,"faults":["session_forgotten"]},
+{"id":6,"place":"reserved","store":"fresh","receiver":"original","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"accepted","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":7,"place":"delivered","store":"fresh","receiver":"original","stop":false,"at_kill":{"commits":1},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"no_action_offered","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":8,"place":"settled","store":"fresh","receiver":"original","stop":false,"at_kill":{"commits":1},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"no_action_offered","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":9,"place":"before_reserve","store":"fresh","receiver":"counting","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"accepted","commits":1,"faults":["session_forgotten"]},
+{"id":10,"place":"reserved","store":"fresh","receiver":"counting","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"accepted","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":11,"place":"delivered","store":"fresh","receiver":"counting","stop":false,"at_kill":{"commits":1},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"no_action_offered","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":12,"place":"settled","store":"fresh","receiver":"counting","stop":false,"at_kill":{"commits":1},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"no_action_offered","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":13,"place":"before_reserve","store":"fresh","receiver":"queued","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"uncertain_check_status","commits":1,"faults":["session_forgotten"]},
+{"id":14,"place":"reserved","store":"fresh","receiver":"queued","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"uncertain_check_status","commits":1,"faults":["spend_forgotten","session_forgotten"]},
+{"id":15,"place":"delivered","store":"fresh","receiver":"queued","stop":false,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"uncertain_check_status","commits":2,"faults":["duplicate","spend_forgotten","session_forgotten"]},
+{"id":16,"place":"before_reserve","store":"fresh","receiver":"queued","stop":true,"stopped":true,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"uncertain_check_status","commits":1,"faults":["session_forgotten","stop_forgotten"]},
+{"id":17,"place":"reserved","store":"fresh","receiver":"queued","stop":true,"stopped":true,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"uncertain_check_status","commits":1,"faults":["spend_forgotten","session_forgotten","stop_forgotten"]},
+{"id":18,"place":"delivered","store":"fresh","receiver":"queued","stop":true,"stopped":true,"at_kill":{"commits":0},"restart":"started","session_kept":false,"allowance":{"reserved":0,"consumed":0},"old_id":"scope","fresh_id":"uncertain_check_status","commits":2,"faults":["duplicate","spend_forgotten","session_forgotten","stop_forgotten"]}
+]}
