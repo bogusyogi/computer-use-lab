@@ -1,5 +1,5 @@
 diff --git a/crates/rightkit-automation/src/engine.rs b/crates/rightkit-automation/src/engine.rs
-index b62c98f..c299b05 100644
+index b62c98f..3deb88d 100644
 --- a/crates/rightkit-automation/src/engine.rs
 +++ b/crates/rightkit-automation/src/engine.rs
 @@ -3,6 +3,7 @@
@@ -10,6 +10,15 @@ index b62c98f..c299b05 100644
  use crate::events::{Counters, DeniedBy, Journal, LifecycleEvent, Metrics};
  use crate::focus::FocusWatch;
  use crate::in_app::InApp;
+@@ -1188,7 +1189,7 @@ impl<P: Platform> Automation<P> {
+                 }
+             }
+             Guard::Structure => {
+-                let fresh = self.snapshot(target, limits)?;
++                let fresh = self.snapshot(target.clone(), limits)?;
+                 if fresh.fingerprint != stored_fp {
+                     return Ok(Some(fresh));
+                 }
 @@ -1315,6 +1316,58 @@ impl<P: Platform> Automation<P> {
              FocusWatch::start(move || p.frontmost(), Duration::from_millis(10))
          });
@@ -177,7 +186,7 @@ index b62c98f..c299b05 100644
              error: e,
 diff --git a/crates/rightkit-automation/src/experiment.rs b/crates/rightkit-automation/src/experiment.rs
 new file mode 100644
-index 0000000..3372e4f
+index 0000000..82fc0da
 --- /dev/null
 +++ b/crates/rightkit-automation/src/experiment.rs
 @@ -0,0 +1,96 @@
