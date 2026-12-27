@@ -1,5 +1,5 @@
 {
-  "cohort": "linux-gtk-chromium-durable-13",
+  "cohort": "linux-gtk-chromium-durable-13b",
   "plan": "31ad40298f91dc3b2496645c0f7c014ea85e05d91a44bbedfd38a66ea558fee5",
   "files": {
     "lab/durable/ledger.py": "39bff3e1e9e8cf525d834fed502b98dfd517ff9d0f8c9801f4433283d1270943",
@@ -18,8 +18,8 @@
     "lab/durable/attention.py": "dc2f7233d288d10ee2502eda4141fe2bb94102beed854f954620120b0ad7dcdb",
     "lab/durable/editor.py": "9ee5ec345d88cbb9a852b803a7e34b968bd50439a9afd524f5de185282ac2965",
     "lab/durable/editor.lua": "b0bbfda4b045451ff36179ce3d2680aaafee6236d88d11fb898772782fa616b1",
-    "lab/durable/campaign.py": "f8c38253ef46546b902dcdbb57f413cd1b6ec17777960b2912be8a6715c608ee",
-    "lab/durable/audit.py": "acc53e6edddff6f2ce9b96ff0cd86ab005fbf7780fdf42bc28f6117d5eb6d4f3",
+    "lab/durable/campaign.py": "1bb7828c3e4f59b6ef16004c47c3c9588600731e9b638e58e5255ccde8fbd492",
+    "lab/durable/audit.py": "c8be1bd81688ecfd16d4c3c145397de1d512b8641343f729f114d3acaeafe395",
     "lab/durable/environment.py": "c5172d6a92a6e1f94fb94eac91e36b2d8fc814a36f0fe21303e367bdd0747368",
     "lab/paired/counter.py": "af68d3115fff9520f3ece9b0284c38a567e867c117ddca7b15c1e0267d8b2eff",
     "lab/native/dummy.conf": "7bb822a5def2c83ed62a71b171a871a433b1d4e81f008d2bc311a8f5e669ca43",

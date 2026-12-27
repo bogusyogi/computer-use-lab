@@ -6,4 +6,4 @@ Read `edition-13/START-HERE.md`, then `20-restart.md`, `Verification.md` and `NE
 
 `exploratory-printed.txt` is the only remnant of an early run on another machine. It covers 2 of 6 shards, predates the current code and must not be cited.
 
-The branch `claude/edition-13-final` adds `edition-13/ERRATA.md`, the restored `e40d376a` campaign and two items in NEXT.md. Code, chapter 20 and the reader are the same as at `f645308e`.
+The corrections from `claude/edition-13-final` are folded into chapter 20, NEXT.md and Verification.md. The submitted campaign is cohort 13b.

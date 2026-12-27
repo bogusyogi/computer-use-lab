@@ -14,7 +14,7 @@ from oracle import judge
 import environment,shards
 sys.path.insert(0,str(ROOT/'tests'))
 import reliability
-COHORT='linux-gtk-chromium-durable-13'
+COHORT='linux-gtk-chromium-durable-13b'
 FILES=['lab/durable/'+n for n in (*shards.CORE,'campaign.py','audit.py','environment.py')]+['lab/paired/counter.py','lab/native/dummy.conf','tests/reliability.py','examples/Core.schema.json']
 def scopes(target):return target,target+'-rival'
 def freeze(out):
@@ -47,6 +47,7 @@ def one(svc,host,grants,x):
             svc.arm('before_reserve',k)
             s.c.send(q)
         for k in (a,b):svc.at('before_reserve',k)
+        note('stalled',[act['request_id'],other['request_id']])   # Both are inside the device, before either reserved.
         svc.tell('go',a,b)   # One message releases both threads.
         replies=[s.c.read() for s in (one,two)]
         note('race',sorted(r.get('error','confirmed') for r in replies))
@@ -62,8 +63,12 @@ def one(svc,host,grants,x):
         note('same_id',(lambda r:r.get('error','replayed'))(two.send(act)))
         note('fresh_id',two.attempt().get('error','sent'))
     elif fault=='lost_reply':
+        # Count what this client reads after the send. The injector's own record, not an inference from the replay.
+        reads,read=[],one.c.read
+        one.c.read=lambda:(reads.append(1),read())[1]
         one.c.send(act)
         one.c.close()
+        note('disconnected',dict(request=act['request_id'],replies_read=len(reads),socket_closed=one.c.s.fileno()==-1))
         wait(lambda:rows() and not svc.open_ops(a),3)
         two=Script(svc.client(),grants[a],'b')
         two.open()
@@ -72,7 +77,9 @@ def one(svc,host,grants,x):
         note('first',(lambda r:r.get('error','confirmed'))(one.send(act)))
         two=Script(svc.client(),grants[a],'b')
         two.open()
-        note('fresh_id',two.attempt().get('error','sent'))
+        outcome=two.attempt().get('error','sent')
+        note('requests',[act['request_id'],f'{two.prefix}-{two.n}'])
+        note('fresh_id',outcome)
         # A rival task on the same object is a second route to the same effect.
         three=Script(svc.client(),grants[b],'c')
         three.open()

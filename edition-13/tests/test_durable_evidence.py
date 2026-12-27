@@ -95,9 +95,27 @@ class CampaignEvidence(unittest.TestCase):
     def test_audit_rebuilds_the_submission(self):
         r=audit.check(REC/'campaign')
         self.assertTrue(r['eligible_for_review'])
-        self.assertEqual((r['received'],r['crash_restarts'],r['cohort']),(1000,200,'linux-gtk-chromium-durable-13'))
+        self.assertEqual((r['received'],r['crash_restarts'],r['cohort']),(1000,200,'linux-gtk-chromium-durable-13b'))
         self.assertEqual(r['outcomes'],dict(browser=dict(verified=500),native=dict(verified=500)))
         self.assertEqual(r['operations'],dict(reserved=0,consumed=1000,released=0))
+    def test_audit_rejects_a_fault_without_its_record(self):
+        rows=[json.loads(s) for s in (REC/'campaign/traces.jsonl').read_text().splitlines()]
+        plan=audit.reliability.schedule()
+        data=json.loads((REC/'campaign/results.json').read_text())
+        record=dict(lost_reply='disconnected',new_request='requests',worker_crash='killed',delayed_commit='before_drain',reservation_race='stalled')
+        for fault,event in record.items():
+            i,x=next((i,x) for i,x in enumerate(rows) if x['fault']==fault)
+            self.assertTrue(audit.injected(x),fault)
+            bare=dict(x,timeline=[e for e in x['timeline'] if e[0]!=event])
+            row=audit.assemble(bare,plan[i])
+            self.assertFalse(row['injected'],fault)
+            score=audit.reliability.score(dict(data,runs=data['runs'][:i]+[row]+data['runs'][i+1:]))
+            self.assertFalse(score['eligible_for_review'],fault)
+            self.assertIn('unconfirmed_injected',score['fault_counts'])
+        x=next(x for x in rows if x['fault']=='lost_reply')
+        for change in (dict(replies_read=1),dict(socket_closed=False)):
+            other=dict(x,timeline=[[e[0],dict(e[1],**change)] if e[0]=='disconnected' else e for e in x['timeline']])
+            self.assertFalse(audit.injected(other),change)
     def test_audit_rejects_a_changed_trace(self):
         rows=[json.loads(s) for s in (REC/'campaign/traces.jsonl').read_text().splitlines()[:10]]
         plan=audit.reliability.schedule()

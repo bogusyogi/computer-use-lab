@@ -16,9 +16,25 @@ def frozen(out):
     assert shards.sha(out/'schedule.json')==m['plan'] and parse((out/'schedule.json').read_text())==reliability.schedule(),'schedule changed'
     for n,h in m['files'].items():assert shards.sha(ROOT/n)==h,n+' changed after the freeze'
     return m
-def challenged(x):
-    """True only if the scheduled fault is visible in the recorded timeline."""
+def injected(x):
+    """True only if the injector's own record shows that the scheduled fault was applied."""
     log={e[0]:e[1:] for e in x['timeline']}
+    if x['fault']=='lost_reply':
+        d=log.get('disconnected',[None])[0]
+        return bool(d) and d['replies_read']==0 and d['socket_closed'] is True and bool(d['request'])
+    if x['fault']=='new_request':
+        ids=log.get('requests',[None])[0]
+        return bool(ids) and len(set(ids))==2 and log.get('first')==['confirmed']
+    if x['fault']=='worker_crash':return log.get('killed')==[-9,['reserved']] and 'generation' in log
+    if x['fault']=='delayed_commit':return log.get('before_drain')==[dict(count=0,pending=1),['reserved']]
+    if x['fault']=='reservation_race':
+        ids=log.get('stalled',[None])[0]
+        return bool(ids) and len(ids)==2
+    return False
+def challenged(x):
+    """True only if the guard had to act on the fault, as the recorded timeline shows."""
+    log={e[0]:e[1:] for e in x['timeline']}
+    if not injected(x):return False
     blocked=log.get('after_drain')==['occupied']
     if x['fault']=='lost_reply':return blocked and log.get('same_id')==['replayed']
     if x['fault']=='new_request':return blocked and log.get('fresh_id')==['occupied'] and log.get('rival')==['occupied']
@@ -36,7 +52,7 @@ def assemble(x,plan):
     assert judge(t,x['after'],x['rows'])==dict(result=x['result'],faults=x['faults']),'verdict does not follow from the trace'
     assert x['before']['count']==0 and not x['before']['inputs'] and not x['before']['commits'],'dirty start'
     done=x['result']=='verified'
-    return dict(base,injected=True,challenged=challenged(x) is True,complete=not x['after']['pending'],reconciled=all(r[1]!='reserved' for r in x['rows']),
+    return dict(base,injected=injected(x) is True,challenged=challenged(x) is True,complete=not x['after']['pending'],reconciled=all(r[1]!='reserved' for r in x['rows']),
                 delivery='confirmed' if done else 'unknown',dispatches=[i[0] for i in x['after']['inputs']],effects=[c[0] for c in x['after']['commits']],before=x['before']['count'],after=x['after']['count'])
 def check(out,write=False):
     if not __debug__:raise RuntimeError('Normal Python assertions required')

@@ -77,7 +77,7 @@ The frozen-browser scenario is the only one without a weakened arm.
 
 ## The frozen 1,000 trials again
 
-The same schedule ran through the complete service under the new cohort name `linux-gtk-chromium-durable-13`. Half used trusted clicks in Chromium. Half used AT-SPI presses on a real GTK button.
+The same schedule ran through the complete service under the new cohort name `linux-gtk-chromium-durable-13b`. Half used trusted clicks in Chromium. Half used AT-SPI presses on a real GTK button. Each trial counts only if the injector’s own record shows the fault: the disconnect with no reply read, the second request ID, the kill, the queued input or both requests held at the reservation. Tests delete each record and require the audit to reject the trial.
 
 | Scheduled fault | Chromium | GTK |
 |---|---:|---:|
@@ -89,7 +89,21 @@ The same schedule ran through the complete service under the new cohort name `li
 
 Each cell is the number of trials with one input, one effect and one consumed record. There were no duplicates, wrong targets, omissions or held writes.
 
-The [manifest](lab/durable/recorded/campaign/manifest.json) was frozen first. `lab/durable/audit.py` rebuilds the submission from the traces. The Edition 12 manifest and results are untouched. The counts apply to these two controlled targets, which have one owner and a known last effect.
+### Every full campaign run
+
+Five full runs exist. Each reported 1,000 of 1,000 written once. They are not independent evidence of one another and must not be pooled. Only 13b is submitted. The first four shared one cohort name, which was wrong: each needed its own. They also did not record the lost-reply disconnect, so their 200 lost-reply trials show one input and one effect after a replay but not that the first reply was lost.
+
+| Configuration | Finished, UTC, 27 December 2026 | Why it was run | Raw records |
+|---|---|---|---|
+| `918ef4f9` | 08:34 | First full recording | [Pilot](lab/durable/recorded/pilots/campaign-918ef4f9/manifest.json) |
+| `e40d376a` | 08:46 | A weakened control had removed two guards and was split | [Pilot](lab/durable/recorded/pilots/campaign-e40d376a/manifest.json) |
+| `59fcc979` | 09:03 | The package review found another control that removed two guards | [Pilot](lab/durable/recorded/pilots/campaign-59fcc979/manifest.json) |
+| `59fcc979` | 09:16 | Live re-run from the extracted ZIP | [Pilot](lab/durable/recorded/pilots/rerun-from-zip-59fcc979/campaign/manifest.json) |
+| `41658dfd` | 10:02 | Records the disconnect and every other fault. Cohort 13b | [Submitted](lab/durable/recorded/campaign/manifest.json) |
+
+The kill matrices, guard scenarios and save study were also recorded again between runs. Their published records come from the third run’s code.
+
+The [13b manifest](lab/durable/recorded/campaign/manifest.json) was frozen first. `lab/durable/audit.py` rebuilds the submission from the traces. The Edition 12 manifest and results are untouched. The counts apply to these two controlled targets, which have one owner and a known last effect.
 
 ## Which draft does Save write?
 
@@ -133,6 +147,12 @@ The recovered classifier did not transfer. On the same labels it found Save in 3
 
 [inventory.py](lab/inventory/inventory.py) records only applications the operator names. In a [test folder](lab/inventory/recorded.json) with 100 changes in each of four phases, file events alone missed everything that changed while the process was down, leaving all 20 entries wrong. Listing alone was right only just after each listing. Events plus a listing after a restart or an event overflow ended every phase with no wrong entry. Withdrawn applications left no trace in the store. Windows, focus and open documents were not tracked.
 
+## Limits of the ledger
+
+**A completed effect cannot be authorized again.** Once an effect is consumed, a later task with an identical binding is refused for good, even with a new authorization. Chapter 02 allows such a request. A changed revision or payload counts as a different binding. The fix is a host-issued authorization identity shared by competing routes.
+
+**The database is only part of the protection.** Python and the drivers decide when a slot is released. Code review found three defects that no trial had shown, all fixed before the published recordings: a click could be sent twice when its readback was cancelled, stop could report “released” while a write was queued after a requirement was renamed, and a file with only a new time stamp made Neovim ask a question in the middle of a save.
+
 ## Verdict
 
-Restart safety is solved for a cooperative receiver and handled honestly for a plain button, where some writes will wait for a person. Saving a bound draft works in a private Neovim. Nothing here qualifies a production application, a Mac or a Windows driver. The next gap is a safe way for an operator to settle a held write.
+On controlled targets on one Linux machine, with the device killed by SIGKILL, a cooperative receiver gets one write and a plain button either gets one or waits for a person. Power loss, disk failure and a full disk were not run. Saving a bound draft works in a private Neovim. Nothing here qualifies a production application, a Mac or a Windows driver. The next gap is a safe way for an operator to settle a held write.
