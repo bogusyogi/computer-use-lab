@@ -36,7 +36,9 @@ class Lane:
             if f.cancel():raise NotStarted from None
             raise
 
-CLICK_MS=100   # The longest the last click call may wait. Part of the window a stop cannot close.
+# The longest the last click call may wait. It is part of the window a stop cannot close, so it is short. Edition 14 had 100,
+# which 22 of 600 good clicks exceeded on a busy machine. None of 600 exceeded 250 (clickload.py).
+CLICK_MS=250
 class Page(Driver):
     """One live Chromium page over CDP. The browser belongs to the host, so it outlives this process."""
     source='browser_dom'
