@@ -73,6 +73,34 @@ def stop_before_send(host,make,t,receiver):
     rows=svc.rows(t)
     c['released_with_proof']=[r[1:3] for r in rows]==[['released','stopped_before_send']]
     return svc,dict(checks=c,final=final,rows=rows,**judge(t,final,rows,0))
+def click_wait(what,cover):
+    """The button is not ready when the driver wants to click. While it waits, a stop arrives or the target changes."""
+    def case(host,make,t,receiver):
+        g=grant(t,receiver)
+        svc=make([g])
+        host.reset(t,False)
+        svc.start()
+        one=Script(svc.client(),g,'a')
+        one.open()
+        act=one.action(one.observe())
+        host.page.evaluate('''k=>{if(k==='disabled')document.getElementById('control').disabled=true;else{const d=document.createElement('div');d.id='cover';
+            d.style.cssText='position:fixed;inset:0;z-index:9';document.body.appendChild(d)}}''',cover)
+        one.c.send(act)
+        time.sleep(.8)   # The driver has checked the target and is waiting for the button.
+        c=dict(waiting=not host.trace()['inputs'])
+        if what=='stop':
+            two=Script(svc.client(),g,'s')
+            two.open()
+            c['stop_names_operation']=len(two.stop()['in_flight'])==1
+        else:host.page.evaluate("()=>{reset('other-0001','doc19',false)}")
+        host.page.evaluate("()=>{document.getElementById('control').disabled=false;document.getElementById('cover')?.remove()}")
+        r=one.c.read()
+        final=host.trace()
+        rows=svc.rows(t)
+        c.update(refused=r.get('error')==('not_sent' if what=='stop' else 'receiver_refused'),no_input=not final['inputs'],no_effect=not final['commits'])
+        return svc,dict(checks=c,final=final,rows=rows,**judge(t,final,rows,0 if what=='stop' else None))
+    case.__name__=f'click_wait_{what}_{cover}'
+    return case
 def foreign(host,make,t,receiver):
     g=grant(t,receiver)
     svc=make([g])
@@ -233,9 +261,10 @@ KEYED,CLICK=('keyed',),('click',)
 BOTH=KEYED+CLICK
 PLAN=[(stop_stalled,BOTH,((True,),(False,)),('guarded',)),(stop_before_send,BOTH,((),),('guarded','late_send')),(foreign,BOTH,((),),('guarded','any_principal')),(second_process,BOTH,((),),('guarded','no_owner')),
       (competing_route,('keyed+click',),((),),('guarded','request_only')),(other_effect,('keyed+click',),((),),('guarded','no_object_lock')),(receiver_restart,BOTH,((),),('guarded','no_instance_check')),
+      *[(click_wait('stop',k),CLICK,((),),('guarded','no_click_recheck')) for k in ('disabled','covered')],(click_wait('retarget','disabled'),CLICK,((),),('guarded',)),
       (retarget,BOTH,(('object',),('revision',)),('guarded','no_target_check','no_target_check+name_locator')),(grant_changed,BOTH,((),),('guarded','trust_grant')),(expired,BOTH,((),),('guarded','no_expiry'))]
 # These two live in one driver, so the other receiver has nothing to remove.
-DRIVER=dict(no_instance_check='keyed',no_target_check='click',**{'no_target_check+name_locator':'click'})
+DRIVER=dict(no_click_recheck='click',no_instance_check='keyed',no_target_check='click',**{'no_target_check+name_locator':'click'})
 def main(out,repeats,shard=0,shards=1):
     plan=[(rep,fn,rec,args,arm) for rep in range(int(repeats)) for fn,recs,argss,arms in PLAN for rec in recs for args in argss for arm in arms if DRIVER.get(arm,rec)==rec]
     rows=[]
@@ -246,7 +275,7 @@ def main(out,repeats,shard=0,shards=1):
             with tempfile.TemporaryDirectory(dir=tmp) as d:
                 made=[]
                 def make(grants):
-                    drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint,check_target=not arm.startswith('no_target_check'),by_name=not arm.endswith('name_locator')))
+                    drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint,check_target=not arm.startswith('no_target_check'),by_name=not arm.endswith('name_locator'),recheck=arm!='no_click_recheck'))
                     made.append(Service(d,grants,drivers,'guarded' if arm in DRIVER else arm))
                     return made[-1]
                 row=dict(id=n,scenario=fn.__name__,receiver=rec,args=args,variant=arm,rep=rep)

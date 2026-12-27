@@ -14,7 +14,7 @@ from oracle import judge
 import environment,shards
 sys.path.insert(0,str(ROOT/'tests'))
 import reliability
-COHORT='linux-gtk-chromium-durable-13b'
+COHORT='linux-gtk-chromium-durable-14'
 FILES=['lab/durable/'+n for n in (*shards.CORE,'campaign.py','audit.py','environment.py')]+['lab/paired/counter.py','lab/native/dummy.conf','tests/reliability.py','examples/Core.schema.json']
 def scopes(target):return target,target+'-rival'
 def freeze(out):

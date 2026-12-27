@@ -35,8 +35,8 @@ class Page(Driver):
     source='browser_dom'
     rule_rev='1'
     impacts=['unsaved_edits']
-    def __init__(self,endpoint,keyed,check_instance=True,check_target=True,by_name=True):   # False only in negative controls.
-        self.endpoint,self.keyed,self.check_instance,self.check_target,self.by_name=endpoint,keyed,check_instance,check_target,by_name
+    def __init__(self,endpoint,keyed,check_instance=True,check_target=True,by_name=True,recheck=True):   # False only in negative controls.
+        self.endpoint,self.keyed,self.check_instance,self.check_target,self.by_name,self.recheck=endpoint,keyed,check_instance,check_target,by_name,recheck
         self.op='select' if keyed else 'invoke'
         self.deliver_kind='typed' if keyed else 'targeted'
         self.rule='lab.receiver.submit' if keyed else 'lab.counter.click'
@@ -75,16 +75,32 @@ class Page(Driver):
         # Real input cannot carry the binding. Name, revision and lifetime are checked just before the click.
         # The remaining gap needs exclusivity. A call that outlived its deadline must not click when the target wakes up.
         end=time.monotonic()+timeout
+        def late():
+            self.unsent.add(op)
+            raise NotStarted
         def press():
+            from playwright.sync_api import TimeoutError as NotReady
             page,b=self.live(),g['write']['binding']
-            v=page.evaluate('()=>look()')
-            if time.monotonic()>end:
-                self.unsent.add(op)
-                raise NotStarted
-            if self.check_target and (v['object'],v['revision'],v['instance'])!=(b['object'],b['revision'],before['instance']):return False
-            if allowed and not allowed():raise NotStarted   # Looking took time.
-            (page.get_by_role('button',name=b['object'],exact=True) if self.by_name else page.locator('#control')).click(timeout=max(1,1000*(end-time.monotonic())))   # Zero would mean no limit.
-            return True
+            button=page.get_by_role('button',name=b['object'],exact=True) if self.by_name else page.locator('#control')
+            def same():
+                if not self.check_target:return True
+                v=page.evaluate('()=>look()')
+                return (v['object'],v['revision'],v['instance'])==(b['object'],b['revision'],before['instance'])
+            while True:
+                if not same():return False
+                left=end-time.monotonic()
+                if left<=0:late()
+                # Waiting for the button is done by a trial click, which sends nothing. A stop or a change can arrive while it waits.
+                try:button.click(trial=True,timeout=max(1,1000*min(.2,left)))
+                except NotReady:
+                    if self.recheck and allowed and not allowed():late()
+                    continue
+                if self.recheck and allowed and not allowed():late()
+                if not same():return False
+                if time.monotonic()>end:late()
+                # No further waiting: force skips the readiness wait that the trial has just passed.
+                button.click(force=True,timeout=max(1,1000*(end-time.monotonic())))
+                return True
         if not self.lane.run(press,timeout=timeout+1,allowed=allowed):return dict(state='refused',basis='receiver_refused',evidence={})
         return after_send(lambda:self.outcome(op,g,before,False))
     def read(self,r):
@@ -176,5 +192,5 @@ def geany(c):
     from geany import Geany
     return Geany(c['socket'])
 def build(conf):
-    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True)),gtk=lambda c:Counter(c['socket']),editor=editor,file=lambda c:FileCounter(c['path'],c.get('keyed',False)),geany=geany)
+    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True),recheck=c.get('recheck',True)),gtk=lambda c:Counter(c['socket']),editor=editor,file=lambda c:FileCounter(c['path'],c.get('keyed',False)),geany=geany)
     return {k:kinds[c['kind']](c) for k,c in conf.items()}
