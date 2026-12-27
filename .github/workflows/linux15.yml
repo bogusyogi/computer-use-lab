@@ -15,20 +15,21 @@ jobs:
       matrix:
         include:
           - {name: unit, run: 'cd edition-15 && python3 -B -m unittest discover -s tests'}
-          - {name: review15, run: 'cd edition-15/lab/durable && python3 -B review15.py /tmp/out/r.json pilot-$GITHUB_RUN_ID 5 150'}
-          - {name: scenarios, run: 'cd edition-15/lab/durable && python3 -B shards.py scenarios.py /tmp/out/s.json 4 1'}
-          - {name: live14, run: 'cd edition-15/lab/durable && python3 -B shards.py live14.py /tmp/out/l.json 2 browser 1'}
-          - {name: live14-gtk, run: 'cd edition-15/lab/durable && python3 -B shards.py live14.py /tmp/out/l.json 2 gtk 1'}
-          - {name: matrix-browser, run: 'cd edition-15/lab/durable && python3 -B shards.py restart.py /tmp/out/m.json 4 browser 1'}
-          - {name: matrix-gtk, run: 'cd edition-15/lab/durable && python3 -B shards.py restart.py /tmp/out/m.json 4 gtk 1'}
+          - {name: review15, run: 'cd edition-15/lab/durable && python3 -B review15.py /tmp/out/r.json edition15-final 20 1000'}
+          - {name: scenarios, run: 'cd edition-15/lab/durable && python3 -B shards.py scenarios.py /tmp/out/s.json 4 3'}
+          - {name: live14, run: 'cd edition-15/lab/durable && python3 -B shards.py live14.py /tmp/out/l.json 2 browser 3'}
+          - {name: live14-gtk, run: 'cd edition-15/lab/durable && python3 -B shards.py live14.py /tmp/out/l.json 2 gtk 3'}
+          - {name: matrix-browser, run: 'cd edition-15/lab/durable && python3 -B shards.py restart.py /tmp/out/m.json 4 browser 3'}
+          - {name: matrix-gtk, run: 'cd edition-15/lab/durable && python3 -B shards.py restart.py /tmp/out/m.json 4 gtk 3'}
           - {name: neovim, run: 'cd edition-15/lab/durable && python3 -B shards.py save_study.py /tmp/out/n.json 4'}
-          - {name: geany, run: 'cd edition-15/lab/durable && python3 -B shards.py geany_study.py /tmp/out/g.json 3 pilot'}
-          - {name: clickwait, run: 'cd edition-15/lab/durable && python3 -B shards.py clickwait.py /tmp/out/k.json 4 pilot 400'}
-          - {name: storage, run: 'cd edition-15/lab/durable && sudo -E env PATH=$PATH python3 -B storage_study.py /tmp/out/st.json pilot 1'}
-          - {name: late, run: 'cd edition-15/lab/durable && python3 -B late_checks.py /tmp/out/c.json pilot 5'}
+          - {name: geany, run: 'cd edition-15/lab/durable && python3 -B shards.py geany_study.py /tmp/out/g.json 3 edition15-final'}
+          - {name: clickwait, run: 'cd edition-15/lab/durable && python3 -B shards.py clickwait.py /tmp/out/k.json 4 edition15-final 1600'}
+          - {name: late, run: 'cd edition-15/lab/durable && python3 -B late_checks.py /tmp/out/c.json edition15-final 20'}
+          - {name: storage, run: 'cd edition-15/lab/durable && sudo -E env PATH=$PATH python3 -B storage_study.py /tmp/out/st.json edition15-final 3'}
+          - {name: campaign, run: 'cd edition-15/lab/durable && python3 -B campaign.py freeze /tmp/out/campaign && python3 -B campaign.py run /tmp/out/campaign 4 && python3 -B audit.py /tmp/out/campaign'}
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash

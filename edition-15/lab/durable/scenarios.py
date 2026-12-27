@@ -268,11 +268,11 @@ DRIVER=dict(no_click_recheck='click',no_instance_check='keyed',no_target_check='
 def main(out,repeats,shard=0,shards=1):
     plan=[(rep,fn,rec,args,arm) for rep in range(int(repeats)) for fn,recs,argss,arms in PLAN for rec in recs for args in argss for arm in arms if DRIVER.get(arm,rec)==rec]
     rows=[]
-    with tempfile.TemporaryDirectory(prefix='cu-durable-') as tmp,chromium(tmp) as (endpoint,page,version):
+    with tempfile.TemporaryDirectory(prefix='cu-durable-',ignore_cleanup_errors=True) as tmp,chromium(tmp) as (endpoint,page,version):
         host=Browser(page)
         for n,(rep,fn,rec,args,arm) in enumerate(plan,1):
             if n%shards!=shard:continue
-            with tempfile.TemporaryDirectory(dir=tmp) as d:
+            with tempfile.TemporaryDirectory(dir=tmp,ignore_cleanup_errors=True) as d:
                 made=[]
                 def make(grants):
                     drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint,check_target=not arm.startswith('no_target_check'),by_name=not arm.endswith('name_locator'),recheck=arm!='no_click_recheck'))

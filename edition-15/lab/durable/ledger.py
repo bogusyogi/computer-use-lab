@@ -1,9 +1,9 @@
 """Durable device state. SQLite enforces the invariants. Python only asks.
 
-One process owns the store at a time (flock, released by the kernel at death).
+One process owns the store at a time (a file lock, released by the kernel at death).
 Every boot is a new generation. A stale generation can neither admit nor settle.
 """
-import fcntl,hashlib,json,os,sqlite3,threading,time
+import hashlib,json,os,sqlite3,threading,time
 from contextlib import contextmanager
 
 VERSION=2   # Effects are now keyed by authorization. A version 1 store is refused: its spent effects have other keys.
@@ -55,6 +55,15 @@ INDEXES=("""create table if not exists handoff(operation text primary key refere
     "create index if not exists operation_task on operation(task)",
     "create index if not exists operation_attested on operation(resource) where phase in ('attested_applied','attested_not_applied')",
     "create index if not exists event_task on event(task,kind)")
+try:
+    import fcntl
+    def hold(f):fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+except ImportError:   # Windows. The kernel releases a byte-range lock when its process ends, as it does flock.
+    import msvcrt
+    def hold(f):
+        f.seek(0)
+        try:msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+        except OSError as e:raise BlockingIOError from e
 def canon(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(canon(value).encode()).hexdigest()
 def resource_key(b):return digest([b['account'],b['object']])
@@ -93,7 +102,7 @@ class Ledger:
             self.log(db,None,'boot',{})
     def claim(self,path):
         owner=open(str(path)+'.lock','a')
-        try:fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        try:hold(owner)
         except BlockingIOError:
             owner.close()
             raise Busy('another process owns this store')
