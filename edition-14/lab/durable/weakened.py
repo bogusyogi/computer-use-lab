@@ -57,6 +57,9 @@ class SyncOff(Device):
 class VolatileStop(Device):
     """Guard removed: a stop the store refused is still obeyed by the running process."""
     def halt(self,task):pass
+class NoStopRetry(Device):
+    """Guard removed: a stop the store refused is stored once the store works again."""
+    def store_halted(self):pass
 class Unlocked(Ledger):
     def resource(self,binding,op):return op
 class NoObjectLock(Device):
@@ -103,4 +106,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop,no_stop_retry=NoStopRetry)

@@ -78,7 +78,17 @@ class Device:
         while not self.closing.wait(.05):
             try:self.reconcile()
             except Exception as e:print('reconcile',type(e).__name__,file=sys.stderr,flush=True)
+    def store_halted(self):
+        """Keep trying to store a stop the store refused. Until it succeeds it lives only in this process."""
+        for task in list(self.halted):
+            try:
+                with self.ledger.tx() as db:
+                    if db.execute('update task set revoked=1,lease=lease+1 where id=? and revoked=0',(task,)).rowcount:
+                        self.ledger.log(db,task,'stopped',dict(late=True))
+            except (sqlite3.Error,Stale):continue
+            self.halted.discard(task)
     def reconcile(self):
+        self.store_halted()
         now=time.monotonic()
         with self.ledger.lock:pending=[dict(r) for r in (*self.ledger.reserved(self.ledger.db),*self.ledger.unproven(self.ledger.db)) if r['id'] not in self.flying]
         for r in pending:
@@ -170,6 +180,7 @@ class Device:
         """Idempotent. The unique phase transition decides which caller wins."""
         with self.ledger.tx() as db:
             row=db.execute('select * from operation where id=?',(op,)).fetchone()
+            if not row:return None   # No reservation was stored, so there is nothing to settle.
             if row['phase']!='reserved':return json.loads(row['receipt']) if row['receipt'] else None
             if found['state']=='applied':
                 receipt=self.receipt(db,row,task,rid,found,live)
