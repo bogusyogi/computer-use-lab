@@ -25,6 +25,8 @@
   "libgtk-3-0t64": "3.24.41-4ubuntu1.3",
   "libatk-bridge2.0-0t64": "2.52.0-1build1",
   "gir1.2-gtk-3.0": "3.24.41-4ubuntu1.3",
+  "mousepad": "0.6.1-1build2",
+  "locales": "2.39-0ubuntu8.14",
   "dbus-x11": "1.14.10-4ubuntu4.2",
   "xauth": "1:1.1.2-1build1",
   "x11-utils": "7.7+6build2"

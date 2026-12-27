@@ -56,7 +56,7 @@ class ScenarioEvidence(unittest.TestCase):
             self.assertEqual(r['result'],'held' if r['variant']=='guarded' else 'failed',r)
             for n in r.get('attention',[]):HELD.validate(n)
         guarded={s for s,v,_ in seen if v=='guarded'}
-        self.assertEqual(guarded,{'stop_stalled','stop_before_send','foreign','second_process','competing_route','receiver_restart','retarget','grant_changed','expired'})
+        self.assertEqual(guarded,{'stop_stalled','stop_before_send','foreign','second_process','competing_route','other_effect','receiver_restart','retarget','grant_changed','expired'})
         self.assertEqual(guarded-{s for s,v,_ in seen if v!='guarded'},{'stop_stalled'})
         self.assertLess(max(m for r in d['rows'] for m in r.get('ms',[])),1000)
 class SaveEvidence(unittest.TestCase):
@@ -106,6 +106,13 @@ class CampaignEvidence(unittest.TestCase):
             with self.assertRaises(AssertionError):audit.assemble(twice,p)
             quiet=dict(x,timeline=[e for e in x['timeline'] if e[0] not in ('same_id','fresh_id','race')])
             self.assertFalse(audit.assemble(quiet,p)['challenged'])
+class TextEvidence(unittest.TestCase):
+    def test_documents_quote_the_recorded_numbers(self):
+        sys.path.insert(0,str(ROOT/'tools'))
+        from durable_numbers import blocks
+        for key,name in (('chapter','20-restart.md'),('verification','Verification.md')):
+            text=(ROOT/name).read_text()
+            for block in blocks()[key]:self.assertIn(block,text,name)
 class OtherEvidence(unittest.TestCase):
     def test_languages(self):
         sys.path.insert(0,str(ROOT/'lab/extended'))

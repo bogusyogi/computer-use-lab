@@ -66,6 +66,16 @@ class Case(unittest.TestCase):
             time.sleep(.01)
         self.fail('condition not reached')
 
+class ExampleTests(unittest.TestCase):
+    def test_examples_match_their_schemas(self):
+        for name in ('DriverRecord','HeldEffect'):
+            schema=json.loads((ROOT/f'examples/{name}.schema.json').read_text())
+            Draft202012Validator.check_schema(schema)
+            Draft202012Validator(schema).validate(json.loads((ROOT/f'examples/{name}.json').read_text()))
+    def test_demo_writes_once(self):
+        r=sp.run([sys.executable,'-B',str(ROOT/'examples/durable_demo.py')],capture_output=True,text=True,timeout=30)
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertIn('writes in total 1',r.stdout)
 class LedgerTests(Case):
     def ledger(self):
         d=tempfile.TemporaryDirectory()
@@ -292,8 +302,21 @@ class ControlTests(Case):
             s.attempt()
             s.attempt()
             self.assertEqual(len(b.driver.log),sent,variant)
+    def test_each_write_guard_is_separate(self):
+        def other(variant):
+            tasks=[grant('item','fake',task='one'),grant('item','fake',task='two')]
+            tasks[1]['open']['requirements'][0]['binding']['payload']['revision']='value2'
+            b=self.bed(Fake('unknown'),tasks,variant=variant)
+            for i in (0,1):
+                s=b.script(prefix=str(i),task=i)
+                s.open()
+                s.attempt()
+            return len(b.driver.log)
+        self.assertEqual([other(v) for v in ('guarded','request_only','no_object_lock')],[1,1,2])
     def test_accounting_stays_true_without_the_guard(self):
-        b=self.bed(Fake('unknown'),variant='request_only')
+        b=self.bed(Fake('unknown'),variant='no_object_lock')
+        b.d.occupied=lambda db,task:False
+        b.d.ledger.effect=lambda binding,op:op
         s=b.script()
         s.open()
         s.attempt()
@@ -379,7 +402,12 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(self.judge(commits='a',inputs='aa',rows=['consumed'])['result'],'repeated_input')
 
 NVIM=shutil.which(os.environ.get('CU_NVIM','nvim'))
-@unittest.skipUnless(NVIM,'Neovim is not installed')
+def new_enough(exe):
+    """The receiver driver needs the --remote-expr behaviour of Neovim 0.10."""
+    if not exe:return False
+    v=sp.run([exe,'--version'],capture_output=True,text=True,timeout=10).stdout.split()[1]
+    return tuple(int(x) for x in v.lstrip('v').split('.')[:2])>=(0,10)
+@unittest.skipUnless(new_enough(NVIM),'Neovim 0.10 or later is not installed. Set CU_NVIM.')
 class EditorTests(unittest.TestCase):
     def test_record_is_strict_and_save_is_once(self):
         os.environ['CU_NVIM']=NVIM

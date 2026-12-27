@@ -1,3 +1,27 @@
+# Edition 13 verification
+
+Read [chapter 20](20-restart.md) for the methods and limits. The rows below ran on one Linux machine with the versions in [environment.json](lab/durable/recorded/environment.json).
+
+| Check | Kind | Observed | Result |
+|---|---|---|---|
+| Edition 12 baseline | Offline replay | 244 and 226 checksums matched, 115/115 tests passed, predictor ran. See [the output](lab/durable/recorded/baseline.txt) | Passed |
+| Original device after a restart | Live | Refused its own store in 4/4 trials. A fresh store forgot its state in 14/14 and wrote twice in 2 | Failed, as suspected |
+| Kill matrix, guarded | Live | 216 trials. 131 written once, 49 stopped unsent, 36 held. No duplicate, wrong target or late send | Passed |
+| Kill matrix, four weakened controls | Live | Each showed only the faults of the guard it lost. A fifth, which loses the store, showed several | Passed |
+| Ten guard scenarios | Live | 66/66 guarded runs held, 45/45 weakened runs failed | Passed |
+| Frozen 1,000 trials, integrated service | Live | 1000/1000 verified, 200 real process kills, no faults | Passed |
+| Neovim save | Live | 258/258 guarded trials gave the expected save, hold or refusal. No other draft or file changed | Passed |
+| Removing the lifetime or path check alone | Live | Nothing changed, because another check covers the same cases | No independent effect shown |
+| Accelerator repair in 25 new languages | Live | 24 saved and 1 held. With the shortcut moved, 23 saved and 2 held. No wrong choice | Passed for Mousepad |
+| Recovered classifier in those languages | Offline replay | Found Save in 3/25 | Failed to transfer |
+| App inventory | Live files, synthetic apps | No wrong entry after events plus listing. Events alone left 20 wrong after a restart | Passed for the fixture |
+| Unit and evidence tests | Offline | 165/165 passed with Neovim 0.10.4, of which 115 are inherited | Passed |
+| Offline reader | Live | Headless Chromium at 320, 390, 768 and 1340 pixels. Buttons, lists and other controls were operated. No missing anchors, duplicate IDs, sideways overflow, network requests or page errors | Passed with the page supplied as content |
+| macOS, Windows, hosted models | None | See [the blocked list](lab/durable/recorded/blocked.json) | Blocked |
+| Cold start, live focus tracking, speech, GPU, power loss | None | Same list | Not run |
+
+**Failures kept.** `lab/durable/recorded/pilots` holds two scenario runs and one kill matrix that were not used. The matrix control removed two guards at once, and its GTK rows are kept. One had an invalid reply in a weakened control. The other had one guarded run marked failed because the harness looked for the operator notice before the device had reconnected. The write itself stayed reserved.
+
 # Edition 11 verification
 
 See [the transfer study](18-transfer.md) for trial conditions, original failures and recorded file contents. Results below concern this edition. Earlier entries are historical.

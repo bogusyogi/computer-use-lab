@@ -1,0 +1,125 @@
+{
+ "queue": 16384,
+ "rows": [
+  {
+   "variant": "events",
+   "phases": [
+    {
+     "phase": "steady",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 0.001
+    },
+    {
+     "phase": "slept",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 0.001
+    },
+    {
+     "phase": "restarted",
+     "wrong_before_listing": 20,
+     "repaired": 0,
+     "wrong_after": 20,
+     "listing_ms": 0.0
+    },
+    {
+     "phase": "overflow",
+     "wrong_before_listing": 1,
+     "repaired": 0,
+     "wrong_after": 1,
+     "listing_ms": 0.001
+    }
+   ],
+   "event_lag_ms": {
+    "median": 1.433,
+    "worst": 11.854
+   },
+   "lookup_ms": 0.0058,
+   "repaired_after_overflow": null,
+   "unapproved_rows": 0,
+   "forgotten": true
+  },
+  {
+   "variant": "listing",
+   "phases": [
+    {
+     "phase": "steady",
+     "wrong_before_listing": 14,
+     "repaired": 14,
+     "wrong_after": 0,
+     "listing_ms": 89.741
+    },
+    {
+     "phase": "slept",
+     "wrong_before_listing": 20,
+     "repaired": 20,
+     "wrong_after": 0,
+     "listing_ms": 83.579
+    },
+    {
+     "phase": "restarted",
+     "wrong_before_listing": 20,
+     "repaired": 20,
+     "wrong_after": 0,
+     "listing_ms": 120.108
+    },
+    {
+     "phase": "overflow",
+     "wrong_before_listing": 19,
+     "repaired": 19,
+     "wrong_after": 0,
+     "listing_ms": 66.871
+    }
+   ],
+   "event_lag_ms": null,
+   "lookup_ms": 0.0135,
+   "repaired_after_overflow": null,
+   "unapproved_rows": 0,
+   "forgotten": true
+  },
+  {
+   "variant": "both",
+   "phases": [
+    {
+     "phase": "steady",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 1.815
+    },
+    {
+     "phase": "slept",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 5.922
+    },
+    {
+     "phase": "restarted",
+     "wrong_before_listing": 20,
+     "repaired": 20,
+     "wrong_after": 0,
+     "listing_ms": 53.383
+    },
+    {
+     "phase": "overflow",
+     "wrong_before_listing": 0,
+     "repaired": 0,
+     "wrong_after": 0,
+     "listing_ms": 5.159
+    }
+   ],
+   "event_lag_ms": {
+    "median": 1.787,
+    "worst": 17.318
+   },
+   "lookup_ms": 0.0111,
+   "repaired_after_overflow": 1,
+   "unapproved_rows": 0,
+   "forgotten": true
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "record_version": 1,
+ "operation": "op-36a48753fdf172f9",
+ "task": "save-0041",
+ "principal": "alice",
+ "request": "a-3",
+ "since_ms": 1798359888346,
+ "basis": "receiver_restarted",
+ "intervention": "inspect_target",
+ "instruction": "The receiver restarted and lost its record of this operation. Compare its saved state with the binding below.",
+ "blocks": "every write to the same object",
+ "stopped": false,
+ "binding": {
+  "account": "work",
+  "destination": {
+   "id": "/tmp/cu-save-46dx4ytr/work/a/same.txt",
+   "kind": "path"
+  },
+  "object": "save-0041",
+  "payload": {
+   "id": "draft",
+   "kind": "sealed",
+   "revision": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060"
+  },
+  "revision": "tick5",
+  "verb": "overwrite"
+ }
+}

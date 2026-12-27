@@ -139,6 +139,24 @@ def competing_route(host,make,t,receiver):
     rows=svc.rows(t+'-a')+svc.rows(t+'-b')
     final=host.trace()
     return svc,dict(checks=c,final=final,rows=rows,**judge(t,final,rows))
+def other_effect(host,make,t,receiver):
+    """A second task asks for a different change to the same object while the first write is still open."""
+    a,b=grant(t,'keyed',task=t+'-a'),grant(t,'click',task=t+'-b')
+    b['open']['requirements'][0]['binding']['payload']['revision']='value2'
+    svc=make([a,b])
+    host.reset(t,True)
+    svc.start()
+    one,two=Script(svc.client(),a,'a'),Script(svc.client(),b,'b')
+    one.open()
+    two.open()
+    c=dict(first_uncertain=one.attempt().get('error')=='uncertain_check_status',second_blocked_while_open=two.attempt().get('error')=='occupied')
+    sent=len(host.trace()['inputs'])
+    host.drain()
+    quiet(svc,t+'-a',t+'-b')
+    rows=svc.rows(t+'-a')+svc.rows(t+'-b')
+    final=host.trace()
+    c['one_input']=sent==1
+    return svc,dict(checks=c,final=final,rows=rows,**judge(t,final,rows))
 def receiver_restart(host,make,t,receiver):
     """The write lands, the device dies and the receiver reloads without its operation record."""
     g=grant(t,receiver)
@@ -213,7 +231,7 @@ def expired(host,make,t,receiver):
 KEYED,CLICK=('keyed',),('click',)
 BOTH=KEYED+CLICK
 PLAN=[(stop_stalled,BOTH,((True,),(False,)),('guarded',)),(stop_before_send,BOTH,((),),('guarded','late_send')),(foreign,BOTH,((),),('guarded','any_principal')),(second_process,BOTH,((),),('guarded','no_owner')),
-      (competing_route,('keyed+click',),((),),('guarded','request_only')),(receiver_restart,BOTH,((),),('guarded','no_instance_check')),
+      (competing_route,('keyed+click',),((),),('guarded','request_only')),(other_effect,('keyed+click',),((),),('guarded','no_object_lock')),(receiver_restart,BOTH,((),),('guarded','no_instance_check')),
       (retarget,BOTH,(('object',),('revision',)),('guarded','no_target_check')),(grant_changed,BOTH,((),),('guarded','trust_grant')),(expired,BOTH,((),),('guarded','no_expiry'))]
 # These two live in one driver, so the other receiver has nothing to remove.
 DRIVER=dict(no_instance_check='keyed',no_target_check='click')

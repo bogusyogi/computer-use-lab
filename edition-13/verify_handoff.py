@@ -8,12 +8,20 @@ def read(name):
 def ensure(ok,label):
     if not ok:raise ValueError(label)
 if not __debug__:raise SystemExit('Leave assertions enabled')
-for name in ('SHA256SUMS','supplement/Edition12.sha256'):
-    lines=(root/name).read_text().splitlines()
-    for line in lines:
-        digest,path=line.split('  ',1)
-        ensure(hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path)
-    print(name,len(lines),'matched')
+def listed(name):return dict(reversed(line.split('  ',1)) for line in (root/name).read_text().splitlines())
+def sha(path):return hashlib.sha256((root/path).read_bytes()).hexdigest()
+now=listed('SHA256SUMS')
+for path,digest in now.items():ensure(sha(path)==digest,path)
+files={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+ensure(files-{'SHA256SUMS'}==set(now),('unlisted or missing',files^set(now)))
+print('SHA256SUMS',len(now),'matched')
+# Edition 12 is history. These documents and builders moved on. Everything else, every recording included, must be unchanged.
+MOVED={'README.md','START-HERE.md','NEXT.md','REPRODUCE.md','Verification.md','Computer-Use.html','verify_handoff.py','tools/render.py','tools/shell.html'}
+for name in ('supplement/Edition12.sha256','supplement/Edition12-handoff.sha256'):
+    old=listed(name)
+    changed={path for path,digest in old.items() if sha(path)!=digest}
+    ensure(changed<=MOVED,changed-MOVED)
+    print(name,len(old)-len(changed),'unchanged,',len(changed),'moved on:',*sorted(changed))
 for key,counts in [
  ('subject/tabs',dict(copy_verified=12,saved=9,held=15,occupied=3,held_revision=3,wrong_tab=12,wrong_draft=9)),
  ('subject/geany',dict(held=21,saved=12,wrong_bytes=9,stale_revision=3,replaced_subject=3,wrong_tab=6)),
@@ -39,4 +47,5 @@ for k in ('cli','node','mcp'):ensure(d['clients'][k]==d['clients']['python'],k)
 for k,v in d['challenges'].items():
     ensure(len(v['trace']['commits'])==int(k in ('compete','stop_after')),k)
 subprocess.run([sys.executable,'-B','lab/paired/audit.py','lab/paired/recorded'],cwd=root,check=True)
+subprocess.run([sys.executable,'-B','lab/durable/audit.py','lab/durable/recorded/campaign'],cwd=root,check=True)
 print('Archived evidence checks passed. No live target was run.')

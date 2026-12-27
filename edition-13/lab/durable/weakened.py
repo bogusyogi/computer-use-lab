@@ -4,11 +4,15 @@ from ledger import Ledger,digest
 from device import Device
 class PerRequest(Ledger):
     def effect(self,binding,op):return digest([binding,op])
-    def resource(self,binding,op):return op
 class RequestOnly(Device):
-    """Guard removed: one effect, one operation. Only request IDs are deduplicated. Accounting still reports the truth."""
+    """Guard removed: one effect, one operation. Only request IDs are deduplicated. One open write per object stays."""
     ledger_type=PerRequest
     def occupied(self,db,task):return False
+class Unlocked(Ledger):
+    def resource(self,binding,op):return op
+class NoObjectLock(Device):
+    """Guard removed: one open write per object. The same effect still cannot be spent twice."""
+    ledger_type=Unlocked
 class QuietRelease(Device):
     """Guard removed: absence must be proved. An unchanged screen or a queued write frees the slot."""
     def settle(self,op,task,rid,found,live=False):
@@ -50,4 +54,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock)

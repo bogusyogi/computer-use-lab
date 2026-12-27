@@ -1,10 +1,14 @@
 # Computer use across models and harnesses
 
-**Experimental specification · Edition 12 · Protocol 3**
+**Experimental specification · Edition 13 · Protocol 3**
 
 A shortcut and a menu item both saved the right file until the active window changed. Only one route still reached the intended document.
 
 Open [Computer-Use.html](Computer-Use.html) for the offline reader. It includes the full text, a searchable chapter index and a replay of the application map, the generated tool explorer, nine Edition 9 studies, five earlier experiments, a step-by-step chart replay and interactive examples for interruptions, vision, model routing, repeat actions and class 1 decisions. Edit the numbered Markdown chapters to change the specification.
+
+## Edition 13
+
+[Restart and bound save](20-restart.md) covers a device that survives being killed, a Save bound to one draft, and the frozen 1,000 trials run through the whole service. Try `python3 -B examples/durable_demo.py`.
 
 ## Edition 12 research snapshot
 
