@@ -58,7 +58,7 @@ def inner(out):
                     text,=[e for e in x.walk(app) if x.role(e)=='text' and x.call(e,'Text','GetText','(ii)',0,-1).strip()=='old']
                     assert x.call(text,'EditableText','SetTextContents','(s)','new\n')
                     time.sleep(.1)
-                    if row['picks']['repair'] is not None and row['verdict']['repair']=='right':
+                    if row['picks']['repair'] is not None:
                         e=menu[row['picks']['repair']][1]
                         assert x.name(e)==labels[row['picks']['repair']]
                         row['reply']=x.call(e,'Action','DoAction','(i)',0)

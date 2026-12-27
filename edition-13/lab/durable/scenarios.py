@@ -232,9 +232,9 @@ KEYED,CLICK=('keyed',),('click',)
 BOTH=KEYED+CLICK
 PLAN=[(stop_stalled,BOTH,((True,),(False,)),('guarded',)),(stop_before_send,BOTH,((),),('guarded','late_send')),(foreign,BOTH,((),),('guarded','any_principal')),(second_process,BOTH,((),),('guarded','no_owner')),
       (competing_route,('keyed+click',),((),),('guarded','request_only')),(other_effect,('keyed+click',),((),),('guarded','no_object_lock')),(receiver_restart,BOTH,((),),('guarded','no_instance_check')),
-      (retarget,BOTH,(('object',),('revision',)),('guarded','no_target_check')),(grant_changed,BOTH,((),),('guarded','trust_grant')),(expired,BOTH,((),),('guarded','no_expiry'))]
+      (retarget,BOTH,(('object',),('revision',)),('guarded','no_target_check','no_target_check+name_locator')),(grant_changed,BOTH,((),),('guarded','trust_grant')),(expired,BOTH,((),),('guarded','no_expiry'))]
 # These two live in one driver, so the other receiver has nothing to remove.
-DRIVER=dict(no_instance_check='keyed',no_target_check='click')
+DRIVER=dict(no_instance_check='keyed',no_target_check='click',**{'no_target_check+name_locator':'click'})
 def main(out,repeats,shard=0,shards=1):
     plan=[(rep,fn,rec,args,arm) for rep in range(int(repeats)) for fn,recs,argss,arms in PLAN for rec in recs for args in argss for arm in arms if DRIVER.get(arm,rec)==rec]
     rows=[]
@@ -245,7 +245,7 @@ def main(out,repeats,shard=0,shards=1):
             with tempfile.TemporaryDirectory(dir=tmp) as d:
                 made=[]
                 def make(grants):
-                    drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint,check_target=arm!='no_target_check'))
+                    drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint,check_target=not arm.startswith('no_target_check'),by_name=not arm.endswith('name_locator')))
                     made.append(Service(d,grants,drivers,'guarded' if arm in DRIVER else arm))
                     return made[-1]
                 row=dict(id=n,scenario=fn.__name__,receiver=rec,args=args,variant=arm,rep=rep)

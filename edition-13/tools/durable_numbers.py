@@ -10,7 +10,7 @@ REC=ROOT/'lab/durable/recorded'
 def load(n):return json.loads((REC/(n+'.json')).read_text())
 def blocks():
     rows=load('restart-browser')['rows']+load('restart-gtk')['rows']
-    cols=[('verified','Written once'),('stopped_unsent','Stopped, not sent'),('held_effect_absent','Held, no effect'),('duplicate','Duplicate'),('sent_after_stop','Sent after stop'),('unrecorded_effect','Effect without record')]
+    cols=[('verified','Written once'),('stopped_unsent','Stopped, not sent'),('held_effect_absent','Held, no effect'),('held_effect_present','Held, effect present'),('duplicate','Duplicate'),('sent_after_stop','Sent after stop'),('unrecorded_effect','Effect without record')]
     names=dict(guarded='**Guarded**',request_only='Dedupe request IDs only',quiet_release='Quiet screen frees the slot',forget_stop='Stop kept in memory',amnesia='Fresh store (Edition 12)')
     table='| Arm | Trials | '+' | '.join(t for _,t in cols)+' |\n|---|'+'---:|'*(len(cols)+1)+'\n'
     for v,n in names.items():
@@ -23,10 +23,10 @@ def blocks():
     held=sum(r['variant']=='guarded' and r['result']=='held' for r in sc)
     weak=sum(r['variant']!='guarded' and r['result']=='failed' for r in sc)
     return dict(
-        chapter=[table,f"It held {g['held_effect_absent']} writes whose effect never arrived.",
+        chapter=[table,f"It held {g['held_effect_absent']} writes whose effect never arrived.",f"It held {g['held_effect_present']} more whose effect had arrived.",
             f"In {sum(r.get('landed_after_stop',0)>0 for r in mine)} guarded trials a write admitted before the stop took effect after it.",
             f"All {held} guarded runs held, and all {weak} weakened runs failed.",
             f"Stop answered in at most {max(m for r in sc for m in r.get('ms',[]))} ms"],
-        verification=[f"{sum(g.values())} trials. {g['verified']} written once, {g['stopped_unsent']} stopped unsent, {g['held_effect_absent']} held. No duplicate, wrong target or late send",
+        verification=[f"{sum(g.values())} trials. {g['verified']} written once, {g['stopped_unsent']} stopped unsent, {g['held_effect_absent']} held with no effect, {g['held_effect_present']} held with the effect. No duplicate, wrong target or late send",
             f"{held}/{held} guarded runs held, {weak}/{weak} weakened runs failed"])
 if __name__=='__main__':print(json.dumps(blocks(),indent=1))

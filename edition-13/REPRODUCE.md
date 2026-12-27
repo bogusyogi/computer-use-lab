@@ -10,7 +10,7 @@ python3 -B -m unittest discover -s tests
 python3 -B lab/extended/predict.py Speichern Guardar
 ```
 
-The first command uses the standard library and checks the current manifest, the two Edition 12 manifests, selected observations and the paired trace audit. The second needs jsonschema 4.18 or newer. Edition 13 has 165 tests, 115 of them from Edition 12. The one editor test is skipped unless CU_NVIM or `nvim` is version 0.10 or later. The last needs NumPy and scikit-learn, recorded at 2.3.5 and 1.8.0. It loads classifier.npz without pickle. It ranks individual labels, without the benchmark’s candidate set or abstention rule. See lab/extended/rank.py for that rule. Loading needs no training. Reconstructing from recover.py requires the original Debian catalogs, Geany and Qt package trees and matching inventory hashes.
+The first command uses the standard library and checks the current manifest, the two Edition 12 manifests, selected observations and the paired trace audit. The second needs jsonschema 4.18 or newer. Edition 13 has 166 tests, 115 of them from Edition 12. The one editor test is skipped unless CU_NVIM or `nvim` is version 0.10 or later. The last needs NumPy and scikit-learn, recorded at 2.3.5 and 1.8.0. It loads classifier.npz without pickle. It ranks individual labels, without the benchmark’s candidate set or abstention rule. See lab/extended/rank.py for that rule. Loading needs no training. Reconstructing from recover.py requires the original Debian catalogs, Geany and Qt package trees and matching inventory hashes.
 
 Build the HTML and generated examples with Python 3.12, PyYAML, jsonschema and Pandoc 3 using `python3 -B tools/render.py`. Check for differences before replacing generated files. Keep supplements separate from generated output.
 
@@ -37,9 +37,9 @@ python3 -B campaign.py freeze new-run
 python3 -B campaign.py run new-run 4
 ```
 
-The number after each output is how many processes run in parallel. The kill matrices took about 6 minutes together on four cores, and the campaign about 2. Read held writes at any time with `python3 -B attention.py STORE`.
+The number after each output is how many processes run in parallel. The kill matrices took about 6 minutes together on four cores, and the campaign about 2. Read held writes at any time with `python3 -B attention.py STORE`. Run `cd ../..` before the commands below.
 
-The language study needs Mousepad, its message catalogs and the 25 locales named in lab/languages/study.py. Some container images strip the catalogs when packages are installed. Extract them from the package if so. Run `python3 -B lab/languages/study.py new.json`, then `python3 -B lab/languages/score.py new.json scores.json`. The inventory study is `python3 -B lab/inventory/study.py new.json`.
+The language study needs Mousepad, its message catalogs and the 25 locales named in lab/languages/study.py. Some container images strip the catalogs when packages are installed. Extract them from the package if so. Run `python3 -B lab/languages/study.py new.json`, then `python3 -B lab/languages/score.py new.json scores.json`. The inventory study is `python3 -B lab/inventory/study.py new.json`. The reader check is `python3 -B tools/check_reader.py new.json`.
 
 ## Optional live work on an isolated Debian 13 x86-64 host
 

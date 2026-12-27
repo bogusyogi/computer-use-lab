@@ -29,7 +29,9 @@ class RestartEvidence(unittest.TestCase):
             shown[r['variant']]|=set(r['faults'])
             if r['variant']=='guarded':
                 # Held and omitted are different answers. The guarded device never drops an effect silently.
-                self.assertIn(r['result'],('verified','stopped_unsent','held_effect_absent'))
+                self.assertIn(r['result'],('verified','stopped_unsent','held_effect_absent','held_effect_present'))
+                if r['result']=='held_effect_present':   # Only a write that was admitted before a stop and named as in flight.
+                    self.assertEqual(r['stop']['in_flight'],[r['rows'][0][0]],r['id'])
                 self.assertEqual(r['result']=='held_effect_absent',r['receiver']!='keyed' and r['place']=='reserved',r['id'])
                 self.assertEqual(r['generation'],[1,2])
         self.assertEqual({k:v for k,v in shown.items() if k!='amnesia'},{k:v for k,v in ALLOWED.items() if k!='amnesia'})
@@ -133,6 +135,10 @@ class OtherEvidence(unittest.TestCase):
         self.assertTrue(any(p['wrong_after'] for p in rows['events']['phases']))
         self.assertTrue(any(p['wrong_before_listing'] for p in rows['listing']['phases']))
         self.assertTrue(all(r['forgotten'] and not r['unapproved_rows'] for r in rows.values()))
+    def test_reader_record_is_for_this_page(self):
+        d=json.loads((REC/'reader.json').read_text())
+        self.assertEqual(d['page_sha256'],shards.sha(ROOT/'Computer-Use.html'))
+        for r in d['rows']:self.assertEqual([r[k] for k in ('duplicate_ids','missing_anchors','sideways_overflow_px','errors','network')],[[],[],0,[],[]],r['width'])
     def test_blocked_work_is_not_claimed(self):
         rows=json.loads((REC/'blocked.json').read_text())['rows']
         self.assertTrue(rows and all(r['status'] in ('blocked','not_run') and r['reason'] for r in rows))

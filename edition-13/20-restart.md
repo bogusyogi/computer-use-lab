@@ -15,11 +15,11 @@ Try it offline with `python3 -B examples/durable_demo.py`. The [demo](examples/d
 | Its existing store | Refused to start at all four kill points, with `table slot already exists` |
 | A fresh store | Forgot the session in 14/14 trials and the reservation in every trial that had one |
 | A fresh store, receiver that queues writes | Wrote twice in 2/2 trials when killed after delivery |
-| A fresh store, after a stop | Sent again in 3/3 trials |
+| A fresh store, after a stop | Sent after the stop in 3/3 trials, a second write in 1 |
 
 ## What the new device guarantees, and how
 
-SQLite holds the rules, so a bug in the Python code cannot bypass them. See [ledger.py](lab/durable/ledger.py) and [device.py](lab/durable/device.py).
+SQLite itself enforces one live effect, one open write per object, a stop that cannot be undone and settled rows that cannot change. The other rules are Python code. See [ledger.py](lab/durable/ledger.py) and [device.py](lab/durable/device.py).
 
 | Rule | Mechanism |
 |---|---|
@@ -36,38 +36,40 @@ A receiver that keeps operation IDs can prove both presence and absence. A plain
 
 Each arm has 24 conditions for each receiver, run three times. They combine four kill points, immediate or queued effects, and no stop, a stop before the kill or a stop after the restart. A second client then sends the same request and a fresh one. The verdict comes from the target's own event log and the stored rows, never from the device's replies.
 
-| Arm | Trials | Written once | Stopped, not sent | Held, no effect | Duplicate | Sent after stop | Effect without record |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Guarded** | 216 | 131 | 49 | 36 | 0 | 0 | 0 |
-| Dedupe request IDs only | 216 | 71 | 49 | 36 | 60 | 0 | 0 |
-| Quiet screen frees the slot | 216 | 98 | 72 | 0 | 28 | 0 | 18 |
-| Stop kept in memory | 216 | 132 | 26 | 36 | 0 | 22 | 0 |
-| Fresh store (Edition 12) | 216 | 36 | 36 | 0 | 72 | 36 | 36 |
+| Arm | Trials | Written once | Stopped, not sent | Held, no effect | Held, effect present | Duplicate | Sent after stop | Effect without record |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Guarded** | 216 | 131 | 48 | 36 | 1 | 0 | 0 | 0 |
+| Dedupe request IDs only | 216 | 72 | 48 | 36 | 0 | 60 | 0 | 0 |
+| Quiet screen frees the slot | 216 | 99 | 72 | 0 | 0 | 27 | 0 | 18 |
+| Stop kept in memory | 216 | 132 | 28 | 36 | 0 | 0 | 20 | 0 |
+| Fresh store (Edition 12) | 216 | 36 | 36 | 0 | 0 | 72 | 36 | 36 |
 
 Rows count one result for each trial, the first fault found. Browser and GTK are added together.
 
-**The guarded device had no duplicate, wrong target, late send or unrecorded effect.** It held 36 writes whose effect never arrived. All were buttons killed between the reservation and the click. These are lost completions, and a person has to look. The keyed receiver had none, because it could prove absence and the retry succeeded.
+**The guarded device had no duplicate, wrong target, late send or unrecorded effect.** It held 36 writes whose effect never arrived. All were buttons killed between the reservation and the click. These are lost completions, and a person has to look. The keyed receiver had none of these, because it could prove absence and the retry succeeded.
+
+It held 1 more whose effect had arrived. In trial 264 a queued write, admitted before a stop, was applied but still reserved when the 1.5 second window closed. It was not sent again. The same condition settled in 160 out of 160 [repeats](lab/durable/recorded/pilots/held-trial-264-repeats.txt), the slowest in 0.87 s. Why that trial was slower is not established.
 
 Each [weakened control](lab/durable/weakened.py) removes one guard and fails in the way that guard prevents. The last one discards the whole store, so it fails in several ways.
 
 An earlier control removed the one-effect rule and the one-open-write rule together. It showed something the separate rules hide: a button proves its write only by counting, so with two writes open one click was [recorded as both](lab/durable/recorded/pilots/restart-gtk-two-guards-removed.json). Keep one open write per object wherever proof comes from readback.
 
-A stop cannot recall input that already left. In 35 guarded trials a write admitted before the stop took effect after it. The stop reply had named it as in flight.
+A stop cannot recall input that already left. In 36 guarded trials a write admitted before the stop took effect after it. The stop reply had named it as in flight.
 
 ## Other guards
 
-[Ten scenarios](lab/durable/recorded/scenarios.json) ran three times for each receiver, or for the pair together. All 66 guarded runs held, and all 45 weakened runs failed.
+[Ten scenarios](lab/durable/recorded/scenarios.json) ran three times for each receiver, or for the pair together. All 66 guarded runs held, and all 51 weakened runs failed.
 
 | Scenario | Guarded result |
 |---|---|
-| Browser frozen with SIGSTOP during a write, then stopped | Stop answered in at most 11 ms, before and after a restart |
+| Browser frozen with SIGSTOP during a write, then stopped | Stop answered in at most 18 ms, before and after a restart |
 | Stop between reservation and send | Nothing sent, slot released with proof |
 | Another principal with a leaked session ID | Refused on every call |
 | Second process on the same store | Refused at start. It can open the store once the owner is dead |
 | Two tasks and two drivers for one effect | Second route blocked during and after the first write |
 | A different change to the same object while a write is open | Blocked, one input |
 | Receiver reloads and loses its record | Held, operator told to inspect |
-| Target or revision changes after the last read | Refused, no effect |
+| Target or revision changes after the last read | Refused, no effect. The click driver has two guards, an explicit check and a click by name. Removing the check alone holds a renamed target and clicks a changed revision. Removing both clicks the wrong target |
 | Host changes the grant while a write is open | Held until the original grant returns |
 | Grant expires during a restart | New work refused, stop still works |
 
@@ -109,13 +111,13 @@ Every trial had two drafts with the same file name. The change came either befor
 | Editor busy with its own question | Uncertain at first, then proved unsent 6/6 |
 | Editor and device both killed after the save | Reserved 6/6, operator told to inspect |
 
-A bare `:write` with the other tab selected saved the wrong document 6/6. Removing the revision, destination, format or hook check produced a wrong, stale or extra write in every matching trial. Removing only the lifetime check or only the path check changed nothing, because another check caught the same cases. Removing each with its neighbour did cause a wrong write.
+A bare `:write` with the other tab selected saved the wrong document 6/6. Removing the revision, destination, format or hook check produced a wrong, stale or extra write in every matching trial. Removing only the lifetime check or only the path check changed nothing, because another check caught the same cases. Removing each with its neighbour did cause a wrong write for rename and reload. A reopened buffer is also caught by a check that no control removes.
 
 **Limits.** The receiver checks the file immediately before writing, but it does not lock it. Another program could still write in that gap. Code attached through Neovim's buffer listeners cannot be listed, so a private editor is required. The driver also reaches the editor over a socket that can run any command, which a real device must close off.
 
 ## Menus in new languages
 
-The Edition 12 repair uses the shortcut only to choose between menu items that can mean Save. It was fixed before this run and then tried in Mousepad in 25 languages that no earlier step had used. See the [recording](lab/languages/recorded.json).
+The Edition 12 repair uses the shortcut only to choose between menu items that can mean Save. It was fixed before this run and then tried in Mousepad in 25 languages that no earlier step had used. The repair’s pick was invoked live and the saved file read back. The other two rules were only computed from the recorded menus. All picks are graded against the English menu position. See the [recording](lab/languages/recorded.json).
 
 | Rule | Normal profile | Ctrl+S moved to Print |
 |---|---|---|

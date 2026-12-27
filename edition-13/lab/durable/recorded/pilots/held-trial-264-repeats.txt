@@ -1,0 +1,6 @@
+Condition of restart-browser trial 264 (keyed, killed at settled, queued write, stop after restart), repeated in four parallel processes.
+Columns: repeats, Counter of (settled, commits, final phase), slowest settle time after drain.
+40 Counter({(True, 1, 'consumed'): 40}) max seconds 0.85 over 1.5s 0
+40 Counter({(True, 1, 'consumed'): 40}) max seconds 0.79 over 1.5s 0
+40 Counter({(True, 1, 'consumed'): 40}) max seconds 0.79 over 1.5s 0
+40 Counter({(True, 1, 'consumed'): 40}) max seconds 0.87 over 1.5s 0

@@ -22,8 +22,8 @@ class Page:
     source='browser_dom'
     rule_rev='1'
     impacts=['unsaved_edits']
-    def __init__(self,endpoint,keyed,check_instance=True,check_target=True):   # False only in negative controls.
-        self.endpoint,self.keyed,self.check_instance,self.check_target=endpoint,keyed,check_instance,check_target
+    def __init__(self,endpoint,keyed,check_instance=True,check_target=True,by_name=True):   # False only in negative controls.
+        self.endpoint,self.keyed,self.check_instance,self.check_target,self.by_name=endpoint,keyed,check_instance,check_target,by_name
         self.op='select' if keyed else 'invoke'
         self.deliver_kind='typed' if keyed else 'targeted'
         self.rule='lab.receiver.submit' if keyed else 'lab.counter.click'
@@ -61,7 +61,7 @@ class Page:
                 self.unsent.add(op)
                 raise NotStarted
             if self.check_target and (v['object'],v['revision'],v['instance'])!=(b['object'],b['revision'],before['instance']):return False
-            (page.get_by_role('button',name=b['object'],exact=True) if self.check_target else page.locator('#control')).click(timeout=max(1,1000*(end-time.monotonic())))   # Zero would mean no limit.
+            (page.get_by_role('button',name=b['object'],exact=True) if self.by_name else page.locator('#control')).click(timeout=max(1,1000*(end-time.monotonic())))   # Zero would mean no limit.
             return True
         if not self.lane.run(press,timeout=timeout+1):return dict(state='refused',basis='receiver_refused',evidence={})
         return after_send(lambda:self.outcome(op,g,before,False))
@@ -129,5 +129,5 @@ def editor(c):
     from editor import Editor
     return Editor(c['socket'])
 def build(conf):
-    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True)),gtk=lambda c:Counter(c['socket']),editor=editor)
+    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True)),gtk=lambda c:Counter(c['socket']),editor=editor)
     return {k:kinds[c['kind']](c) for k,c in conf.items()}

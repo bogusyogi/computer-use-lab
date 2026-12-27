@@ -73,6 +73,18 @@
    "check": "Stores on a network filesystem",
    "status": "not_run",
    "reason": "The single-owner lock relies on local flock semantics."
+  },
+  {
+   "milestone": "2",
+   "check": "Kate retained menu against toolbar, rerun",
+   "status": "not_run",
+   "reason": "Kate was not installed for this edition. The Edition 12 recordings stand."
+  },
+  {
+   "milestone": "2",
+   "check": "Clipboard preservation around a save",
+   "status": "not_run",
+   "reason": "Only the three editor registers named in editor.lua are read. The system clipboard was not tested."
   }
  ]
 }
