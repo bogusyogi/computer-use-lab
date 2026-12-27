@@ -1,5 +1,5 @@
 diff --git a/crates/rightkit-automation/src/engine.rs b/crates/rightkit-automation/src/engine.rs
-index b62c98f..3deb88d 100644
+index b62c98f..4211653 100644
 --- a/crates/rightkit-automation/src/engine.rs
 +++ b/crates/rightkit-automation/src/engine.rs
 @@ -3,6 +3,7 @@
@@ -19,7 +19,7 @@ index b62c98f..3deb88d 100644
                  if fresh.fingerprint != stored_fp {
                      return Ok(Some(fresh));
                  }
-@@ -1315,6 +1316,58 @@ impl<P: Platform> Automation<P> {
+@@ -1315,6 +1316,64 @@ impl<P: Platform> Automation<P> {
              FocusWatch::start(move || p.frontmost(), Duration::from_millis(10))
          });
  
@@ -33,7 +33,13 @@ index b62c98f..3deb88d 100644
 +                return Ok(());
 +            }
 +            if first {
-+                if opts.guard != Guard::Off {
++                if rules() == Rules::Lean {
++                    if let Some(id) = element {
++                        if !self.surroundings_same(snapshot, id) {
++                            return Err(refuse("what stands beside the control changed".into()));
++                        }
++                    }
++                } else if opts.guard != Guard::Off {
 +                    let fresh = self.snapshot(target.clone(), limits).map_err(|_| refuse("the target can no longer be read".into()))?;
 +                    self.store.lock().unwrap().pop_back();
 +                    if fresh.fingerprint != stored_fp {
@@ -46,7 +52,7 @@ index b62c98f..3deb88d 100644
 +                    if live.role != *role || now != *name {
 +                        return Err(refuse("the control is another one now".into()));
 +                    }
-+                    if matches!(rules(), Rules::Blind | Rules::Best) && role == "button" {
++                    if matches!(rules(), Rules::Blind | Rules::Best | Rules::Lean) && role == "button" {
 +                        // What it is called, and what it shows. A person reads the second, a program the first.
 +                        let mut shown: Vec<String> = live.description.iter().filter(|_| live.name.is_some()).cloned().collect();
 +                        shown.extend(self.p.children(e).iter().filter_map(|c| self.p.read(c)).filter(|c| c.role == "text").filter_map(|c| c.name.or(c.value)));
@@ -78,7 +84,7 @@ index b62c98f..3deb88d 100644
          // The ladder.
          let mut last_err: Option<Error> = None;
          let mut done = false;
-@@ -1345,6 +1398,7 @@ impl<P: Platform> Automation<P> {
+@@ -1345,6 +1404,7 @@ impl<P: Platform> Automation<P> {
                  action,
                  front0,
                  &owner,
@@ -86,7 +92,7 @@ index b62c98f..3deb88d 100644
              ) {
                  Ok(detail) => {
                      rc.attempts.push(Attempt {
-@@ -1370,6 +1424,7 @@ impl<P: Platform> Automation<P> {
+@@ -1370,6 +1430,7 @@ impl<P: Platform> Automation<P> {
                  }
              }
          }
@@ -94,7 +100,58 @@ index b62c98f..3deb88d 100644
          if opts.settle_ms > 0 {
              std::thread::sleep(Duration::from_millis(opts.settle_ms));
          }
-@@ -1642,6 +1697,7 @@ impl<P: Platform> Automation<P> {
+@@ -1529,6 +1590,50 @@ impl<P: Platform> Automation<P> {
+         out
+     }
+ 
++    /// Benchmark: the texts and buttons in the smallest group around `id`, as the caller saw them, against the live ones.
++    /// A row's words are often values, which the structure hash leaves out, so a list can shift under an unchanged hash.
++    fn surroundings_same(&self, snapshot: &str, id: &str) -> bool {
++        const MOST: usize = 12;
++        type Seen = Vec<(String, Option<String>, Option<String>)>;
++        fn keep(role: &str, name: &Option<String>, value: &Option<String>, out: &mut Seen) {
++            if role == "text" || role == "button" {
++                out.push((role.into(), name.clone(), if role == "text" { value.clone() } else { None }));
++            }
++        }
++        fn seen(n: &Node, out: &mut Seen) {
++            keep(&n.role, &n.name, &n.value, out);
++            n.children.iter().for_each(|c| seen(c, out));
++        }
++        /// The largest ancestor that is still small, and has more in it than the control itself.
++        fn group<'a>(n: &'a Node, id: &str) -> Option<&'a Node> {
++            n.by_id(id)?;
++            if n.id != id && n.count() <= MOST {
++                return Some(n);
++            }
++            n.children.iter().find_map(|c| group(c, id))
++        }
++        let found = self.with_stored(snapshot, |s| {
++            let g = group(&s.snap.root, id)?;
++            let mut v = vec![];
++            seen(g, &mut v);
++            Some((s.els.get(&g.id)?.clone(), v))
++        });
++        let Ok(Some((el, before))) = found else { return true };
++        fn live<P: Platform>(p: &P, el: &P::El, left: &mut usize, out: &mut Seen) {
++            if *left == 0 {
++                return;
++            }
++            *left -= 1;
++            if let Some(r) = p.read(el) {
++                keep(&r.role, &r.name, &r.value, out);
++            }
++            p.children(el).iter().for_each(|c| live(p, c, left, out));
++        }
++        let (mut now, mut left) = (vec![], MOST * 2);
++        live(&*self.p, &el, &mut left, &mut now);
++        now == before
++    }
++
+     // ------------------------------------------------------------ tiers
+ 
+     fn events_for(
+@@ -1642,6 +1747,7 @@ impl<P: Platform> Automation<P> {
          action: &Action,
          front0: Option<i32>,
          owner: &OwnerInput,
@@ -102,7 +159,7 @@ index b62c98f..3deb88d 100644
      ) -> std::result::Result<String, TierFail> {
          let skip = |s: &'static str| TierFail {
              error: Error::Unsupported(s),
-@@ -1649,12 +1705,17 @@ impl<P: Platform> Automation<P> {
+@@ -1649,12 +1755,17 @@ impl<P: Platform> Automation<P> {
          };
          match tier {
              Tier::Semantic => match action {
@@ -126,7 +183,7 @@ index b62c98f..3deb88d 100644
                  Action::FillSecret { secret, .. } => {
                      let e = el.ok_or_else(|| TierFail {
                          error: Error::Invalid("fill_secret needs an element".into()),
-@@ -1670,14 +1731,18 @@ impl<P: Platform> Automation<P> {
+@@ -1670,14 +1781,18 @@ impl<P: Platform> Automation<P> {
                          error: Error::Invalid(format!("{} needs an element", action.name())),
                          stop: true,
                      })?;
@@ -147,7 +204,7 @@ index b62c98f..3deb88d 100644
                      None => Err(skip("click needs an element or a point")),
                  },
                  _ => Err(skip("no semantic form")),
-@@ -1733,9 +1798,10 @@ impl<P: Platform> Automation<P> {
+@@ -1733,9 +1848,10 @@ impl<P: Platform> Automation<P> {
                      self.admit_keys(pid, window, &evs)?;
                      let mut n = 0;
                      for ev in &evs {
@@ -159,7 +216,7 @@ index b62c98f..3deb88d 100644
                          })?;
                          n += 1;
                          if matches!(ev, InputEvent::Key(_)) && evs.len() > 1 {
-@@ -1774,6 +1840,7 @@ impl<P: Platform> Automation<P> {
+@@ -1774,6 +1890,7 @@ impl<P: Platform> Automation<P> {
                      }
                      let mut n = 0;
                      for ev in &evs {
@@ -167,7 +224,7 @@ index b62c98f..3deb88d 100644
                          // The owner touched the keyboard or mouse since the act began: stop before this
                          // event, put the window that was in front back, and say whose hands are on it.
                          if owner.used() {
-@@ -1934,6 +2001,16 @@ pub(crate) struct TierFail {
+@@ -1934,6 +2051,16 @@ pub(crate) struct TierFail {
      pub stop: bool,
  }
  impl TierFail {
@@ -186,10 +243,10 @@ index b62c98f..3deb88d 100644
              error: e,
 diff --git a/crates/rightkit-automation/src/experiment.rs b/crates/rightkit-automation/src/experiment.rs
 new file mode 100644
-index 0000000..82fc0da
+index 0000000..dbdb8bb
 --- /dev/null
 +++ b/crates/rightkit-automation/src/experiment.rs
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,100 @@
 +//! Benchmark only. The same engine under three sets of rules, chosen by RK_RULES, so every arm runs one binary.
 +//!
 +//! today   the published engine, unchanged
@@ -198,6 +255,8 @@ index 0000000..82fc0da
 +//! blind   rule set B, from Edition 15 of this repository: one admission per operation under one lock with stop, two names must agree, the caller's
 +//!         last look (such as a file revision) comes just before the admission, unclear results stay held
 +//! best    target and blind together, with an admission for every native call
++//! lean    the smallest set that keeps the wins: like best, but instead of reading the whole window again it compares the
++//!         control and the texts right around it with what the caller saw
 +use std::collections::HashSet;
 +use std::sync::{Mutex, OnceLock};
 +use std::time::Instant;
@@ -208,6 +267,7 @@ index 0000000..82fc0da
 +    Target,
 +    Blind,
 +    Best,
++    Lean,
 +}
 +pub fn rules() -> Rules {
 +    static R: OnceLock<Rules> = OnceLock::new();
@@ -215,6 +275,7 @@ index 0000000..82fc0da
 +        Ok("target") => Rules::Target,
 +        Ok("blind") => Rules::Blind,
 +        Ok("best") => Rules::Best,
++        Ok("lean") => Rules::Lean,
 +        _ => Rules::Today,
 +    })
 +}
@@ -274,7 +335,7 @@ index 0000000..82fc0da
 +    }
 +    // A second method of the same operation was already admitted, and has already spent the wish.
 +    if first && !s.in_flight.contains(&op) {
-+        if matches!(r, Rules::Blind | Rules::Best) && s.bound.last_look.as_ref().is_some_and(|f| !f()) {
++        if matches!(r, Rules::Blind | Rules::Best | Rules::Lean) && s.bound.last_look.as_ref().is_some_and(|f| !f()) {
 +            return Err("the caller's last look failed".into());
 +        }
 +        if let Some(w) = s.bound.wish.clone() {
@@ -299,7 +360,7 @@ index f0c4196..9b28caa 100644
  pub mod foreign;
  pub mod hands;
 diff --git a/crates/rightkit-automation/src/win/sys.rs b/crates/rightkit-automation/src/win/sys.rs
-index 62216f0..dd6163d 100644
+index 62216f0..1cfcee5 100644
 --- a/crates/rightkit-automation/src/win/sys.rs
 +++ b/crates/rightkit-automation/src/win/sys.rs
 @@ -277,6 +277,8 @@ pub fn post(pid: i32, window: Option<u64>, ev: &InputEvent) -> Result<()> {
@@ -307,7 +368,7 @@ index 62216f0..dd6163d 100644
                  _ => keys::inserted_char(*c).map(|c| c as u16),
              };
 +            // The receiver's own message loop makes the character from the key. Posting it too types everything twice.
-+            let ch = ch.filter(|_| crate::experiment::rules() != crate::experiment::Rules::Best);
++            let ch = ch.filter(|_| !matches!(crate::experiment::rules(), crate::experiment::Rules::Best | crate::experiment::Rules::Lean));
              if let Some(ch) = ch {
                  post_msg(target, WM_CHAR, usize::from(ch), key_lparam(vk, false))?;
              }

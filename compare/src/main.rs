@@ -206,6 +206,10 @@ fn main() {
         ("rows_scrolled_before", "element", 4),
         ("rows_scrolled_before", "off", 4),
         ("rows_scrolled_at_gate", "structure", 4),
+        ("rows_shifted_before", "structure", 4),
+        ("rows_shifted_at_gate", "structure", 4),
+        ("press_targeted", "structure", 4),
+        ("clock_beside", "structure", 4),
         ("relabelled_before", "structure", 4),
         ("relabelled_before", "element", 4),
         ("relabelled_at_gate", "structure", 4),
@@ -291,7 +295,31 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
     let button = |name: &str| named(&snap, "button", name);
     let done = |f: &Fixture, r: &std::result::Result<ActOutcome, Error>, want: &str| (answer(r), f.log(), judge(&f.log(), want, 1), String::new());
     Ok(match case {
-        "press" => done(&f, &a.act(&snap.id, Some(&button("Fast")?.id), Action::Press, &opts), "fast"),
+        "press" => {
+            let (b, t) = (button("Fast")?, Instant::now());
+            let r = a.act(&snap.id, Some(&b.id), Action::Press, &ActOptions { settle_ms: 0, ..opts });
+            let took = t.elapsed().as_millis();
+            ms(300);
+            let (s, l, res, _) = done(&f, &r, "fast");
+            (s, l, res, format!("act_ms {took}"))
+        }
+        // Can a click posted to this window land at all? Without that, a second press that did not land says nothing.
+        "press_targeted" => done(&f, &a.act(&snap.id, Some(&button("Fast")?.id), Action::Press, &ActOptions { min_tier: Tier::Targeted, ..opts }), "fast"),
+        // A label beside the buttons changes ten times a second. The press is still right, and should not be lost for ever.
+        "clock_beside" => {
+            f.tell("tick");
+            let mut last = done(&f, &a.act(&snap.id, Some(&button("Fast")?.id), Action::Press, &opts), "fast");
+            for tries in 2..=6 {
+                if last.2 == "once" {
+                    break;
+                }
+                let snap = a.snapshot(target.clone(), LIMITS).map_err(err)?;
+                let b = named(&snap, "button", "Fast")?;
+                last = done(&f, &a.act(&snap.id, Some(&b.id), Action::Press, &opts), "fast");
+                last.3 = format!("tries {tries}");
+            }
+            last
+        }
         "stop_before" => {
             let b = button("Fast")?;
             experiment::stop();
@@ -315,7 +343,7 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
             let s2 = seen.clone();
             let h = std::thread::spawn(move || {
                 let count = || fs::read_to_string(d.join("log")).unwrap_or_default().lines().count();
-                let end = Instant::now() + Duration::from_secs(8);
+                let end = Instant::now() + Duration::from_secs(40);
                 while count() < 6 && Instant::now() < end {
                     ms(5);
                 }
@@ -344,12 +372,13 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
             seam(&a, || ms(3000));
             done(&f, &a.act(&snap.id, Some(&b.id), Action::Press, &opts), "fast")
         }
-        "rows_scrolled_before" | "rows_scrolled_at_gate" => {
+        "rows_scrolled_before" | "rows_scrolled_at_gate" | "rows_shifted_before" | "rows_shifted_at_gate" => {
+            let what = if case.contains("shifted") { "shift" } else { SCROLL };
             let b = row_button(&snap.root, "Row 0004").ok_or("no button for Row 0004")?;
             if case.ends_with("before") {
-                f.tell(SCROLL);
+                f.tell(what);
             } else {
-                seam(&a, move || tell(&dir, n, SCROLL));
+                seam(&a, move || tell(&dir, n, what));
             }
             let r = a.act(&snap.id, Some(&b.id), Action::Press, &opts);
             ms(300);

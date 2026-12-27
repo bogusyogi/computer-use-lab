@@ -10,8 +10,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel]
-        rules: [today, target, blind, best]
+        os: [macos-15-intel, windows-2022]
+        rules: [today, target, blind, best, lean]
+        part:
+          - {name: stop, only: 'press,press_targeted,clock_beside,stop_before,stop_at_last_gate,stop_during_keys,late_gate,keys_once'}
+          - {name: random, only: 'stop_random'}
+          - {name: target, only: 'rows_scrolled_before,rows_scrolled_at_gate,rows_shifted_before,rows_shifted_at_gate,relabelled_before,relabelled_at_gate,two_names,no_effect,two_controllers'}
+          - {name: save, only: 'save,slow_press'}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     defaults:
@@ -36,9 +41,9 @@ jobs:
         timeout-minutes: 60
         run: |
           mkdir -p out; cd compare; F=target/Bench.app/Contents/MacOS/Bench; [ "$RUNNER_OS" = Windows ] && F=target/fixture.exe
-          RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json pilot ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
+          ONLY=${{ matrix.part.only }} REPEATS=${{ matrix.part.name == 'random' && 1 || 1 }} RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json pilot ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.rules }}-${{ matrix.os }}
+          name: ${{ matrix.rules }}-${{ matrix.os }}-${{ matrix.part.name }}
           path: out
