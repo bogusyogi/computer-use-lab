@@ -1,3 +1,7 @@
+# Edition 14
+
+`edition-14/` is the newest working copy on branch `claude/edition-14`; the deliverable is `dist/Computer-Use-Edition-14.zip` (`python3 -B edition-14/tools/package.py dist/Computer-Use-Edition-14.zip`). Read its `21-permission.md`, `Verification.md` and `NEXT.md`. `edition-12/` and `edition-13/` must stay byte-identical. What follows describes Edition 13.
+
 # State of the work
 
 `edition-12/` is the untouched original and must stay byte-identical. `edition-13/` is the finished working copy. The deliverable is `dist/Computer-Use-Edition-13.zip`, built with `python3 -B edition-13/tools/package.py dist/Computer-Use-Edition-13.zip`.

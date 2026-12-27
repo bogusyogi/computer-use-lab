@@ -1,4 +1,4 @@
-# Claude handoff · Computer use · Edition 13
+# Claude handoff · Computer use · Edition 14
 
 ## Paste this into Claude with the extracted folder or ZIP
 
@@ -8,19 +8,19 @@
 
 A caller should be able to issue a typed task from a script, speech client or model of its choice. The device owns permissions, observations, delivery and verification across controller changes. Prefer published document commands and accessibility. Use pixels for a specific unresolved predicate only within a grant. Known safe recipes should work with no model call. A ranked candidate never authorizes a write.
 
-**For a human**, open [Computer-Use.html](Computer-Use.html) and jump to chapter 20 for the newest results. Chapter 19 explains why Save can reach the wrong tab. The opening interactive example is an earlier separate-window study.
+**For a human**, open [Computer-Use.html](Computer-Use.html) and jump to chapter 21 for the newest results. Chapter 19 explains why Save can reach the wrong tab. The opening interactive example is an earlier separate-window study.
 
-**For an implementer**, start with [the latest results](20-restart.md), [the build queue](NEXT.md) and [reproduction](REPRODUCE.md). Read chapters 01–06 for the design, 02 with examples/Core.schema.json for the wire protocol, 08 and tests/ for acceptance criteria, 07 and 09–11 for evidence and decisions, 12–19 for prior experiments, mapping, OS mechanisms and public components.
+**For an implementer**, start with [the latest results](21-permission.md), [the build queue](NEXT.md) and [reproduction](REPRODUCE.md). Read chapters 01–06 for the design, 02 with examples/Core.schema.json for the wire protocol, 08 and tests/ for acceptance criteria, 07 and 09–11 for evidence and decisions, 12–20 for prior experiments, mapping, OS mechanisms and public components.
 
 ## What the ZIP actually contains
 
 SHA256SUMS covers this edition. Two Edition 12 manifests are kept as history: supplement/Edition12.sha256 for the original 226 files and supplement/Edition12-handoff.sha256 for the 244 files of the handoff. verify_handoff.py lists the files that changed since then and fails if any recording did. Supplementary public-source notes and early pilot observations are in supplement/. Pilot data may include setup failures and should never be pooled with main trials.
 
-The handoff includes the offline reader, all 20 numbered chapters, reference implementation, source for the experiments, schema, fixtures, recordings, test code and recovered CPU model. Earlier editions are represented by their cumulative contents. The package omits duplicate archives, temporary profiles, ambient logs, installed dependencies, external binaries, full translation catalogs, private chat history and remote training state. No Colab checkpoint was obtained. The NPZ is a local refit whose 1,892 question records matched the original run. No claim of bit-identical original weights is possible.
+The handoff includes the offline reader, all 21 numbered chapters, reference implementation, source for the experiments, schema, fixtures, recordings, test code and recovered CPU model. Earlier editions are represented by their cumulative contents. The package omits duplicate archives, temporary profiles, ambient logs, installed dependencies, external binaries, full translation catalogs, private chat history and remote training state. No Colab checkpoint was obtained. The NPZ is a local refit whose 1,892 question records matched the original run. No claim of bit-identical original weights is possible.
 
 ## Authority when documents disagree
 
-- Chapter 20 is the newest, then chapter 19. Their recordings update earlier status statements. Verification.md is historical and begins with Edition 11. The previous “not run” entry for the paired test now has evidence for controlled GTK and Chromium counters only. No production pair is qualified.
+- Chapter 21 is the newest, then chapters 20 and 19. Where they differ about stop, sending or effect identity, chapter 21 is right. Their recordings update earlier status statements. Verification.md is historical and begins with Edition 11. The previous “not run” entry for the paired test now has evidence for controlled GTK and Chromium counters only. No production pair is qualified.
 - The durable device in lab/durable replaces the chart device in lab/device for new work. It ran the frozen fault schedule as one integrated service. It is qualified only for the controlled targets in chapter 20.
 - The chart device implements a narrow six-call profile and cannot restart. The fault campaign and two-app journey are separate programs. Their successes cannot be combined into a production guarantee.
 - Never generalize Linux AT-SPI observations to macOS AX or Windows UIA. Source review is not native execution. No percentage of all apps or work that can run without pixels has been established.

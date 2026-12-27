@@ -1,10 +1,14 @@
 # Computer use across models and harnesses
 
-**Experimental specification · Edition 13 · Protocol 3**
+**Experimental specification · Edition 14 · Protocol 3**
 
 A shortcut and a menu item both saved the right file until the active window changed. Only one route still reached the intended document.
 
 Open [Computer-Use.html](Computer-Use.html) for the offline reader. It includes the full text, a searchable chapter index and a replay of the application map, the generated tool explorer, nine Edition 9 studies, five earlier experiments, a step-by-step chart replay and interactive examples for interruptions, vision, model routing, repeat actions and class 1 decisions. Edit the numbered Markdown chapters to change the specification.
+
+## Edition 14
+
+[Permission and stop](21-permission.md): one authorization buys one write, a named person can settle a held one, and stop cannot recall what a receiver already holds. It also fixes input that Edition 13 could send after an acknowledged stop.
 
 ## Edition 13
 

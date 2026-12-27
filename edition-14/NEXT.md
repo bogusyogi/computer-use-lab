@@ -1,5 +1,15 @@
 # Ordered work and exit criteria
 
+## After Edition 14
+
+1. Give stop a way into receivers, or keep saying it has none. A busy editor, page or GTK application acts on a request it already holds.
+2. Replace the Playwright click with an input path whose timeout cannot remove a safety check, and test it several thousand times.
+3. Lock or exchange the destination file, so another program cannot write between the check and the save.
+4. Bound the event log without losing the history of unresolved and decided operations.
+5. Fix the harness race in `Service.kill` when a device has already refused to start.
+6. Cut the power of a virtual machine, and repeat the storage study on a real disk.
+7. macOS AX and Windows UIA, a third application, hosted models and the cold-start comparison still need machines, accounts or approval.
+
 Edition 13 finished milestone 1 for controlled targets and one route of milestone 2. The status lines below say what is left. Preserve the current baseline. Record each test as passed, failed, blocked or not run with target versions, observed outcome and raw evidence.
 
 ## 1. Make service restart safe

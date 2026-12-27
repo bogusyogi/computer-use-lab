@@ -1,0 +1,11 @@
+{
+ "frozen_commit": "1f355297",
+ "note": "Every file here was recorded from one frozen copy of the code at that commit. clickwait.py was added afterwards and only drives the frozen scenarios.py.",
+ "cohorts": {
+  "scenarios-g.json": "e14-scenarios-g", "live14-browser-g.json": "e14-live14-browser-g", "live14-gtk-g.json": "e14-live14-gtk-g",
+  "neovim-g.json": "e14-neovim-g", "geany-g.json": "e14-geany-g", "matrix-browser-g.json": "e14-matrix-browser-g", "matrix-gtk-g.json": "e14-matrix-gtk-g",
+  "storage-g.json": "e14-storage-g", "late-checks-g.json": "e14-late-checks-g", "perf-g.json": "e14-perf-g",
+  "window-browser-g.json": "e14-window-g", "window-gtk-g.json": "e14-window-g", "window-neovim-g.json": "e14-window-g", "window-geany-g.json": "e14-window-g",
+  "campaign/": "linux-gtk-chromium-durable-14", "clickwait-g.json": "e14-clickwait-g"
+ }
+}

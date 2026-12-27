@@ -1,3 +1,20 @@
+# Edition 14 verification
+
+Read [chapter 21](21-permission.md) for methods and limits. All live rows come from one frozen copy of the code.
+
+| Check | Kind | Result |
+|---|---|---|
+| Unit and evidence tests | Offline | 235 tests: 229 passed and 6 Geany tests skipped as root, which pass unprivileged |
+| Kill matrix, scenarios, new rules, bound save, fault schedule | Live | Passed, figures in chapter 21 |
+| Stop while the click driver waits, 1,600 runs | Live | Passed, upper failure limit about 0.19% |
+| An earlier click driver with trial clicks | Live | Failed once in about 400 runs. Kept |
+| Stop for a request a receiver already holds | Live | Failed by nature: a busy receiver still acts |
+| Storage faults | Live, part real and part emulated | Passed except the lying disk (limit) and one harness error |
+| Independent code review before recording | Review | Eight findings, fixed with failing tests first |
+| Offline reader | Live | Passed at 320, 390, 768 and 1340 pixels, page supplied as content. See [the record](lab/durable/recorded14/reader.json) |
+| macOS, Windows, hosted models | None | Blocked |
+| Real power loss, production applications, third editor | None | Not run |
+
 # Edition 13 verification
 
 Read [chapter 20](20-restart.md) for the methods and limits. The rows below ran on one Linux machine with the versions in [environment.json](lab/durable/recorded/environment.json).

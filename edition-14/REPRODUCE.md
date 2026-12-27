@@ -14,6 +14,26 @@ The first command uses the standard library and checks the current manifest, the
 
 Build the HTML and generated examples with Python 3.12, PyYAML, jsonschema and Pandoc 3 using `python3 -B tools/render.py`. Check for differences before replacing generated files. Keep supplements separate from generated output.
 
+## Edition 14
+
+Offline: `python3 -B -m unittest discover -s tests`. Storage tests need root, tmpfs and gcc. Geany receiver tests need Geany, an unprivileged user and a private Xorg. Skipped tests say why.
+
+Live studies, as an unprivileged user, from `lab/durable`. Each script's first lines give its arguments. Geany needs geany, geany-common, libjson-glib-dev and pkg-config, and Neovim 0.10 or later.
+
+```sh
+python3 -B shards.py scenarios.py s.json 5 3
+python3 -B shards.py live14.py l.json 2 browser 3
+python3 -B shards.py save_study.py n.json 3
+python3 -B shards.py geany_study.py g.json 2 my-cohort
+python3 -B shards.py restart.py m.json 4 browser 3
+python3 -B late_checks.py c.json my-cohort 20
+python3 -B window.py w.json my-cohort browser
+python3 -B shards.py clickwait.py k.json 4 my-cohort 1600
+python3 -B perf.py p.json my-cohort
+```
+
+`storage_study.py OUTPUT COHORT 3` mounts small tmpfs volumes and needs root on a disposable machine.
+
 ## Edition 13
 
 Offline, with jsonschema only:

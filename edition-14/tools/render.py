@@ -26,12 +26,13 @@ def gate_demo():
 def generate():
     compile_schema(ROOT)
     sources=[ROOT/'README.md',*sorted(ROOT.glob('[0-9][0-9]-*.md'))]
-    labels=['Overview','Architecture','Device contract','When to use vision','Models and routing','Safety and privacy','Platform drivers','Research evidence','Build and test','Project ledger','Decision record','Source index','Edition 8 studies','Application map','OS capabilities','Nine experiments','Component review','Generated tools','Transfer challenge','Tab safety and model','Restart and bound save']
+    labels=['Overview','Architecture','Device contract','When to use vision','Models and routing','Safety and privacy','Platform drivers','Research evidence','Build and test','Project ledger','Decision record','Source index','Edition 8 studies','Application map','OS capabilities','Nine experiments','Component review','Generated tools','Transfer challenge','Tab safety and model','Restart and bound save','Permission and stop']
     assert len(sources)==len(labels)
     anchors={p.name:('c'+p.name[:2] if i else 'intro') for i,p in enumerate(sources)}
     nav,parts='',''
     for i,(p,label) in enumerate(zip(sources,labels)):
         cid=anchors[p.name]
+        if i==21:nav+='<div class="group">Edition 14</div>'
         if i==20:nav+='<div class="group">Edition 13</div>'
         if i==19:nav+='<div class="group">Edition 12</div>'
         if i==18:nav+='<div class="group">Edition 11</div>'
@@ -49,7 +50,7 @@ def generate():
             doc=doc.replace('<h1>',f'<div class="eyebrow">Chapter {i:02} &nbsp; / &nbsp; {"Specification" if i<7 else "Reference"}</div><h1>',1)
         else:
             doc=re.sub(r'<h1>.*?</h1>\s*<p><strong>([^<]+)</strong></p>\s*<p>(.*?)</p>\s*<p>Open <a .*?</p>',r'''<div class="eyebrow">\1</div><h1>Computer use<br><em>across models<br>and harnesses.</em></h1><p class="lead">\2</p>
-<div class="jump"><a href="#c20">Edition 13 results</a><a href="#c19">Edition 12 results</a><a href="#c17">Generated tools</a><a href="#c13">Application map</a><a href="#c14">OS capabilities</a><a href="#c15">Nine experiments</a><a href="#chart-replay">Replay the chart</a><a href="#c12">Edition 8 results</a><a href="#interrupt">Interruption lab</a><a href="#c09-project-26--skydivelight">SkydiveLight review</a><a href="#c02">Protocol 3</a><a href="#boundary">Vision</a><a href="#compare">Models</a><a href="#allowance">Retries</a><a href="#gateDemo">Decisions</a><a href="#c08-cold-start-benchmark">Cold start</a></div>''',doc,count=1)
+<div class="jump"><a href="#c21">Edition 14 results</a><a href="#c20">Edition 13 results</a><a href="#c19">Edition 12 results</a><a href="#c17">Generated tools</a><a href="#c13">Application map</a><a href="#c14">OS capabilities</a><a href="#c15">Nine experiments</a><a href="#chart-replay">Replay the chart</a><a href="#c12">Edition 8 results</a><a href="#interrupt">Interruption lab</a><a href="#c09-project-26--skydivelight">SkydiveLight review</a><a href="#c02">Protocol 3</a><a href="#boundary">Vision</a><a href="#compare">Models</a><a href="#allowance">Retries</a><a href="#gateDemo">Decisions</a><a href="#c08-cold-start-benchmark">Cold start</a></div>''',doc,count=1)
             assert 'class="lead"' in doc
             def study(stem):
                 return json.loads((ROOT/f'lab/map/{stem}.json').read_text(encoding='utf8'))

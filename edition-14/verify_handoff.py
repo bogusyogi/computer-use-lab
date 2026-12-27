@@ -47,5 +47,7 @@ for k in ('cli','node','mcp'):ensure(d['clients'][k]==d['clients']['python'],k)
 for k,v in d['challenges'].items():
     ensure(len(v['trace']['commits'])==int(k in ('compete','stop_after')),k)
 subprocess.run([sys.executable,'-B','lab/paired/audit.py','lab/paired/recorded'],cwd=root,check=True)
-subprocess.run([sys.executable,'-B','lab/durable/audit.py','lab/durable/recorded/campaign'],cwd=root,check=True)
+# Edition 13's campaign was made by Edition 13's code, so its file pins are not compared here.
+subprocess.run([sys.executable,'-B','-c',"import sys;sys.path.insert(0,'lab/durable');import audit;from pathlib import Path;assert audit.check(Path('lab/durable/recorded/campaign'),current=False)['eligible_for_review']"],cwd=root,check=True)
+subprocess.run([sys.executable,'-B','lab/durable/audit.py','lab/durable/recorded14/final/campaign'],cwd=root,check=True)
 print('Archived evidence checks passed. No live target was run.')
