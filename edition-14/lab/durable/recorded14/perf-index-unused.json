@@ -1,0 +1,224 @@
+{
+ "cohort": "e14-perf-after",
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "cores": 4,
+ "sources": {
+  "ledger.py": "0afb08c73a875d44590c47c31fe57d94a3720a9cfaaa4392217387cf044b6475",
+  "device.py": "fb25d4a0a39db0283ce0b6aeeb5a13a31d710af1bb4c95741daf374dd186fb7f",
+  "link.py": "de6ab46e8e479b251b7756e28b0419cba71bd08467d8c70e60cf77e47eb82dcc",
+  "drivers.py": "cb71c3c6390475b32df5160a74c39aa0c3148054a2b9b89fec5632eb821f15c0",
+  "receiver.html": "b4279cbec3b026a54b78a08202c73a112061b275a5d7be9720049544c4bc431e",
+  "runner.py": "458e6cf548d57a7a226850446a9599d226d3a627453263758aca33fa6179e46c",
+  "weakened.py": "b53cb27319de8a81b6063f5007a660380f1196b0a12d7d305dffad1f4924b7b1",
+  "harness.py": "bc972909a4fa98856f2e165ef710288d8e7b51a31f88bc451e49754ed3da7c90",
+  "oracle.py": "ebb1ee8646fe13dd4101eb7b0cb34f7767d4434926175f0bed9e736ee03864d8",
+  "lines.py": "ed6212dcb17af6095c595c13bbe525034c81c2aa15e8f946fa33ca2357d5bef5",
+  "desktop.py": "c5f09039025f7db122e00266c038e178b5dc744c8533868778f8d91056395a4f",
+  "gtk_host.py": "68c83df3ab72485c669f04765d3ab287c47f88f059b3269e86b33078c78655ed",
+  "shards.py": "685b189c823fd657e1197c9ba74c260b0109dbaaddba301a2a4c1961c711a372",
+  "attention.py": "dc2f7233d288d10ee2502eda4141fe2bb94102beed854f954620120b0ad7dcdb",
+  "editor.py": "b9cc7b754772847d241e59c16e83cb73053ad994979136578800cd9e1731819f",
+  "editor.lua": "f718f0051f7c4ab4bf4f803fe42e51a79922985e15b7f3bdc37547a5389dca92",
+  "geany.py": "cf445f08bd3a161442306556b3fa209e545adb11fd92fdf382206999b784c828",
+  "perf.py": "a93d9084ec63fd4d5c4265aded0eb2d3973d2336caea55d54ed45d20fe8db807"
+ },
+ "rows": [
+  {
+   "finished": 0,
+   "held": 0,
+   "act_to_receipt": {
+    "median_ms": 4.86,
+    "p95_ms": 5.57,
+    "n": 150
+   },
+   "status": {
+    "median_ms": 2.44,
+    "p95_ms": 2.88,
+    "n": 150
+   },
+   "boot": {
+    "median_ms": 1.74,
+    "p95_ms": 1.76,
+    "n": 5
+   },
+   "tasks_per_second": 95.7,
+   "store_bytes": 663552,
+   "rows": {
+    "task": 150,
+    "request": 600,
+    "operation": 150,
+    "event": 457
+   },
+   "event_payload_bytes": 35160
+  },
+  {
+   "finished": 1000,
+   "held": 0,
+   "act_to_receipt": {
+    "median_ms": 5.07,
+    "p95_ms": 5.74,
+    "n": 150
+   },
+   "status": {
+    "median_ms": 2.43,
+    "p95_ms": 2.85,
+    "n": 150
+   },
+   "boot": {
+    "median_ms": 6.99,
+    "p95_ms": 7.63,
+    "n": 5
+   },
+   "tasks_per_second": 92.6,
+   "store_bytes": 2445312,
+   "rows": {
+    "task": 1150,
+    "request": 1600,
+    "operation": 1150,
+    "event": 2458
+   },
+   "event_payload_bytes": 228190
+  },
+  {
+   "finished": 10000,
+   "held": 0,
+   "act_to_receipt": {
+    "median_ms": 6.28,
+    "p95_ms": 10.18,
+    "n": 150
+   },
+   "status": {
+    "median_ms": 2.41,
+    "p95_ms": 2.89,
+    "n": 150
+   },
+   "boot": {
+    "median_ms": 70.07,
+    "p95_ms": 70.49,
+    "n": 5
+   },
+   "tasks_per_second": 80.2,
+   "store_bytes": 18427904,
+   "rows": {
+    "task": 10150,
+    "request": 10600,
+    "operation": 10150,
+    "event": 20458
+   },
+   "event_payload_bytes": 1965190
+  },
+  {
+   "finished": 50000,
+   "held": 0,
+   "act_to_receipt": {
+    "median_ms": 13.43,
+    "p95_ms": 31.56,
+    "n": 150
+   },
+   "status": {
+    "median_ms": 2.72,
+    "p95_ms": 18.98,
+    "n": 150
+   },
+   "boot": {
+    "median_ms": 354.21,
+    "p95_ms": 354.52,
+    "n": 5
+   },
+   "tasks_per_second": 39.5,
+   "store_bytes": 89882624,
+   "rows": {
+    "task": 50150,
+    "request": 50600,
+    "operation": 50150,
+    "event": 100458
+   },
+   "event_payload_bytes": 9685190
+  },
+  {
+   "finished": 0,
+   "held": 10,
+   "act_to_receipt": {
+    "median_ms": 5.17,
+    "p95_ms": 6.26,
+    "n": 50
+   },
+   "status": {
+    "median_ms": 2.57,
+    "p95_ms": 2.9,
+    "n": 50
+   },
+   "boot": {
+    "median_ms": 1.42,
+    "p95_ms": 1.84,
+    "n": 5
+   },
+   "tasks_per_second": 88.5,
+   "store_bytes": 303104,
+   "rows": {
+    "task": 60,
+    "request": 210,
+    "operation": 60,
+    "event": 178
+   },
+   "event_payload_bytes": 13780
+  },
+  {
+   "finished": 0,
+   "held": 100,
+   "act_to_receipt": {
+    "median_ms": 6.0,
+    "p95_ms": 9.54,
+    "n": 50
+   },
+   "status": {
+    "median_ms": 2.84,
+    "p95_ms": 3.55,
+    "n": 50
+   },
+   "boot": {
+    "median_ms": 2.04,
+    "p95_ms": 2.17,
+    "n": 5
+   },
+   "tasks_per_second": 72.0,
+   "store_bytes": 458752,
+   "rows": {
+    "task": 150,
+    "request": 300,
+    "operation": 150,
+    "event": 358
+   },
+   "event_payload_bytes": 30790
+  },
+  {
+   "finished": 0,
+   "held": 1000,
+   "act_to_receipt": {
+    "median_ms": 6.99,
+    "p95_ms": 10.31,
+    "n": 50
+   },
+   "status": {
+    "median_ms": 3.23,
+    "p95_ms": 4.12,
+    "n": 50
+   },
+   "boot": {
+    "median_ms": 6.51,
+    "p95_ms": 6.67,
+    "n": 5
+   },
+   "tasks_per_second": 64.8,
+   "store_bytes": 1912832,
+   "rows": {
+    "task": 1050,
+    "request": 1200,
+    "operation": 1050,
+    "event": 1452
+   },
+   "event_payload_bytes": 126054
+  }
+ ]
+}

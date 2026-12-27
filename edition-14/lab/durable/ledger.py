@@ -50,6 +50,10 @@ create trigger grant_is_final before update on task when new.principal<>old.prin
 create trigger log_append before update on event begin select raise(abort,'append only'); end;
 create trigger log_keep before delete on event begin select raise(abort,'append only'); end;
 """
+# Lookups only. They change no rule, so a store from before them is opened and given them.
+INDEXES=("create index if not exists operation_task on operation(task)",
+    "create index if not exists operation_attested on operation(resource) where phase in ('attested_applied','attested_not_applied')",
+    "create index if not exists event_task on event(task,kind)")
 def canon(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(canon(value).encode()).hexdigest()
 def resource_key(b):return digest([b['account'],b['object']])
@@ -79,6 +83,7 @@ class Ledger:
                         buffer=''
                 db.execute('insert into meta values(?,0,0)',(VERSION,))
             if db.execute('select version from meta').fetchone()[0]!=VERSION:raise sqlite3.DatabaseError('unknown store version')
+            for index in INDEXES:db.execute(index)
             db.execute('update meta set generation=generation+1')
             self.generation=db.execute('select generation from meta').fetchone()[0]
             # Any view or lease issued before this boot is void.
@@ -117,7 +122,7 @@ class Ledger:
         db.execute(f'update task set {col}={col}+1 where id=?',(id,))
         return self.task(db,id)[col]
     def operations(self,db,task):return db.execute('select * from operation where task=? order by rowid',(task,)).fetchall()
-    def reserved(self,db):return db.execute("select * from operation where phase='reserved' order by rowid").fetchall()
+    def reserved(self,db):return db.execute("select * from operation indexed by one_pending where phase='reserved' order by rowid").fetchall()
     # Transitions
     def prune(self,db,task,cap):
         """Keeps the newest cap requests that started no operation. A request that did is never dropped."""
@@ -158,8 +163,8 @@ class Ledger:
         self.log(db,task,'attested',dict(op=op,operator=operator,decision=decision))
     def outstanding(self,db,resource):
         """Closed by a person, with no proof yet about the input. It may still arrive."""
-        return db.execute("select o.* from operation o left join follow f on f.operation=o.id where o.resource=? and o.phase like 'attested%' and f.operation is null",(resource,)).fetchall()
-    def unproven(self,db):return db.execute("select o.* from operation o left join follow f on f.operation=o.id where o.phase like 'attested%' and f.operation is null order by o.rowid").fetchall()
+        return db.execute("select o.* from operation o indexed by operation_attested left join follow f on f.operation=o.id where o.resource=? and o.phase in ('attested_applied','attested_not_applied') and f.operation is null",(resource,)).fetchall()
+    def unproven(self,db):return db.execute("select o.* from operation o indexed by operation_attested left join follow f on f.operation=o.id where o.phase in ('attested_applied','attested_not_applied') and f.operation is null order by o.rowid").fetchall()
     def release(self,db,op,task,basis,evidence):
         """Only for authoritative proof that this operation did not and cannot take effect."""
         n=db.execute("update operation set phase='released',basis=?,evidence=? where id=? and phase='reserved'",(basis,canon(evidence),op)).rowcount

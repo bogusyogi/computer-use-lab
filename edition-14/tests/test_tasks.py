@@ -136,4 +136,16 @@ class BoundedRequests(Case):
         w=Writer(b)
         seen=[w.write('W1')['error'] for _ in range(12)]
         self.assertEqual((seen.count('not_sent'),set(seen[8:])),(8,{'attempts_exhausted'}))
+class Plans(Case):
+    """The measured cost was table scans in the queries that run on every request and every reconciler tick."""
+    def test_hot_queries_use_an_index(self):
+        import inspect,re
+        from ledger import Ledger
+        b=self.bed(tasks=[task('a')])
+        db=b.d.ledger.db
+        plan=lambda q:' '.join(r[3] for r in db.execute('explain query plan '+q,[1]*q.count('?')))
+        source=inspect.getsource(Ledger)
+        queries=re.findall(r'"(select [^"]*from (?:operation|event)[^"]*)"',source)
+        self.assertGreaterEqual(len(queries),4)   # Operations of a task, the reserved ones, and the two sets of decided ones.
+        for q in queries:self.assertRegex(plan(q),'USING (COVERING )?INDEX',q)
 if __name__=='__main__':unittest.main()
