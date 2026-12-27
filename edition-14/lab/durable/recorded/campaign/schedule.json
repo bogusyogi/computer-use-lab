@@ -1,0 +1,6002 @@
+[
+  {
+    "trial": 1,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0001"
+  },
+  {
+    "trial": 2,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0002"
+  },
+  {
+    "trial": 3,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0003"
+  },
+  {
+    "trial": 4,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0004"
+  },
+  {
+    "trial": 5,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0005"
+  },
+  {
+    "trial": 6,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0006"
+  },
+  {
+    "trial": 7,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0007"
+  },
+  {
+    "trial": 8,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0008"
+  },
+  {
+    "trial": 9,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0009"
+  },
+  {
+    "trial": 10,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0010"
+  },
+  {
+    "trial": 11,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0011"
+  },
+  {
+    "trial": 12,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0012"
+  },
+  {
+    "trial": 13,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0013"
+  },
+  {
+    "trial": 14,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0014"
+  },
+  {
+    "trial": 15,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0015"
+  },
+  {
+    "trial": 16,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0016"
+  },
+  {
+    "trial": 17,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0017"
+  },
+  {
+    "trial": 18,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0018"
+  },
+  {
+    "trial": 19,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0019"
+  },
+  {
+    "trial": 20,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0020"
+  },
+  {
+    "trial": 21,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0021"
+  },
+  {
+    "trial": 22,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0022"
+  },
+  {
+    "trial": 23,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0023"
+  },
+  {
+    "trial": 24,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0024"
+  },
+  {
+    "trial": 25,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0025"
+  },
+  {
+    "trial": 26,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0026"
+  },
+  {
+    "trial": 27,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0027"
+  },
+  {
+    "trial": 28,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0028"
+  },
+  {
+    "trial": 29,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0029"
+  },
+  {
+    "trial": 30,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0030"
+  },
+  {
+    "trial": 31,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0031"
+  },
+  {
+    "trial": 32,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0032"
+  },
+  {
+    "trial": 33,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0033"
+  },
+  {
+    "trial": 34,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0034"
+  },
+  {
+    "trial": 35,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0035"
+  },
+  {
+    "trial": 36,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0036"
+  },
+  {
+    "trial": 37,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0037"
+  },
+  {
+    "trial": 38,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0038"
+  },
+  {
+    "trial": 39,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0039"
+  },
+  {
+    "trial": 40,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0040"
+  },
+  {
+    "trial": 41,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0041"
+  },
+  {
+    "trial": 42,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0042"
+  },
+  {
+    "trial": 43,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0043"
+  },
+  {
+    "trial": 44,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0044"
+  },
+  {
+    "trial": 45,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0045"
+  },
+  {
+    "trial": 46,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0046"
+  },
+  {
+    "trial": 47,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0047"
+  },
+  {
+    "trial": 48,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0048"
+  },
+  {
+    "trial": 49,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0049"
+  },
+  {
+    "trial": 50,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0050"
+  },
+  {
+    "trial": 51,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0051"
+  },
+  {
+    "trial": 52,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0052"
+  },
+  {
+    "trial": 53,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0053"
+  },
+  {
+    "trial": 54,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0054"
+  },
+  {
+    "trial": 55,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0055"
+  },
+  {
+    "trial": 56,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0056"
+  },
+  {
+    "trial": 57,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0057"
+  },
+  {
+    "trial": 58,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0058"
+  },
+  {
+    "trial": 59,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0059"
+  },
+  {
+    "trial": 60,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0060"
+  },
+  {
+    "trial": 61,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0061"
+  },
+  {
+    "trial": 62,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0062"
+  },
+  {
+    "trial": 63,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0063"
+  },
+  {
+    "trial": 64,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0064"
+  },
+  {
+    "trial": 65,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0065"
+  },
+  {
+    "trial": 66,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0066"
+  },
+  {
+    "trial": 67,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0067"
+  },
+  {
+    "trial": 68,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0068"
+  },
+  {
+    "trial": 69,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0069"
+  },
+  {
+    "trial": 70,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0070"
+  },
+  {
+    "trial": 71,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0071"
+  },
+  {
+    "trial": 72,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0072"
+  },
+  {
+    "trial": 73,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0073"
+  },
+  {
+    "trial": 74,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0074"
+  },
+  {
+    "trial": 75,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0075"
+  },
+  {
+    "trial": 76,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0076"
+  },
+  {
+    "trial": 77,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0077"
+  },
+  {
+    "trial": 78,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0078"
+  },
+  {
+    "trial": 79,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0079"
+  },
+  {
+    "trial": 80,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0080"
+  },
+  {
+    "trial": 81,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0081"
+  },
+  {
+    "trial": 82,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0082"
+  },
+  {
+    "trial": 83,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0083"
+  },
+  {
+    "trial": 84,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0084"
+  },
+  {
+    "trial": 85,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0085"
+  },
+  {
+    "trial": 86,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0086"
+  },
+  {
+    "trial": 87,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0087"
+  },
+  {
+    "trial": 88,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0088"
+  },
+  {
+    "trial": 89,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0089"
+  },
+  {
+    "trial": 90,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0090"
+  },
+  {
+    "trial": 91,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0091"
+  },
+  {
+    "trial": 92,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0092"
+  },
+  {
+    "trial": 93,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0093"
+  },
+  {
+    "trial": 94,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0094"
+  },
+  {
+    "trial": 95,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0095"
+  },
+  {
+    "trial": 96,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0096"
+  },
+  {
+    "trial": 97,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0097"
+  },
+  {
+    "trial": 98,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0098"
+  },
+  {
+    "trial": 99,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0099"
+  },
+  {
+    "trial": 100,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0100"
+  },
+  {
+    "trial": 101,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0101"
+  },
+  {
+    "trial": 102,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0102"
+  },
+  {
+    "trial": 103,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0103"
+  },
+  {
+    "trial": 104,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0104"
+  },
+  {
+    "trial": 105,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0105"
+  },
+  {
+    "trial": 106,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0106"
+  },
+  {
+    "trial": 107,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0107"
+  },
+  {
+    "trial": 108,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0108"
+  },
+  {
+    "trial": 109,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0109"
+  },
+  {
+    "trial": 110,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0110"
+  },
+  {
+    "trial": 111,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0111"
+  },
+  {
+    "trial": 112,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0112"
+  },
+  {
+    "trial": 113,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0113"
+  },
+  {
+    "trial": 114,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0114"
+  },
+  {
+    "trial": 115,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0115"
+  },
+  {
+    "trial": 116,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0116"
+  },
+  {
+    "trial": 117,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0117"
+  },
+  {
+    "trial": 118,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0118"
+  },
+  {
+    "trial": 119,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0119"
+  },
+  {
+    "trial": 120,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0120"
+  },
+  {
+    "trial": 121,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0121"
+  },
+  {
+    "trial": 122,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0122"
+  },
+  {
+    "trial": 123,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0123"
+  },
+  {
+    "trial": 124,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0124"
+  },
+  {
+    "trial": 125,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0125"
+  },
+  {
+    "trial": 126,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0126"
+  },
+  {
+    "trial": 127,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0127"
+  },
+  {
+    "trial": 128,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0128"
+  },
+  {
+    "trial": 129,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0129"
+  },
+  {
+    "trial": 130,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0130"
+  },
+  {
+    "trial": 131,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0131"
+  },
+  {
+    "trial": 132,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0132"
+  },
+  {
+    "trial": 133,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0133"
+  },
+  {
+    "trial": 134,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0134"
+  },
+  {
+    "trial": 135,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0135"
+  },
+  {
+    "trial": 136,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0136"
+  },
+  {
+    "trial": 137,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0137"
+  },
+  {
+    "trial": 138,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0138"
+  },
+  {
+    "trial": 139,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0139"
+  },
+  {
+    "trial": 140,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0140"
+  },
+  {
+    "trial": 141,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0141"
+  },
+  {
+    "trial": 142,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0142"
+  },
+  {
+    "trial": 143,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0143"
+  },
+  {
+    "trial": 144,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0144"
+  },
+  {
+    "trial": 145,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0145"
+  },
+  {
+    "trial": 146,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0146"
+  },
+  {
+    "trial": 147,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0147"
+  },
+  {
+    "trial": 148,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0148"
+  },
+  {
+    "trial": 149,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0149"
+  },
+  {
+    "trial": 150,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0150"
+  },
+  {
+    "trial": 151,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0151"
+  },
+  {
+    "trial": 152,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0152"
+  },
+  {
+    "trial": 153,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0153"
+  },
+  {
+    "trial": 154,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0154"
+  },
+  {
+    "trial": 155,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0155"
+  },
+  {
+    "trial": 156,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0156"
+  },
+  {
+    "trial": 157,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0157"
+  },
+  {
+    "trial": 158,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0158"
+  },
+  {
+    "trial": 159,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0159"
+  },
+  {
+    "trial": 160,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0160"
+  },
+  {
+    "trial": 161,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0161"
+  },
+  {
+    "trial": 162,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0162"
+  },
+  {
+    "trial": 163,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0163"
+  },
+  {
+    "trial": 164,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0164"
+  },
+  {
+    "trial": 165,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0165"
+  },
+  {
+    "trial": 166,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0166"
+  },
+  {
+    "trial": 167,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0167"
+  },
+  {
+    "trial": 168,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0168"
+  },
+  {
+    "trial": 169,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0169"
+  },
+  {
+    "trial": 170,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0170"
+  },
+  {
+    "trial": 171,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0171"
+  },
+  {
+    "trial": 172,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0172"
+  },
+  {
+    "trial": 173,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0173"
+  },
+  {
+    "trial": 174,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0174"
+  },
+  {
+    "trial": 175,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0175"
+  },
+  {
+    "trial": 176,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0176"
+  },
+  {
+    "trial": 177,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0177"
+  },
+  {
+    "trial": 178,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0178"
+  },
+  {
+    "trial": 179,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0179"
+  },
+  {
+    "trial": 180,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0180"
+  },
+  {
+    "trial": 181,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0181"
+  },
+  {
+    "trial": 182,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0182"
+  },
+  {
+    "trial": 183,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0183"
+  },
+  {
+    "trial": 184,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0184"
+  },
+  {
+    "trial": 185,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0185"
+  },
+  {
+    "trial": 186,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0186"
+  },
+  {
+    "trial": 187,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0187"
+  },
+  {
+    "trial": 188,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0188"
+  },
+  {
+    "trial": 189,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0189"
+  },
+  {
+    "trial": 190,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0190"
+  },
+  {
+    "trial": 191,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0191"
+  },
+  {
+    "trial": 192,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0192"
+  },
+  {
+    "trial": 193,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0193"
+  },
+  {
+    "trial": 194,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0194"
+  },
+  {
+    "trial": 195,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0195"
+  },
+  {
+    "trial": 196,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0196"
+  },
+  {
+    "trial": 197,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0197"
+  },
+  {
+    "trial": 198,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0198"
+  },
+  {
+    "trial": 199,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0199"
+  },
+  {
+    "trial": 200,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0200"
+  },
+  {
+    "trial": 201,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0201"
+  },
+  {
+    "trial": 202,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0202"
+  },
+  {
+    "trial": 203,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0203"
+  },
+  {
+    "trial": 204,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0204"
+  },
+  {
+    "trial": 205,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0205"
+  },
+  {
+    "trial": 206,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0206"
+  },
+  {
+    "trial": 207,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0207"
+  },
+  {
+    "trial": 208,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0208"
+  },
+  {
+    "trial": 209,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0209"
+  },
+  {
+    "trial": 210,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0210"
+  },
+  {
+    "trial": 211,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0211"
+  },
+  {
+    "trial": 212,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0212"
+  },
+  {
+    "trial": 213,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0213"
+  },
+  {
+    "trial": 214,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0214"
+  },
+  {
+    "trial": 215,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0215"
+  },
+  {
+    "trial": 216,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0216"
+  },
+  {
+    "trial": 217,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0217"
+  },
+  {
+    "trial": 218,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0218"
+  },
+  {
+    "trial": 219,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0219"
+  },
+  {
+    "trial": 220,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0220"
+  },
+  {
+    "trial": 221,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0221"
+  },
+  {
+    "trial": 222,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0222"
+  },
+  {
+    "trial": 223,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0223"
+  },
+  {
+    "trial": 224,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0224"
+  },
+  {
+    "trial": 225,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0225"
+  },
+  {
+    "trial": 226,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0226"
+  },
+  {
+    "trial": 227,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0227"
+  },
+  {
+    "trial": 228,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0228"
+  },
+  {
+    "trial": 229,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0229"
+  },
+  {
+    "trial": 230,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0230"
+  },
+  {
+    "trial": 231,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0231"
+  },
+  {
+    "trial": 232,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0232"
+  },
+  {
+    "trial": 233,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0233"
+  },
+  {
+    "trial": 234,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0234"
+  },
+  {
+    "trial": 235,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0235"
+  },
+  {
+    "trial": 236,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0236"
+  },
+  {
+    "trial": 237,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0237"
+  },
+  {
+    "trial": 238,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0238"
+  },
+  {
+    "trial": 239,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0239"
+  },
+  {
+    "trial": 240,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0240"
+  },
+  {
+    "trial": 241,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0241"
+  },
+  {
+    "trial": 242,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0242"
+  },
+  {
+    "trial": 243,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0243"
+  },
+  {
+    "trial": 244,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0244"
+  },
+  {
+    "trial": 245,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0245"
+  },
+  {
+    "trial": 246,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0246"
+  },
+  {
+    "trial": 247,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0247"
+  },
+  {
+    "trial": 248,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0248"
+  },
+  {
+    "trial": 249,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0249"
+  },
+  {
+    "trial": 250,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0250"
+  },
+  {
+    "trial": 251,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0251"
+  },
+  {
+    "trial": 252,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0252"
+  },
+  {
+    "trial": 253,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0253"
+  },
+  {
+    "trial": 254,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0254"
+  },
+  {
+    "trial": 255,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0255"
+  },
+  {
+    "trial": 256,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0256"
+  },
+  {
+    "trial": 257,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0257"
+  },
+  {
+    "trial": 258,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0258"
+  },
+  {
+    "trial": 259,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0259"
+  },
+  {
+    "trial": 260,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0260"
+  },
+  {
+    "trial": 261,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0261"
+  },
+  {
+    "trial": 262,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0262"
+  },
+  {
+    "trial": 263,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0263"
+  },
+  {
+    "trial": 264,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0264"
+  },
+  {
+    "trial": 265,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0265"
+  },
+  {
+    "trial": 266,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0266"
+  },
+  {
+    "trial": 267,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0267"
+  },
+  {
+    "trial": 268,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0268"
+  },
+  {
+    "trial": 269,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0269"
+  },
+  {
+    "trial": 270,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0270"
+  },
+  {
+    "trial": 271,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0271"
+  },
+  {
+    "trial": 272,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0272"
+  },
+  {
+    "trial": 273,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0273"
+  },
+  {
+    "trial": 274,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0274"
+  },
+  {
+    "trial": 275,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0275"
+  },
+  {
+    "trial": 276,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0276"
+  },
+  {
+    "trial": 277,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0277"
+  },
+  {
+    "trial": 278,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0278"
+  },
+  {
+    "trial": 279,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0279"
+  },
+  {
+    "trial": 280,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0280"
+  },
+  {
+    "trial": 281,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0281"
+  },
+  {
+    "trial": 282,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0282"
+  },
+  {
+    "trial": 283,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0283"
+  },
+  {
+    "trial": 284,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0284"
+  },
+  {
+    "trial": 285,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0285"
+  },
+  {
+    "trial": 286,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0286"
+  },
+  {
+    "trial": 287,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0287"
+  },
+  {
+    "trial": 288,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0288"
+  },
+  {
+    "trial": 289,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0289"
+  },
+  {
+    "trial": 290,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0290"
+  },
+  {
+    "trial": 291,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0291"
+  },
+  {
+    "trial": 292,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0292"
+  },
+  {
+    "trial": 293,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0293"
+  },
+  {
+    "trial": 294,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0294"
+  },
+  {
+    "trial": 295,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0295"
+  },
+  {
+    "trial": 296,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0296"
+  },
+  {
+    "trial": 297,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0297"
+  },
+  {
+    "trial": 298,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0298"
+  },
+  {
+    "trial": 299,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0299"
+  },
+  {
+    "trial": 300,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0300"
+  },
+  {
+    "trial": 301,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0301"
+  },
+  {
+    "trial": 302,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0302"
+  },
+  {
+    "trial": 303,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0303"
+  },
+  {
+    "trial": 304,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0304"
+  },
+  {
+    "trial": 305,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0305"
+  },
+  {
+    "trial": 306,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0306"
+  },
+  {
+    "trial": 307,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0307"
+  },
+  {
+    "trial": 308,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0308"
+  },
+  {
+    "trial": 309,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0309"
+  },
+  {
+    "trial": 310,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0310"
+  },
+  {
+    "trial": 311,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0311"
+  },
+  {
+    "trial": 312,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0312"
+  },
+  {
+    "trial": 313,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0313"
+  },
+  {
+    "trial": 314,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0314"
+  },
+  {
+    "trial": 315,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0315"
+  },
+  {
+    "trial": 316,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0316"
+  },
+  {
+    "trial": 317,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0317"
+  },
+  {
+    "trial": 318,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0318"
+  },
+  {
+    "trial": 319,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0319"
+  },
+  {
+    "trial": 320,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0320"
+  },
+  {
+    "trial": 321,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0321"
+  },
+  {
+    "trial": 322,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0322"
+  },
+  {
+    "trial": 323,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0323"
+  },
+  {
+    "trial": 324,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0324"
+  },
+  {
+    "trial": 325,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0325"
+  },
+  {
+    "trial": 326,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0326"
+  },
+  {
+    "trial": 327,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0327"
+  },
+  {
+    "trial": 328,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0328"
+  },
+  {
+    "trial": 329,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0329"
+  },
+  {
+    "trial": 330,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0330"
+  },
+  {
+    "trial": 331,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0331"
+  },
+  {
+    "trial": 332,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0332"
+  },
+  {
+    "trial": 333,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0333"
+  },
+  {
+    "trial": 334,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0334"
+  },
+  {
+    "trial": 335,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0335"
+  },
+  {
+    "trial": 336,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0336"
+  },
+  {
+    "trial": 337,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0337"
+  },
+  {
+    "trial": 338,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0338"
+  },
+  {
+    "trial": 339,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0339"
+  },
+  {
+    "trial": 340,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0340"
+  },
+  {
+    "trial": 341,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0341"
+  },
+  {
+    "trial": 342,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0342"
+  },
+  {
+    "trial": 343,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0343"
+  },
+  {
+    "trial": 344,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0344"
+  },
+  {
+    "trial": 345,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0345"
+  },
+  {
+    "trial": 346,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0346"
+  },
+  {
+    "trial": 347,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0347"
+  },
+  {
+    "trial": 348,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0348"
+  },
+  {
+    "trial": 349,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0349"
+  },
+  {
+    "trial": 350,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0350"
+  },
+  {
+    "trial": 351,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0351"
+  },
+  {
+    "trial": 352,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0352"
+  },
+  {
+    "trial": 353,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0353"
+  },
+  {
+    "trial": 354,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0354"
+  },
+  {
+    "trial": 355,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0355"
+  },
+  {
+    "trial": 356,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0356"
+  },
+  {
+    "trial": 357,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0357"
+  },
+  {
+    "trial": 358,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0358"
+  },
+  {
+    "trial": 359,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0359"
+  },
+  {
+    "trial": 360,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0360"
+  },
+  {
+    "trial": 361,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0361"
+  },
+  {
+    "trial": 362,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0362"
+  },
+  {
+    "trial": 363,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0363"
+  },
+  {
+    "trial": 364,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0364"
+  },
+  {
+    "trial": 365,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0365"
+  },
+  {
+    "trial": 366,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0366"
+  },
+  {
+    "trial": 367,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0367"
+  },
+  {
+    "trial": 368,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0368"
+  },
+  {
+    "trial": 369,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0369"
+  },
+  {
+    "trial": 370,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0370"
+  },
+  {
+    "trial": 371,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0371"
+  },
+  {
+    "trial": 372,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0372"
+  },
+  {
+    "trial": 373,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0373"
+  },
+  {
+    "trial": 374,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0374"
+  },
+  {
+    "trial": 375,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0375"
+  },
+  {
+    "trial": 376,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0376"
+  },
+  {
+    "trial": 377,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0377"
+  },
+  {
+    "trial": 378,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0378"
+  },
+  {
+    "trial": 379,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0379"
+  },
+  {
+    "trial": 380,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0380"
+  },
+  {
+    "trial": 381,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0381"
+  },
+  {
+    "trial": 382,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0382"
+  },
+  {
+    "trial": 383,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0383"
+  },
+  {
+    "trial": 384,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0384"
+  },
+  {
+    "trial": 385,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0385"
+  },
+  {
+    "trial": 386,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0386"
+  },
+  {
+    "trial": 387,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0387"
+  },
+  {
+    "trial": 388,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0388"
+  },
+  {
+    "trial": 389,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0389"
+  },
+  {
+    "trial": 390,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0390"
+  },
+  {
+    "trial": 391,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0391"
+  },
+  {
+    "trial": 392,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0392"
+  },
+  {
+    "trial": 393,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0393"
+  },
+  {
+    "trial": 394,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0394"
+  },
+  {
+    "trial": 395,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0395"
+  },
+  {
+    "trial": 396,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0396"
+  },
+  {
+    "trial": 397,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0397"
+  },
+  {
+    "trial": 398,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0398"
+  },
+  {
+    "trial": 399,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0399"
+  },
+  {
+    "trial": 400,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0400"
+  },
+  {
+    "trial": 401,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0401"
+  },
+  {
+    "trial": 402,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0402"
+  },
+  {
+    "trial": 403,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0403"
+  },
+  {
+    "trial": 404,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0404"
+  },
+  {
+    "trial": 405,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0405"
+  },
+  {
+    "trial": 406,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0406"
+  },
+  {
+    "trial": 407,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0407"
+  },
+  {
+    "trial": 408,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0408"
+  },
+  {
+    "trial": 409,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0409"
+  },
+  {
+    "trial": 410,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0410"
+  },
+  {
+    "trial": 411,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0411"
+  },
+  {
+    "trial": 412,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0412"
+  },
+  {
+    "trial": 413,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0413"
+  },
+  {
+    "trial": 414,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0414"
+  },
+  {
+    "trial": 415,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0415"
+  },
+  {
+    "trial": 416,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0416"
+  },
+  {
+    "trial": 417,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0417"
+  },
+  {
+    "trial": 418,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0418"
+  },
+  {
+    "trial": 419,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0419"
+  },
+  {
+    "trial": 420,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0420"
+  },
+  {
+    "trial": 421,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0421"
+  },
+  {
+    "trial": 422,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0422"
+  },
+  {
+    "trial": 423,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0423"
+  },
+  {
+    "trial": 424,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0424"
+  },
+  {
+    "trial": 425,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0425"
+  },
+  {
+    "trial": 426,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0426"
+  },
+  {
+    "trial": 427,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0427"
+  },
+  {
+    "trial": 428,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0428"
+  },
+  {
+    "trial": 429,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0429"
+  },
+  {
+    "trial": 430,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0430"
+  },
+  {
+    "trial": 431,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0431"
+  },
+  {
+    "trial": 432,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0432"
+  },
+  {
+    "trial": 433,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0433"
+  },
+  {
+    "trial": 434,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0434"
+  },
+  {
+    "trial": 435,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0435"
+  },
+  {
+    "trial": 436,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0436"
+  },
+  {
+    "trial": 437,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0437"
+  },
+  {
+    "trial": 438,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0438"
+  },
+  {
+    "trial": 439,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0439"
+  },
+  {
+    "trial": 440,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0440"
+  },
+  {
+    "trial": 441,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0441"
+  },
+  {
+    "trial": 442,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0442"
+  },
+  {
+    "trial": 443,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0443"
+  },
+  {
+    "trial": 444,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0444"
+  },
+  {
+    "trial": 445,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0445"
+  },
+  {
+    "trial": 446,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0446"
+  },
+  {
+    "trial": 447,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0447"
+  },
+  {
+    "trial": 448,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0448"
+  },
+  {
+    "trial": 449,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0449"
+  },
+  {
+    "trial": 450,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0450"
+  },
+  {
+    "trial": 451,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0451"
+  },
+  {
+    "trial": 452,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0452"
+  },
+  {
+    "trial": 453,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0453"
+  },
+  {
+    "trial": 454,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0454"
+  },
+  {
+    "trial": 455,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0455"
+  },
+  {
+    "trial": 456,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0456"
+  },
+  {
+    "trial": 457,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0457"
+  },
+  {
+    "trial": 458,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0458"
+  },
+  {
+    "trial": 459,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0459"
+  },
+  {
+    "trial": 460,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0460"
+  },
+  {
+    "trial": 461,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0461"
+  },
+  {
+    "trial": 462,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0462"
+  },
+  {
+    "trial": 463,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0463"
+  },
+  {
+    "trial": 464,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0464"
+  },
+  {
+    "trial": 465,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0465"
+  },
+  {
+    "trial": 466,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0466"
+  },
+  {
+    "trial": 467,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0467"
+  },
+  {
+    "trial": 468,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0468"
+  },
+  {
+    "trial": 469,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0469"
+  },
+  {
+    "trial": 470,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0470"
+  },
+  {
+    "trial": 471,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0471"
+  },
+  {
+    "trial": 472,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0472"
+  },
+  {
+    "trial": 473,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0473"
+  },
+  {
+    "trial": 474,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0474"
+  },
+  {
+    "trial": 475,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0475"
+  },
+  {
+    "trial": 476,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0476"
+  },
+  {
+    "trial": 477,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0477"
+  },
+  {
+    "trial": 478,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0478"
+  },
+  {
+    "trial": 479,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0479"
+  },
+  {
+    "trial": 480,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0480"
+  },
+  {
+    "trial": 481,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0481"
+  },
+  {
+    "trial": 482,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0482"
+  },
+  {
+    "trial": 483,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0483"
+  },
+  {
+    "trial": 484,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0484"
+  },
+  {
+    "trial": 485,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0485"
+  },
+  {
+    "trial": 486,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0486"
+  },
+  {
+    "trial": 487,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0487"
+  },
+  {
+    "trial": 488,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0488"
+  },
+  {
+    "trial": 489,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0489"
+  },
+  {
+    "trial": 490,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0490"
+  },
+  {
+    "trial": 491,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0491"
+  },
+  {
+    "trial": 492,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0492"
+  },
+  {
+    "trial": 493,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0493"
+  },
+  {
+    "trial": 494,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0494"
+  },
+  {
+    "trial": 495,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0495"
+  },
+  {
+    "trial": 496,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0496"
+  },
+  {
+    "trial": 497,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0497"
+  },
+  {
+    "trial": 498,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0498"
+  },
+  {
+    "trial": 499,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0499"
+  },
+  {
+    "trial": 500,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0500"
+  },
+  {
+    "trial": 501,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0501"
+  },
+  {
+    "trial": 502,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0502"
+  },
+  {
+    "trial": 503,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0503"
+  },
+  {
+    "trial": 504,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0504"
+  },
+  {
+    "trial": 505,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0505"
+  },
+  {
+    "trial": 506,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0506"
+  },
+  {
+    "trial": 507,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0507"
+  },
+  {
+    "trial": 508,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0508"
+  },
+  {
+    "trial": 509,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0509"
+  },
+  {
+    "trial": 510,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0510"
+  },
+  {
+    "trial": 511,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0511"
+  },
+  {
+    "trial": 512,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0512"
+  },
+  {
+    "trial": 513,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0513"
+  },
+  {
+    "trial": 514,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0514"
+  },
+  {
+    "trial": 515,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0515"
+  },
+  {
+    "trial": 516,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0516"
+  },
+  {
+    "trial": 517,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0517"
+  },
+  {
+    "trial": 518,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0518"
+  },
+  {
+    "trial": 519,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0519"
+  },
+  {
+    "trial": 520,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0520"
+  },
+  {
+    "trial": 521,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0521"
+  },
+  {
+    "trial": 522,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0522"
+  },
+  {
+    "trial": 523,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0523"
+  },
+  {
+    "trial": 524,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0524"
+  },
+  {
+    "trial": 525,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0525"
+  },
+  {
+    "trial": 526,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0526"
+  },
+  {
+    "trial": 527,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0527"
+  },
+  {
+    "trial": 528,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0528"
+  },
+  {
+    "trial": 529,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0529"
+  },
+  {
+    "trial": 530,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0530"
+  },
+  {
+    "trial": 531,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0531"
+  },
+  {
+    "trial": 532,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0532"
+  },
+  {
+    "trial": 533,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0533"
+  },
+  {
+    "trial": 534,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0534"
+  },
+  {
+    "trial": 535,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0535"
+  },
+  {
+    "trial": 536,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0536"
+  },
+  {
+    "trial": 537,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0537"
+  },
+  {
+    "trial": 538,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0538"
+  },
+  {
+    "trial": 539,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0539"
+  },
+  {
+    "trial": 540,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0540"
+  },
+  {
+    "trial": 541,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0541"
+  },
+  {
+    "trial": 542,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0542"
+  },
+  {
+    "trial": 543,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0543"
+  },
+  {
+    "trial": 544,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0544"
+  },
+  {
+    "trial": 545,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0545"
+  },
+  {
+    "trial": 546,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0546"
+  },
+  {
+    "trial": 547,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0547"
+  },
+  {
+    "trial": 548,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0548"
+  },
+  {
+    "trial": 549,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0549"
+  },
+  {
+    "trial": 550,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0550"
+  },
+  {
+    "trial": 551,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0551"
+  },
+  {
+    "trial": 552,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0552"
+  },
+  {
+    "trial": 553,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0553"
+  },
+  {
+    "trial": 554,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0554"
+  },
+  {
+    "trial": 555,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0555"
+  },
+  {
+    "trial": 556,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0556"
+  },
+  {
+    "trial": 557,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0557"
+  },
+  {
+    "trial": 558,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0558"
+  },
+  {
+    "trial": 559,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0559"
+  },
+  {
+    "trial": 560,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0560"
+  },
+  {
+    "trial": 561,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0561"
+  },
+  {
+    "trial": 562,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0562"
+  },
+  {
+    "trial": 563,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0563"
+  },
+  {
+    "trial": 564,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0564"
+  },
+  {
+    "trial": 565,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0565"
+  },
+  {
+    "trial": 566,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0566"
+  },
+  {
+    "trial": 567,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0567"
+  },
+  {
+    "trial": 568,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0568"
+  },
+  {
+    "trial": 569,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0569"
+  },
+  {
+    "trial": 570,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0570"
+  },
+  {
+    "trial": 571,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0571"
+  },
+  {
+    "trial": 572,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0572"
+  },
+  {
+    "trial": 573,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0573"
+  },
+  {
+    "trial": 574,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0574"
+  },
+  {
+    "trial": 575,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0575"
+  },
+  {
+    "trial": 576,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0576"
+  },
+  {
+    "trial": 577,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0577"
+  },
+  {
+    "trial": 578,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0578"
+  },
+  {
+    "trial": 579,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0579"
+  },
+  {
+    "trial": 580,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0580"
+  },
+  {
+    "trial": 581,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0581"
+  },
+  {
+    "trial": 582,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0582"
+  },
+  {
+    "trial": 583,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0583"
+  },
+  {
+    "trial": 584,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0584"
+  },
+  {
+    "trial": 585,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0585"
+  },
+  {
+    "trial": 586,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0586"
+  },
+  {
+    "trial": 587,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0587"
+  },
+  {
+    "trial": 588,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0588"
+  },
+  {
+    "trial": 589,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0589"
+  },
+  {
+    "trial": 590,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0590"
+  },
+  {
+    "trial": 591,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0591"
+  },
+  {
+    "trial": 592,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0592"
+  },
+  {
+    "trial": 593,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0593"
+  },
+  {
+    "trial": 594,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0594"
+  },
+  {
+    "trial": 595,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0595"
+  },
+  {
+    "trial": 596,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0596"
+  },
+  {
+    "trial": 597,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0597"
+  },
+  {
+    "trial": 598,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0598"
+  },
+  {
+    "trial": 599,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0599"
+  },
+  {
+    "trial": 600,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0600"
+  },
+  {
+    "trial": 601,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0601"
+  },
+  {
+    "trial": 602,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0602"
+  },
+  {
+    "trial": 603,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0603"
+  },
+  {
+    "trial": 604,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0604"
+  },
+  {
+    "trial": 605,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0605"
+  },
+  {
+    "trial": 606,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0606"
+  },
+  {
+    "trial": 607,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0607"
+  },
+  {
+    "trial": 608,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0608"
+  },
+  {
+    "trial": 609,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0609"
+  },
+  {
+    "trial": 610,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0610"
+  },
+  {
+    "trial": 611,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0611"
+  },
+  {
+    "trial": 612,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0612"
+  },
+  {
+    "trial": 613,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0613"
+  },
+  {
+    "trial": 614,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0614"
+  },
+  {
+    "trial": 615,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0615"
+  },
+  {
+    "trial": 616,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0616"
+  },
+  {
+    "trial": 617,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0617"
+  },
+  {
+    "trial": 618,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0618"
+  },
+  {
+    "trial": 619,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0619"
+  },
+  {
+    "trial": 620,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0620"
+  },
+  {
+    "trial": 621,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0621"
+  },
+  {
+    "trial": 622,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0622"
+  },
+  {
+    "trial": 623,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0623"
+  },
+  {
+    "trial": 624,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0624"
+  },
+  {
+    "trial": 625,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0625"
+  },
+  {
+    "trial": 626,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0626"
+  },
+  {
+    "trial": 627,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0627"
+  },
+  {
+    "trial": 628,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0628"
+  },
+  {
+    "trial": 629,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0629"
+  },
+  {
+    "trial": 630,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0630"
+  },
+  {
+    "trial": 631,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0631"
+  },
+  {
+    "trial": 632,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0632"
+  },
+  {
+    "trial": 633,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0633"
+  },
+  {
+    "trial": 634,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0634"
+  },
+  {
+    "trial": 635,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0635"
+  },
+  {
+    "trial": 636,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0636"
+  },
+  {
+    "trial": 637,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0637"
+  },
+  {
+    "trial": 638,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0638"
+  },
+  {
+    "trial": 639,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0639"
+  },
+  {
+    "trial": 640,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0640"
+  },
+  {
+    "trial": 641,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0641"
+  },
+  {
+    "trial": 642,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0642"
+  },
+  {
+    "trial": 643,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0643"
+  },
+  {
+    "trial": 644,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0644"
+  },
+  {
+    "trial": 645,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0645"
+  },
+  {
+    "trial": 646,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0646"
+  },
+  {
+    "trial": 647,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0647"
+  },
+  {
+    "trial": 648,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0648"
+  },
+  {
+    "trial": 649,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0649"
+  },
+  {
+    "trial": 650,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0650"
+  },
+  {
+    "trial": 651,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0651"
+  },
+  {
+    "trial": 652,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0652"
+  },
+  {
+    "trial": 653,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0653"
+  },
+  {
+    "trial": 654,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0654"
+  },
+  {
+    "trial": 655,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0655"
+  },
+  {
+    "trial": 656,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0656"
+  },
+  {
+    "trial": 657,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0657"
+  },
+  {
+    "trial": 658,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0658"
+  },
+  {
+    "trial": 659,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0659"
+  },
+  {
+    "trial": 660,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0660"
+  },
+  {
+    "trial": 661,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0661"
+  },
+  {
+    "trial": 662,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0662"
+  },
+  {
+    "trial": 663,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0663"
+  },
+  {
+    "trial": 664,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0664"
+  },
+  {
+    "trial": 665,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0665"
+  },
+  {
+    "trial": 666,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0666"
+  },
+  {
+    "trial": 667,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0667"
+  },
+  {
+    "trial": 668,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0668"
+  },
+  {
+    "trial": 669,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0669"
+  },
+  {
+    "trial": 670,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0670"
+  },
+  {
+    "trial": 671,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0671"
+  },
+  {
+    "trial": 672,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0672"
+  },
+  {
+    "trial": 673,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0673"
+  },
+  {
+    "trial": 674,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0674"
+  },
+  {
+    "trial": 675,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0675"
+  },
+  {
+    "trial": 676,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0676"
+  },
+  {
+    "trial": 677,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0677"
+  },
+  {
+    "trial": 678,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0678"
+  },
+  {
+    "trial": 679,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0679"
+  },
+  {
+    "trial": 680,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0680"
+  },
+  {
+    "trial": 681,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0681"
+  },
+  {
+    "trial": 682,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0682"
+  },
+  {
+    "trial": 683,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0683"
+  },
+  {
+    "trial": 684,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0684"
+  },
+  {
+    "trial": 685,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0685"
+  },
+  {
+    "trial": 686,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0686"
+  },
+  {
+    "trial": 687,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0687"
+  },
+  {
+    "trial": 688,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0688"
+  },
+  {
+    "trial": 689,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0689"
+  },
+  {
+    "trial": 690,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0690"
+  },
+  {
+    "trial": 691,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0691"
+  },
+  {
+    "trial": 692,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0692"
+  },
+  {
+    "trial": 693,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0693"
+  },
+  {
+    "trial": 694,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0694"
+  },
+  {
+    "trial": 695,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0695"
+  },
+  {
+    "trial": 696,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0696"
+  },
+  {
+    "trial": 697,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0697"
+  },
+  {
+    "trial": 698,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0698"
+  },
+  {
+    "trial": 699,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0699"
+  },
+  {
+    "trial": 700,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0700"
+  },
+  {
+    "trial": 701,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0701"
+  },
+  {
+    "trial": 702,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0702"
+  },
+  {
+    "trial": 703,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0703"
+  },
+  {
+    "trial": 704,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0704"
+  },
+  {
+    "trial": 705,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0705"
+  },
+  {
+    "trial": 706,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0706"
+  },
+  {
+    "trial": 707,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0707"
+  },
+  {
+    "trial": 708,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0708"
+  },
+  {
+    "trial": 709,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0709"
+  },
+  {
+    "trial": 710,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0710"
+  },
+  {
+    "trial": 711,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0711"
+  },
+  {
+    "trial": 712,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0712"
+  },
+  {
+    "trial": 713,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0713"
+  },
+  {
+    "trial": 714,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0714"
+  },
+  {
+    "trial": 715,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0715"
+  },
+  {
+    "trial": 716,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0716"
+  },
+  {
+    "trial": 717,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0717"
+  },
+  {
+    "trial": 718,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0718"
+  },
+  {
+    "trial": 719,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0719"
+  },
+  {
+    "trial": 720,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0720"
+  },
+  {
+    "trial": 721,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0721"
+  },
+  {
+    "trial": 722,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0722"
+  },
+  {
+    "trial": 723,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0723"
+  },
+  {
+    "trial": 724,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0724"
+  },
+  {
+    "trial": 725,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0725"
+  },
+  {
+    "trial": 726,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0726"
+  },
+  {
+    "trial": 727,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0727"
+  },
+  {
+    "trial": 728,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0728"
+  },
+  {
+    "trial": 729,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0729"
+  },
+  {
+    "trial": 730,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0730"
+  },
+  {
+    "trial": 731,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0731"
+  },
+  {
+    "trial": 732,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0732"
+  },
+  {
+    "trial": 733,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0733"
+  },
+  {
+    "trial": 734,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0734"
+  },
+  {
+    "trial": 735,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0735"
+  },
+  {
+    "trial": 736,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0736"
+  },
+  {
+    "trial": 737,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0737"
+  },
+  {
+    "trial": 738,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0738"
+  },
+  {
+    "trial": 739,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0739"
+  },
+  {
+    "trial": 740,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0740"
+  },
+  {
+    "trial": 741,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0741"
+  },
+  {
+    "trial": 742,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0742"
+  },
+  {
+    "trial": 743,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0743"
+  },
+  {
+    "trial": 744,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0744"
+  },
+  {
+    "trial": 745,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0745"
+  },
+  {
+    "trial": 746,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0746"
+  },
+  {
+    "trial": 747,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0747"
+  },
+  {
+    "trial": 748,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0748"
+  },
+  {
+    "trial": 749,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0749"
+  },
+  {
+    "trial": 750,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0750"
+  },
+  {
+    "trial": 751,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0751"
+  },
+  {
+    "trial": 752,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0752"
+  },
+  {
+    "trial": 753,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0753"
+  },
+  {
+    "trial": 754,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0754"
+  },
+  {
+    "trial": 755,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0755"
+  },
+  {
+    "trial": 756,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0756"
+  },
+  {
+    "trial": 757,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0757"
+  },
+  {
+    "trial": 758,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0758"
+  },
+  {
+    "trial": 759,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0759"
+  },
+  {
+    "trial": 760,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0760"
+  },
+  {
+    "trial": 761,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0761"
+  },
+  {
+    "trial": 762,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0762"
+  },
+  {
+    "trial": 763,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0763"
+  },
+  {
+    "trial": 764,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0764"
+  },
+  {
+    "trial": 765,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0765"
+  },
+  {
+    "trial": 766,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0766"
+  },
+  {
+    "trial": 767,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0767"
+  },
+  {
+    "trial": 768,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0768"
+  },
+  {
+    "trial": 769,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0769"
+  },
+  {
+    "trial": 770,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0770"
+  },
+  {
+    "trial": 771,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0771"
+  },
+  {
+    "trial": 772,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0772"
+  },
+  {
+    "trial": 773,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0773"
+  },
+  {
+    "trial": 774,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0774"
+  },
+  {
+    "trial": 775,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0775"
+  },
+  {
+    "trial": 776,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0776"
+  },
+  {
+    "trial": 777,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0777"
+  },
+  {
+    "trial": 778,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0778"
+  },
+  {
+    "trial": 779,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0779"
+  },
+  {
+    "trial": 780,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0780"
+  },
+  {
+    "trial": 781,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0781"
+  },
+  {
+    "trial": 782,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0782"
+  },
+  {
+    "trial": 783,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0783"
+  },
+  {
+    "trial": 784,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0784"
+  },
+  {
+    "trial": 785,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0785"
+  },
+  {
+    "trial": 786,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0786"
+  },
+  {
+    "trial": 787,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0787"
+  },
+  {
+    "trial": 788,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0788"
+  },
+  {
+    "trial": 789,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0789"
+  },
+  {
+    "trial": 790,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0790"
+  },
+  {
+    "trial": 791,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0791"
+  },
+  {
+    "trial": 792,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0792"
+  },
+  {
+    "trial": 793,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0793"
+  },
+  {
+    "trial": 794,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0794"
+  },
+  {
+    "trial": 795,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0795"
+  },
+  {
+    "trial": 796,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0796"
+  },
+  {
+    "trial": 797,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0797"
+  },
+  {
+    "trial": 798,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0798"
+  },
+  {
+    "trial": 799,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0799"
+  },
+  {
+    "trial": 800,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0800"
+  },
+  {
+    "trial": 801,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0801"
+  },
+  {
+    "trial": 802,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0802"
+  },
+  {
+    "trial": 803,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0803"
+  },
+  {
+    "trial": 804,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0804"
+  },
+  {
+    "trial": 805,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0805"
+  },
+  {
+    "trial": 806,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0806"
+  },
+  {
+    "trial": 807,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0807"
+  },
+  {
+    "trial": 808,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0808"
+  },
+  {
+    "trial": 809,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0809"
+  },
+  {
+    "trial": 810,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0810"
+  },
+  {
+    "trial": 811,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0811"
+  },
+  {
+    "trial": 812,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0812"
+  },
+  {
+    "trial": 813,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0813"
+  },
+  {
+    "trial": 814,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0814"
+  },
+  {
+    "trial": 815,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0815"
+  },
+  {
+    "trial": 816,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0816"
+  },
+  {
+    "trial": 817,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0817"
+  },
+  {
+    "trial": 818,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0818"
+  },
+  {
+    "trial": 819,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0819"
+  },
+  {
+    "trial": 820,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0820"
+  },
+  {
+    "trial": 821,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0821"
+  },
+  {
+    "trial": 822,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0822"
+  },
+  {
+    "trial": 823,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0823"
+  },
+  {
+    "trial": 824,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0824"
+  },
+  {
+    "trial": 825,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0825"
+  },
+  {
+    "trial": 826,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0826"
+  },
+  {
+    "trial": 827,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0827"
+  },
+  {
+    "trial": 828,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0828"
+  },
+  {
+    "trial": 829,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0829"
+  },
+  {
+    "trial": 830,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0830"
+  },
+  {
+    "trial": 831,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0831"
+  },
+  {
+    "trial": 832,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0832"
+  },
+  {
+    "trial": 833,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0833"
+  },
+  {
+    "trial": 834,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0834"
+  },
+  {
+    "trial": 835,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0835"
+  },
+  {
+    "trial": 836,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0836"
+  },
+  {
+    "trial": 837,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0837"
+  },
+  {
+    "trial": 838,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0838"
+  },
+  {
+    "trial": 839,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0839"
+  },
+  {
+    "trial": 840,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0840"
+  },
+  {
+    "trial": 841,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0841"
+  },
+  {
+    "trial": 842,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0842"
+  },
+  {
+    "trial": 843,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0843"
+  },
+  {
+    "trial": 844,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0844"
+  },
+  {
+    "trial": 845,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0845"
+  },
+  {
+    "trial": 846,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0846"
+  },
+  {
+    "trial": 847,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0847"
+  },
+  {
+    "trial": 848,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0848"
+  },
+  {
+    "trial": 849,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0849"
+  },
+  {
+    "trial": 850,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0850"
+  },
+  {
+    "trial": 851,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0851"
+  },
+  {
+    "trial": 852,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0852"
+  },
+  {
+    "trial": 853,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0853"
+  },
+  {
+    "trial": 854,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0854"
+  },
+  {
+    "trial": 855,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0855"
+  },
+  {
+    "trial": 856,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0856"
+  },
+  {
+    "trial": 857,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0857"
+  },
+  {
+    "trial": 858,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0858"
+  },
+  {
+    "trial": 859,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0859"
+  },
+  {
+    "trial": 860,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0860"
+  },
+  {
+    "trial": 861,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0861"
+  },
+  {
+    "trial": 862,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0862"
+  },
+  {
+    "trial": 863,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0863"
+  },
+  {
+    "trial": 864,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0864"
+  },
+  {
+    "trial": 865,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0865"
+  },
+  {
+    "trial": 866,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0866"
+  },
+  {
+    "trial": 867,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0867"
+  },
+  {
+    "trial": 868,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0868"
+  },
+  {
+    "trial": 869,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0869"
+  },
+  {
+    "trial": 870,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0870"
+  },
+  {
+    "trial": 871,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0871"
+  },
+  {
+    "trial": 872,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0872"
+  },
+  {
+    "trial": 873,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0873"
+  },
+  {
+    "trial": 874,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0874"
+  },
+  {
+    "trial": 875,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0875"
+  },
+  {
+    "trial": 876,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0876"
+  },
+  {
+    "trial": 877,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0877"
+  },
+  {
+    "trial": 878,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0878"
+  },
+  {
+    "trial": 879,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0879"
+  },
+  {
+    "trial": 880,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0880"
+  },
+  {
+    "trial": 881,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0881"
+  },
+  {
+    "trial": 882,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0882"
+  },
+  {
+    "trial": 883,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0883"
+  },
+  {
+    "trial": 884,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0884"
+  },
+  {
+    "trial": 885,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0885"
+  },
+  {
+    "trial": 886,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0886"
+  },
+  {
+    "trial": 887,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0887"
+  },
+  {
+    "trial": 888,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0888"
+  },
+  {
+    "trial": 889,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0889"
+  },
+  {
+    "trial": 890,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0890"
+  },
+  {
+    "trial": 891,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0891"
+  },
+  {
+    "trial": 892,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0892"
+  },
+  {
+    "trial": 893,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0893"
+  },
+  {
+    "trial": 894,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0894"
+  },
+  {
+    "trial": 895,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0895"
+  },
+  {
+    "trial": 896,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0896"
+  },
+  {
+    "trial": 897,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0897"
+  },
+  {
+    "trial": 898,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0898"
+  },
+  {
+    "trial": 899,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0899"
+  },
+  {
+    "trial": 900,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0900"
+  },
+  {
+    "trial": 901,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0901"
+  },
+  {
+    "trial": 902,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0902"
+  },
+  {
+    "trial": 903,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0903"
+  },
+  {
+    "trial": 904,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0904"
+  },
+  {
+    "trial": 905,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0905"
+  },
+  {
+    "trial": 906,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0906"
+  },
+  {
+    "trial": 907,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0907"
+  },
+  {
+    "trial": 908,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0908"
+  },
+  {
+    "trial": 909,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0909"
+  },
+  {
+    "trial": 910,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0910"
+  },
+  {
+    "trial": 911,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0911"
+  },
+  {
+    "trial": 912,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0912"
+  },
+  {
+    "trial": 913,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0913"
+  },
+  {
+    "trial": 914,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0914"
+  },
+  {
+    "trial": 915,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0915"
+  },
+  {
+    "trial": 916,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0916"
+  },
+  {
+    "trial": 917,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0917"
+  },
+  {
+    "trial": 918,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0918"
+  },
+  {
+    "trial": 919,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0919"
+  },
+  {
+    "trial": 920,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0920"
+  },
+  {
+    "trial": 921,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0921"
+  },
+  {
+    "trial": 922,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0922"
+  },
+  {
+    "trial": 923,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0923"
+  },
+  {
+    "trial": 924,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0924"
+  },
+  {
+    "trial": 925,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0925"
+  },
+  {
+    "trial": 926,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0926"
+  },
+  {
+    "trial": 927,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0927"
+  },
+  {
+    "trial": 928,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0928"
+  },
+  {
+    "trial": 929,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0929"
+  },
+  {
+    "trial": 930,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0930"
+  },
+  {
+    "trial": 931,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0931"
+  },
+  {
+    "trial": 932,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0932"
+  },
+  {
+    "trial": 933,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0933"
+  },
+  {
+    "trial": 934,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0934"
+  },
+  {
+    "trial": 935,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0935"
+  },
+  {
+    "trial": 936,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0936"
+  },
+  {
+    "trial": 937,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0937"
+  },
+  {
+    "trial": 938,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0938"
+  },
+  {
+    "trial": 939,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0939"
+  },
+  {
+    "trial": 940,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0940"
+  },
+  {
+    "trial": 941,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0941"
+  },
+  {
+    "trial": 942,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0942"
+  },
+  {
+    "trial": 943,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0943"
+  },
+  {
+    "trial": 944,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0944"
+  },
+  {
+    "trial": 945,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0945"
+  },
+  {
+    "trial": 946,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0946"
+  },
+  {
+    "trial": 947,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0947"
+  },
+  {
+    "trial": 948,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0948"
+  },
+  {
+    "trial": 949,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0949"
+  },
+  {
+    "trial": 950,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0950"
+  },
+  {
+    "trial": 951,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0951"
+  },
+  {
+    "trial": 952,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0952"
+  },
+  {
+    "trial": 953,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0953"
+  },
+  {
+    "trial": 954,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0954"
+  },
+  {
+    "trial": 955,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0955"
+  },
+  {
+    "trial": 956,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0956"
+  },
+  {
+    "trial": 957,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0957"
+  },
+  {
+    "trial": 958,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0958"
+  },
+  {
+    "trial": 959,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0959"
+  },
+  {
+    "trial": 960,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0960"
+  },
+  {
+    "trial": 961,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0961"
+  },
+  {
+    "trial": 962,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0962"
+  },
+  {
+    "trial": 963,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0963"
+  },
+  {
+    "trial": 964,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0964"
+  },
+  {
+    "trial": 965,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0965"
+  },
+  {
+    "trial": 966,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0966"
+  },
+  {
+    "trial": 967,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0967"
+  },
+  {
+    "trial": 968,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0968"
+  },
+  {
+    "trial": 969,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0969"
+  },
+  {
+    "trial": 970,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0970"
+  },
+  {
+    "trial": 971,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0971"
+  },
+  {
+    "trial": 972,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0972"
+  },
+  {
+    "trial": 973,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0973"
+  },
+  {
+    "trial": 974,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0974"
+  },
+  {
+    "trial": 975,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0975"
+  },
+  {
+    "trial": 976,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0976"
+  },
+  {
+    "trial": 977,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0977"
+  },
+  {
+    "trial": 978,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0978"
+  },
+  {
+    "trial": 979,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0979"
+  },
+  {
+    "trial": 980,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0980"
+  },
+  {
+    "trial": 981,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0981"
+  },
+  {
+    "trial": 982,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0982"
+  },
+  {
+    "trial": 983,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0983"
+  },
+  {
+    "trial": 984,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0984"
+  },
+  {
+    "trial": 985,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0985"
+  },
+  {
+    "trial": 986,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0986"
+  },
+  {
+    "trial": 987,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0987"
+  },
+  {
+    "trial": 988,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0988"
+  },
+  {
+    "trial": 989,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0989"
+  },
+  {
+    "trial": 990,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-0990"
+  },
+  {
+    "trial": 991,
+    "fault": "lost_reply",
+    "route": "browser",
+    "target": "counter-0991"
+  },
+  {
+    "trial": 992,
+    "fault": "lost_reply",
+    "route": "native",
+    "target": "counter-0992"
+  },
+  {
+    "trial": 993,
+    "fault": "new_request",
+    "route": "browser",
+    "target": "counter-0993"
+  },
+  {
+    "trial": 994,
+    "fault": "new_request",
+    "route": "native",
+    "target": "counter-0994"
+  },
+  {
+    "trial": 995,
+    "fault": "worker_crash",
+    "route": "browser",
+    "target": "counter-0995"
+  },
+  {
+    "trial": 996,
+    "fault": "worker_crash",
+    "route": "native",
+    "target": "counter-0996"
+  },
+  {
+    "trial": 997,
+    "fault": "delayed_commit",
+    "route": "browser",
+    "target": "counter-0997"
+  },
+  {
+    "trial": 998,
+    "fault": "delayed_commit",
+    "route": "native",
+    "target": "counter-0998"
+  },
+  {
+    "trial": 999,
+    "fault": "reservation_race",
+    "route": "browser",
+    "target": "counter-0999"
+  },
+  {
+    "trial": 1000,
+    "fault": "reservation_race",
+    "route": "native",
+    "target": "counter-1000"
+  }
+]

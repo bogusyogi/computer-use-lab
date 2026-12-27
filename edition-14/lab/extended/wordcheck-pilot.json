@@ -1,0 +1,107 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "app": "geany",
+      "lang": "de_DE",
+      "cohort": "pilot",
+      "labels_in_index": 2555,
+      "staging": "keyboard",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 78,
+      "label": "Speichern",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 1,
+      "app": "featherpad",
+      "lang": "de_DE",
+      "cohort": "pilot",
+      "labels_in_index": 363,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 50,
+      "label": "Speichern",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 2,
+      "app": "pluma",
+      "lang": "de_DE",
+      "cohort": "pilot",
+      "labels_in_index": 2449,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 39,
+      "label": "Speichern",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 3,
+      "app": "mousepad",
+      "lang": "de_DE",
+      "cohort": "pilot",
+      "labels_in_index": 1892,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 45,
+      "label": "Speichern",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 4,
+      "app": "kate",
+      "lang": "de_DE",
+      "cohort": "pilot",
+      "labels_in_index": 1591,
+      "staging": "editable_text",
+      "initial": [
+        "one\n",
+        "keep\n"
+      ],
+      "candidates": 165,
+      "label": "Speichern",
+      "reply": true,
+      "disk": [
+        "z\n",
+        "keep\n"
+      ],
+      "result": "saved"
+    }
+  ],
+  "summary": {
+    "saved": 5
+  }
+}

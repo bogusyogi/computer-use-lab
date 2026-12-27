@@ -1,0 +1,178 @@
+{
+  "version": "1.30.0",
+  "protocol": "2025-06-18",
+  "names": [
+    "lab.application.preferences.view.auto-indent.read",
+    "lab.application.preferences.view.auto-indent.set",
+    "lab.application.preferences.view.show-line-numbers.read",
+    "lab.application.preferences.view.show-line-numbers.set",
+    "lab.application.preferences.view.word-wrap.read",
+    "lab.application.preferences.view.word-wrap.set",
+    "lab.window.file.save"
+  ],
+  "calls": [
+    {
+      "name": "lab.application.preferences.view.auto-indent.read",
+      "arguments": {},
+      "error": false,
+      "output": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.auto-indent.set",
+      "arguments": {
+        "value": true
+      },
+      "error": false,
+      "output": {
+        "status": "confirmed_state",
+        "before": false,
+        "value": true,
+        "transitions": [
+          [
+            "preferences.view.auto-indent",
+            true
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.auto-indent.set",
+      "arguments": {
+        "value": false
+      },
+      "error": false,
+      "output": {
+        "status": "confirmed_state",
+        "before": true,
+        "value": false,
+        "transitions": [
+          [
+            "preferences.view.auto-indent",
+            false
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.show-line-numbers.read",
+      "arguments": {},
+      "error": false,
+      "output": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.show-line-numbers.set",
+      "arguments": {
+        "value": true
+      },
+      "error": false,
+      "output": {
+        "status": "confirmed_state",
+        "before": false,
+        "value": true,
+        "transitions": [
+          [
+            "preferences.view.show-line-numbers",
+            true
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.show-line-numbers.set",
+      "arguments": {
+        "value": false
+      },
+      "error": false,
+      "output": {
+        "status": "confirmed_state",
+        "before": true,
+        "value": false,
+        "transitions": [
+          [
+            "preferences.view.show-line-numbers",
+            false
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.word-wrap.read",
+      "arguments": {},
+      "error": false,
+      "output": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.word-wrap.set",
+      "arguments": {
+        "value": true
+      },
+      "error": false,
+      "output": {
+        "status": "confirmed_state",
+        "before": false,
+        "value": true,
+        "transitions": [
+          [
+            "preferences.view.word-wrap",
+            true
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.application.preferences.view.word-wrap.set",
+      "arguments": {
+        "value": false
+      },
+      "error": false,
+      "output": {
+        "status": "confirmed_state",
+        "before": true,
+        "value": false,
+        "transitions": [
+          [
+            "preferences.view.word-wrap",
+            false
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.window.file.save",
+      "arguments": {},
+      "error": false,
+      "output": {
+        "status": "verified",
+        "disk_matches": true,
+        "input_count": 1
+      }
+    },
+    {
+      "name": "lab.window.file.save",
+      "arguments": {},
+      "error": true,
+      "output": {
+        "status": "blocked",
+        "reason": "spent"
+      }
+    }
+  ]
+}

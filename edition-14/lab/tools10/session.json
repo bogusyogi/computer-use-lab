@@ -1,0 +1,889 @@
+{
+  "contracts": {
+    "lab.application.preferences.view.auto-indent.read": {
+      "tool": {
+        "name": "lab.application.preferences.view.auto-indent.read",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        "description": "read preferences.view.auto-indent in the disposable lab. Check provider state."
+      },
+      "source": {
+        "key": "APPLICATION.preferences.view.auto-indent",
+        "group": "APPLICATION",
+        "verb": "preferences.view.auto-indent",
+        "parameter": null,
+        "state": "b",
+        "initially_enabled": true,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "read",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "provider state",
+      "effects": "observation"
+    },
+    "lab.application.preferences.view.auto-indent.set": {
+      "tool": {
+        "name": "lab.application.preferences.view.auto-indent.set",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "description": "set preferences.view.auto-indent in the disposable lab. Check provider state."
+      },
+      "source": {
+        "key": "APPLICATION.preferences.view.auto-indent",
+        "group": "APPLICATION",
+        "verb": "preferences.view.auto-indent",
+        "parameter": null,
+        "state": "b",
+        "initially_enabled": true,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "set",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "provider state",
+      "effects": "in-memory preference"
+    },
+    "lab.application.preferences.view.show-line-numbers.read": {
+      "tool": {
+        "name": "lab.application.preferences.view.show-line-numbers.read",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        "description": "read preferences.view.show-line-numbers in the disposable lab. Check provider state."
+      },
+      "source": {
+        "key": "APPLICATION.preferences.view.show-line-numbers",
+        "group": "APPLICATION",
+        "verb": "preferences.view.show-line-numbers",
+        "parameter": null,
+        "state": "b",
+        "initially_enabled": true,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "read",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "provider state",
+      "effects": "observation"
+    },
+    "lab.application.preferences.view.show-line-numbers.set": {
+      "tool": {
+        "name": "lab.application.preferences.view.show-line-numbers.set",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "description": "set preferences.view.show-line-numbers in the disposable lab. Check provider state."
+      },
+      "source": {
+        "key": "APPLICATION.preferences.view.show-line-numbers",
+        "group": "APPLICATION",
+        "verb": "preferences.view.show-line-numbers",
+        "parameter": null,
+        "state": "b",
+        "initially_enabled": true,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "set",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "provider state",
+      "effects": "in-memory preference"
+    },
+    "lab.application.preferences.view.word-wrap.read": {
+      "tool": {
+        "name": "lab.application.preferences.view.word-wrap.read",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        "description": "read preferences.view.word-wrap in the disposable lab. Check provider state."
+      },
+      "source": {
+        "key": "APPLICATION.preferences.view.word-wrap",
+        "group": "APPLICATION",
+        "verb": "preferences.view.word-wrap",
+        "parameter": null,
+        "state": "b",
+        "initially_enabled": true,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "read",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "provider state",
+      "effects": "observation"
+    },
+    "lab.application.preferences.view.word-wrap.set": {
+      "tool": {
+        "name": "lab.application.preferences.view.word-wrap.set",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "description": "set preferences.view.word-wrap in the disposable lab. Check provider state."
+      },
+      "source": {
+        "key": "APPLICATION.preferences.view.word-wrap",
+        "group": "APPLICATION",
+        "verb": "preferences.view.word-wrap",
+        "parameter": null,
+        "state": "b",
+        "initially_enabled": true,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "set",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "provider state",
+      "effects": "in-memory preference"
+    },
+    "lab.window.file.save": {
+      "tool": {
+        "name": "lab.window.file.save",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "scratch"
+              ]
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        "description": "save file.save in the disposable lab. Check file bytes and Save availability."
+      },
+      "source": {
+        "key": "WINDOW.file.save",
+        "group": "WINDOW",
+        "verb": "file.save",
+        "parameter": null,
+        "state": "i",
+        "initially_enabled": false,
+        "source": "Gio.DBusActionGroup"
+      },
+      "op": "save",
+      "scope": "current private editor only",
+      "precondition": "one launch, one file, live contract match",
+      "verification": "file bytes and Save availability",
+      "effects": "one scratch file"
+    }
+  },
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "lab-client",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "isolated-editor-lab",
+          "version": "10.0"
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {},
+        "id": 2
+      },
+      "result": {
+        "tools": [
+          {
+            "name": "lab.application.preferences.view.auto-indent.read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "description": "read preferences.view.auto-indent in the disposable lab. Check provider state."
+          },
+          {
+            "name": "lab.application.preferences.view.auto-indent.set",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "target",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "description": "set preferences.view.auto-indent in the disposable lab. Check provider state."
+          },
+          {
+            "name": "lab.application.preferences.view.show-line-numbers.read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "description": "read preferences.view.show-line-numbers in the disposable lab. Check provider state."
+          },
+          {
+            "name": "lab.application.preferences.view.show-line-numbers.set",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "target",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "description": "set preferences.view.show-line-numbers in the disposable lab. Check provider state."
+          },
+          {
+            "name": "lab.application.preferences.view.word-wrap.read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "description": "read preferences.view.word-wrap in the disposable lab. Check provider state."
+          },
+          {
+            "name": "lab.application.preferences.view.word-wrap.set",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                },
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "target",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "description": "set preferences.view.word-wrap in the disposable lab. Check provider state."
+          },
+          {
+            "name": "lab.window.file.save",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "scratch"
+                  ]
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "description": "save file.save in the disposable lab. Check file bytes and Save availability."
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.auto-indent.read",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 3
+      },
+      "result": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.auto-indent.set",
+          "arguments": {
+            "target": "scratch",
+            "value": true
+          }
+        },
+        "id": 4
+      },
+      "result": {
+        "status": "confirmed_state",
+        "before": false,
+        "value": true,
+        "transitions": [
+          [
+            "preferences.view.auto-indent",
+            true
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.auto-indent.set",
+          "arguments": {
+            "target": "scratch",
+            "value": true
+          }
+        },
+        "id": 5
+      },
+      "result": {
+        "status": "observed",
+        "value": true,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.auto-indent.set",
+          "arguments": {
+            "target": "scratch",
+            "value": false
+          }
+        },
+        "id": 6
+      },
+      "result": {
+        "status": "confirmed_state",
+        "before": true,
+        "value": false,
+        "transitions": [
+          [
+            "preferences.view.auto-indent",
+            false
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.auto-indent.read",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 7
+      },
+      "result": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.auto-indent.set",
+          "arguments": {
+            "target": "scratch",
+            "value": 1
+          }
+        },
+        "id": 8
+      },
+      "result": {
+        "code": -32602,
+        "message": "Tool or arguments outside this projection"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.show-line-numbers.read",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 9
+      },
+      "result": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.show-line-numbers.set",
+          "arguments": {
+            "target": "scratch",
+            "value": true
+          }
+        },
+        "id": 10
+      },
+      "result": {
+        "status": "confirmed_state",
+        "before": false,
+        "value": true,
+        "transitions": [
+          [
+            "preferences.view.show-line-numbers",
+            true
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.show-line-numbers.set",
+          "arguments": {
+            "target": "scratch",
+            "value": true
+          }
+        },
+        "id": 11
+      },
+      "result": {
+        "status": "observed",
+        "value": true,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.show-line-numbers.set",
+          "arguments": {
+            "target": "scratch",
+            "value": false
+          }
+        },
+        "id": 12
+      },
+      "result": {
+        "status": "confirmed_state",
+        "before": true,
+        "value": false,
+        "transitions": [
+          [
+            "preferences.view.show-line-numbers",
+            false
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.show-line-numbers.read",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 13
+      },
+      "result": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.show-line-numbers.set",
+          "arguments": {
+            "target": "scratch",
+            "value": 1
+          }
+        },
+        "id": 14
+      },
+      "result": {
+        "code": -32602,
+        "message": "Tool or arguments outside this projection"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.word-wrap.read",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 15
+      },
+      "result": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.word-wrap.set",
+          "arguments": {
+            "target": "scratch",
+            "value": true
+          }
+        },
+        "id": 16
+      },
+      "result": {
+        "status": "confirmed_state",
+        "before": false,
+        "value": true,
+        "transitions": [
+          [
+            "preferences.view.word-wrap",
+            true
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.word-wrap.set",
+          "arguments": {
+            "target": "scratch",
+            "value": true
+          }
+        },
+        "id": 17
+      },
+      "result": {
+        "status": "observed",
+        "value": true,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.word-wrap.set",
+          "arguments": {
+            "target": "scratch",
+            "value": false
+          }
+        },
+        "id": 18
+      },
+      "result": {
+        "status": "confirmed_state",
+        "before": true,
+        "value": false,
+        "transitions": [
+          [
+            "preferences.view.word-wrap",
+            false
+          ]
+        ],
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.word-wrap.read",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 19
+      },
+      "result": {
+        "status": "observed",
+        "value": false,
+        "input_count": 0
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.application.preferences.view.word-wrap.set",
+          "arguments": {
+            "target": "scratch",
+            "value": 1
+          }
+        },
+        "id": 20
+      },
+      "result": {
+        "code": -32602,
+        "message": "Tool or arguments outside this projection"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.window.file.save",
+          "arguments": {
+            "target": "other"
+          }
+        },
+        "id": 21
+      },
+      "result": {
+        "code": -32602,
+        "message": "Tool or arguments outside this projection"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.window.file.save-all",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 22
+      },
+      "result": {
+        "code": -32602,
+        "message": "Tool or arguments outside this projection"
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.window.file.save",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 23
+      },
+      "result": {
+        "status": "verified",
+        "disk_matches": true,
+        "input_count": 1
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "lab.window.file.save",
+          "arguments": {
+            "target": "scratch"
+          }
+        },
+        "id": 24
+      },
+      "result": {
+        "status": "blocked",
+        "reason": "spent"
+      }
+    }
+  ]
+}

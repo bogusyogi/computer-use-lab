@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "route": "snapshot",
+      "change": "late",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "alpha\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 1,
+      "route": "command",
+      "change": "stable",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 2,
+      "route": "command",
+      "change": "stale",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 3,
+      "route": "snapshot",
+      "change": "collision",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "occupied",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "other copy\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "occupied"
+    }
+  ],
+  "summary": {
+    "copy_verified": 1,
+    "saved": 1,
+    "held": 1,
+    "occupied": 1
+  }
+}

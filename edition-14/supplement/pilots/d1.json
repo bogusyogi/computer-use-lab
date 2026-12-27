@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "select": "tab",
+      "change": "stable",
+      "guard": false,
+      "draft": "alpha",
+      "result": "error",
+      "reason": "ValueError"
+    }
+  ],
+  "summary": {
+    "error": 1
+  }
+}

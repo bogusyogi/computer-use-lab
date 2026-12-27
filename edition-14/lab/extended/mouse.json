@@ -1,0 +1,1898 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 1,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 2,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 3,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 4,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 5,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 6,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 7,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 8,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 9,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 10,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 11,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 12,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 13,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 14,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 15,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 16,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 17,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 18,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 19,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 20,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 21,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 22,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 23,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 24,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 25,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 26,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 27,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 28,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 29,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 30,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 31,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 32,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 33,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "café",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 34,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 35,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 36,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 37,
+      "kind": "menu",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 38,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 39,
+      "kind": "menu",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "result": "A"
+    },
+    {
+      "id": 40,
+      "kind": "button",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "B"
+    },
+    {
+      "id": 41,
+      "kind": "button",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "change": "same",
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "before": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "same_ref": true,
+      "old_label": "Save",
+      "last": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "result": "A"
+    }
+  ],
+  "summary": {
+    "B": 24,
+    "A": 18
+  }
+}

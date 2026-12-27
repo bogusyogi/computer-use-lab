@@ -1,0 +1,77 @@
+{
+  "cohort": "linux-gtk-chromium-durable-13",
+  "plan": "31ad40298f91dc3b2496645c0f7c014ea85e05d91a44bbedfd38a66ea558fee5",
+  "files": {
+    "lab/durable/ledger.py": "39bff3e1e9e8cf525d834fed502b98dfd517ff9d0f8c9801f4433283d1270943",
+    "lab/durable/device.py": "c5e3ae7f573f971cb12d71e29e19415a5518d8f11157718d7093db236f5b73d3",
+    "lab/durable/link.py": "414ab0e44dad96a06ea8d0f2c3f4626e255eb3bff54b91ca4a7df508eecc0de8",
+    "lab/durable/drivers.py": "e54620d0acf280f85185c5011ea683bc68e4c2161f4167bafc8de7e29e92d43e",
+    "lab/durable/receiver.html": "b4279cbec3b026a54b78a08202c73a112061b275a5d7be9720049544c4bc431e",
+    "lab/durable/runner.py": "458e6cf548d57a7a226850446a9599d226d3a627453263758aca33fa6179e46c",
+    "lab/durable/weakened.py": "207ab1488580433076d665a5b67f450c1234996b262a2ad9289ee78d8bc83b93",
+    "lab/durable/harness.py": "1bfb8c6bada44eb9093df2e0c072412f0c3b74534189a74977c6c1beccfa44bd",
+    "lab/durable/oracle.py": "ebb1ee8646fe13dd4101eb7b0cb34f7767d4434926175f0bed9e736ee03864d8",
+    "lab/durable/lines.py": "ed6212dcb17af6095c595c13bbe525034c81c2aa15e8f946fa33ca2357d5bef5",
+    "lab/durable/desktop.py": "ee6cc4db497386d06c1736baadab20c3a14e4622cc55aa8901da8a1a10bcf04a",
+    "lab/durable/gtk_host.py": "68c83df3ab72485c669f04765d3ab287c47f88f059b3269e86b33078c78655ed",
+    "lab/durable/shards.py": "44f1f8af3497062d22e8b6cf1c004e785a6108aab3ba348f3a5949c95c8d87af",
+    "lab/durable/attention.py": "dc2f7233d288d10ee2502eda4141fe2bb94102beed854f954620120b0ad7dcdb",
+    "lab/durable/editor.py": "9ee5ec345d88cbb9a852b803a7e34b968bd50439a9afd524f5de185282ac2965",
+    "lab/durable/editor.lua": "b0bbfda4b045451ff36179ce3d2680aaafee6236d88d11fb898772782fa616b1",
+    "lab/durable/campaign.py": "f8c38253ef46546b902dcdbb57f413cd1b6ec17777960b2912be8a6715c608ee",
+    "lab/durable/audit.py": "acc53e6edddff6f2ce9b96ff0cd86ab005fbf7780fdf42bc28f6117d5eb6d4f3",
+    "lab/durable/environment.py": "c5172d6a92a6e1f94fb94eac91e36b2d8fc814a36f0fe21303e367bdd0747368",
+    "lab/paired/counter.py": "af68d3115fff9520f3ece9b0284c38a567e867c117ddca7b15c1e0267d8b2eff",
+    "lab/native/dummy.conf": "7bb822a5def2c83ed62a71b171a871a433b1d4e81f008d2bc311a8f5e669ca43",
+    "tests/reliability.py": "748207a96608fb15f37901b64f0a30042372ac1768b15410e3bc4004284bf8d0",
+    "examples/Core.schema.json": "35faa430473cae00422b1d46cc99e615a5bbaca36c595ad37d788ae78119fa33"
+  },
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "browser": "Google Chrome for Testing 159.0.8154.112",
+    "neovim": "NVIM v0.10.4",
+    "pandoc": "pandoc 3.1.3",
+    "node": null,
+    "gi_python": "Python 3.12.3",
+    "python_packages": {
+      "jsonschema": "4.26.0",
+      "playwright": "1.63.0",
+      "numpy": "2.3.5",
+      "scikit-learn": "1.8.0",
+      "PyYAML": "6.0.5",
+      "mcp": "1.30.0"
+    },
+    "debian_packages": {
+      "xserver-xorg-core": "2:21.1.12-1ubuntu1.9",
+      "xserver-xorg-video-dummy": "1:0.4.0-1build1",
+      "xfwm4": "4.18.0-1build3",
+      "at-spi2-core": "2.52.0-1build1",
+      "python3-gi": "3.48.2-1",
+      "libgtk-3-0t64": "3.24.41-4ubuntu1.3",
+      "libatk-bridge2.0-0t64": "2.52.0-1build1",
+      "gir1.2-gtk-3.0": "3.24.41-4ubuntu1.3",
+      "mousepad": "0.6.1-1build2",
+      "locales": "2.39-0ubuntu8.14",
+      "dbus-x11": "1.14.10-4ubuntu4.2",
+      "xauth": "1:1.1.2-1build1",
+      "x11-utils": "7.7+6build2"
+    }
+  },
+  "routes": {
+    "browser": "durable service, click driver, trusted Chromium input over CDP",
+    "native": "durable service, gtk driver, AT-SPI press on a private GTK 3 button"
+  },
+  "policy": "one operation per effect, whichever task, request or client asks",
+  "observer": "receiver event log in the page, or GTK signal handlers in the fixture process",
+  "faults": {
+    "lost_reply": "the client disconnects without reading, then resends the same bytes",
+    "new_request": "another client asks again under a fresh request ID",
+    "worker_crash": "SIGKILL of the service after delivery and before settlement, then a fresh request",
+    "delayed_commit": "the receiver queues the input, a second request arrives, then the receiver drains",
+    "reservation_race": "two tasks for the same effect are released together at the reservation"
+  },
+  "horizon": "The drain is the last permitted effect. No timers or other writers exist in the fixtures."
+}

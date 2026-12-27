@@ -1,0 +1,50 @@
+<div class="lab" id="chart-replay">
+ <div class="kicker">Recorded interaction &nbsp; / &nbsp; Day four</div>
+ <h4>Can these bars tell you the exact amount?</h4>
+ <label>Choose a pair of charts
+  <select id="chart-pair"><option value="clear">Pair A · ordinary labels</option><option value="mislabel">Pair B · displaced labels</option><option value="within">Pair C · rounding challenge</option></select>
+ </label>
+ <div class="pair-comparison"></div>
+ <div id="chart-controls">
+  <button type="button" id="chart-next">Advance both cursors</button>
+  <button type="button" id="chart-reset">Reset</button>
+ </div>
+ <div id="chart-out" aria-live="polite"></div>
+ <small>These diagrams show just day four at 100 units per pixel. The replay uses recorded AX messages and pixel checks in these two trials. No live input or screen capture occurs.</small>
+</div>
+<script>
+(()=>{
+ const runs=[[CHARTROWS]],root=document.querySelector('#chart-replay');
+ const $=s=>root.querySelector(s),make=(tag,css,text='')=>{const n=document.createElement(tag);n.className=css;n.textContent=text;return n};
+ let step=0;
+ function show(){
+   const runsHere=runs.filter(r=>r.mode===$('#chart-pair').value).sort((a,b)=>a.twin-b.twin);
+   const area=$('.pair-comparison');area.replaceChildren();
+   for(const row of runsHere){
+     const piece=make('div','pair-cell'),fig=make('div','pair-fig');
+     const h=Math.floor(row.truth/100),bar=make('div','pair-bar',h+' px');bar.style.height=h+'px';
+     fig.append(bar);piece.append(fig,make('div','pair-name','Chart '+(row.twin+1)+' · D4'));
+     const reading=row.arms.bounded.events[2*Math.min(4,step)][2];
+     piece.append(make('div','pair-value',reading||'No amount in AX'));
+     if(step>=5){
+       const edge=row.arms.edge;
+       const check=make('div','pair-check',edge.answer===null?'Contradiction':'Edge matches');
+       const dots=make('span','pixel-duo');
+       edge.evidence.rgb.forEach(v=>{const d=make('span','');d.style.backgroundColor='rgb('+v.join(',')+')';dots.append(d)});
+       check.prepend(dots);piece.append(check);
+     }
+     if(step===6)piece.append(make('strong','pair-truth','True value '+row.truth.toLocaleString('en-US')));
+     area.append(piece);
+   }
+   $('#chart-next').textContent=step<4?'Advance to day '+(step+1):step===4?'Home + check edge':step===5?'Reveal true values':'Replay';
+   $('#chart-out').textContent=step===0?'The initial pictures match. Advance the cursors to read each provider’s live message.':
+      step<4?'Read day '+step+' of 4. The bars above stay on day four.':
+      step===4?'Both providers gave precise answers. Check two pixels at each predicted height.':
+      step===5?'The live messages above are retained from the trace. Does the edge check prove the number?':
+      ({clear:'These different numbers fit identical heights. Accessibility supplied the precision.',mislabel:'Both providers reported the previous day’s amount. The sampled edges contradicted both.',within:'Both edge checks passed. Both answers were off by one. The image cannot settle that last unit.'})[$('#chart-pair').value];
+ }
+ $('#chart-next').onclick=()=>{step=(step+1)%7;show()};
+ $('#chart-reset').onclick=$('#chart-pair').onchange=()=>{step=0;show()};
+ show();
+})();
+</script>

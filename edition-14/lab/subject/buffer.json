@@ -1,0 +1,8077 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "route": "plain",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "reply": "sent",
+      "initial": {
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "current": 1,
+        "sibling": [
+          "other"
+        ]
+      },
+      "bound_tick": 5,
+      "bound": 1,
+      "other": 2,
+      "before": {
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "current": 1,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 6,
+        "current": 1,
+        "sibling": [
+          "other"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 1,
+      "route": "plain",
+      "change": "replace",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "after": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "reply": "destination",
+      "initial": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 2,
+      "route": "handle",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 6
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 7
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "newer\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 3,
+      "route": "refuse_hooks",
+      "change": "aba",
+      "draft": "café",
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ]
+      },
+      "reply": "revision",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 4,
+      "route": "handle",
+      "change": "format",
+      "draft": "café",
+      "initial": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "after": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "changed in hook"
+        ],
+        "revision": 7,
+        "tab": 2,
+        "hooks": 1,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false
+      },
+      "reply": "sent",
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 5,
+      "route": "guard",
+      "change": "extra",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "hooks": 0
+      },
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "revision": 6,
+        "hooks": 1
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": "hook\n",
+      "result": "extra_write"
+    },
+    {
+      "id": 6,
+      "route": "handle",
+      "change": "stable",
+      "draft": "café",
+      "reply": "sent",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 6,
+        "tab": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5,
+        "tab": 1
+      },
+      "other": 2,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5,
+        "tab": 1
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 7,
+      "route": "guard",
+      "change": "extra",
+      "draft": "café",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "reply": "sent",
+      "bound_tick": 5,
+      "bound": 1,
+      "other": 2,
+      "before": {
+        "revision": 5,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 1
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": "hook\n",
+      "result": "extra_write"
+    },
+    {
+      "id": 8,
+      "route": "plain",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound_tick": 5,
+      "before": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "reply": "identity",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 9,
+      "route": "guard",
+      "change": "external",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "after": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "other": 2,
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "reply": "destination",
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 10,
+      "route": "handle",
+      "change": "reopen",
+      "draft": "alpha",
+      "bound": 1,
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1
+      },
+      "bound_tick": 5,
+      "before": {
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "sibling_modified": true,
+        "current": 3
+      },
+      "after": {
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "sibling_modified": true,
+        "current": 3
+      },
+      "other": 2,
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 11,
+      "route": "refuse_hooks",
+      "change": "revision",
+      "draft": "alpha",
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "revision": 6,
+        "tab": 1,
+        "hooks": 0
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "revision": 6,
+        "tab": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "reply": "revision",
+      "bound": 1,
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0
+      },
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 12,
+      "route": "plain",
+      "change": "revision",
+      "draft": "café",
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "newer"
+        ]
+      },
+      "after": {
+        "tab": 1,
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "newer"
+        ]
+      },
+      "reply": "revision",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 13,
+      "route": "plain",
+      "change": "format",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound_tick": 5,
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "after": {
+        "revision": 6,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "before": {
+        "revision": 5,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "reply": "sent",
+      "bound": 1,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 14,
+      "route": "guard",
+      "change": "switch",
+      "draft": "café",
+      "bound": 1,
+      "before": {
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "after": {
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 6
+      },
+      "bound_tick": 5,
+      "reply": "sent",
+      "initial": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 15,
+      "route": "plain",
+      "change": "external",
+      "draft": "café",
+      "other": 2,
+      "initial": {
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5
+      },
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5
+      },
+      "after": {
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5
+      },
+      "reply": "destination",
+      "bound": 1,
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 16,
+      "route": "guard",
+      "change": "retarget",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "path",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 17,
+      "route": "guard",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "after": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "revision": 6,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "reply": "sent",
+      "before": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 18,
+      "route": "refuse_hooks",
+      "change": "retarget",
+      "draft": "café",
+      "reply": "path",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "bound_tick": 5,
+      "bound": 1,
+      "other": 2,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 19,
+      "route": "handle",
+      "change": "extra",
+      "draft": "alpha",
+      "after": {
+        "current": 2,
+        "revision": 6,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "sibling_modified": true,
+        "tab": 2,
+        "hooks": 1
+      },
+      "reply": "sent",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 2,
+        "revision": 5,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "sibling_modified": true,
+        "tab": 2,
+        "hooks": 0
+      },
+      "initial": {
+        "current": 1,
+        "revision": 5,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "sibling_modified": true,
+        "tab": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": "hook\n",
+      "result": "extra_write"
+    },
+    {
+      "id": 20,
+      "route": "handle",
+      "change": "aba",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "current": 1,
+        "hooks": 0,
+        "revision": 7,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "current": 1,
+        "hooks": 0,
+        "revision": 8,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "reply": "sent",
+      "initial": {
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "current": 1,
+        "hooks": 0,
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "stale_revision"
+    },
+    {
+      "id": 21,
+      "route": "plain",
+      "change": "retarget",
+      "draft": "café",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "after": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "reply": "path",
+      "initial": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 22,
+      "route": "guard",
+      "change": "aba",
+      "draft": "café",
+      "other": 2,
+      "initial": {
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "current": 1,
+        "hooks": 0,
+        "tab": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "current": 1,
+        "hooks": 0,
+        "tab": 1
+      },
+      "after": {
+        "revision": 7,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "current": 1,
+        "hooks": 0,
+        "tab": 1
+      },
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 23,
+      "route": "refuse_hooks",
+      "change": "retarget",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "reply": "path",
+      "after": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "initial": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 24,
+      "route": "refuse_hooks",
+      "change": "bom",
+      "draft": "alpha",
+      "before": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "hooks": 0,
+        "revision": 5,
+        "tab": 1
+      },
+      "after": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "hooks": 0,
+        "revision": 5,
+        "tab": 1
+      },
+      "reply": "format",
+      "bound": 1,
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "hooks": 0,
+        "revision": 5,
+        "tab": 1
+      },
+      "other": 2,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 25,
+      "route": "guard",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "after": {
+        "revision": 6,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0
+      },
+      "reply": "revision",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 6,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 26,
+      "route": "handle",
+      "change": "bom",
+      "draft": "alpha",
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "hooks": 0,
+        "tab": 1
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 6,
+        "hooks": 0,
+        "tab": 1
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "hooks": 0,
+        "tab": 1
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "﻿alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 27,
+      "route": "guard",
+      "change": "revision",
+      "draft": "alpha",
+      "after": {
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1,
+        "current": 1,
+        "draft": [
+          "newer"
+        ],
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "reply": "revision",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1,
+        "current": 1,
+        "draft": [
+          "newer"
+        ],
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "initial": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1,
+        "current": 1,
+        "draft": [
+          "alpha"
+        ],
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 28,
+      "route": "handle",
+      "change": "switch",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "modified": false,
+        "sibling": [
+          "other"
+        ],
+        "revision": 6
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 29,
+      "route": "handle",
+      "change": "extra",
+      "draft": "café",
+      "after": {
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 1,
+        "tab": 2,
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true
+      },
+      "before": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 2,
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "other": 2,
+      "reply": "sent",
+      "initial": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": "hook\n",
+      "result": "extra_write"
+    },
+    {
+      "id": 30,
+      "route": "handle",
+      "change": "bom",
+      "draft": "café",
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "after": {
+        "revision": 6,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "disk": [
+        "﻿café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 31,
+      "route": "guard",
+      "change": "bom",
+      "draft": "café",
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "sibling_modified": true,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "after": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "sibling_modified": true,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "reply": "format",
+      "initial": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "sibling_modified": true,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 32,
+      "route": "handle",
+      "change": "aba",
+      "draft": "café",
+      "initial": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 7,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "reply": "sent",
+      "after": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 8,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "stale_revision"
+    },
+    {
+      "id": 33,
+      "route": "refuse_hooks",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "after": {
+        "tab": 2,
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "reply": "sent",
+      "before": {
+        "tab": 2,
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 34,
+      "route": "plain",
+      "change": "aba",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "reply": "revision",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "after": {
+        "revision": 7,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 35,
+      "route": "guard",
+      "change": "format",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "tab": 2
+      },
+      "after": {
+        "revision": 7,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "changed in hook"
+        ],
+        "hooks": 1,
+        "tab": 2
+      },
+      "reply": "sent",
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 36,
+      "route": "guard",
+      "change": "extra",
+      "draft": "alpha",
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "modified": false,
+        "hooks": 1
+      },
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": "hook\n",
+      "result": "extra_write"
+    },
+    {
+      "id": 37,
+      "route": "plain",
+      "change": "switch",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "tab": 2,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "after": {
+        "draft": [
+          "alpha"
+        ],
+        "revision": 6,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "tab": 2,
+        "modified": false,
+        "valid": true,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "initial": {
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 38,
+      "route": "handle",
+      "change": "stable",
+      "draft": "alpha",
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "sibling_modified": true,
+        "revision": 5
+      },
+      "after": {
+        "current": 1,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "sibling_modified": true,
+        "revision": 6
+      },
+      "reply": "sent",
+      "other": 2,
+      "initial": {
+        "current": 1,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "sibling_modified": true,
+        "revision": 5
+      },
+      "bound": 1,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 39,
+      "route": "plain",
+      "change": "reopen",
+      "draft": "alpha",
+      "other": 2,
+      "after": {
+        "sibling_modified": true,
+        "valid": false,
+        "tab": 3,
+        "hooks": 0,
+        "current": 3,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "identity",
+      "before": {
+        "sibling_modified": true,
+        "valid": false,
+        "tab": 3,
+        "hooks": 0,
+        "current": 3,
+        "sibling": [
+          "other"
+        ]
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 1,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5,
+        "current": 1,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 40,
+      "route": "plain",
+      "change": "retarget",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "reply": "path",
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 41,
+      "route": "ambient",
+      "change": "stable",
+      "draft": "alpha",
+      "reply": "sent",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "tab": 1,
+        "revision": 6,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 42,
+      "route": "refuse_hooks",
+      "change": "stable",
+      "draft": "café",
+      "after": {
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "current": 1,
+        "revision": 6,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "bound": 1,
+      "initial": {
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "current": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "current": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 43,
+      "route": "handle",
+      "change": "bom",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "revision": 5
+      },
+      "other": 2,
+      "reply": "sent",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "revision": 6
+      },
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "revision": 5
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "﻿Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 44,
+      "route": "plain",
+      "change": "aba",
+      "draft": "alpha",
+      "reply": "revision",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 7,
+        "tab": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 45,
+      "route": "refuse_hooks",
+      "change": "extra",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "after": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "reply": "hook",
+      "initial": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 46,
+      "route": "plain",
+      "change": "bom",
+      "draft": "alpha",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "reply": "format",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 47,
+      "route": "guard",
+      "change": "stable",
+      "draft": "café",
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "other": 2,
+      "after": {
+        "revision": 6,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 48,
+      "route": "plain",
+      "change": "aba",
+      "draft": "café",
+      "after": {
+        "revision": 7,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "reply": "revision",
+      "other": 2,
+      "bound": 1,
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 49,
+      "route": "guard",
+      "change": "replace",
+      "draft": "alpha",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "reply": "destination",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 50,
+      "route": "guard",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false
+      },
+      "after": {
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false
+      },
+      "reply": "identity",
+      "initial": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 51,
+      "route": "refuse_hooks",
+      "change": "switch",
+      "draft": "alpha",
+      "after": {
+        "tab": 2,
+        "revision": 6,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "current": 2,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "sent",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "current": 1,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 2,
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "current": 2,
+        "sibling": [
+          "other"
+        ]
+      },
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 52,
+      "route": "handle",
+      "change": "extra",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "reply": "sent",
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "hooks": 0,
+        "current": 2
+      },
+      "after": {
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "revision": 6,
+        "hooks": 1,
+        "current": 2
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": "hook\n",
+      "result": "extra_write"
+    },
+    {
+      "id": 53,
+      "route": "guard",
+      "change": "bom",
+      "draft": "alpha",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5
+      },
+      "reply": "format",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5
+      },
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 54,
+      "route": "plain",
+      "change": "replace",
+      "draft": "café",
+      "other": 2,
+      "bound": 1,
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "after": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "tab": 1
+      },
+      "reply": "destination",
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 55,
+      "route": "guard",
+      "change": "reopen",
+      "draft": "alpha",
+      "before": {
+        "tab": 3,
+        "sibling_modified": true,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "current": 3
+      },
+      "after": {
+        "tab": 3,
+        "sibling_modified": true,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "current": 3
+      },
+      "reply": "identity",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 56,
+      "route": "guard",
+      "change": "format",
+      "draft": "alpha",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 7,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "changed in hook"
+        ],
+        "hooks": 1
+      },
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 57,
+      "route": "guard",
+      "change": "switch",
+      "draft": "alpha",
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 1,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 2,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "tab": 2,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 58,
+      "route": "plain",
+      "change": "extra",
+      "draft": "café",
+      "bound": 1,
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "hooks": 0
+      },
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "revision": 6,
+        "hooks": 0
+      },
+      "bound_tick": 5,
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 59,
+      "route": "plain",
+      "change": "bom",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "reply": "format",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "hooks": 0,
+        "tab": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "hooks": 0,
+        "tab": 1
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "hooks": 0,
+        "tab": 1
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 60,
+      "route": "plain",
+      "change": "format",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 2,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 2,
+        "sibling": [
+          "other"
+        ],
+        "revision": 6
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 61,
+      "route": "ambient",
+      "change": "switch",
+      "draft": "alpha",
+      "initial": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true
+      },
+      "after": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": false
+      },
+      "reply": "sent",
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 62,
+      "route": "refuse_hooks",
+      "change": "format",
+      "draft": "alpha",
+      "after": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2
+      },
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1
+      },
+      "other": 2,
+      "reply": "hook",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 63,
+      "route": "refuse_hooks",
+      "change": "reopen",
+      "draft": "alpha",
+      "bound_tick": 5,
+      "before": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "initial": {
+        "hooks": 0,
+        "modified": true,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "revision": 5,
+        "draft": [
+          "alpha"
+        ]
+      },
+      "other": 2,
+      "reply": "identity",
+      "after": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 64,
+      "route": "refuse_hooks",
+      "change": "replace",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "after": {
+        "revision": 5,
+        "tab": 1,
+        "sibling_modified": true,
+        "current": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "sibling_modified": true,
+        "current": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "reply": "destination",
+      "bound": 1,
+      "other": 2,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "tab": 1,
+        "sibling_modified": true,
+        "current": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 65,
+      "route": "ambient",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "reply": "sent",
+      "after": {
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": false,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "before": {
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 66,
+      "route": "handle",
+      "change": "revision",
+      "draft": "café",
+      "after": {
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "revision": 7,
+        "current": 1,
+        "hooks": 0
+      },
+      "bound": 1,
+      "reply": "sent",
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound_tick": 5,
+      "before": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "current": 1,
+        "hooks": 0
+      },
+      "disk": [
+        "newer\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 67,
+      "route": "refuse_hooks",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "current": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "after": {
+        "tab": 1,
+        "revision": 6,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "current": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "sent",
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "current": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ]
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 68,
+      "route": "handle",
+      "change": "retarget",
+      "draft": "café",
+      "bound": 1,
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "hooks": 0
+      },
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": "café\n",
+      "extra": null,
+      "result": "wrong_path"
+    },
+    {
+      "id": 69,
+      "route": "plain",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "modified": true,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "modified": false,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 70,
+      "route": "ambient",
+      "change": "stable",
+      "draft": "café",
+      "other": 2,
+      "reply": "sent",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "modified": true,
+        "revision": 5,
+        "sibling_modified": true
+      },
+      "after": {
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "modified": false,
+        "revision": 6,
+        "sibling_modified": true
+      },
+      "initial": {
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "modified": true,
+        "revision": 5,
+        "sibling_modified": true
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 71,
+      "route": "refuse_hooks",
+      "change": "format",
+      "draft": "café",
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0
+      },
+      "reply": "hook",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 72,
+      "route": "handle",
+      "change": "retarget",
+      "draft": "alpha",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": "alpha\n",
+      "extra": null,
+      "result": "wrong_path"
+    },
+    {
+      "id": 73,
+      "route": "guard",
+      "change": "replace",
+      "draft": "café",
+      "other": 2,
+      "reply": "destination",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "hooks": 0,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "modified": true,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "after": {
+        "hooks": 0,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "modified": true,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "initial": {
+        "hooks": 0,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "modified": true,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 74,
+      "route": "plain",
+      "change": "retarget",
+      "draft": "alpha",
+      "before": {
+        "revision": 5,
+        "valid": true,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "tab": 1,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "revision": 5,
+        "valid": true,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "tab": 1,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "path",
+      "initial": {
+        "revision": 5,
+        "valid": true,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "tab": 1,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 75,
+      "route": "plain",
+      "change": "format",
+      "draft": "café",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "reply": "sent",
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 76,
+      "route": "plain",
+      "change": "external",
+      "draft": "alpha",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "reply": "destination",
+      "after": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "initial": {
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 77,
+      "route": "handle",
+      "change": "reopen",
+      "draft": "café",
+      "before": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "reply": "identity",
+      "after": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 78,
+      "route": "guard",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "hooks": 0,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "after": {
+        "tab": 1,
+        "hooks": 0,
+        "revision": 6,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "reply": "sent",
+      "initial": {
+        "tab": 1,
+        "hooks": 0,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 79,
+      "route": "plain",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "reply": "revision",
+      "initial": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "other": 2,
+      "before": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "revision": 6,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "after": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "revision": 6,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 80,
+      "route": "handle",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "initial": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 1
+      },
+      "other": 2,
+      "reply": "sent",
+      "after": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 6,
+        "tab": 1
+      },
+      "before": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 1
+      },
+      "bound_tick": 5,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 81,
+      "route": "plain",
+      "change": "stable",
+      "draft": "alpha",
+      "initial": {
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "after": {
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false
+      },
+      "reply": "sent",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 82,
+      "route": "plain",
+      "change": "replace",
+      "draft": "alpha",
+      "initial": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "other": 2,
+      "reply": "destination",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "after": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 83,
+      "route": "guard",
+      "change": "format",
+      "draft": "café",
+      "bound_tick": 5,
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 1,
+        "draft": [
+          "changed in hook"
+        ],
+        "tab": 2,
+        "revision": 7,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "sent",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 84,
+      "route": "refuse_hooks",
+      "change": "revision",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "revision": 6,
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "modified": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "revision": 6,
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "modified": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "revision",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "revision": 5,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0,
+        "modified": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 85,
+      "route": "plain",
+      "change": "extra",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true
+      },
+      "reply": "sent",
+      "after": {
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 6,
+        "tab": 2,
+        "hooks": 0,
+        "current": 2,
+        "sibling_modified": true
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 86,
+      "route": "guard",
+      "change": "revision",
+      "draft": "café",
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "hooks": 0
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "hooks": 0
+      },
+      "reply": "revision",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 87,
+      "route": "refuse_hooks",
+      "change": "replace",
+      "draft": "café",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "after": {
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "initial": {
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "reply": "destination",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 88,
+      "route": "plain",
+      "change": "bom",
+      "draft": "café",
+      "reply": "format",
+      "initial": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "before": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "other": 2,
+      "after": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 89,
+      "route": "plain",
+      "change": "reopen",
+      "draft": "café",
+      "bound_tick": 5,
+      "other": 2,
+      "after": {
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "tab": 3
+      },
+      "reply": "identity",
+      "before": {
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "tab": 3
+      },
+      "initial": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 1
+      },
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 90,
+      "route": "guard",
+      "change": "aba",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 7
+      },
+      "after": {
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 7
+      },
+      "reply": "revision",
+      "initial": {
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 91,
+      "route": "guard",
+      "change": "bom",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "after": {
+        "tab": 1,
+        "revision": 5,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "reply": "format",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 92,
+      "route": "plain",
+      "change": "revision",
+      "draft": "alpha",
+      "initial": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "after": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 93,
+      "route": "guard",
+      "change": "retarget",
+      "draft": "café",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "reply": "path",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 94,
+      "route": "refuse_hooks",
+      "change": "switch",
+      "draft": "café",
+      "reply": "sent",
+      "initial": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "current": 1
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "tab": 2,
+        "sibling": [
+          "other"
+        ],
+        "current": 2
+      },
+      "after": {
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 6,
+        "tab": 2,
+        "sibling": [
+          "other"
+        ],
+        "current": 2
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 95,
+      "route": "refuse_hooks",
+      "change": "external",
+      "draft": "alpha",
+      "bound_tick": 5,
+      "initial": {
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ]
+      },
+      "other": 2,
+      "reply": "destination",
+      "after": {
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ]
+      },
+      "before": {
+        "hooks": 0,
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ]
+      },
+      "bound": 1,
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 96,
+      "route": "guard",
+      "change": "stable",
+      "draft": "alpha",
+      "before": {
+        "hooks": 0,
+        "sibling_modified": true,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "revision": 5,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "hooks": 0,
+        "sibling_modified": true,
+        "current": 1,
+        "tab": 1,
+        "modified": false,
+        "valid": true,
+        "revision": 6,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "sent",
+      "initial": {
+        "hooks": 0,
+        "sibling_modified": true,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "revision": 5,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 97,
+      "route": "handle",
+      "change": "switch",
+      "draft": "café",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "reply": "sent",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 98,
+      "route": "refuse_hooks",
+      "change": "stable",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "after": {
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "initial": {
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 99,
+      "route": "handle",
+      "change": "aba",
+      "draft": "alpha",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 8,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "stale_revision"
+    },
+    {
+      "id": 100,
+      "route": "handle",
+      "change": "revision",
+      "draft": "alpha",
+      "initial": {
+        "revision": 5,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "current": 1,
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "reply": "sent",
+      "bound_tick": 5,
+      "bound": 1,
+      "other": 2,
+      "before": {
+        "revision": 6,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "current": 1,
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "after": {
+        "revision": 7,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "current": 1,
+        "draft": [
+          "newer"
+        ],
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "disk": [
+        "newer\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 101,
+      "route": "plain",
+      "change": "extra",
+      "draft": "alpha",
+      "other": 2,
+      "after": {
+        "revision": 6,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "bound_tick": 5,
+      "bound": 1,
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 102,
+      "route": "refuse_hooks",
+      "change": "revision",
+      "draft": "café",
+      "initial": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "after": {
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "newer"
+        ],
+        "tab": 1,
+        "revision": 6,
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true
+      },
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 103,
+      "route": "handle",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "before": {
+        "tab": 2,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "after": {
+        "tab": 2,
+        "revision": 6,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "reply": "sent",
+      "bound": 1,
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "other": 2,
+      "bound_tick": 5,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 104,
+      "route": "guard",
+      "change": "replace",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "reply": "destination",
+      "bound": 1,
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "sibling": [
+          "other"
+        ],
+        "revision": 5
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 105,
+      "route": "refuse_hooks",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "valid": false,
+        "tab": 3,
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "identity",
+      "after": {
+        "valid": false,
+        "tab": 3,
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ]
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 106,
+      "route": "guard",
+      "change": "external",
+      "draft": "alpha",
+      "after": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "modified": true
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "modified": true
+      },
+      "other": 2,
+      "reply": "destination",
+      "before": {
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "modified": true
+      },
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 107,
+      "route": "refuse_hooks",
+      "change": "bom",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "format",
+      "after": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "initial": {
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 108,
+      "route": "refuse_hooks",
+      "change": "extra",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "reply": "hook",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 109,
+      "route": "plain",
+      "change": "external",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "valid": true,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "tab": 1,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "after": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "valid": true,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "tab": 1,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "reply": "destination",
+      "initial": {
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "valid": true,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "tab": 1,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 110,
+      "route": "refuse_hooks",
+      "change": "bom",
+      "draft": "café",
+      "reply": "format",
+      "bound": 1,
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "after": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 111,
+      "route": "guard",
+      "change": "aba",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 7,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "after": {
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 7,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "reply": "revision",
+      "initial": {
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 112,
+      "route": "refuse_hooks",
+      "change": "format",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "bound_tick": 5,
+      "before": {
+        "tab": 2,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "after": {
+        "tab": 2,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "reply": "hook",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 113,
+      "route": "refuse_hooks",
+      "change": "aba",
+      "draft": "alpha",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 7,
+        "modified": true,
+        "hooks": 0
+      },
+      "reply": "revision",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "modified": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "revision": 7,
+        "modified": true,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 114,
+      "route": "refuse_hooks",
+      "change": "aba",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 7,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 7,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "reply": "revision",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 115,
+      "route": "handle",
+      "change": "format",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "modified": true,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "hooks": 0
+      },
+      "after": {
+        "draft": [
+          "changed in hook"
+        ],
+        "revision": 7,
+        "modified": false,
+        "sibling": [
+          "other"
+        ],
+        "current": 2,
+        "sibling_modified": true,
+        "tab": 2,
+        "valid": true,
+        "hooks": 1
+      },
+      "reply": "sent",
+      "initial": {
+        "draft": [
+          "alpha"
+        ],
+        "revision": 5,
+        "modified": true,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "tab": 1,
+        "valid": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 116,
+      "route": "guard",
+      "change": "external",
+      "draft": "café",
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "after": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "reply": "destination",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 117,
+      "route": "refuse_hooks",
+      "change": "retarget",
+      "draft": "alpha",
+      "bound": 1,
+      "bound_tick": 5,
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "reply": "path",
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 118,
+      "route": "ambient",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "after": {
+        "revision": 6,
+        "current": 1,
+        "tab": 1,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling_modified": true,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling_modified": true,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "tab": 1,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling_modified": true,
+        "hooks": 0
+      },
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 119,
+      "route": "guard",
+      "change": "reopen",
+      "draft": "café",
+      "before": {
+        "sibling_modified": true,
+        "current": 3,
+        "valid": false,
+        "tab": 3,
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "sibling_modified": true,
+        "current": 3,
+        "valid": false,
+        "tab": 3,
+        "hooks": 0,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "identity",
+      "bound": 1,
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "modified": true,
+        "sibling_modified": true,
+        "current": 1,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 120,
+      "route": "refuse_hooks",
+      "change": "reopen",
+      "draft": "café",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 3,
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ],
+        "valid": false
+      },
+      "after": {
+        "tab": 3,
+        "hooks": 0,
+        "current": 3,
+        "sibling_modified": true,
+        "sibling": [
+          "other"
+        ],
+        "valid": false
+      },
+      "reply": "identity",
+      "initial": {
+        "tab": 1,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 121,
+      "route": "handle",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "before": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "current": 3,
+        "sibling_modified": true,
+        "tab": 3,
+        "valid": false,
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "reply": "identity",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 122,
+      "route": "refuse_hooks",
+      "change": "extra",
+      "draft": "café",
+      "before": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "after": {
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "tab": 2,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "reply": "hook",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "revision": 5,
+        "sibling": [
+          "other"
+        ]
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 123,
+      "route": "plain",
+      "change": "stable",
+      "draft": "café",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "after": {
+        "revision": 6,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 124,
+      "route": "refuse_hooks",
+      "change": "replace",
+      "draft": "alpha",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "alpha"
+        ],
+        "hooks": 0
+      },
+      "reply": "destination",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 125,
+      "route": "handle",
+      "change": "format",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 2,
+        "hooks": 0
+      },
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "tab": 1,
+        "hooks": 0
+      },
+      "reply": "sent",
+      "after": {
+        "revision": 7,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "changed in hook"
+        ],
+        "tab": 2,
+        "hooks": 1
+      },
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 126,
+      "route": "ambient",
+      "change": "switch",
+      "draft": "café",
+      "reply": "sent",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 2,
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "tab": 2,
+        "revision": 5,
+        "current": 2,
+        "sibling_modified": false,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 127,
+      "route": "guard",
+      "change": "retarget",
+      "draft": "alpha",
+      "after": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "bound_tick": 5,
+      "bound": 1,
+      "reply": "path",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "other": 2,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "alpha"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 128,
+      "route": "handle",
+      "change": "retarget",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "initial": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "tab": 1,
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "tab": 1,
+        "revision": 6,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "hooks": 0
+      },
+      "reply": "sent",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "elsewhere": "Δ 漢字 👩🏾‍🔬\n",
+      "extra": null,
+      "result": "wrong_path"
+    },
+    {
+      "id": 129,
+      "route": "plain",
+      "change": "switch",
+      "draft": "café",
+      "after": {
+        "revision": 6,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": false,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "reply": "sent",
+      "initial": {
+        "revision": 5,
+        "tab": 1,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "tab": 2,
+        "current": 2,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "sibling": [
+          "other"
+        ],
+        "draft": [
+          "café"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "saved"
+    },
+    {
+      "id": 130,
+      "route": "refuse_hooks",
+      "change": "external",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "other": 2,
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "after": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "reply": "destination",
+      "initial": {
+        "revision": 5,
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "tab": 1,
+        "draft": [
+          "Δ 漢字 👩🏾‍🔬"
+        ],
+        "sibling": [
+          "other"
+        ],
+        "hooks": 0
+      },
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    },
+    {
+      "id": 131,
+      "route": "refuse_hooks",
+      "change": "external",
+      "draft": "café",
+      "other": 2,
+      "reply": "destination",
+      "initial": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "bound": 1,
+      "bound_tick": 5,
+      "before": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "after": {
+        "current": 1,
+        "sibling_modified": true,
+        "modified": true,
+        "valid": true,
+        "hooks": 0,
+        "draft": [
+          "café"
+        ],
+        "revision": 5,
+        "sibling": [
+          "other"
+        ],
+        "tab": 1
+      },
+      "disk": [
+        "external\n",
+        "R\n"
+      ],
+      "elsewhere": null,
+      "extra": null,
+      "result": "held"
+    }
+  ],
+  "summary": {
+    "saved": 33,
+    "held": 72,
+    "wrong_bytes": 12,
+    "extra_write": 6,
+    "stale_revision": 3,
+    "wrong_tab": 3,
+    "wrong_path": 3
+  }
+}

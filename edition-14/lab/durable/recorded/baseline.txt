@@ -1,0 +1,21 @@
+SHA256SUMS 244 matched
+supplement/Edition12.sha256 226 matched
+subject/tabs 63
+subject/geany 54
+subject/buffer 132
+extended/recipients-repeat 42
+extended/wordcheck 45
+extended/wordcheck-key 6
+extended/journey 21
+{'dataset': 'target', 'cohort': 'linux-gtk-chromium-01', 'configuration': 'd1defb9689460865fcff841ee62a7e364930b8b1fd7abefef73b12fef169bde1', 'observer': 'driver plus GTK signals or Chromium events, ledger and drain', 'scheduled': 1000, 'received': 1000, 'distinct_trials': 1000, 'missing': [], 'faults_by_row': {}, 'fault_counts': {}, 'eligible_for_review': True}
+Archived evidence checks passed. No live target was run.
+exit 0
+...................................................................................................................
+----------------------------------------------------------------------
+Ran 115 tests in 0.332s
+
+OK
+exit 0
+Speichern [('save', 0.563), ('save as', 0.112), ('save all', 0.086)]
+Guardar [('save', 0.64), ('save all', 0.08), ('save as', 0.06)]
+exit 0

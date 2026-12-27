@@ -1,0 +1,73 @@
+<div class="lab" id="compare" aria-label="Interactive example of model routing">
+<div class="labhead">
+<div class="kicker"><i></i> Explore a configuration</div>
+<span>Illustrative only</span>
+</div>
+<div class="settings">
+<label>Controller
+<select id="owner"><option value="host">Existing harness</option><option value="runner" selected>Built-in task runner</option><option value="script">Deterministic script</option></select></label>
+<label>Model profile
+<select id="profile"><option value="hybrid">API + local helper</option><option value="api">API only</option><option value="local">Local only</option><option value="none">No inference</option></select></label>
+<label>Situation
+<select id="case"><option value="ok">Normal export</option><option value="private">Private target</option><option value="stale">Window changed</option><option value="lost">Lost reply</option></select></label>
+</div>
+<div class="diagram" aria-live="polite" aria-atomic="true">
+<div class="strip">
+<div class="unit"><span>01 &nbsp; PLAN</span><strong id="plan">API planner</strong><small id="who">Built-in task runner</small></div>
+<svg width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><path d="M0 10H34L28 4M34 10L28 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<div class="unit"><span>02 &nbsp; FIND</span><strong id="find">Local helper</strong><small id="using">Choose a scoped control</small></div>
+<svg width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><path d="M0 10H34L28 4M34 10L28 16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<div class="unit device"><span>03 &nbsp; CHECK &amp; ACT</span><strong>Device runtime</strong><small id="action">Save and verify the PDF</small></div>
+</div>
+<div id="decision"><b id="status">Verify</b><span id="outcome">The planner requests an export. Only the local helper reads the save dialog. The device checks the file before reporting success.</span></div>
+<div class="data"><b>Remote input</b><span id="egress">Approved goal and filtered facts.</span></div>
+</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const put=(id,value)=>{$(id).textContent=value};
+const diagram=$('compare');
+const render=()=>{
+let s=$('owner').value==='script', h=$('owner').value==='host';
+$('profile').disabled=s;
+let p=s?'none':$('profile').value, c=$('case').value;
+let api=p==='api', mix=p==='hybrid', off=p==='none', local=p==='local';
+let plan=off?'Saved recipe':local?'Local planner':'API planner';
+let finder=off?'Exact locator':api?'API chooser':'Local helper';
+let stage='Verify', result='The device checks the exported file against the requested report, then returns a receipt.', action='Save and verify the PDF';
+let data=off||local?'None. This route uses no remote model.':mix?'Approved goal and filtered facts. The save dialog stays local.':'Approved goal, permitted control labels and the resulting facts.';
+let method=off?'Match a known control':api?'Read permitted labels':'Choose a scoped control';
+if(c==='private'){
+  if(api||off){
+    stage='Pause'; action='Withhold input';
+    result=api?'The target is ambiguous and its labels cannot leave the device. Request local assistance or let the user select it.':'Two private reports have the same visible label. The recipe has no unique locator, so a person must choose.';
+    data=api?'Only the approved goal. The private candidate list is withheld.':'None. No model is involved.';
+    finder=api?'No eligible chooser':'Ambiguous match';
+    method=api?'Private labels withheld':'Two candidates';
+  }else{
+    stage='Check locally'; action='Verify report identity';
+    result='A local model can compare the private report details. Proceed only if the runtime can independently confirm the target. Otherwise ask the user.';
+    data=mix?'An approved abstract goal and a filtered result. No private report details.':'None. Planning and selection stay local.';
+  }
+}else if(c==='stale'){
+  stage='Refresh'; action='Reject the old view';
+  result='A window change invalidates the previous target. Discard the proposal, observe the new window and check identity before trying again.';
+}else if(c==='lost'){
+  stage='Reconcile'; action='Block repeat export';
+  result='The save may have happened. Look up the original request, then inspect the file and its identity. Leave the outcome unresolved if the evidence is insufficient.';
+}else{
+  result=(off?'The recipe finds one exact match. ':mix?'The planner requests an export. A small model picks a control locally. ':api?'The API receives permitted labels and proposes a target. ':'Local models plan the export and choose the control. ')+result;
+}
+put('plan',plan);put('who',s?'Script owns the loop':h?'Harness owns the loop':'Runner owns the loop');put('find',finder);put('using',method);put('action',action);put('status',stage);put('outcome',result);put('egress',data);
+diagram.dataset.hold=String(['Pause','Refresh','Reconcile'].includes(stage));
+};
+let last='hybrid';
+$('owner').addEventListener('change',()=>{
+if($('owner').value==='script'){last=$('profile').value;$('profile').value='none'}
+else if($('profile').disabled){$('profile').value=last}
+render()});
+['profile','case'].forEach(k=>$(k).addEventListener('change',render));
+render();
+})()
+</script>

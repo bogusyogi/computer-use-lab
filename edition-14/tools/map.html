@@ -1,0 +1,64 @@
+<div class="lab" id="mapLab">
+ <div class="ex-top"><span class="kicker">Application map &nbsp; / &nbsp; Linux</span><a href="#c13">How the index works</a></div>
+ <div class="mtitle">Explore a real editor</div>
+ <div class="mcaption">Replay captured Mousepad states. This reader sends no input.</div>
+ <div class="ex-tabs" id="mstates" role="group" aria-label="Recorded window state"></div>
+ <div id="mread" aria-live="polite"></div>
+ <div class="mselect">
+ <label>Explore the evidence<select id="mkind"><option>Search the control map</option><option>Compare semantic search</option><option>Browse published commands</option></select></label>
+ <label id="mq">Filter by label<input id="mfilter" value="Save" type="search" autocomplete="off"></label>
+ <label id="msample" hidden>Recorded queries<select id="mquestions"></select></label>
+ </div>
+ <div id="mresult" aria-live="polite"></div>
+ <div class="mcaption" id="mexpl"></div>
+</div>
+<script>
+(()=>{
+const map=[[MAPPED]];
+const $=s=>document.querySelector('#mapLab '+s);
+const el=(tag,css,text)=>{const n=document.createElement(tag);n.className=css;n.textContent=text;return n};
+let cur=3;
+function paint(i){
+ cur=i;
+ $('#mstates').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ let d=map.native.rows[i-1],line=$('#mread');
+ line.replaceChildren();
+ let cells=d?[[d.windows,'windows'],[d.active?'Editor A':'Editor B','active window'],[d.nodes,'editor A nodes'],[d.hidden?'Yes':'No','A minimized']]:
+ [[0,'windows'],['None','active window'],['None','live nodes'],[i===4?'Kept':'Cold','cached shape']];
+ for(const [v,k] of cells){let c=el('div','mcount','');c.append(el('b','',v),el('span','',k));line.append(c)}
+ line.append(el('div','mmemo',d?(d.hidden?'AT-SPI still reported “visible” and “showing”. The window manager confirmed it was minimized. Save succeeded without restoring it.':d.active?'The first editor had focus. All three foreground edits reached the intended file.':'The second editor kept focus. AT-SPI reached the first editor without bringing it forward.'):
+ i===4?'The learned routes remain candidates. All live handles expired when the windows closed.':'The desktop entry advertised two file types and a preferences action. It contained no usable live control tree.'));
+ render();
+}
+const qs=map.queries;
+qs.forEach((r,i)=>$('#mquestions').add(new Option(r.text,i)));
+$('#mquestions').value='12';
+function render(){
+ const out=$('#mresult'),note=$('#mexpl'),input=$('#mfilter');
+ let mode=$('#mkind').selectedIndex;
+ $('#mq').hidden=mode===1;$('#msample').hidden=mode!==1;
+ out.replaceChildren();
+ function row(k,v){let line=el('div','mrow','');line.append(el('b','',k),el('span','',v));out.append(line)}
+ if(cur===0){
+   row('Desktop action',map.native.descriptor.actions.join(', '));row('File types',map.native.descriptor.mime.join(', '));
+   note.textContent='Select a running state to inspect previously unavailable information.';return
+ }
+ if(mode===1){
+   const r=qs[Number($('#mquestions').value)];
+   for(const [key,name] of [['exact','Exact'],['lexical','Text'],['dense','Word vectors'],['expanded','Text + aliases'],['expanded_blend','Hybrid + aliases']]){
+     row(name,r.top[key].join('  ·  ')||'No match')
+   }
+   note.textContent='Expected decision — '+(r.target||'Hold. This request cannot be resolved to one permitted command.')+'   Rankings are suggestions only.';
+   return;
+ }
+ const q=input.value.trim().toLowerCase();
+ const found=(mode===0?map.native.shape.filter(n=>n.label).map(n=>[n.label,n.role+'  /  '+n.path.join('.')]):
+ Object.entries(map.actions).flatMap(([scope,ls])=>ls.map(x=>[x.action,scope.toLowerCase()+' · '+(x.enabled?'enabled':'disabled')+' at launch']))).filter(r=>r[0].toLowerCase().includes(q));
+ for(const r of found)row(...r);
+ note.textContent=found.length+' matches. '+(cur===4?'Historical data only. ':mode===0?'The same name can refer to several controls. Paths are hints. ':'Initial snapshot from a separate run. Recheck live availability and scope. ');
+}
+['Before launch','Foreground','Background','Minimized','Closed'].forEach((name,i)=>{const b=el('button','',name);b.onclick=()=>paint(i);$('#mstates').append(b)});
+$('#mkind').onchange=$('#mquestions').onchange=$('#mfilter').oninput=render;
+paint(3);
+})();
+</script>

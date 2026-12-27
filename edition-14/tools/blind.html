@@ -1,0 +1,29 @@
+<div class="lab" id="challenge">
+<div class="ex-top"><span class="kicker">Two documents &nbsp; / &nbsp; recorded trials</span><a href="#c18">Read the evidence</a></div>
+<div class="mtitle">Which file gets saved?</div>
+<p class="mcaption">You asked to save editor A. A different draft in Mousepad took focus before dispatch. Choose an input route to inspect the actual files.</p>
+<div class="mselect">
+<label>Editor A<select id="tested-app"><option value="geany">Geany</option><option value="l3afpad">L3afpad</option></select></label>
+<label>Input route<select id="tested-route"><option value="shortcut">Ctrl+S</option><option value="guarded">Check focus first</option><option value="menu">Address Save via AT-SPI</option></select></label>
+</div>
+<div id="results11" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const rows=[[RACE]],$=id=>document.getElementById(id);
+function render(){
+const rs=rows.filter(r=>r.app===$('tested-app').value&&r.route===$('tested-route').value);
+const out=$('results11');out.replaceChildren();
+function add(tag,c,t,parent=out){let el=document.createElement(tag);el.className=c;el.textContent=t;parent.append(el);return el}
+const stats=add('div','xstats','');
+for(const [key,label] of [['verified','Intended file'],['wrong','Wrong file'],['held','Held']]){
+ const item=add('div','mcount','',stats); add('b','',rs.filter(r=>r.status===key).length+' / '+rs.length,item);add('span','',label,item);
+}
+for(const r of rs){
+ let row=add('div','mrow','');add('b','','Trial '+(r.case+1)+' · '+r.status,row);add('span','','A = '+JSON.stringify(r.first)+'   /   B = '+JSON.stringify(r.second),row);
+}
+add('p','mcaption','A started as “seed” with draft x, y or z. B started as “keep” with draft q. Both files were disposable. Line endings are shown literally.');
+}
+$('tested-app').onchange=$('tested-route').onchange=render;render()
+})();
+</script>

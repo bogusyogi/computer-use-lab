@@ -1,0 +1,4147 @@
+{
+  "descriptor": {
+    "id": "org.xfce.mousepad.desktop",
+    "mime": [
+      "text/plain",
+      "application/x-zerosize"
+    ],
+    "actions": [
+      "preferences"
+    ]
+  },
+  "scans": [
+    [],
+    [
+      [
+        "fixture.desktop",
+        "Test editor",
+        [
+          "Inspect"
+        ]
+      ]
+    ],
+    [
+      [
+        "fixture.desktop",
+        "Test editor",
+        [
+          "Preview"
+        ]
+      ]
+    ],
+    []
+  ],
+  "stages": [
+    {
+      "stage": "before",
+      "windows": 0
+    },
+    {
+      "stage": "closed",
+      "windows": 0
+    },
+    {
+      "stage": "closed",
+      "windows": 0
+    },
+    {
+      "stage": "closed",
+      "windows": 0
+    }
+  ],
+  "shape": [
+    {
+      "path": [],
+      "role": "frame",
+      "label": ""
+    },
+    {
+      "path": [
+        0
+      ],
+      "role": "filler",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0
+      ],
+      "role": "filler",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0
+      ],
+      "role": "menu bar",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "role": "menu",
+      "label": "File"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "role": "menu item",
+      "label": "New"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "role": "menu item",
+      "label": "New Window"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "role": "menu",
+      "label": "New From Template"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "role": "menu item",
+      "label": "Open..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "role": "menu",
+      "label": "Open Recent"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "role": "menu item",
+      "label": "Clear History"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        7
+      ],
+      "role": "menu item",
+      "label": "Save"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      "role": "menu item",
+      "label": "Save As..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "role": "menu item",
+      "label": "Save All"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "role": "menu item",
+      "label": "Reload"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        11
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        12
+      ],
+      "role": "menu item",
+      "label": "Print..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        13
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        14
+      ],
+      "role": "menu item",
+      "label": "Detach Tab"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "role": "menu item",
+      "label": "Close Tab"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        17
+      ],
+      "role": "menu item",
+      "label": "Close Window"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        0,
+        18
+      ],
+      "role": "menu item",
+      "label": "Quit"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "role": "menu",
+      "label": "Edit"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "role": "menu item",
+      "label": "Undo"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "role": "menu item",
+      "label": "Redo"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "role": "menu item",
+      "label": "Cut"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "role": "menu item",
+      "label": "Copy"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        5
+      ],
+      "role": "menu item",
+      "label": "Paste"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        6
+      ],
+      "role": "menu",
+      "label": "Paste Special"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        6,
+        0
+      ],
+      "role": "menu item",
+      "label": "Paste from History"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        6,
+        1
+      ],
+      "role": "menu item",
+      "label": "Paste as Column"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        7
+      ],
+      "role": "menu item",
+      "label": "Delete Selection"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        8
+      ],
+      "role": "menu item",
+      "label": "Delete Line"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        9
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        10
+      ],
+      "role": "menu item",
+      "label": "Select All"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        11
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12
+      ],
+      "role": "menu",
+      "label": "Convert"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        0
+      ],
+      "role": "menu item",
+      "label": "To Lowercase"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        1
+      ],
+      "role": "menu item",
+      "label": "To Uppercase"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        2
+      ],
+      "role": "menu item",
+      "label": "To Title Case"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        3
+      ],
+      "role": "menu item",
+      "label": "To Opposite Case"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        4
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        5
+      ],
+      "role": "menu item",
+      "label": "Tabs to Spaces"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        6
+      ],
+      "role": "menu item",
+      "label": "Leading Spaces to Tabs"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        7
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        8
+      ],
+      "role": "menu item",
+      "label": "Strip Trailing Spaces"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        9
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        12,
+        10
+      ],
+      "role": "menu item",
+      "label": "Transpose"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        13
+      ],
+      "role": "menu",
+      "label": "Move"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        13,
+        0
+      ],
+      "role": "menu item",
+      "label": "One Line Up"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        13,
+        1
+      ],
+      "role": "menu item",
+      "label": "One Line Down"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        13,
+        2
+      ],
+      "role": "menu item",
+      "label": "One Word Left"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        13,
+        3
+      ],
+      "role": "menu item",
+      "label": "One Word Right"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        14
+      ],
+      "role": "menu item",
+      "label": "Duplicate Line / Selection"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        15
+      ],
+      "role": "menu item",
+      "label": "Increase Indent"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        16
+      ],
+      "role": "menu item",
+      "label": "Decrease Indent"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        17
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        1,
+        18
+      ],
+      "role": "menu item",
+      "label": "Preferences..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "role": "menu",
+      "label": "Search"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "role": "menu item",
+      "label": "Find"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "role": "menu item",
+      "label": "Find Next"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "role": "menu item",
+      "label": "Find Previous"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "role": "menu item",
+      "label": "Find and Replace..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        4
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        5
+      ],
+      "role": "menu item",
+      "label": "Incremental Search"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        6
+      ],
+      "role": "menu item",
+      "label": "Highlight All"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        7
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        2,
+        8
+      ],
+      "role": "menu item",
+      "label": "Go to..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "role": "menu",
+      "label": "View"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "role": "menu item",
+      "label": "Select Font..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      "role": "menu",
+      "label": "Color Scheme"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        0
+      ],
+      "role": "menu item",
+      "label": "None"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        1
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        2
+      ],
+      "role": "menu item",
+      "label": "Classic"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        3
+      ],
+      "role": "menu item",
+      "label": "Cobalt"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        4
+      ],
+      "role": "menu item",
+      "label": "Kate"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        5
+      ],
+      "role": "menu item",
+      "label": "Oblivion"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        6
+      ],
+      "role": "menu item",
+      "label": "Solarized Dark"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        7
+      ],
+      "role": "menu item",
+      "label": "Solarized Light"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        2,
+        8
+      ],
+      "role": "menu item",
+      "label": "Tango"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "role": "menu item",
+      "label": "Line Numbers"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        4
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        5
+      ],
+      "role": "menu item",
+      "label": "Menubar"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        6
+      ],
+      "role": "menu item",
+      "label": "Toolbar"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        7
+      ],
+      "role": "menu item",
+      "label": "Statusbar"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        8
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        3,
+        9
+      ],
+      "role": "menu item",
+      "label": "Fullscreen"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "role": "menu",
+      "label": "Document"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      "role": "menu item",
+      "label": "Word Wrap"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        1
+      ],
+      "role": "menu item",
+      "label": "Auto Indent"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2
+      ],
+      "role": "menu",
+      "label": "Tab Size"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        0
+      ],
+      "role": "menu item",
+      "label": "2"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        1
+      ],
+      "role": "menu item",
+      "label": "3"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        2
+      ],
+      "role": "menu item",
+      "label": "4"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        3
+      ],
+      "role": "menu item",
+      "label": "8"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        4
+      ],
+      "role": "menu item",
+      "label": "Other..."
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        5
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        6
+      ],
+      "role": "menu item",
+      "label": "Insert Spaces"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        3
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4
+      ],
+      "role": "menu",
+      "label": "Filetype"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0
+      ],
+      "role": "menu item",
+      "label": "Plain Text"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        1
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2
+      ],
+      "role": "menu",
+      "label": "Markup"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        0
+      ],
+      "role": "menu item",
+      "label": "AsciiDoc"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        1
+      ],
+      "role": "menu item",
+      "label": "BibTeX"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        2
+      ],
+      "role": "menu item",
+      "label": "DTD"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        3
+      ],
+      "role": "menu item",
+      "label": "Django Template"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        4
+      ],
+      "role": "menu item",
+      "label": "DocBook"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        5
+      ],
+      "role": "menu item",
+      "label": "ERB"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        6
+      ],
+      "role": "menu item",
+      "label": "ERB (HTML)"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        7
+      ],
+      "role": "menu item",
+      "label": "ERB (JavaScript)"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        8
+      ],
+      "role": "menu item",
+      "label": "HTML"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        9
+      ],
+      "role": "menu item",
+      "label": "Jade"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        10
+      ],
+      "role": "menu item",
+      "label": "LaTeX"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        11
+      ],
+      "role": "menu item",
+      "label": "MXML"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        12
+      ],
+      "role": "menu item",
+      "label": "Mallard"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        13
+      ],
+      "role": "menu item",
+      "label": "Markdown"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        14
+      ],
+      "role": "menu item",
+      "label": "MediaWiki"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        15
+      ],
+      "role": "menu item",
+      "label": "Sweave"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        16
+      ],
+      "role": "menu item",
+      "label": "Tera Template"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        17
+      ],
+      "role": "menu item",
+      "label": "Texinfo"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        18
+      ],
+      "role": "menu item",
+      "label": "XML"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        19
+      ],
+      "role": "menu item",
+      "label": "XSLT"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        20
+      ],
+      "role": "menu item",
+      "label": "reStructuredText"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        2,
+        21
+      ],
+      "role": "menu item",
+      "label": "txt2tags"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3
+      ],
+      "role": "menu",
+      "label": "Other"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        0
+      ],
+      "role": "menu item",
+      "label": ".desktop"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        1
+      ],
+      "role": "menu item",
+      "label": ".ini"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        2
+      ],
+      "role": "menu item",
+      "label": "CMake"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        3
+      ],
+      "role": "menu item",
+      "label": "CSS"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        4
+      ],
+      "role": "menu item",
+      "label": "CSV"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        5
+      ],
+      "role": "menu item",
+      "label": "ChangeLog"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        6
+      ],
+      "role": "menu item",
+      "label": "DPatch"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        7
+      ],
+      "role": "menu item",
+      "label": "Diff"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        8
+      ],
+      "role": "menu item",
+      "label": "Fluent"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        9
+      ],
+      "role": "menu item",
+      "label": "GDB Log"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        10
+      ],
+      "role": "menu item",
+      "label": "Graphviz Dot"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        11
+      ],
+      "role": "menu item",
+      "label": "GtkRC"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        12
+      ],
+      "role": "menu item",
+      "label": "JSON"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        13
+      ],
+      "role": "menu item",
+      "label": "Less"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        14
+      ],
+      "role": "menu item",
+      "label": "NSIS"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        15
+      ],
+      "role": "menu item",
+      "label": "OCL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        16
+      ],
+      "role": "menu item",
+      "label": "Protobuf"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        17
+      ],
+      "role": "menu item",
+      "label": "Puppet"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        18
+      ],
+      "role": "menu item",
+      "label": "RPM spec"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        19
+      ],
+      "role": "menu item",
+      "label": "SCSS"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        20
+      ],
+      "role": "menu item",
+      "label": "TOML"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        21
+      ],
+      "role": "menu item",
+      "label": "Terraform"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        22
+      ],
+      "role": "menu item",
+      "label": "YAML"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        23
+      ],
+      "role": "menu item",
+      "label": "YARA"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        24
+      ],
+      "role": "menu item",
+      "label": "Yacc"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        25
+      ],
+      "role": "menu item",
+      "label": "gettext translation"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        26
+      ],
+      "role": "menu item",
+      "label": "libtool"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        27
+      ],
+      "role": "menu item",
+      "label": "logcat"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        3,
+        28
+      ],
+      "role": "menu item",
+      "label": "pkg-config"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4
+      ],
+      "role": "menu",
+      "label": "Scientific"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        0
+      ],
+      "role": "menu item",
+      "label": "FCL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        1
+      ],
+      "role": "menu item",
+      "label": "GAP"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        2
+      ],
+      "role": "menu item",
+      "label": "IDL/PV-WAVE/GDL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        3
+      ],
+      "role": "menu item",
+      "label": "ImageJ"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "role": "menu item",
+      "label": "Julia"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        5
+      ],
+      "role": "menu item",
+      "label": "Matlab"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        6
+      ],
+      "role": "menu item",
+      "label": "Maxima"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        7
+      ],
+      "role": "menu item",
+      "label": "Modelica"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        8
+      ],
+      "role": "menu item",
+      "label": "Octave"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        9
+      ],
+      "role": "menu item",
+      "label": "R"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        10
+      ],
+      "role": "menu item",
+      "label": "SPICE"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        11
+      ],
+      "role": "menu item",
+      "label": "STAR"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        12
+      ],
+      "role": "menu item",
+      "label": "Scilab"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5
+      ],
+      "role": "menu",
+      "label": "Script"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        0
+      ],
+      "role": "menu item",
+      "label": "DOS Batch"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        1
+      ],
+      "role": "menu item",
+      "label": "Fish"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        2
+      ],
+      "role": "menu item",
+      "label": "GDScript"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        3
+      ],
+      "role": "menu item",
+      "label": "JSX"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        4
+      ],
+      "role": "menu item",
+      "label": "JavaScript"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        5
+      ],
+      "role": "menu item",
+      "label": "Lua"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        6
+      ],
+      "role": "menu item",
+      "label": "PHP"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        7
+      ],
+      "role": "menu item",
+      "label": "Perl"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        8
+      ],
+      "role": "menu item",
+      "label": "Python"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        9
+      ],
+      "role": "menu item",
+      "label": "Python 2"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        10
+      ],
+      "role": "menu item",
+      "label": "Ruby"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        11
+      ],
+      "role": "menu item",
+      "label": "Tcl"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        12
+      ],
+      "role": "menu item",
+      "label": "TypeScript"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        13
+      ],
+      "role": "menu item",
+      "label": "TypeScript JSX"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        14
+      ],
+      "role": "menu item",
+      "label": "awk"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        15
+      ],
+      "role": "menu item",
+      "label": "m4"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        16
+      ],
+      "role": "menu item",
+      "label": "sh"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6
+      ],
+      "role": "menu",
+      "label": "Source"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        0
+      ],
+      "role": "menu item",
+      "label": "ABNF"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        1
+      ],
+      "role": "menu item",
+      "label": "ANS-Forth94"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        2
+      ],
+      "role": "menu item",
+      "label": "ASP"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        3
+      ],
+      "role": "menu item",
+      "label": "ActionScript"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        4
+      ],
+      "role": "menu item",
+      "label": "Ada"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        5
+      ],
+      "role": "menu item",
+      "label": "Automake"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        6
+      ],
+      "role": "menu item",
+      "label": "BennuGD"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        7
+      ],
+      "role": "menu item",
+      "label": "Bluespec SystemVerilog"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        8
+      ],
+      "role": "menu item",
+      "label": "Boo"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        9
+      ],
+      "role": "menu item",
+      "label": "C"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        10
+      ],
+      "role": "menu item",
+      "label": "C#"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        11
+      ],
+      "role": "menu item",
+      "label": "C++"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        12
+      ],
+      "role": "menu item",
+      "label": "C++ Header"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        13
+      ],
+      "role": "menu item",
+      "label": "C/ObjC Header"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        14
+      ],
+      "role": "menu item",
+      "label": "CG Shader Language"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        15
+      ],
+      "role": "menu item",
+      "label": "COBOL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        16
+      ],
+      "role": "menu item",
+      "label": "CUDA"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        17
+      ],
+      "role": "menu item",
+      "label": "Common Lisp"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        18
+      ],
+      "role": "menu item",
+      "label": "D"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        19
+      ],
+      "role": "menu item",
+      "label": "Dart"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        20
+      ],
+      "role": "menu item",
+      "label": "Dockerfile"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        21
+      ],
+      "role": "menu item",
+      "label": "Eiffel"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        22
+      ],
+      "role": "menu item",
+      "label": "Erlang"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        23
+      ],
+      "role": "menu item",
+      "label": "F#"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        24
+      ],
+      "role": "menu item",
+      "label": "Forth"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        25
+      ],
+      "role": "menu item",
+      "label": "Fortran 95"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        26
+      ],
+      "role": "menu item",
+      "label": "Genie"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        27
+      ],
+      "role": "menu item",
+      "label": "Go"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        28
+      ],
+      "role": "menu item",
+      "label": "Gradle"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        29
+      ],
+      "role": "menu item",
+      "label": "Groovy"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        30
+      ],
+      "role": "menu item",
+      "label": "Haskell"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        31
+      ],
+      "role": "menu item",
+      "label": "Haxe"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        32
+      ],
+      "role": "menu item",
+      "label": "IDL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        33
+      ],
+      "role": "menu item",
+      "label": "J"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        34
+      ],
+      "role": "menu item",
+      "label": "Java"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        35
+      ],
+      "role": "menu item",
+      "label": "Kotlin"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        36
+      ],
+      "role": "menu item",
+      "label": "LLVM IR"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        37
+      ],
+      "role": "menu item",
+      "label": "Lean"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        38
+      ],
+      "role": "menu item",
+      "label": "Lex"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        39
+      ],
+      "role": "menu item",
+      "label": "Literate Haskell"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        40
+      ],
+      "role": "menu item",
+      "label": "Logtalk"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        41
+      ],
+      "role": "menu item",
+      "label": "Makefile"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        42
+      ],
+      "role": "menu item",
+      "label": "Meson"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        43
+      ],
+      "role": "menu item",
+      "label": "Nemerle"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        44
+      ],
+      "role": "menu item",
+      "label": "NetRexx"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        45
+      ],
+      "role": "menu item",
+      "label": "OCaml"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        46
+      ],
+      "role": "menu item",
+      "label": "OOC"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        47
+      ],
+      "role": "menu item",
+      "label": "Objective-C"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        48
+      ],
+      "role": "menu item",
+      "label": "Objective-J"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        49
+      ],
+      "role": "menu item",
+      "label": "Opal"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        50
+      ],
+      "role": "menu item",
+      "label": "OpenCL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        51
+      ],
+      "role": "menu item",
+      "label": "OpenGL Shading Language"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        52
+      ],
+      "role": "menu item",
+      "label": "Pascal"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        53
+      ],
+      "role": "menu item",
+      "label": "Pig"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        54
+      ],
+      "role": "menu item",
+      "label": "PowerShell"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        55
+      ],
+      "role": "menu item",
+      "label": "Prolog"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        56
+      ],
+      "role": "menu item",
+      "label": "Rust"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        57
+      ],
+      "role": "menu item",
+      "label": "SPARQL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        58
+      ],
+      "role": "menu item",
+      "label": "SQL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        59
+      ],
+      "role": "menu item",
+      "label": "Scala"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        60
+      ],
+      "role": "menu item",
+      "label": "Scheme"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        61
+      ],
+      "role": "menu item",
+      "label": "Solidity"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        62
+      ],
+      "role": "menu item",
+      "label": "Standard ML"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        63
+      ],
+      "role": "menu item",
+      "label": "Swift"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        64
+      ],
+      "role": "menu item",
+      "label": "SystemVerilog"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        65
+      ],
+      "role": "menu item",
+      "label": "Thrift"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        66
+      ],
+      "role": "menu item",
+      "label": "VB.NET"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        67
+      ],
+      "role": "menu item",
+      "label": "VHDL"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        68
+      ],
+      "role": "menu item",
+      "label": "Vala"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        6,
+        69
+      ],
+      "role": "menu item",
+      "label": "Verilog"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        5
+      ],
+      "role": "menu",
+      "label": "Line Ending"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        0
+      ],
+      "role": "menu item",
+      "label": "Unix (LF)"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        1
+      ],
+      "role": "menu item",
+      "label": "Mac (CR)"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        2
+      ],
+      "role": "menu item",
+      "label": "DOS / Windows (CR LF)"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        6
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        7
+      ],
+      "role": "menu item",
+      "label": "Write Unicode BOM"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        8
+      ],
+      "role": "menu item",
+      "label": "Viewer Mode"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        9
+      ],
+      "role": "separator",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        10
+      ],
+      "role": "menu item",
+      "label": "Previous Tab"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        4,
+        11
+      ],
+      "role": "menu item",
+      "label": "Next Tab"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "role": "menu",
+      "label": "Help"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "role": "menu item",
+      "label": "Contents"
+    },
+    {
+      "path": [
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      "role": "menu item",
+      "label": "About"
+    },
+    {
+      "path": [
+        0,
+        1
+      ],
+      "role": "filler",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0
+      ],
+      "role": "tool bar",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "role": "button",
+      "label": "New"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "role": "button",
+      "label": "Open..."
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "role": "button",
+      "label": "Save"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        3,
+        0
+      ],
+      "role": "button",
+      "label": "Save As..."
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        4
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        4,
+        0
+      ],
+      "role": "button",
+      "label": "Reload"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        5
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        5,
+        0
+      ],
+      "role": "button",
+      "label": "Close Tab"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        6
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        7
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        7,
+        0
+      ],
+      "role": "button",
+      "label": "Undo"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        8
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        8,
+        0
+      ],
+      "role": "button",
+      "label": "Redo"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        9
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        9,
+        0
+      ],
+      "role": "button",
+      "label": "Cut"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        10
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        10,
+        0
+      ],
+      "role": "button",
+      "label": "Copy"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        11
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        11,
+        0
+      ],
+      "role": "button",
+      "label": "Paste"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        12
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        13
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        13,
+        0
+      ],
+      "role": "button",
+      "label": "Find"
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        14
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        14,
+        0
+      ],
+      "role": "button",
+      "label": "Find and Replace..."
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        15
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        15,
+        0
+      ],
+      "role": "button",
+      "label": "Go to..."
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        16
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        17
+      ],
+      "role": "panel",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        1,
+        0,
+        17,
+        0
+      ],
+      "role": "button",
+      "label": "Fullscreen"
+    },
+    {
+      "path": [
+        0,
+        2
+      ],
+      "role": "page tab list",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        2,
+        0
+      ],
+      "role": "page tab",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "role": "scroll pane",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "role": "text",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "role": "scroll bar",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        2,
+        0,
+        0,
+        2
+      ],
+      "role": "scroll bar",
+      "label": ""
+    },
+    {
+      "path": [
+        0,
+        3
+      ],
+      "role": "statusbar",
+      "label": ""
+    }
+  ],
+  "locators": {
+    "entry": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "save": [
+      0,
+      1,
+      0,
+      2,
+      0
+    ]
+  },
+  "rows": [
+    {
+      "run": 0,
+      "mode": "front",
+      "nodes": 318,
+      "mapped": true,
+      "active": true,
+      "other_active": false,
+      "hidden": false,
+      "frame_state": [
+        "active",
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "focused",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": false
+    },
+    {
+      "run": 0,
+      "mode": "behind",
+      "nodes": 318,
+      "mapped": true,
+      "active": false,
+      "other_active": true,
+      "hidden": false,
+      "frame_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": false
+    },
+    {
+      "run": 0,
+      "mode": "minimized",
+      "nodes": 318,
+      "mapped": true,
+      "active": false,
+      "other_active": true,
+      "hidden": true,
+      "frame_state": [
+        "enabled",
+        "iconified",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": true
+    },
+    {
+      "run": 1,
+      "mode": "front",
+      "nodes": 318,
+      "mapped": true,
+      "active": true,
+      "other_active": false,
+      "hidden": false,
+      "frame_state": [
+        "active",
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "focused",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": false
+    },
+    {
+      "run": 1,
+      "mode": "behind",
+      "nodes": 318,
+      "mapped": true,
+      "active": false,
+      "other_active": true,
+      "hidden": false,
+      "frame_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": false
+    },
+    {
+      "run": 1,
+      "mode": "minimized",
+      "nodes": 318,
+      "mapped": true,
+      "active": false,
+      "other_active": true,
+      "hidden": true,
+      "frame_state": [
+        "enabled",
+        "iconified",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": true
+    },
+    {
+      "run": 2,
+      "mode": "front",
+      "nodes": 318,
+      "mapped": true,
+      "active": true,
+      "other_active": false,
+      "hidden": false,
+      "frame_state": [
+        "active",
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "focused",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": false
+    },
+    {
+      "run": 2,
+      "mode": "behind",
+      "nodes": 318,
+      "mapped": true,
+      "active": false,
+      "other_active": true,
+      "hidden": false,
+      "frame_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": false
+    },
+    {
+      "run": 2,
+      "mode": "minimized",
+      "nodes": 318,
+      "mapped": true,
+      "active": false,
+      "other_active": true,
+      "hidden": true,
+      "frame_state": [
+        "enabled",
+        "iconified",
+        "showing",
+        "visible"
+      ],
+      "entry_state": [
+        "enabled",
+        "showing",
+        "visible"
+      ],
+      "windows": 2,
+      "edit": true,
+      "reply": true,
+      "saved": true,
+      "other_intact": true,
+      "same_active": true,
+      "focus_events": [],
+      "still_hidden": true
+    }
+  ],
+  "summary": {
+    "priming": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "state_counts": {
+      "Activate": 14,
+      "Deactivate": 18,
+      "Destroy": 6
+    },
+    "shape": 318,
+    "matches": [
+      318,
+      318,
+      318,
+      318,
+      318,
+      318
+    ],
+    "distinct_handles": 6,
+    "saves": 9
+  }
+}

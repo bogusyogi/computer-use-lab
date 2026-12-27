@@ -1,0 +1,3 @@
+# Live language check
+
+The first reverse-translation implementation missed suffixes such as (_S) in Chinese GTK catalogs. Correct that normalization and check collisions against other short catalog entries, including non-goals. Do not train on the next six locales. Test three repair locales and six new locales on each of five editors. Select the one direct menu entry that unambiguously reverses to Save in the app and toolkit catalogs. Do not fall back to an English path or another model. Hold on ambiguity or missing label. Grade the actual scratch file and other scratch file after setup, delivery and exit. A held action is a lost completion. This small study is for isolated fixed-profile documents, never a general dispatch authorization.

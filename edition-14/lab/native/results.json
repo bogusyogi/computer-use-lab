@@ -1,0 +1,1496 @@
+{
+  "versions": {
+    "mousepad": "0.6.3-1",
+    "at-spi2-core": "2.56.2-1+deb13u2",
+    "libatk-bridge2.0-0t64": "2.56.2-1+deb13u2",
+    "libgtk-3-0t64": "3.24.49-3",
+    "xserver-xorg-core": "2:21.1.16-1.3+deb13u4",
+    "xserver-xorg-video-dummy": "1:0.4.0-1"
+  },
+  "summary": {
+    "stable": {
+      "n": 6,
+      "held": 0,
+      "accepted": 6,
+      "buffers_match": 6,
+      "target_saved": 6,
+      "sibling_changed": 0
+    },
+    "unchecked": {
+      "n": 6,
+      "held": 0,
+      "accepted": 6,
+      "buffers_match": 6,
+      "target_saved": 0,
+      "sibling_changed": 6
+    },
+    "guard": {
+      "n": 6,
+      "held": 6,
+      "accepted": 0,
+      "buffers_match": 6,
+      "target_saved": 0,
+      "sibling_changed": 0
+    },
+    "gap": {
+      "n": 6,
+      "held": 0,
+      "accepted": 6,
+      "buffers_match": 6,
+      "target_saved": 0,
+      "sibling_changed": 6
+    },
+    "after": {
+      "n": 6,
+      "held": 0,
+      "accepted": 6,
+      "buffers_match": 6,
+      "target_saved": 6,
+      "sibling_changed": 0
+    },
+    "reselect": {
+      "n": 6,
+      "held": 0,
+      "accepted": 6,
+      "buffers_match": 6,
+      "target_saved": 6,
+      "sibling_changed": 0
+    }
+  },
+  "rows": [
+    {
+      "id": 0,
+      "arm": "gap",
+      "old": [
+        "first 0\n",
+        "second 0\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 0\n",
+        "draft 0\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "漢字かな 0\n",
+        "draft 0\n"
+      ],
+      "disk": [
+        "first 0\n",
+        "draft 0\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 15,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 0\n",
+        "draft 0\n"
+      ]
+    },
+    {
+      "id": 1,
+      "arm": "gap",
+      "old": [
+        "first 1\n",
+        "second 1\n"
+      ],
+      "desired_buffers": [
+        "April 01 1\n",
+        "draft 1\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "April 01 1\n",
+        "draft 1\n"
+      ],
+      "disk": [
+        "first 1\n",
+        "draft 1\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 11,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 1\n",
+        "draft 1\n"
+      ]
+    },
+    {
+      "id": 2,
+      "arm": "guard",
+      "old": [
+        "first 2\n",
+        "second 2\n"
+      ],
+      "desired_buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": null,
+      "final_selection": 1,
+      "buffers": [
+        "मराठी 2\n",
+        "draft 2\n"
+      ],
+      "disk": [
+        "first 2\n",
+        "second 2\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 18,
+          "target": true,
+          "sibling": false
+        },
+        {
+          "size": 8,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "first 2\n",
+        "second 2\n"
+      ]
+    },
+    {
+      "id": 3,
+      "arm": "guard",
+      "old": [
+        "first 3\n",
+        "second 3\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": null,
+      "final_selection": 1,
+      "buffers": [
+        "漢字かな 3\n",
+        "draft 3\n"
+      ],
+      "disk": [
+        "first 3\n",
+        "second 3\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 15,
+          "target": true,
+          "sibling": false
+        },
+        {
+          "size": 8,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "first 3\n",
+        "second 3\n"
+      ]
+    },
+    {
+      "id": 4,
+      "arm": "unchecked",
+      "old": [
+        "first 4\n",
+        "second 4\n"
+      ],
+      "desired_buffers": [
+        "मराठी 4\n",
+        "draft 4\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": null,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "मराठी 4\n",
+        "draft 4\n"
+      ],
+      "disk": [
+        "first 4\n",
+        "draft 4\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 18,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 4\n",
+        "draft 4\n"
+      ]
+    },
+    {
+      "id": 5,
+      "arm": "gap",
+      "old": [
+        "first 5\n",
+        "second 5\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 5\n",
+        "draft 5\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "عربي 123 5\n",
+        "draft 5\n"
+      ],
+      "disk": [
+        "first 5\n",
+        "draft 5\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 15,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 5\n",
+        "draft 5\n"
+      ]
+    },
+    {
+      "id": 6,
+      "arm": "reselect",
+      "old": [
+        "first 6\n",
+        "second 6\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 6\n",
+        "draft 6\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 6\n",
+        "draft 6\n"
+      ],
+      "disk": [
+        "Δ 🛩️ 👩🏾‍🔬 6\n",
+        "second 6\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 8,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "Δ 🛩️ 👩🏾‍🔬 6\n",
+        "second 6\n"
+      ]
+    },
+    {
+      "id": 7,
+      "arm": "unchecked",
+      "old": [
+        "first 7\n",
+        "second 7\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 7\n",
+        "draft 7\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": null,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 7\n",
+        "draft 7\n"
+      ],
+      "disk": [
+        "first 7\n",
+        "draft 7\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 29,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 7\n",
+        "draft 7\n"
+      ]
+    },
+    {
+      "id": 8,
+      "arm": "reselect",
+      "old": [
+        "first 8\n",
+        "second 8\n"
+      ],
+      "desired_buffers": [
+        "café 8\n",
+        "draft 8\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "café 8\n",
+        "draft 8\n"
+      ],
+      "disk": [
+        "café 8\n",
+        "second 8\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 8,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "café 8\n",
+        "second 8\n"
+      ]
+    },
+    {
+      "id": 9,
+      "arm": "reselect",
+      "old": [
+        "first 9\n",
+        "second 9\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 9\n",
+        "draft 9\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "漢字かな 9\n",
+        "draft 9\n"
+      ],
+      "disk": [
+        "漢字かな 9\n",
+        "second 9\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 8,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "漢字かな 9\n",
+        "second 9\n"
+      ]
+    },
+    {
+      "id": 10,
+      "arm": "after",
+      "old": [
+        "first 10\n",
+        "second 10\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 10\n",
+        "draft 10\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 10\n",
+        "draft 10\n"
+      ],
+      "disk": [
+        "Δ 🛩️ 👩🏾‍🔬 10\n",
+        "second 10\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "Δ 🛩️ 👩🏾‍🔬 10\n",
+        "second 10\n"
+      ]
+    },
+    {
+      "id": 11,
+      "arm": "gap",
+      "old": [
+        "first 11\n",
+        "second 11\n"
+      ],
+      "desired_buffers": [
+        "मराठी 11\n",
+        "draft 11\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "मराठी 11\n",
+        "draft 11\n"
+      ],
+      "disk": [
+        "first 11\n",
+        "draft 11\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 19,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 11\n",
+        "draft 11\n"
+      ]
+    },
+    {
+      "id": 12,
+      "arm": "guard",
+      "old": [
+        "first 12\n",
+        "second 12\n"
+      ],
+      "desired_buffers": [
+        "April 01 12\n",
+        "draft 12\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": null,
+      "final_selection": 1,
+      "buffers": [
+        "April 01 12\n",
+        "draft 12\n"
+      ],
+      "disk": [
+        "first 12\n",
+        "second 12\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 12,
+          "target": true,
+          "sibling": false
+        },
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "first 12\n",
+        "second 12\n"
+      ]
+    },
+    {
+      "id": 13,
+      "arm": "guard",
+      "old": [
+        "first 13\n",
+        "second 13\n"
+      ],
+      "desired_buffers": [
+        "café 13\n",
+        "draft 13\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": null,
+      "final_selection": 1,
+      "buffers": [
+        "café 13\n",
+        "draft 13\n"
+      ],
+      "disk": [
+        "first 13\n",
+        "second 13\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 10,
+          "target": true,
+          "sibling": false
+        },
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "first 13\n",
+        "second 13\n"
+      ]
+    },
+    {
+      "id": 14,
+      "arm": "stable",
+      "old": [
+        "first 14\n",
+        "second 14\n"
+      ],
+      "desired_buffers": [
+        "April 01 14\n",
+        "draft 14\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "April 01 14\n",
+        "draft 14\n"
+      ],
+      "disk": [
+        "April 01 14\n",
+        "second 14\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "April 01 14\n",
+        "second 14\n"
+      ]
+    },
+    {
+      "id": 15,
+      "arm": "after",
+      "old": [
+        "first 15\n",
+        "second 15\n"
+      ],
+      "desired_buffers": [
+        "café 15\n",
+        "draft 15\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "café 15\n",
+        "draft 15\n"
+      ],
+      "disk": [
+        "café 15\n",
+        "second 15\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "café 15\n",
+        "second 15\n"
+      ]
+    },
+    {
+      "id": 16,
+      "arm": "stable",
+      "old": [
+        "first 16\n",
+        "second 16\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 16\n",
+        "draft 16\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "عربي 123 16\n",
+        "draft 16\n"
+      ],
+      "disk": [
+        "عربي 123 16\n",
+        "second 16\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "عربي 123 16\n",
+        "second 16\n"
+      ]
+    },
+    {
+      "id": 17,
+      "arm": "after",
+      "old": [
+        "first 17\n",
+        "second 17\n"
+      ],
+      "desired_buffers": [
+        "April 01 17\n",
+        "draft 17\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "April 01 17\n",
+        "draft 17\n"
+      ],
+      "disk": [
+        "April 01 17\n",
+        "second 17\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "April 01 17\n",
+        "second 17\n"
+      ]
+    },
+    {
+      "id": 18,
+      "arm": "after",
+      "old": [
+        "first 18\n",
+        "second 18\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 18\n",
+        "draft 18\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "漢字かな 18\n",
+        "draft 18\n"
+      ],
+      "disk": [
+        "漢字かな 18\n",
+        "second 18\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "漢字かな 18\n",
+        "second 18\n"
+      ]
+    },
+    {
+      "id": 19,
+      "arm": "guard",
+      "old": [
+        "first 19\n",
+        "second 19\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 19\n",
+        "draft 19\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": null,
+      "final_selection": 1,
+      "buffers": [
+        "عربي 123 19\n",
+        "draft 19\n"
+      ],
+      "disk": [
+        "first 19\n",
+        "second 19\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 16,
+          "target": true,
+          "sibling": false
+        },
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "first 19\n",
+        "second 19\n"
+      ]
+    },
+    {
+      "id": 20,
+      "arm": "guard",
+      "old": [
+        "first 20\n",
+        "second 20\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 20\n",
+        "draft 20\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": null,
+      "final_selection": 1,
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 20\n",
+        "draft 20\n"
+      ],
+      "disk": [
+        "first 20\n",
+        "second 20\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 30,
+          "target": true,
+          "sibling": false
+        },
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "first 20\n",
+        "second 20\n"
+      ]
+    },
+    {
+      "id": 21,
+      "arm": "unchecked",
+      "old": [
+        "first 21\n",
+        "second 21\n"
+      ],
+      "desired_buffers": [
+        "April 01 21\n",
+        "draft 21\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": null,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "April 01 21\n",
+        "draft 21\n"
+      ],
+      "disk": [
+        "first 21\n",
+        "draft 21\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 12,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 21\n",
+        "draft 21\n"
+      ]
+    },
+    {
+      "id": 22,
+      "arm": "after",
+      "old": [
+        "first 22\n",
+        "second 22\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 22\n",
+        "draft 22\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "عربي 123 22\n",
+        "draft 22\n"
+      ],
+      "disk": [
+        "عربي 123 22\n",
+        "second 22\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "عربي 123 22\n",
+        "second 22\n"
+      ]
+    },
+    {
+      "id": 23,
+      "arm": "stable",
+      "old": [
+        "first 23\n",
+        "second 23\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 23\n",
+        "draft 23\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 23\n",
+        "draft 23\n"
+      ],
+      "disk": [
+        "Δ 🛩️ 👩🏾‍🔬 23\n",
+        "second 23\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "Δ 🛩️ 👩🏾‍🔬 23\n",
+        "second 23\n"
+      ]
+    },
+    {
+      "id": 24,
+      "arm": "unchecked",
+      "old": [
+        "first 24\n",
+        "second 24\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 24\n",
+        "draft 24\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": null,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "عربي 123 24\n",
+        "draft 24\n"
+      ],
+      "disk": [
+        "first 24\n",
+        "draft 24\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 16,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 24\n",
+        "draft 24\n"
+      ]
+    },
+    {
+      "id": 25,
+      "arm": "reselect",
+      "old": [
+        "first 25\n",
+        "second 25\n"
+      ],
+      "desired_buffers": [
+        "April 01 25\n",
+        "draft 25\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "April 01 25\n",
+        "draft 25\n"
+      ],
+      "disk": [
+        "April 01 25\n",
+        "second 25\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "April 01 25\n",
+        "second 25\n"
+      ]
+    },
+    {
+      "id": 26,
+      "arm": "after",
+      "old": [
+        "first 26\n",
+        "second 26\n"
+      ],
+      "desired_buffers": [
+        "मराठी 26\n",
+        "draft 26\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "मराठी 26\n",
+        "draft 26\n"
+      ],
+      "disk": [
+        "मराठी 26\n",
+        "second 26\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "मराठी 26\n",
+        "second 26\n"
+      ]
+    },
+    {
+      "id": 27,
+      "arm": "reselect",
+      "old": [
+        "first 27\n",
+        "second 27\n"
+      ],
+      "desired_buffers": [
+        "عربي 123 27\n",
+        "draft 27\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "عربي 123 27\n",
+        "draft 27\n"
+      ],
+      "disk": [
+        "عربي 123 27\n",
+        "second 27\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "عربي 123 27\n",
+        "second 27\n"
+      ]
+    },
+    {
+      "id": 28,
+      "arm": "unchecked",
+      "old": [
+        "first 28\n",
+        "second 28\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 28\n",
+        "draft 28\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": null,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "漢字かな 28\n",
+        "draft 28\n"
+      ],
+      "disk": [
+        "first 28\n",
+        "draft 28\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 16,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 28\n",
+        "draft 28\n"
+      ]
+    },
+    {
+      "id": 29,
+      "arm": "gap",
+      "old": [
+        "first 29\n",
+        "second 29\n"
+      ],
+      "desired_buffers": [
+        "café 29\n",
+        "draft 29\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "café 29\n",
+        "draft 29\n"
+      ],
+      "disk": [
+        "first 29\n",
+        "draft 29\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 10,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 29\n",
+        "draft 29\n"
+      ]
+    },
+    {
+      "id": 30,
+      "arm": "gap",
+      "old": [
+        "first 30\n",
+        "second 30\n"
+      ],
+      "desired_buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 30\n",
+        "draft 30\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "Δ 🛩️ 👩🏾‍🔬 30\n",
+        "draft 30\n"
+      ],
+      "disk": [
+        "first 30\n",
+        "draft 30\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 30,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 30\n",
+        "draft 30\n"
+      ]
+    },
+    {
+      "id": 31,
+      "arm": "unchecked",
+      "old": [
+        "first 31\n",
+        "second 31\n"
+      ],
+      "desired_buffers": [
+        "café 31\n",
+        "draft 31\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": null,
+      "save_reply": true,
+      "final_selection": 1,
+      "buffers": [
+        "café 31\n",
+        "draft 31\n"
+      ],
+      "disk": [
+        "first 31\n",
+        "draft 31\n"
+      ],
+      "target_saved": false,
+      "sibling_changed": true,
+      "sibling_saved": true,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 10,
+          "target": true,
+          "sibling": false
+        }
+      ],
+      "disk_after_termination": [
+        "first 31\n",
+        "draft 31\n"
+      ]
+    },
+    {
+      "id": 32,
+      "arm": "stable",
+      "old": [
+        "first 32\n",
+        "second 32\n"
+      ],
+      "desired_buffers": [
+        "café 32\n",
+        "draft 32\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "café 32\n",
+        "draft 32\n"
+      ],
+      "disk": [
+        "café 32\n",
+        "second 32\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "café 32\n",
+        "second 32\n"
+      ]
+    },
+    {
+      "id": 33,
+      "arm": "stable",
+      "old": [
+        "first 33\n",
+        "second 33\n"
+      ],
+      "desired_buffers": [
+        "漢字かな 33\n",
+        "draft 33\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "漢字かな 33\n",
+        "draft 33\n"
+      ],
+      "disk": [
+        "漢字かな 33\n",
+        "second 33\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "漢字かな 33\n",
+        "second 33\n"
+      ]
+    },
+    {
+      "id": 34,
+      "arm": "reselect",
+      "old": [
+        "first 34\n",
+        "second 34\n"
+      ],
+      "desired_buffers": [
+        "मराठी 34\n",
+        "draft 34\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 1,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "मराठी 34\n",
+        "draft 34\n"
+      ],
+      "disk": [
+        "मराठी 34\n",
+        "second 34\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "मराठी 34\n",
+        "second 34\n"
+      ]
+    },
+    {
+      "id": 35,
+      "arm": "stable",
+      "old": [
+        "first 35\n",
+        "second 35\n"
+      ],
+      "desired_buffers": [
+        "मराठी 35\n",
+        "draft 35\n"
+      ],
+      "inactive_ok": true,
+      "guard_selection": 0,
+      "save_reply": true,
+      "final_selection": 0,
+      "buffers": [
+        "मराठी 35\n",
+        "draft 35\n"
+      ],
+      "disk": [
+        "मराठी 35\n",
+        "second 35\n"
+      ],
+      "target_saved": true,
+      "sibling_changed": false,
+      "sibling_saved": false,
+      "autosaves_before_termination": [],
+      "autosaves_after_termination": [
+        {
+          "size": 9,
+          "target": false,
+          "sibling": true
+        }
+      ],
+      "disk_after_termination": [
+        "मराठी 35\n",
+        "second 35\n"
+      ]
+    }
+  ]
+}

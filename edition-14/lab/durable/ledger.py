@@ -1,0 +1,134 @@
+"""Durable device state. SQLite enforces the invariants. Python only asks.
+
+One process owns the store at a time (flock, released by the kernel at death).
+Every boot is a new generation. A stale generation can neither admit nor settle.
+"""
+import fcntl,hashlib,json,os,sqlite3,threading,time
+from contextlib import contextmanager
+
+VERSION=1
+DDL="""
+create table meta(version int not null, generation int not null, clock_ms int not null);
+create table task(id text primary key, principal text not null, session text not null unique,
+  opened text not null, digest text not null, lease int not null, epoch int not null default 0,
+  seq int not null default 0, revoked int not null default 0, expires_ms int not null, facts text not null default '{}');
+create table request(task text not null, id text not null, principal text not null, method text not null,
+  digest text not null, generation int not null, op text, outcome text, primary key(task,id));
+create table operation(id text primary key, task text not null references task(id), requirement text not null,
+  request text not null, generation int not null, effect text not null, resource text not null, binding text not null,
+  before text not null, phase text not null check(phase in ('reserved','consumed','released')),
+  basis text, evidence text, receipt text,
+  check((phase='reserved')=(basis is null)), check((phase='consumed')=(receipt is not null)));
+create table event(n integer primary key autoincrement, generation int not null, ms int not null, task text, kind text not null, detail text not null);
+-- One authorized effect, whichever request, controller or route asks for it.
+create unique index one_effect on operation(effect) where phase in ('reserved','consumed');
+-- An unresolved write blocks every other write to the same resource.
+create unique index one_pending on operation(resource) where phase='reserved';
+create trigger settled_is_final before update on operation when old.phase<>'reserved' begin select raise(abort,'settled'); end;
+create trigger identity_is_final before update on operation
+  when new.id<>old.id or new.effect<>old.effect or new.resource<>old.resource or new.binding<>old.binding or new.before<>old.before
+  or new.task<>old.task or new.request<>old.request or new.requirement<>old.requirement or new.generation<>old.generation
+  begin select raise(abort,'identity'); end;
+create trigger keep_operation before delete on operation begin select raise(abort,'retained'); end;
+create trigger keep_task before delete on task begin select raise(abort,'retained'); end;
+create trigger keep_request before delete on request begin select raise(abort,'retained'); end;
+create trigger stop_is_final before update on task when old.revoked=1 and new.revoked=0 begin select raise(abort,'revoked'); end;
+create trigger grant_is_final before update on task when new.principal<>old.principal or new.opened<>old.opened or new.digest<>old.digest
+  or new.expires_ms<>old.expires_ms or new.lease<old.lease begin select raise(abort,'grant'); end;
+create trigger log_append before update on event begin select raise(abort,'append only'); end;
+create trigger log_keep before delete on event begin select raise(abort,'append only'); end;
+"""
+def canon(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
+def digest(value):return hashlib.sha256(canon(value).encode()).hexdigest()
+def effect_key(b):
+    """Names the consequence. The route, request, task and controller are deliberately absent."""
+    return digest([b['account'],b['object'],b['revision'],b['verb'],b['destination'],b['payload']])
+def resource_key(b):return digest([b['account'],b['object']])
+
+class Busy(Exception):pass
+class Stale(Exception):pass
+
+class Ledger:
+    def __init__(self,path):
+        self.owner=self.claim(path)
+        os.close(os.open(path,os.O_CREAT|os.O_RDWR,0o600))   # The journal holds sessions. SQLite gives its side files the same mode.
+        self.lock=threading.RLock()
+        self.db=sqlite3.connect(path,isolation_level=None,check_same_thread=False)
+        self.db.row_factory=sqlite3.Row
+        for p in ('journal_mode=wal','synchronous=full','foreign_keys=on','busy_timeout=2000'):self.db.execute('pragma '+p)
+        self.generation=None
+        if self.db.execute('pragma quick_check').fetchone()[0]!='ok':raise sqlite3.DatabaseError('store failed its integrity check')
+        with self.tx(boot=True) as db:
+            if not db.execute("select count(*) from sqlite_master where type='table' and name='meta'").fetchone()[0]:
+                # execscript would commit the open transaction, so split on the statement boundary instead.
+                buffer=''
+                for line in DDL.splitlines():
+                    buffer+=line+'\n'
+                    if sqlite3.complete_statement(buffer):
+                        db.execute(buffer)
+                        buffer=''
+                db.execute('insert into meta values(?,0,0)',(VERSION,))
+            if db.execute('select version from meta').fetchone()[0]!=VERSION:raise sqlite3.DatabaseError('unknown store version')
+            db.execute('update meta set generation=generation+1')
+            self.generation=db.execute('select generation from meta').fetchone()[0]
+            # Any view or lease issued before this boot is void.
+            db.execute('update task set lease=lease+1')
+            self.log(db,None,'boot',{})
+    def claim(self,path):
+        owner=open(str(path)+'.lock','a')
+        try:fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            owner.close()
+            raise Busy('another process owns this store')
+        return owner
+    @contextmanager
+    def tx(self,boot=False):
+        with self.lock:
+            self.db.execute('begin immediate')
+            try:
+                if not boot and self.db.execute('select generation from meta').fetchone()[0]!=self.generation:raise Stale
+                yield self.db
+            except BaseException:
+                self.db.execute('rollback')
+                raise
+            self.db.execute('commit')
+    def log(self,db,task,kind,detail):
+        db.execute('insert into event(generation,ms,task,kind,detail) values(?,?,?,?,?)',(self.generation,time.time_ns()//10**6,task,kind,canon(detail)))
+    def now(self,db):
+        """Wall clock that never runs backwards, so a rollback cannot revive an expired grant."""
+        db.execute('update meta set clock_ms=max(clock_ms,?)',(time.time_ns()//10**6,))
+        return db.execute('select clock_ms from meta').fetchone()[0]
+    def close(self):
+        self.db.close()
+        self.owner.close()
+    # Rows
+    def task(self,db,id):return db.execute('select * from task where id=?',(id,)).fetchone()
+    def bump(self,db,id,col='seq'):
+        db.execute(f'update task set {col}={col}+1 where id=?',(id,))
+        return self.task(db,id)[col]
+    def operations(self,db,task):return db.execute('select * from operation where task=? order by rowid',(task,)).fetchall()
+    def reserved(self,db):return db.execute("select * from operation where phase='reserved' order by rowid").fetchall()
+    # Transitions
+    def reserve(self,db,op,task,requirement,request,binding,before):
+        """Returns False if any live effect or unresolved write already holds the slot."""
+        try:
+            db.execute("insert into operation values(?,?,?,?,?,?,?,?,?,'reserved',null,null,null)",(op,task,requirement,request,self.generation,
+                       self.effect(binding,op),self.resource(binding,op),canon(binding),canon(before)))
+        except sqlite3.IntegrityError as e:
+            if 'UNIQUE' in str(e):return False
+            raise
+        db.execute('update request set op=? where task=? and id=?',(op,task,request))
+        self.log(db,task,'reserved',dict(op=op,request=request))
+        return True
+    def effect(self,binding,op):return effect_key(binding)
+    def resource(self,binding,op):return resource_key(binding)
+    def consume(self,db,op,basis,evidence,receipt):
+        n=db.execute("update operation set phase='consumed',basis=?,evidence=?,receipt=? where id=? and phase='reserved'",
+                     (basis,canon(evidence),canon(receipt),op)).rowcount
+        assert n==1
+        self.log(db,receipt['task'],'consumed',dict(op=op,basis=basis))
+    def release(self,db,op,task,basis,evidence):
+        """Only for authoritative proof that this operation did not and cannot take effect."""
+        n=db.execute("update operation set phase='released',basis=?,evidence=? where id=? and phase='reserved'",(basis,canon(evidence),op)).rowcount
+        assert n==1
+        self.log(db,task,'released',dict(op=op,basis=basis))
