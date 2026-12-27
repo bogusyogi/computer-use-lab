@@ -147,7 +147,7 @@ def main(out,mode,repeats,shard=0,shards_=1):
     driver=dict(browser='click',gtk='gtk')[mode]
     plan=[(rep,name,arm) for rep in range(int(repeats)) for name,(_,arms) in SCENARIOS.items() for arm in arms]
     rows=[]
-    with tempfile.TemporaryDirectory(prefix='cu-live14-') as tmp,(chromium(tmp) if mode=='browser' else nullcontext((None,None,None))) as (endpoint,page,version):
+    with tempfile.TemporaryDirectory(prefix='cu-live14-',ignore_cleanup_errors=True) as tmp,(chromium(tmp) if mode=='browser' else nullcontext((None,None,None))) as (endpoint,page,version):
         if mode=='browser':
             host=Browser(page)
             drivers=dict(click=dict(kind='click',endpoint=endpoint),keyed=dict(kind='keyed',endpoint=endpoint))
@@ -158,7 +158,7 @@ def main(out,mode,repeats,shard=0,shards_=1):
         for n,(rep,name,arm) in enumerate(plan,1):
             if n%shards_!=shard:continue
             row=dict(id=n,scenario=name,receiver=driver,variant=arm,rep=rep)
-            with tempfile.TemporaryDirectory(dir=tmp) as d:
+            with tempfile.TemporaryDirectory(dir=tmp,ignore_cleanup_errors=True) as d:
                 made=[]
                 def make(tasks):
                     made.append(Service(d,tasks,drivers,arm))

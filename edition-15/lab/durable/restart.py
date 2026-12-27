@@ -67,7 +67,7 @@ def main(out,mode,repeats,shard=0,shards=1):
     receivers=dict(browser=('keyed','click'),gtk=('gtk',))[mode]
     plan=[x for x in itertools.product(range(repeats),ARMS,receivers,PLACES,(False,True),(None,'before','after'))]
     rows=[]
-    with tempfile.TemporaryDirectory(prefix='cu-durable-') as tmp,(chromium(tmp) if mode=='browser' else nullcontext((None,None,None))) as (endpoint,page,version):
+    with tempfile.TemporaryDirectory(prefix='cu-durable-',ignore_cleanup_errors=True) as tmp,(chromium(tmp) if mode=='browser' else nullcontext((None,None,None))) as (endpoint,page,version):
         if mode=='browser':
             host=Browser(page)
             drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint),click=dict(kind='click',endpoint=endpoint))
@@ -78,7 +78,7 @@ def main(out,mode,repeats,shard=0,shards=1):
         for n,(rep,variant,receiver,place,delayed,stop) in enumerate(plan,1):
             if n%shards!=shard:continue
             g=grant(f'item-{n:04d}',receiver)
-            with tempfile.TemporaryDirectory(dir=tmp) as d:
+            with tempfile.TemporaryDirectory(dir=tmp,ignore_cleanup_errors=True) as d:
                 svc=Service(d,[g],drivers,variant)
                 try:row=trial(svc,host,g,place,delayed,stop)
                 except Exception as e:
