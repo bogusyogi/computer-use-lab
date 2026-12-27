@@ -52,6 +52,7 @@ class Page(Driver):
         # Lab seams: before the last check, between it and the admission, and between the admission and the click.
         self.before_click=self.at_admit=self.at_click=lambda:None
         self.pinned,self.pins=None,0   # The live node last resolved, and how many different ones there have been.
+        self.settle_first=True
         self.exact=True   # False only in the control that resolves the name again for the click, as Edition 14 did.
         self.check_last,self.force=True,False   # Changed only by the controls in late_checks.py.
         self.pw=self.browser=None
@@ -135,6 +136,12 @@ class Page(Driver):
                 if ready:break
                 wanted()   # A stop can arrive while the button is not ready.
                 time.sleep(.05)
+            if self.exact and self.settle_first:
+                # The browser's own waiting, done here where it costs nothing. Neither call sends input. Left to the click, it
+                # used up the short limit on a busy machine, and the write stayed reserved although nothing had been sent.
+                try:
+                    for ready in (button.scroll_into_view_if_needed,lambda timeout:button.wait_for_element_state('stable',timeout=timeout)):ready(timeout=max(1,1000*(end-time.monotonic())))
+                except Exception:late()
             self.before_click()
             def admit():
                 self.at_admit()

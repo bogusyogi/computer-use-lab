@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  study:
     strategy:
       fail-fast: false
       matrix:
@@ -18,9 +18,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q uiautomation==2.0.29 jsonschema==4.26.0
-      - name: Probe
-        timeout-minutes: 45
-        run: mkdir out; python -X utf8 -B edition-15/lab/stock/study.py out/notepad.json edition15-final notepad 5
+      - name: Rows
+        timeout-minutes: 25
+        run: mkdir out; python -X utf8 -B edition-15/lab/windows/rows.py out/rows.json pilot 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
