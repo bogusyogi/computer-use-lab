@@ -56,6 +56,7 @@ class Device:
         self.serial={k:threading.Lock() for k in self.grants}
         self.waits={}      # Why each reserved operation is still held, and when to look again.
         self.deciding=threading.Lock()
+        self.halted=set()   # Stops the store could not hold. This process obeys them anyway.
         self.closing=threading.Event()
         # Reconciliation runs beside the service. A dead or stalled driver must not delay stop or status after a boot.
         self.janitor=threading.Thread(target=self.watch,daemon=True)
@@ -261,14 +262,16 @@ class Device:
         db.execute('insert into request(task,id,principal,method,digest,generation) values(?,?,?,?,?,?)',
                    (task,q['request_id'],principal,q['method'],d,self.ledger.generation))
         return t,None
+    def halt(self,task):self.halted.add(task)
     def live(self,db,t):
-        if t['revoked']:raise Refuse('stopped')
+        if t['revoked'] or t['id'] in self.halted:raise Refuse('stopped')
         if self.expired(db,t):raise Refuse('expired')
         # A session outlives a restart, so every call checks that the host still grants what was opened.
         if not self.unchanged(t):raise Refuse('grant_changed')
     def expired(self,db,t):return self.ledger.now(db)>t['expires_ms']
     def unchanged(self,t):return t['digest']==digest(self.grants[t['id']])
     def stopped_late(self,task):
+        if task in self.halted:return True
         with self.ledger.lock:return self.ledger.task(self.ledger.db,task)['revoked']
     def note(self,task,rid,outcome):
         with self.ledger.tx() as db:db.execute('update request set outcome=? where task=? and id=? and outcome is null',(outcome,task,rid))
@@ -362,6 +365,9 @@ class Device:
                 pending=self.allowance(db,task)['pending']
                 return dict(**self.head(t),request_id=rid,lease_epoch=t['lease'],queue_blocked=True,release='pending' if pending else 'released',in_flight=pending)
         except Refuse as e:return failure(rid,str(e))
+        except (sqlite3.Error,Stale):
+            self.halt(task)   # Not acknowledged, because it will not survive a restart. Still obeyed here.
+            raise
     def replay(self,db,t,old,rid):
         row=db.execute('select * from operation where id=?',(old['op'],)).fetchone() if old['op'] else None
         if row and row['receipt']:
@@ -370,6 +376,16 @@ class Device:
         if row and row['phase'].startswith('attested'):raise Refuse('operator_decided')
         if row:raise Refuse('released_use_new_request')
         raise Refuse(old['outcome'] or ('interrupted_use_new_request' if old['generation']!=self.ledger.generation else 'in_progress'))
+    def book(self,op,t,g,w,rid,fresh):
+        """The reservation. Returns only after it is committed, and nothing is sent until it returns."""
+        task=t['id']
+        with self.ledger.tx() as db:
+            now=self.ledger.task(db,task)
+            self.live(db,now)
+            if now['lease']!=t['lease']:raise Refuse('stale_lease')
+            self.flying.add(op)
+            if self.suspect(db,w['binding'],fresh,g['driver']):raise Refuse('object_suspect')
+            if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']]):raise Refuse('occupied')
     def act(self,principal,q,task,g):
         rid=q['request_id']
         d=self.drivers[g['driver']]
@@ -396,14 +412,7 @@ class Device:
             if (fresh['subject'],fresh['instance'])!=(view['seen']['subject'],view['seen']['instance']) or fresh['done']:raise Refuse('changed')
             self.hook('before_reserve',task)
             op='op-'+secrets.token_hex(8)
-            try:
-                with self.ledger.tx() as db:
-                    now=self.ledger.task(db,task)
-                    self.live(db,now)
-                    if now['lease']!=t['lease']:raise Refuse('stale_lease')
-                    self.flying.add(op)
-                    if self.suspect(db,w['binding'],fresh,g['driver']):raise Refuse('object_suspect')
-                    if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']]):raise Refuse('occupied')
+            try:self.book(op,t,g,w,rid,fresh)
             except BaseException:
                 self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.
                 raise

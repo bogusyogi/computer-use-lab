@@ -58,13 +58,14 @@ class Busy(Exception):pass
 class Stale(Exception):pass
 
 class Ledger:
+    durability='full'   # Every commit reaches the disk before the device goes on.
     def __init__(self,path):
         self.owner=self.claim(path)
         os.close(os.open(path,os.O_CREAT|os.O_RDWR,0o600))   # The journal holds sessions. SQLite gives its side files the same mode.
         self.lock=threading.RLock()
         self.db=sqlite3.connect(path,isolation_level=None,check_same_thread=False)
         self.db.row_factory=sqlite3.Row
-        for p in ('journal_mode=wal','synchronous=full','foreign_keys=on','busy_timeout=2000'):self.db.execute('pragma '+p)
+        for p in ('journal_mode=wal','synchronous='+self.durability,'foreign_keys=on','busy_timeout=2000'):self.db.execute('pragma '+p)
         self.generation=None
         if self.db.execute('pragma quick_check').fetchone()[0]!='ok':raise sqlite3.DatabaseError('store failed its integrity check')
         with self.tx(boot=True) as db:

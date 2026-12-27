@@ -1,6 +1,6 @@
 """Isolated negative controls. Each class removes one guard and keeps the others. Never import this from a real service."""
 import sqlite3,os
-from ledger import Ledger,digest
+from ledger import Ledger,Stale,digest
 from device import Device
 class PerRequest(Ledger):
     def effect(self,binding,op,authorization):return digest([authorization,op])
@@ -45,6 +45,18 @@ class ForgedReceipt(Device):
             receipt=self.receipt(db,row,row['task'],row['request'],dict(basis='exclusive_readback',evidence={}),False)
             self.ledger.consume(db,row['id'],'exclusive_readback',{},receipt)
         else:super().close_as(db,row,name,q)
+class SendUnreserved(Device):
+    """Guard removed: nothing is sent unless the reservation was stored."""
+    def book(self,*a):
+        try:super().book(*a)
+        except (sqlite3.Error,Stale):pass
+class Unsynced(Ledger):durability='off'
+class SyncOff(Device):
+    """Guard removed: a commit reaches the disk before the input is sent."""
+    ledger_type=Unsynced
+class VolatileStop(Device):
+    """Guard removed: a stop the store refused is still obeyed by the running process."""
+    def halt(self,task):pass
 class Unlocked(Ledger):
     def resource(self,binding,op):return op
 class NoObjectLock(Device):
@@ -91,4 +103,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop)

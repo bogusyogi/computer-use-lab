@@ -22,7 +22,8 @@ def grant(target,driver,verb='increment',exclusive=True,checks=(),budget=5,wall=
             budget=dict(dispatches=budget,wall_ms=wall,max_prompts=0)))
 class Service:
     """Starts, kills and restarts the device process against one persistent store."""
-    def __init__(self,folder,tasks,drivers,variant='guarded'):
+    def __init__(self,folder,tasks,drivers,variant='guarded',env=None):
+        self.env=env
         self.dir=Path(folder)
         self.grants=self.dir/'grants.json'
         self.grants.write_text(json.dumps(dict(principals={k:token_hash(v) for k,v in TOKENS.items()},tasks=tasks)))
@@ -34,7 +35,7 @@ class Service:
     def start(self,accept=('ready',)):
         """One process at a time per handle. Anything it says out of turn waits in said."""
         self.said=[]
-        self.p=sp.Popen([sys.executable,'-B',str(HERE/'runner.py'),str(self.conf)],stdin=sp.PIPE,stdout=sp.PIPE,stderr=self.log(),text=True,bufsize=1)
+        self.p=sp.Popen([sys.executable,'-B',str(HERE/'runner.py'),str(self.conf)],stdin=sp.PIPE,stdout=sp.PIPE,stderr=self.log(),text=True,bufsize=1,env=self.env and dict(os.environ,**self.env))
         self.lines=Lines(self.p)
         r=self.line()
         assert r[0] in accept,r
