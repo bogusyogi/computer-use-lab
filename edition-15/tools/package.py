@@ -12,7 +12,7 @@ def main(out):
     Path(out).parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(out,'w') as z:
         for f in sorted([*files,'SHA256SUMS']):
-            i=zipfile.ZipInfo('Computer-Use-Edition-14/'+f,(1980,1,1,0,0,0))
+            i=zipfile.ZipInfo('Computer-Use-Edition-15/'+f,(1980,1,1,0,0,0))
             i.compress_type=zipfile.ZIP_DEFLATED
             i.external_attr=0o100644<<16
             z.writestr(i,(ROOT/f).read_bytes(),compresslevel=9)

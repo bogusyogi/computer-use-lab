@@ -49,5 +49,8 @@ for k,v in d['challenges'].items():
 subprocess.run([sys.executable,'-B','lab/paired/audit.py','lab/paired/recorded'],cwd=root,check=True)
 # Edition 13's campaign was made by Edition 13's code, so its file pins are not compared here.
 subprocess.run([sys.executable,'-B','-c',"import sys;sys.path.insert(0,'lab/durable');import audit;from pathlib import Path;assert audit.check(Path('lab/durable/recorded/campaign'),current=False)['eligible_for_review']"],cwd=root,check=True)
-subprocess.run([sys.executable,'-B','lab/durable/audit.py','lab/durable/recorded14/final/campaign'],cwd=root,check=True)
+# The same holds for Edition 14's. Its code is kept in lab/durable/frozen14 and compared there.
+for n,h in json.loads((root/'lab/durable/recorded14/final/campaign/manifest.json').read_text())['files'].items():ensure(sha('lab/durable/frozen14/'+n)==h,n)
+subprocess.run([sys.executable,'-B','-c',"import sys;sys.path.insert(0,'lab/durable');import audit;from pathlib import Path;assert audit.check(Path('lab/durable/recorded14/final/campaign'),current=False)['eligible_for_review']"],cwd=root,check=True)
+subprocess.run([sys.executable,'-B','lab/durable/audit.py','lab/durable/recorded15/campaign'],cwd=root,check=True)
 print('Archived evidence checks passed. No live target was run.')

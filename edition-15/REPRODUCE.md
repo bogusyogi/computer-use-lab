@@ -14,6 +14,20 @@ The first command uses the standard library and checks the current manifest, the
 
 Build the HTML and generated examples with Python 3.12, PyYAML, jsonschema and Pandoc 3 using `python3 -B tools/render.py`. Check for differences before replacing generated files. Keep supplements separate from generated output.
 
+## Edition 15
+
+GitHub Actions ran everything, on disposable machines. The setup is in `supplement/edition15-ci`: `setup-linux.sh` installs the recorded versions, and each workflow file holds the exact commands.
+
+```sh
+python3 -B -m unittest discover -s tests
+cd lab/durable
+python3 -B review15.py r.json my-cohort 20 1000
+python3 -B shards.py clickload.py cl.json 4 my-cohort 1200
+cd ../.. && python3 -B lab/durable/rejudge.py
+```
+
+On a disposable Windows guest: `python -X utf8 -B lab/stock/study.py n.json my-cohort notepad 5` and `python -X utf8 -B lab/windows/rows.py rows.json my-cohort 10`. On a disposable Mac: `python -B lab/stock/study.py t.json my-cohort textedit 3`. **The last two kinds close Notepad or TextEdit without saving. Never run them on a computer in use.**
+
 ## Edition 14
 
 Offline: `python3 -B -m unittest discover -s tests`. Storage tests need root, tmpfs and gcc. Geany receiver tests need Geany, an unprivileged user and a private Xorg. Skipped tests say why.

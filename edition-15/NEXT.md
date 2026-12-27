@@ -1,14 +1,14 @@
 # Ordered work and exit criteria
 
-## After Edition 14
+## After Edition 15
 
-1. Give stop a way into receivers, or keep saying it has none. A busy editor, page or GTK application acts on a request it already holds.
-2. Replace the Playwright click with an input path whose timeout cannot remove a safety check, and test it several thousand times.
-3. Lock or exchange the destination file, so another program cannot write between the check and the save.
-4. Bound the event log without losing the history of unresolved and decided operations.
-5. Fix the harness race in `Service.kill` when a device has already refused to start.
-6. Cut the power of a virtual machine, and repeat the storage study on a real disk.
-7. macOS AX and Windows UIA, a third application, hosted models and the cold-start comparison still need machines, accounts or approval.
+1. Decide whether to test TextEdit's scripting interface. It needs the macOS Automation permission. Saving through Accessibility reaches the wrong document if the window changes at the last moment, so it is not fit for unattended use.
+2. Carry one task from a script to a second, different harness after a lost reply. The host has to store the intent before it grants the work.
+3. Build an application map from events, drop one on purpose, and require the stale recipe to resolve again or abstain.
+4. Compare the layout check with a permitted crop on clipping, covering and canvas cases.
+5. Move the list between the label check and the press in lab/windows/rows.py. Then try a second Windows application, and the tabbed Notepad.
+6. Still open from Edition 14: stop reaching into receivers, a lock on the destination file, a bounded event log, and a real power cut.
+7. Accounts, hosted models and production applications still need approval.
 
 Edition 13 finished milestone 1 for controlled targets and one route of milestone 2. The status lines below say what is left. Preserve the current baseline. Record each test as passed, failed, blocked or not run with target versions, observed outcome and raw evidence.
 

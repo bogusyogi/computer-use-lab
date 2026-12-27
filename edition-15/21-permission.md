@@ -1,5 +1,7 @@
 # What does one permission buy, and when does stop take effect?
 
+**Corrected by chapter 22.** An independent review broke this edition in ten ways. Its stop, click and check guarantees below are too strong. The recordings are unchanged.
+
 **One authorization buys at most one write, on the targets tested here. Stop blocks every input the device has not yet handed over. It cannot recall one that a receiver already holds.**
 
 Edition 14 lets the host issue the same change again, lets a named person close a held write, survives several storage faults, adds Geany as a second editor, allows several writes in one task and keeps lookups fast as the store grows. It also fixes input that could leave after an acknowledged stop. **Edition 13 has that defect.** Everything here ran on one Linux virtual machine. No production application, Mac or Windows driver is qualified.

@@ -1,0 +1,4 @@
+saved original 1
+observe grant_changed
+status {'state': 'verified', 'satisfied': ['W1'], 'open': [], 'uncertain': []} [('changed', 1)] original
+mismatched operation {'result': 'verified', 'faults': []}

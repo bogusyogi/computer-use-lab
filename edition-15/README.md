@@ -1,10 +1,14 @@
 # Computer use across models and harnesses
 
-**Experimental specification · Edition 14 · Protocol 3**
+**Experimental specification · Edition 15 · Protocol 3**
 
 A shortcut and a menu item both saved the right file until the active window changed. Only one route still reached the intended document.
 
 Open [Computer-Use.html](Computer-Use.html) for the offline reader. It includes the full text, a searchable chapter index and a replay of the application map, the generated tool explorer, nine Edition 9 studies, five earlier experiments, a step-by-step chart replay and interactive examples for interruptions, vision, model routing, repeat actions and class 1 decisions. Edit the numbered Markdown chapters to change the specification.
+
+## Edition 15
+
+[The independent review](22-review.md): ten confirmed defects in Edition 14 and their fixes, a precise meaning for stop, and the first native saves on Windows and Mac, with what an unmodified application cannot prevent.
 
 ## Edition 14
 

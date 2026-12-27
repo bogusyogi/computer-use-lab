@@ -1,0 +1,47 @@
+...../usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpqzp46d4z'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpwocpm708'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpkjg6kx_6'>
+  _warnings.warn(warn_message, ResourceWarning)
+............................................................reconcile op-2489db20f09b2ecb RuntimeError
+......................./usr/lib/python3.12/traceback.py:241: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphhaclqfi/s.lock' mode='a' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........................................................................................./home/runner/work/computer-use-lab/computer-use-lab/edition-15/lab/durable/geany_study.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dtkse2t/tmpd5ih7wpe/geany.log' mode='a' encoding='UTF-8'>
+  self.start()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/computer-use-lab/computer-use-lab/edition-15/lab/durable/geany_study.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dtkse2t/tmpbgnexmac/geany.log' mode='a' encoding='UTF-8'>
+  self.start()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/computer-use-lab/computer-use-lab/edition-15/lab/durable/geany_study.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dtkse2t/tmp7vj6hbco/geany.log' mode='a' encoding='UTF-8'>
+  self.start()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/computer-use-lab/computer-use-lab/edition-15/lab/durable/geany_study.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dtkse2t/tmpnrvsotzv/geany.log' mode='a' encoding='UTF-8'>
+  self.start()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/computer-use-lab/computer-use-lab/edition-15/lab/durable/geany_study.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dtkse2t/tmp66ztsbq3/geany.log' mode='a' encoding='UTF-8'>
+  self.start()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/work/computer-use-lab/computer-use-lab/edition-15/lab/durable/geany_study.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3dtkse2t/tmpja5cl53f/geany.log' mode='a' encoding='UTF-8'>
+  self.start()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................../usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp21cydza2'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmptykplrt9'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp2b1o2i_l'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpsh347ihg'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp5dba76ts'>
+  _warnings.warn(warn_message, ResourceWarning)
+..................ssss........................./usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmputqx2ds8'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.12/tempfile.py:1075: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp0ni9rhdt'>
+  _warnings.warn(warn_message, ResourceWarning)
+......
+----------------------------------------------------------------------
+Ran 257 tests in 24.207s
+
+OK (skipped=4)

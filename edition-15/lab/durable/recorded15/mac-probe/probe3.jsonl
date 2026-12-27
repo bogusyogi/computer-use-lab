@@ -1,0 +1,14 @@
+{"what": "system", "version": "26.7.3", "machine": "arm64"}
+{"what": "first_event", "hung": true, "ms": 8013}
+{"what": "system_events", "code": 0, "out": "Finder, TextEdit", "err": "", "ms": 458}
+{"what": "edit", "a": {"hung": true, "ms": 8022}, "b": {"hung": true, "ms": 8020}, "disk": {"a": "one", "b": "two"}, "docs": {"hung": true, "ms": 8011}}
+{"what": "scripted_save_of_a_behind_b", "r": {"code": 1, "out": "", "err": "57:198: execution error: TextEdit got an error: AppleEvent timed out. (-1712)", "ms": 6227}, "disk": {"a": "one", "b": "two"}, "docs": {"hung": true, "ms": 8010}}
+{"what": "same_again", "r": {"code": 1, "out": "", "err": "57:198: execution error: TextEdit got an error: AppleEvent timed out. (-1712)", "ms": 6104}, "rewritten": false}
+{"what": "wrong_text", "r": {"code": 1, "out": "", "err": "57:197: execution error: TextEdit got an error: AppleEvent timed out. (-1712)", "ms": 6073}, "disk": {"a": "one", "b": "two"}}
+{"what": "case_only_difference", "r": {"code": 1, "out": "", "err": "57:198: execution error: TextEdit got an error: AppleEvent timed out. (-1712)", "ms": 6143}, "disk": {"a": "one", "b": "two"}}
+{"what": "no_command_autosave_on", "seen": [{"a": "one", "b": "two", "after": 0}, {"a": "one", "b": "two", "after": 8}, {"a": "one", "b": "two", "after": 16}, {"a": "one", "b": "two", "after": 24}, {"a": "one", "b": "two", "after": 32}], "docs": {"hung": true, "ms": 8019}}
+{"what": "no_command_autosave_off", "seen": [{"a": "one", "b": "two", "after": 0}, {"a": "one", "b": "two", "after": 8}, {"a": "one", "b": "two", "after": 16}, {"a": "one", "b": "two", "after": 24}, {"a": "one", "b": "two", "after": 32}], "docs": {"hung": true, "ms": 8013}}
+{"what": "menu_save_with_b_in_front", "r": {"code": 0, "out": "menu item Save of menu File of menu bar item File of menu bar 1 of application process TextEdit", "err": "", "ms": 316}, "wait": null, "disk": {"a": "one", "b": "two"}}
+{"what": "outside_write_then_save", "r": {"code": 1, "out": "", "err": "57:198: execution error: TextEdit got an error: AppleEvent timed out. (-1712)", "ms": 6236}, "disk": {"a": "outside", "b": "two"}}
+{"what": "frozen_then_resumed", "r": {"hung": true, "ms": 4010}, "while_frozen": {"a": "one", "b": "two"}, "after": {"a": "one", "b": "two"}}
+{"what": "merge_into_tabs", "r": {"code": 0, "out": "menu item Merge All Windows of menu Window of menu bar item Window of menu bar 1 of application process TextEdit", "err": "", "ms": 250}, "windows": {"code": 0, "out": "same.txt, AXStandardWindow", "err": "", "ms": 359}, "tabs": {"code": 0, "out": "same.txt, same.txt, true, missing value", "err": "", "ms": 165}, "docs": {"hung": true, "ms": 8013}}

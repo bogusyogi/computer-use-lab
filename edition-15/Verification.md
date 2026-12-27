@@ -1,3 +1,22 @@
+# Edition 15 verification
+
+Read [chapter 22](22-review.md) for methods and limits. All rows come from the code in this package.
+
+| Check | Kind | Result |
+|---|---|---|
+| The reviewer's ten cases on unchanged Edition 14, original browser | Live and offline | All ten reproduced, 3 of 3 |
+| The same cases on Edition 15 | Live and offline | Passed, with failing controls |
+| Unit and evidence tests | Offline | UNIT_LINE |
+| Linux studies and the frozen 1,000 trials | Live | Passed, except duplicates on an emulated lying disk (limit) |
+| Notepad on Windows Server 2022 and 2025 | Live | Passed where the application allows it. Late edits and late outside writes get through (limit) |
+| TextEdit through Accessibility | Live | **Not fit for unattended saving.** A window changed at the last moment receives the save |
+| TextEdit through scripting | None | Not run. macOS asked for a permission nobody has given |
+| Recycled Windows rows | Live | Passed. An unchanged RuntimeId pressed the wrong row |
+| Older recordings under the stricter judge | Offline replay | No new fault in a guarded trial |
+| Clicks under load, first repair | Live | Did not help. Removed. The limit was then set from a measurement |
+| App maps, two harnesses, crop comparison | None | Not run |
+| Hosted models, production applications, real power loss | None | Not run |
+
 # Edition 14 verification
 
 Read [chapter 21](21-permission.md) for methods and limits. All live rows come from one frozen copy of the code.
