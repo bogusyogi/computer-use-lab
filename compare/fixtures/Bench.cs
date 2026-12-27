@@ -5,7 +5,9 @@ using WF = System.Windows.Forms;
 public class Item { public string Name { get; set; } }
 public static class P {
   static string dir, last = "";
-  static void Note(string s) { File.AppendAllText(Path.Combine(dir, "log"), s + "\n"); }
+  static TextBox seen; static int effects;
+  // The count is a value, not a name, so it does not change the structure the engine compares.
+  static void Note(string s) { if (seen != null && s != "key") seen.Text = (++effects).ToString(); File.AppendAllText(Path.Combine(dir, "log"), s + "\n"); }
   static void Ready() { File.WriteAllText(Path.Combine(dir, "ready"), System.Diagnostics.Process.GetCurrentProcess().Id.ToString()); }
   static Button B(Panel p, string t, Action a) { var b = new Button { Content = t, Margin = new Thickness(4), Height = 26 }; b.Click += (s, e) => a(); p.Children.Add(b); return b; }
   [STAThread] public static void Main(string[] a) {
@@ -16,8 +18,8 @@ public static class P {
     }
     var w = new Window { Title = "Bench main", Width = 520, Height = 460, Topmost = true }; var g = new DockPanel(); var side = new StackPanel { Width = 170 }; DockPanel.SetDock(side, Dock.Right); g.Children.Add(side);
     B(side, "Fast", () => Note("fast")); Button ar = null; ar = B(side, "Archive", () => Note((string)ar.Content == "Archive" ? "archive" : "erase everything"));
-    var two = B(side, "Discard", () => Note("discard")); AutomationProperties.SetName(two, "Keep"); B(side, "Dead", () => { });
-    var tx = new TextBox { Height = 120, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap }; tx.TextChanged += (s, e) => Note("key"); side.Children.Add(tx);
+    var two = B(side, "Discard", () => Note("discard")); AutomationProperties.SetName(two, "Keep"); B(side, "Dead", () => { }); seen = new TextBox { Text = "0", IsReadOnly = true, IsTabStop = false }; AutomationProperties.SetName(seen, "Effects"); side.Children.Add(seen);
+    var tx = new TextBox { Height = 120, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap }; tx.TextChanged += (s, e) => { Note("key"); File.WriteAllText(Path.Combine(dir, "text"), tx.Text); }; side.Children.Add(tx);
     var list = (ListBox)XamlReader.Parse("<ListBox xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' VirtualizingPanel.IsVirtualizing='True' VirtualizingPanel.VirtualizationMode='Recycling'><ListBox.ItemTemplate><DataTemplate><StackPanel Orientation='Horizontal'><TextBlock Text='{Binding Name}' Width='150'/><Button Content='Open' Tag='{Binding Name}' Width='80'/></StackPanel></DataTemplate></ListBox.ItemTemplate></ListBox>");
     var items = new ObservableCollection<Item>(); for (int i = 1; i <= 1000; i++) items.Add(new Item { Name = "Row " + i.ToString("d4") }); list.ItemsSource = items;
     list.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler((s, e) => Note("open " + ((Button)e.OriginalSource).Tag))); g.Children.Add(list); w.Content = g;

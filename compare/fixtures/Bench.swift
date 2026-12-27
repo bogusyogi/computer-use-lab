@@ -1,7 +1,9 @@
 // Disposable macOS fixture. It writes one line to DIR/log for each effect that reaches it, and obeys DIR/cmd.
 import AppKit
 let dir = CommandLine.arguments.last!
+var seen: NSTextField!, effects = 0
 func note(_ s: String) {
+  if s != "key", seen != nil { effects += 1; seen.stringValue = String(effects) }
   let u = URL(fileURLWithPath: dir + "/log"); let d = (s + "\n").data(using: .utf8)!
   if let h = try? FileHandle(forWritingTo: u) { h.seekToEndOfFile(); h.write(d); try? h.close() } else { try? d.write(to: u) }
 }
@@ -23,6 +25,7 @@ final class App: NSObject, NSApplicationDelegate, NSTableViewDataSource, NSTable
     win = NSWindow(contentRect: NSRect(x: 120, y: 160, width: 480, height: 420), styleMask: [.titled, .closable], backing: .buffered, defer: false); win.title = "Bench main"
     _ = button("Fast", 370, #selector(fast)); _ = button("Slow", 335, #selector(slow)); archive = button("Archive", 300, #selector(doArchive))
     let two = button("Discard", 265, #selector(keep)); two.setAccessibilityLabel("Keep"); two.setAccessibilityTitle("Keep"); _ = button("Dead", 230, nil)
+    seen = NSTextField(string: "0"); seen.isEditable = false; seen.setAccessibilityLabel("Effects"); seen.frame = NSRect(x: 330, y: 204, width: 130, height: 22); win.contentView!.addSubview(seen)
     let ts = NSScrollView(frame: NSRect(x: 330, y: 20, width: 130, height: 180)); text = NSTextView(frame: ts.bounds); text.delegate = self; ts.documentView = text; win.contentView!.addSubview(ts)
     let sc = NSScrollView(frame: NSRect(x: 10, y: 10, width: 300, height: 400)); let col = NSTableColumn(identifier: .init("c")); col.width = 280; table.addTableColumn(col); table.headerView = nil; table.rowHeight = 28
     table.dataSource = self; table.delegate = self; sc.documentView = table; sc.hasVerticalScroller = true; win.contentView!.addSubview(sc); table.reloadData()
@@ -35,7 +38,7 @@ final class App: NSObject, NSApplicationDelegate, NSTableViewDataSource, NSTable
     let id = NSUserInterfaceItemIdentifier("row"); let v = (t.makeView(withIdentifier: id, owner: nil) as? RowView) ?? { let r = RowView(frame: NSRect(x: 0, y: 0, width: 280, height: 26)); r.identifier = id; return r }()
     v.label.stringValue = String(format: "Row %04d", row + 1); return v
   }
-  func textDidChange(_ n: Notification) { note("key") }
+  func textDidChange(_ n: Notification) { note("key"); try? text.string.write(toFile: dir + "/text", atomically: true, encoding: .utf8) }
   func poll() {
     guard let c = try? String(contentsOfFile: dir + "/cmd", encoding: .utf8), c != last else { return }; last = c
     let p = c.split(separator: " ").map(String.init)

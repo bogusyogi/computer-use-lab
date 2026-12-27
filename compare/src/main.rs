@@ -213,7 +213,9 @@ fn main() {
         ("no_effect", "act_verified", 4),
         ("two_controllers", "no_lease", 4),
         ("two_controllers", "lease", 4),
-        ("stop_random", "structure", 12),
+        ("stop_random", "structure", 40),
+        ("keys_once", "targeted", 4),
+        ("keys_once", "foreground", 4),
         ("save", "other_in_front", 4),
         ("save", "other_at_gate", 4),
         ("save", "changed_outside", 4),
@@ -376,6 +378,19 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
                 let res = if r.as_ref().is_ok_and(ActOutcome::done) { "reported_done" } else { "reported_unproven" };
                 (answer(&r), f.log(), res, String::new())
             } else {
+                if experiment::rules() != experiment::Rules::Today {
+                    // Proof is one named result, looked up in the live window, not that something somewhere changed.
+                    let count = |s: &Snapshot| {
+                        let mut v = vec![];
+                        all(&s.root, &mut v);
+                        v.iter().find(|n| n.name.as_deref() == Some("Effects") || n.description.as_deref() == Some("Effects")).and_then(|n| n.value.clone())
+                    };
+                    let before = count(&snap).ok_or("no count in the window")?;
+                    let r = a.act(&snap.id, Some(&b.id), Action::Press, &opts);
+                    let after = count(&a.snapshot(target.clone(), LIMITS).map_err(err)?);
+                    let res = if after.as_ref() == Some(&before) { "reported_no_effect" } else { "reported_effect" };
+                    return Ok((answer(&r), f.log(), res, format!("count {before} then {after:?}")));
+                }
                 let r = a.act_verified(&snap.id, Some(&b.id), Action::Press, &opts).map_err(err)?;
                 (format!("{:?} verdict {:?}", r.outcome.receipt.result, r.verdict), f.log(), if format!("{:?}", r.verdict).contains("NoEffect") { "reported_no_effect" } else { "reported_effect" }, String::new())
             }
@@ -398,10 +413,26 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
             let (_, l, r, _) = done(&f, &first, "fast");
             (format!("{} | {}", answer(&first), answer(&second)), l, r, format!("second lease: {l2:?}"))
         }
+        // Four keys, the last one Return. In a chat box a doubled Return sends twice.
+        "keys_once" => {
+            f.tell("focus");
+            let snap = a.snapshot(target, LIMITS).map_err(err)?;
+            let tier = if variant == "foreground" { Tier::Foreground } else { Tier::Targeted };
+            let r = a.act(&snap.id, None, Action::Keys("a b c return".into()), &ActOptions { min_tier: tier, max_tier: tier, ..opts });
+            ms(700);
+            let text = fs::read_to_string(f.dir.join("text")).unwrap_or_default().replace('\r', "");
+            let res = match text.as_str() {
+                "abc\n" => "once",
+                "" => "nothing",
+                "aabbcc\n\n" => "twice",
+                _ => "garbled",
+            };
+            (answer(&r), vec![text], res, String::new())
+        }
         // Stop at any moment around a press. What matters is whether an effect after the answer had been named in it.
         "stop_random" => {
             let b = button("Fast")?;
-            let wait = (u64::from(rep) * 37 + 11) % 260;
+            let wait = (u64::from(rep) * 137 + 11) % 1500;
             let d = f.dir.clone();
             let h = std::thread::spawn(move || {
                 ms(wait);
