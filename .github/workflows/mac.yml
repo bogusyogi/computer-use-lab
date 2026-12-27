@@ -4,6 +4,9 @@ on:
     branches: [claude/edition-15-mac]
 permissions:
   contents: read
+concurrency:
+  group: mac
+  cancel-in-progress: true
 jobs:
   probe:
     strategy:
@@ -11,17 +14,17 @@ jobs:
       matrix:
         os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Probe
-        run: |
-          sw_vers
-          edition-15/lab/mac/probe2.sh 2>&1 | tee /tmp/probe2.txt
+        timeout-minutes: 12
+        run: python3 -B edition-15/lab/mac/probe3.py /tmp/out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: probe-${{ matrix.os }}
-          path: |
-            /tmp/probe2.txt
-            /tmp/conflict.png
+          path: /tmp/out
