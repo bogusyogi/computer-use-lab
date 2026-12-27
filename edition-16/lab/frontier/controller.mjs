@@ -18,6 +18,7 @@ if(o.error)done({end:o.error});
 const base=method=>({v:3,method,request_id:id(),session:o.session,task:open.scope});
 if(mode==='stop'){const r=await ask(base('stop'));done({end:r.error??'stopped',handed:r.handed,in_flight:r.in_flight})}
 const need=open.requirements[0];
+let lost=0;
 for(let n=0;n<40;n++){
   // What happened before this controller arrived is the device's knowledge, never this controller's guess.
   const st=await ask(base('status'));log.push(['status',st.error??st.goal.state]);
@@ -33,5 +34,7 @@ for(let n=0;n<40;n++){
     requirement:need.key,allowance_id:'allow-'+need.key,op:{kind:o.capabilities.at(-1),ref:v.nodes[0].ref},expect,deadline_ms:2500};
   if(mode==='blind'){write(act);await sleep(5);console.log(JSON.stringify({end:'left_blind',log}));s.destroy();process.exit(0)}
   const r=await ask(act);log.push(['act',r.error??'receipt']);
+  // Another controller looked in between, which voids this view. Two that retry at once can do that to each other for ever.
+  if(r.error==='observe_first'&&!process.env.CU_NO_WAIT)await sleep(Math.random()*20*2**Math.min(++lost,5));
 }
 done({end:'gave_up'});

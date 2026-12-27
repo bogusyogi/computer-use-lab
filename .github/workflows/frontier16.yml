@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: handoff, run: 'handoff.py /tmp/out/handoff.json pilot 2'}
-          - {name: appmap, run: 'appmap.py /tmp/out/appmap.json pilot 2'}
-          - {name: crop, run: 'crop.py /tmp/out/crop.json pilot 5'}
+          - {name: handoff, run: 'handoff.py /tmp/out/handoff.json edition16-final 10'}
+          - {name: appmap, run: 'appmap.py /tmp/out/appmap.json edition16-final 10'}
+          - {name: crop, run: 'crop.py /tmp/out/crop.json edition16-final 25'}
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
