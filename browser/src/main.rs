@@ -87,7 +87,7 @@ async fn main() {
                 "held"
             };
             rows.push(json!({"case": case, "rep": rep, "wait": wait, "result": result, "said": said, "hits": hits, "us": us}));
-            let _ = p.close().await;
+            let _ = session.close_page(&seen.page_id).await;
         }
     }
     let mut count: std::collections::BTreeMap<String, usize> = Default::default();
