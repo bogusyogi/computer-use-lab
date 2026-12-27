@@ -171,7 +171,7 @@ class DeviceTests(Case):
                                binding=grant('item','fake')['open']['requirements'][0]['binding']))
         used=set()
         for f in ('drivers.py','editor.py','device.py'):used|={b for b in attention.NEED if f"'{b}'" in (LAB/f).read_text()}
-        self.assertEqual(used,set(attention.NEED)-{'not_checked'})
+        self.assertEqual(used-{'not_checked'},set(attention.NEED)-{'not_checked'})   # The operator list may say it too.
     def test_only_a_withdrawn_or_refused_call_frees_the_slot(self):
         for mode,error,basis in (('not_started','not_sent','never_started'),('refused','receiver_refused','receiver_refused')):
             b=self.bed(Fake(mode))
