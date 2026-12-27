@@ -1,0 +1,7021 @@
+{
+  "summary": {
+    "groups": {
+      "APPLICATION": 1002,
+      "WINDOW": 161
+    },
+    "candidates": [
+      "document-save"
+    ],
+    "trials": [
+      {
+        "before": 1,
+        "pending": 1,
+        "after": 2,
+        "neighbors": [
+          "drawing.svg"
+        ]
+      },
+      {
+        "before": 2,
+        "pending": 2,
+        "after": 4,
+        "neighbors": [
+          "drawing.svg"
+        ]
+      },
+      {
+        "before": 4,
+        "pending": 4,
+        "after": 8,
+        "neighbors": [
+          "drawing.svg"
+        ]
+      }
+    ]
+  },
+  "snapshot": {
+    "APPLICATION": [
+      {
+        "action": "about",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "action-list",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "active-window-end",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "active-window-start",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "clone",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "clone-link",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "clone-link-lpe",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "clone-unlink",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "clone-unlink-recursively",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "com.kaioa.lorem-ipsum",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "com.kaioa.lorem-ipsum.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "convert-dpi-method",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "copy",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "cut",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "debug-info",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "delete",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "delete-selection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "duplicate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "duplicate-transform",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit-remove-filter",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.color-markers",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.color-markers.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.distribute-along-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.distribute-along-path.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.draw-from-triangle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.draw-from-triangle.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.extrude",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.extrude.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.interpolate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.interpolate.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.long-shadow",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.long-shadow.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.merge-styles",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.merge-styles.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.pattern-along-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.pattern-along-path.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.voronoi",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.voronoi-fill",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.voronoi-fill.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "effect.voronoi.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "element-a-open-link",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "element-image-crop",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "element-image-edit",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "export-area",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-area-drawing",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-area-page",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-area-snap",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-background",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-background-opacity",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "export-do",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "export-dpi",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "export-filename",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-height",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "export-id",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-id-only",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-ignore-filters",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-latex",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-margin",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "export-overwrite",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-pdf-version",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-plain-svg",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-png-antialias",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "export-png-color-mode",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-png-compression",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "export-png-use-dithering",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-ps-level",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "export-text-to-path",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-type",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "export-use-hints",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "export-width",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "file-close",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file-new",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "file-open",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "file-open-window",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "file-rebase",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "fit-canvas-to-selection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "frame",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "frame.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "inkscape-version",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.core.video",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.core.video.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.install",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.install.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.summary",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.summary.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.transitions",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.transitions.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.uninstall",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.uninstall.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.view",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "jessyink.view.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "last-effect",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "last-effect-pref",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "list-input-types",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "math.triangle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "math.triangle.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "mcepl.ungroup-deep",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "mcepl.ungroup-deep.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "new",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "no-convert-baseline",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-add-corners-lpe",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-align",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-align-on-canvas",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "object-align-text",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-distribute",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-distribute-text",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-flip-horizontal",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-flip-vertical",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-rearrange",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-release-clip",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-release-mask",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-remove-overlaps",
+        "enabled": true,
+        "parameter": "(dd)",
+        "state": null
+      },
+      {
+        "action": "object-rotate-90-ccw",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-rotate-90-cw",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-set-attribute",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-set-clip",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-set-clip-group",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-set-inverse-clip",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-set-inverse-mask",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-set-mask",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-set-property",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-stroke-to-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-to-guides",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-to-marker",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-to-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-to-pattern",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "object-trace",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "object-unlink-clones",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "open-page",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "org.ekips.filter.flatten",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.flatten.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.gears",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.gears.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.handles",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.handles.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.perspective",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.perspective.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.plot",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.plot.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.spirograph",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.spirograph.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.turtle-rtree",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.turtle-rtree.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.turtle.lindenmayer",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.turtle.lindenmayer.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.twirl",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.ekips.filter.twirl.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.evilmad.text.hershey",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.evilmad.text.hershey.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.greygreen.inkscape.effects.nup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.greygreen.inkscape.effects.nup.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.black-and-white",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.black-and-white.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.brighter",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.brighter.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.custom",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.custom.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.darker",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.darker.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.desaturate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.desaturate.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.grayscale",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.grayscale.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.hsl-adjust",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.hsl-adjust.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.less-hue",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.less-hue.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.less-light",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.less-light.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.less-saturation",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.less-saturation.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.list-colours",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.list-colours.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.more-hue",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.more-hue.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.more-light",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.more-light.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.more-saturation",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.more-saturation.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.negative",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.negative.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.randomize",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.randomize.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.remove-blue",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.remove-blue.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.remove-green",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.remove-green.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.remove-red",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.remove-red.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.replace-color",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.replace-color.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.rgb-barrel",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.color.rgb-barrel.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.doc-ai-convert",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.doc-ai-convert.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.doc-info",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.doc-info.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.dpi90to96",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.dpi90to96.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.dpi96to90",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.dpi96to90.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.bluredge",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.bluredge.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Blend",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Blend.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Blur",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Blur.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Brilliance",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Brilliance.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Bump",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Bump.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ChannelPaint",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ChannelPaint.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ChannelTransparency",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ChannelTransparency.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Chromolitho",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Chromolitho.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.CleanEdges",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.CleanEdges.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ColorBlindness",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ColorBlindness.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ColorDropShadow",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ColorDropShadow.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ColorShift",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ColorShift.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Colorize",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Colorize.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ComponentTransfer",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ComponentTransfer.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.CrossBlur",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.CrossBlur.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.CrossEngraving",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.CrossEngraving.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.DiffuseLight",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.DiffuseLight.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Drawing",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Drawing.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Duochrome",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Duochrome.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.EdgeDetect",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.EdgeDetect.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Electrize",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Electrize.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ExtractChannel",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ExtractChannel.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.FadeToBW",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.FadeToBW.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Feather",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Feather.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.FeltFeather",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.FeltFeather.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Greyscale",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Greyscale.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ImageBlur",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.ImageBlur.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.InkBlot",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.InkBlot.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Invert",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Invert.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.LightEraser",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.LightEraser.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Lighting",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Lighting.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.LightnessContrast",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.LightnessContrast.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.MatteJelly",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.MatteJelly.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NeonDraw",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NeonDraw.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NoiseFill",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NoiseFill.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NudgeCMY",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NudgeCMY.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NudgeRGB",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.NudgeRGB.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Opacity",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Opacity.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Outline",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Outline.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.PointEngraving",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.PointEngraving.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Posterize",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Posterize.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.PosterizeBasic",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.PosterizeBasic.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Quadritone",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Quadritone.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Roughen",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Roughen.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Silhouette",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Silhouette.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.SimpleBlend",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.SimpleBlend.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Solarize",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Solarize.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.SpecularLight",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.SpecularLight.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Tritone",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.Tritone.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.WaxBump",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.WaxBump.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.crosssmooth",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.crosssmooth.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f000",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f000.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f001",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f001.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f002",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f002.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f003",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f003.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f005",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f005.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f006",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f006.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f007",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f007.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f008",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f008.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f009",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f009.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f010",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f010.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f011",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f011.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f012",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f012.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f013",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f013.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f014",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f014.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f015",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f015.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f016",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f016.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f017",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f017.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f018",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f018.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f019",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f019.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f020",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f020.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f021",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f021.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f022",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f022.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f025",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f025.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f026",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f026.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f027",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f027.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f028",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f028.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f029",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f029.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f030",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f030.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f031",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f031.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f032",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f032.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f033",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f033.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f034",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f034.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f035",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f035.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f036",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f036.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f037",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f037.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f038",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f038.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f039",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f039.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f040",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f040.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f041",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f041.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f042",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f042.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f043",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f043.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f044",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f044.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f045",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f045.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f046",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f046.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f047",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f047.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f048",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f048.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f049",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f049.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f050",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f050.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f051",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f051.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f052",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f052.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f053",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f053.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f054",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f054.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f055",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f055.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f056",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f056.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f057",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f057.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f058",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f058.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f059",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f059.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f060",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f060.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f063",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f063.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f065",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f065.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f066",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f066.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f067",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f067.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f068",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f068.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f069",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f069.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f070",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f070.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f071",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f071.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f072",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f072.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f073",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f073.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f074",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f074.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f075",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f075.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f076",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f076.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f077",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f077.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f078",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f078.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f083",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f083.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f085",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f085.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f086",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f086.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f087",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f087.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f088",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f088.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f089",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f089.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f090",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f090.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f092",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f092.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f093",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f093.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f094",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f094.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f095",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f095.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f096",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f096.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f097",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f097.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f098",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f098.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f099",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f099.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f100",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f100.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f101",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f101.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f102",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f102.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f104",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f104.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f107",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f107.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f108",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f108.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f109",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f109.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f110",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f110.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f111",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f111.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f112",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f112.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f113",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f113.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f114",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f114.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f115",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f115.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f116",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f116.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f117",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f117.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f119",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f119.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f122",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f122.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f123",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f123.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f124",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f124.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f125",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f125.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f127",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f127.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f128",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f128.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f130",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f130.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f131",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f131.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f132",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f132.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f134",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f134.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f135",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f135.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f136",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f136.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f137",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f137.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f138",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f138.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f139",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f139.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f140",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f140.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f141",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f141.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f142",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f142.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f143",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f143.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f144",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f144.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f145",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f145.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f146",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f146.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f147",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f147.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f148",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f148.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f149",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f149.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f150",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f150.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f151",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f151.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f152",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f152.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f154",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f154.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f155",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f155.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f156",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f156.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f157",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f157.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f158",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f158.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f159",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f159.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f161",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f161.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f162",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f162.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f163",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f163.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f164",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f164.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f165",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f165.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f166",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f166.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f167",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f167.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f168",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f168.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f169",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f169.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f170",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f170.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f171",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f171.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f173",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f173.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f174",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f174.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f175",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f175.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f176",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f176.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f177",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f177.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f178",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f178.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f179",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f179.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f180",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f180.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f181",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f181.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f182",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f182.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f185",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f185.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f188",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f188.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f189",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f189.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f190",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f190.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f191",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f191.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f193",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f193.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f194",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f194.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f195",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f195.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f197",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f197.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f198",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f198.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f199",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f199.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f200",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f200.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f201",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f201.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f202",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f202.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f203",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f203.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f204",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f204.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f205",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f205.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f206",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f206.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f207",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f207.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f208",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f208.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f209",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f209.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f210",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f210.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f216",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f216.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f217",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f217.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f218",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f218.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f219",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f219.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f220",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f220.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f221",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f221.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f222",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f222.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f223",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f223.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f224",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f224.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f225",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f225.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f226",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f226.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f227",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f227.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f228",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f228.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f229",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f229.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f230",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f230.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f231",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f231.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f232",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f232.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f233",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f233.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f234",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.f234.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter106",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter106.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter109",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter109.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter127",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter127.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter169",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter169.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter291",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter291.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter451",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter451.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter499",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter499.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter53",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter53.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter581",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter581.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter609",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter609.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter672",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter672.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter81",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.filter81.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.snow",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.filter.snow.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.func-plot",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.func-plot.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.grid",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.grid.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.guides-creator",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.guides-creator.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.image-attributes",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.image-attributes.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.param-curves",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effect.param-curves.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effects.inset-shadow",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effects.inset-shadow.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effects.perfect-bound-cover",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.effects.perfect-bound-cover.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.extension.manager",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.extension.manager.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.add-nodes",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.add-nodes.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.alphabet-soup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.alphabet-soup.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.dashit",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.dashit.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.embed-image",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.embed-image.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.extract-image",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.extract-image.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.fractalize",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.fractalize.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.interp-att-g",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.interp-att-g.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.jitter-nodes",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.jitter-nodes.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.multiple.extract-image",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.multiple.extract-image.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.nice-chart",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.nice-chart.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.number-nodes",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.number-nodes.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.pixel-snap",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.pixel-snap.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.restack",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.restack.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.segment-straightener",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.segment-straightener.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.selected.embed-image",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.filter.selected.embed-image.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.follow-link",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.follow-link.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.grid-polar",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.grid-polar.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.pdf-latex",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.pdf-latex.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.printing-marks",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.printing-marks.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.typst-formula",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.generate.typst-formula.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.guillotine",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.guillotine.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.import-web-image",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.import-web-image.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.add-mouse-handler",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.add-mouse-handler.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.auto-texts",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.auto-texts.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.jessyink-effects",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.jessyink-effects.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.key-bindings",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.key-bindings.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.master-slide",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.jessyink.master-slide.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.meshes.mesh-to-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.meshes.mesh-to-path.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.meshes.path-to-mesh",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.meshes.path-to-mesh.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.output.export-slices",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.output.export-slices.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.path.envelope",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.path.envelope.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.path.rubber-stretch",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.path.rubber-stretch.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.path.to-absolute",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.path.to-absolute.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.qr-code",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.qr-code.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.barcode",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.barcode.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.calendar",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.calendar.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.data-matrix",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.data-matrix.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.foldable-box",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.foldable-box.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.grid-cartesian",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.grid-cartesian.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.grid-isometric",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.grid-isometric.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.poly-3d",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.poly-3d.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.rack-gear",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.rack-gear.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.wireframe-sphere",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.render.wireframe-sphere.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.replace-font",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.replace-font.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text-split",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text-split.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.braille",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.braille.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.extract",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.extract.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.flip-case",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.flip-case.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.lowercase",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.lowercase.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.merge",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.merge.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.random-case",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.random-case.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.sentence-case",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.sentence-case.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.title-case",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.title-case.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.uppercase",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.text.uppercase.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.layers-to-svg-font",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.layers-to-svg-font.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.new-glyph-layer",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.new-glyph-layer.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.next-layer",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.next-layer.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.previous-layer",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.previous-layer.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.setup-typography-canvas",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.setup-typography-canvas.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.svg-font-to-layers",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.typography.svg-font-to-layers.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.visualise.measure-length",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.visualise.measure-length.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.set-attribute",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.set-attribute.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.slicer.create-group",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.slicer.create-group.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.slicer.create-rect",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.slicer.create-rect.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.slicer.export",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.slicer.export.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.transmit-attribute",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.web.transmit-attribute.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.webdesign.interactive-mockup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "org.inkscape.webdesign.interactive-mockup.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "page-fit-to-selection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "page-rotate",
+        "enabled": true,
+        "parameter": "i",
+        "state": null
+      },
+      {
+        "action": "paste-height",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-height-separately",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-path-effect",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-size",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-size-separately",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-style",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-width",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-width-separately",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-break-apart",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-combine",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-cut",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-difference",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-division",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-exclusion",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-fill-between-paths",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-flatten",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-fracture",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-intersection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-simplify",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-split",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-union",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "pattern-to-object",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "preferences",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "query-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "query-height",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "query-width",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "query-x",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "query-y",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "quit",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "quit-immediate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "remove-path-effect",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "revision_",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-about-no-options-no-preferences",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-about-no-options-no-preferences.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-area-area-fill-area-artefacts-ptg",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-area-area-fill-area-artefacts-ptg.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-dxfpoints-no-options",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-dxfpoints-no-options.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-engraving",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-engraving.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-graffiti-orientation",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-graffiti-orientation.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-lathe-lathe-modify-path-ptg",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-lathe-lathe-modify-path-ptg.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-orientation-no-options-no-preferences",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-orientation-no-options-no-preferences.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-plasma-prepare-path-no-options-no-preferences",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-plasma-prepare-path-no-options-no-preferences.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-ptg",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-ptg.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-tools-library-no-options-no-preferences",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "ru.cnc-club.filter.gcodetools-tools-library-no-options-no-preferences.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "se.lewerin.filter.dimension",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "se.lewerin.filter.dimension.noprefs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-all",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-by-class",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-by-element",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-by-id",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-by-selector",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-clear",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-invert",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "select-list",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-original",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-bottom",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-empty-backup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-group",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-hide",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-link",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-lock",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-lower",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-make-bitmap-copy",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-raise",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-restore-backup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-set-backup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-stack-down",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-stack-up",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-top",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-ungroup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-ungroup-pop",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-unhide",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-unhide-below",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-unlock",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-unlock-below",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "swap-fill-and-stroke",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "system-data-directory",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-convert-to-glyphs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-convert-to-regular",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-flow-into-frame",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-flow-subtract-frame",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-put-on-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-remove-from-path",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-unflow",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "text-unkern",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "transform-grow",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "transform-grow-screen",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "transform-grow-step",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "transform-reapply",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "transform-remove",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "transform-rotate",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "transform-scale",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "transform-translate",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "tutorial-advanced",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-basic",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-calligraphy",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-design",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-interpolate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-shapes",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-tips",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-tracing",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "tutorial-tracing-pixelart",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "unhide-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "unlock-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "unselect",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "unselect-by-id",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "user-data-directory",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-close",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-crash",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-open",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-query-geometry",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-set-geometry",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      }
+    ],
+    "WINDOW": [
+      {
+        "action": "canvas-color-manage",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-color-mode",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-command-palette",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-commands-bar",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-display-mode",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "canvas-display-mode-cycle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-display-mode-toggle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-flip-horizontal",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-flip-reset",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-flip-vertical",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-interface-mode",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-palette",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-rotate-absolute-degrees",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "canvas-rotate-absolute-radians",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "canvas-rotate-ccw",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-rotate-cw",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-rotate-lock",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-rotate-relative-degrees",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "canvas-rotate-relative-radians",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "canvas-rotate-reset",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-rulers",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-scroll-bars",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-snap-controls-bar",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-split-mode",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "canvas-statusbar",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-tool-control-bar",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-toolbox",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "canvas-zoom-1-1",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-1-2",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-2-1",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-absolute",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-center-page",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-drawing",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-in",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-next",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-out",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-page",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-page-width",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-prev",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-relative",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "canvas-zoom-selection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "dialog-open",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "dialog-toggle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-cleanup",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-close",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-dialog-templates",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-import",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-new",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-open",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-print",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-revert",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-save",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-save-as",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-save-copy",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document-save-template",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-ask-question",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-beginners-guide",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-donate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-faq",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-inkex",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-keys",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-man",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-manual",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-release-notes",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-report-bug",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-svg11-spec",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help-url-svg2-spec",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-bottom",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-delete",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-duplicate",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-from-group",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-hide-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-hide-toggle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-hide-toggle-others",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-lock-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-lock-toggle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-lock-toggle-others",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-lower",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-new",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-new-above",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-next",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-previous",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-raise",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-rename",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-to-group",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-top",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-unhide-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "layer-unlock-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "node-align-horizontal",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "node-align-vertical",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "node-distribute-horizontal",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "node-distribute-vertical",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "page-delete",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "page-new",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-in-place",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "paste-on-page",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-effect-parameter-next",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-inset",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-inset-screen",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "path-offset",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-offset-dynamic",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-offset-linked",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "path-offset-screen",
+        "enabled": true,
+        "parameter": "d",
+        "state": null
+      },
+      {
+        "action": "path-reverse",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-all-layers",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-invert",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-invert-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-none",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-same-fill",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-same-fill-and-stroke",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-same-object-type",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-same-stroke-color",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "select-same-stroke-style",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-group-enter",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-group-exit",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-move-to-layer",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-move-to-layer-above",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "selection-move-to-layer-below",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "shape-builder-mode",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "shape-builder-replace",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "simple-snap-alignment",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "simple-snap-bbox",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "simple-snap-nodes",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-alignment",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-alignment-self",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-bbox",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-bbox-center",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-bbox-corner",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-bbox-edge",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-bbox-edge-midpoint",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-distribution",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-global-toggle",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-grid",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-grid-line",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-guide",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-line-midpoint",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-line-perpendicular",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-line-tangential",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-node-category",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-node-cusp",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-node-smooth",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-object-midpoint",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-others",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-page-border",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-page-margin",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-path",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-path-clip",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-path-intersection",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-path-mask",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-rotation-center",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "snap-text-baseline",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "tool-switch",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "tool-toggle",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "view-focus-toggle",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "view-full-screen-focus",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "view-fullscreen",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-new",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-next",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "window-previous",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      }
+    ]
+  }
+}

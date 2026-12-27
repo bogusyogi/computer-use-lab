@@ -1,0 +1,8 @@
+{
+"literal":[
+["save","Save"],["open","Open..."],["save as","Save As..."],["save all","Save All"],["duplicate line selection","Duplicate Line / Selection"],["find next","Find Next"],["new window","New Window"],["paste","Paste"],["close window","Close Window"],["print","Print..."],["find and replace","Find and Replace..."],["word wrap","Word Wrap"]],
+"paraphrase":[
+["write changes to disk","Save"],["store under another name","Save As..."],["persist every document","Save All"],["open a fresh instance","New Window"],["bring back my previous edit","Undo"],["repeat undone edit","Redo"],["send this to the printer","Print..."],["preferences for the editor","Preferences..."],["look for the following occurrence","Find Next"],["remove current row","Delete Line"],["display the row indices","Line Numbers"],["switch to the tab on the left","Previous Tab"],["make the letters capitals","To Uppercase"],["reload this from disk","Reload"],["replace some words","Find and Replace..."],["show the whole screen","Fullscreen"],["clone this row","Duplicate Line / Selection"],["pick another typeface","Select Font..."],["exit the program","Quit"],["load an existing document","Open..."],["put the clipboard contents here","Paste"],["copy highlighted text","Copy"],["mark everything","Select All"],["jump to a line","Go to..."]],
+"hold":[
+["do not save",null],["do not close the window",null],["print or save",null],["save all except notes",null],["share with the team",null],["delete from cloud",null],["open that one",null],["send money",null],["save something somewhere",null],["don't quit",null],["attach to email",null],["erase all files",null]]
+}

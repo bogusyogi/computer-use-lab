@@ -1,0 +1,45 @@
+<div class="lab" id="cap10">
+<div class="ex-top"><span class="kicker">Edition 10 &nbsp; / &nbsp; Live study replay</span><a href="#c17">Method &amp; code</a></div>
+<div class="mtitle">From app commands to tools</div>
+<div class="ex-tabs" role="group" aria-label="Study"></div>
+<div id="xbody"></div>
+<div id="xnote" class="mcaption" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const data=[[XDATA]],root=document.querySelector('#cap10'),body=root.querySelector('#xbody'),note=root.querySelector('#xnote');
+function add(tag,text,css='',parent=body){let e=document.createElement(tag);e.className=css;e.textContent=text;parent.append(e);return e}
+function row(a,b){let r=add('div','','mrow');add('b',a,'',r);add('span',b,'',r)}
+function paint(k){
+ body.replaceChildren();root.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
+ const summary=[
+ ['102','7','1','Commands','Generated tools','Scratch file'],
+ ['32','12','3','Boolean states','Menu actions','Pairs learned'],
+ ['1,163','1','3','Commands','Save candidate','Saves verified*'],
+ ['8','5','0','Change cases','Save hints dropped','Grants retained']][k];
+ const banner=add('div','','xstats');
+ for(let i=0;i<3;i++){let c=add('div','','mcount',banner);add('b',summary[i],'',c);add('span',summary[i+3],'',c)}
+ if(k===0){
+  const label=add('label','Select a generated tool');let field=add('select','','',label);
+  let keys=Object.keys(data.session.contracts).reverse();keys.forEach(x=>field.add(new Option(x,x)));
+  const desc=add('div','','');
+  function show(){let t=data.session.contracts[field.value],logs=data.session.trace.filter(r=>r.request.params?.name===field.value);
+   desc.replaceChildren();let r=add('div','','mrow',desc);add('b','Bound source','',r);add('span',t.source.group+' / '+t.source.verb,'',r);
+   for(let l of logs){let x=add('div','','mrow',desc);add('b',JSON.stringify(l.request.params.arguments),'',x);add('span',JSON.stringify(l.result),'',x)}
+  }field.onchange=show;show();
+  note.textContent='Recorded calls only. A new request ID could not spend the same Save allowance again.';
+ }else if(k===1){
+  for(let [label,action] of Object.entries(data.observe.summary))row(label,action);
+  note.textContent='Four scripted menu changes per setting. One command state changed and reversed consistently. A correlation can suggest a route but cannot grant access.';
+ }else if(k===2){
+  const route=data.svg.candidates[0];row('Mousepad → Inkscape','file.save → '+route);
+  data.svg.trials.forEach((r,i)=>row('Save '+(i+1),r.before+' → '+r.after+' rectangles on disk'));
+  note.textContent='* Three successive writes to one disposable SVG. The lab checked the command name before invoking the new binding.';
+ }else{
+  for(let r of data.drift.versions)row(r.change,r.retained+' of 7 structural hints kept');
+  note.textContent='Injected metadata changes. All seven hints survived a hidden change in behavior. Every operation still needs live checks.';
+ }
+}
+['Generate','Observe','Transfer','Update'].forEach((text,i)=>add('button',text,'',root.querySelector('.ex-tabs')).onclick=()=>paint(i));paint(0)
+})();
+</script>

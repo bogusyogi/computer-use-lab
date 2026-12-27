@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "pilot",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "pilot\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "pilot\n",
+        "two\n"
+      ],
+      "after": [
+        "pilot\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 1,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "pilot",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "pilot",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "pilot\n",
+        "two\n"
+      ],
+      "after": [
+        "pilot",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    }
+  ],
+  "summary": {
+    "A": 2
+  }
+}

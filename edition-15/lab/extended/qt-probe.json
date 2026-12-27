@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "commands": 86
+  },
+  "actions": [
+    "open_kcommand_bar",
+    "options_show_statusbar",
+    "options_show_menubar",
+    "settings_show_tab_bar",
+    "settings_show_full_path",
+    "settings_show_url_nav_bar",
+    "settings_style",
+    "colorscheme_menu",
+    "view_prev_tab",
+    "view_next_tab",
+    "switch_to_tab_1",
+    "switch_to_tab_2",
+    "switch_to_tab_3",
+    "switch_to_tab_4",
+    "switch_to_tab_5",
+    "switch_to_tab_6",
+    "switch_to_tab_7",
+    "switch_to_tab_8",
+    "switch_to_tab_9",
+    "switch_to_tab_10",
+    "view_quick_open",
+    "hamburger_menu",
+    "view_split_vert",
+    "view_split_horiz",
+    "view_split_vert_move_doc",
+    "view_split_horiz_move_doc",
+    "view_close_current_space",
+    "view_close_others",
+    "view_hide_others",
+    "view_split_toggle",
+    "go_next_split_view",
+    "go_prev_split_view",
+    "go_left_split_view",
+    "go_right_split_view",
+    "go_upward_split_view",
+    "go_downward_split_view",
+    "view_split_move_right",
+    "view_split_move_left",
+    "view_split_move_up",
+    "view_split_move_down",
+    "viewspace_focus_nav_bar",
+    "help_welcome_page",
+    "toggle_active_viewspace_scroll_sync",
+    "detach_active_view_doc",
+    "file_new",
+    "file_open",
+    "file_open_recent",
+    "file_save_all",
+    "file_reload_all",
+    "file_copy_filepath",
+    "file_open_containing_folder",
+    "file_rename",
+    "file_delete",
+    "file_properties",
+    "file_compare",
+    "file_close_orphaned",
+    "file_close",
+    "file_close_other",
+    "file_close_all",
+    "reopen_latest_closed_document",
+    "file_close_window",
+    "file_quit",
+    "view_new_view",
+    "fullscreen",
+    "file_open_with",
+    "options_configure_keybinding",
+    "options_configure_toolbars",
+    "options_configure",
+    "help_plugins_contents",
+    "sessions",
+    "sessions_new",
+    "session_open_recent",
+    "session_open_session",
+    "sessions_manage",
+    "sessions_save",
+    "sessions_save_as",
+    "view_history_back",
+    "view_history_forward",
+    "git_show_file_history",
+    "help_contents",
+    "help_whats_this",
+    "help_report_bug",
+    "switch_application_language",
+    "help_about_app",
+    "help_about_kde",
+    "help_donate"
+  ],
+  "accessible": {
+    "page tab listsame.txt - two": {
+      "name": "same.txt - two",
+      "api": [
+        "Accessible",
+        "Component",
+        "Action",
+        "Selection"
+      ],
+      "state": [
+        1124075776,
+        0
+      ],
+      "actions": [
+        [
+          "SetFocus",
+          "Sets the focus",
+          ""
+        ]
+      ],
+      "current": "same.txt - two"
+    },
+    "page tabsame.txt - one": {
+      "name": "same.txt - one",
+      "api": [
+        "Accessible",
+        "Component",
+        "Action"
+      ],
+      "state": [
+        1128270080,
+        0
+      ],
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ]
+    },
+    "page tabsame.txt - two": {
+      "name": "same.txt - two",
+      "api": [
+        "Accessible",
+        "Component",
+        "Action"
+      ],
+      "state": [
+        1136662784,
+        0
+      ],
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ]
+    },
+    "textsame.txt - one": {
+      "name": "same.txt - one",
+      "api": [
+        "Accessible",
+        "Component",
+        "Text",
+        "EditableText"
+      ],
+      "state": [
+        16910720,
+        0
+      ],
+      "value": "one\n"
+    },
+    "textsame.txt - two": {
+      "name": "same.txt - two",
+      "api": [
+        "Accessible",
+        "Component",
+        "Text",
+        "EditableText"
+      ],
+      "state": [
+        1124211072,
+        0
+      ],
+      "value": "two\n"
+    }
+  }
+}

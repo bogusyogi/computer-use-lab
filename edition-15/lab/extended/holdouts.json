@@ -1,0 +1,1880 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "alpha",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "alpha",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 1,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 2,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "alpha\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 3,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "alpha",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "alpha",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 4,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 5,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "alpha\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 6,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 7,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "café",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "café",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 8,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 9,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "café\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "after": [
+        "café\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 10,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 11,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 12,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 13,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 14,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "two\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 15,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "café\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "café\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 16,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "café\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "café\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 17,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "café\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "after": [
+        "café\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 18,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "after": [
+        "alpha\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 19,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "after": [
+        "alpha\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 20,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "fresh",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 21,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "alpha",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "after": [
+        "alpha",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 22,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "café",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "café",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 23,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "alpha",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "after": [
+        "alpha",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 24,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "alpha",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "alpha",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 25,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 26,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "café\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "café\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 27,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "alpha",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "after": [
+        "alpha",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 28,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "café",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "after": [
+        "café",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 29,
+      "app": "featherpad",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "two\n"
+      ],
+      "after": [
+        "alpha\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 30,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "fresh",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "café\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 0,
+        "title": "*[home]/first.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "after": [
+        "café\n",
+        "other\n"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 31,
+      "app": "featherpad",
+      "acquire": 1,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "alpha",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          }
+        ]
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "last": {
+        "index": 1,
+        "title": "*[home]/second.txt"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "alpha\n",
+        "other\n"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 32,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "Δ 漢字 👩🏾‍🔬",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 33,
+      "app": "pluma",
+      "acquire": 1,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "café",
+        "other"
+      ],
+      "start": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "after": [
+        "café",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    },
+    {
+      "id": 34,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 1,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "café",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 1,
+        "title": "*second.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "B",
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "after": [
+        "café",
+        "other"
+      ],
+      "final": 1,
+      "result": "B"
+    },
+    {
+      "id": 35,
+      "app": "pluma",
+      "acquire": 0,
+      "dispatch": 0,
+      "which": "old",
+      "draft": "café",
+      "edits": [
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ],
+        [
+          {
+            "showing": true,
+            "focused": true
+          },
+          {
+            "showing": false,
+            "focused": false
+          }
+        ]
+      ],
+      "staged": [
+        "café",
+        "other"
+      ],
+      "start": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "last": {
+        "index": 0,
+        "title": "*first.txt (~) - Pluma"
+      },
+      "same_ref": true,
+      "old_name": "Save",
+      "prediction": "A",
+      "reply": true,
+      "disk": [
+        "café\n",
+        "two\n"
+      ],
+      "after": [
+        "café",
+        "other"
+      ],
+      "final": 0,
+      "result": "A"
+    }
+  ],
+  "summary": {
+    "B": 18,
+    "A": 18
+  }
+}

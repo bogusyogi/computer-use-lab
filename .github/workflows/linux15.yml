@@ -1,0 +1,39 @@
+name: linux15
+on:
+  push:
+    branches: [claude/edition-15]
+    paths: [edition-15/**, .github/setup-linux.sh, .github/workflows/linux15.yml, '!edition-15/**/recorded15/**']
+permissions:
+  contents: read
+concurrency:
+  group: linux15
+  cancel-in-progress: true
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: unit, run: 'cd edition-15 && python3 -B -m unittest discover -s tests'}
+          - {name: review15, run: 'cd edition-15/lab/durable && python3 -B review15.py /tmp/out/r.json pilot-$GITHUB_RUN_ID 5 150'}
+          - {name: scenarios, run: 'cd edition-15/lab/durable && python3 -B shards.py scenarios.py /tmp/out/s.json 4 1'}
+          - {name: live14, run: 'cd edition-15/lab/durable && python3 -B shards.py live14.py /tmp/out/l.json 2 browser 1'}
+          - {name: late, run: 'cd edition-15/lab/durable && python3 -B late_checks.py /tmp/out/c.json pilot 5'}
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup-linux.sh
+      - run: |
+          set -o pipefail
+          mkdir -p /tmp/out
+          (${{ matrix.run }}) 2>&1 | tee /tmp/out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: /tmp/out

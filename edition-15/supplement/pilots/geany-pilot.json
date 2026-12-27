@@ -1,0 +1,296 @@
+{
+  "summary": {
+    "saved": 1,
+    "wrong_tab": 1,
+    "wrong_bytes": 1
+  },
+  "rows": [
+    {
+      "id": 0,
+      "route": "checked",
+      "change": "switch",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 1,
+      "route": "current",
+      "change": "switch",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "current",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 2,
+      "route": "checked",
+      "change": "hook",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "arm",
+          "reply": "armed",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "wrong_bytes"
+    }
+  ]
+}

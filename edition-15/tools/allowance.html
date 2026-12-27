@@ -1,0 +1,47 @@
+<div id="allowance" class="lab" aria-label="Effect allowance example">
+  <div class="labhead"><div class="kicker"><i></i> Try a second request</div><span>Simulation only</span></div>
+  <h4>“Delete the current note.” The user selected A.</h4>
+  <div class="settings">
+    <label>First request for A
+      <select id="firstEffect">
+        <option value="done">Deletion confirmed</option>
+        <option value="unknown">Delivery uncertain</option>
+        <option value="failed">Proven no effect</option>
+      </select>
+    </label>
+    <label>New request ID, same authorization
+      <select id="nextEffect">
+        <option value="b">Delete note B</option>
+        <option value="a">Delete note A</option>
+      </select>
+    </label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="strip">
+      <div class="unit"><span>01 &nbsp; AUTHORIZED</span><strong>Note A only</strong><small>One deletion</small></div>
+      <div class="unit"><span>02 &nbsp; ALLOWANCE</span><strong id="slot"></strong><small id="remaining"></small></div>
+      <div class="unit device"><span>03 &nbsp; NEXT STEP</span><strong id="effectNext"></strong><small>No input sent</small></div>
+    </div>
+    <p id="effectWhy"></p>
+  </div>
+</div>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  function display(){
+    const status=$('firstEffect').value, other=$('nextEffect').value==='b';
+    const [slot,free]=({done:['Spent',0],unknown:['Reserved',0],failed:['Released',1]})[status];
+    $('slot').textContent=slot;
+    $('remaining').textContent=free+' of 1 available';
+    const [decision,reason]=other?
+        ['Reject B','The authorization names A. A new selection does not grant permission to delete B.'+
+        (status==='unknown'?' Delivery to A still needs reconciliation.':status==='failed'?' An unused allowance still belongs to A.':' The requested deletion is already complete.')]:
+        status==='done'?['Return receipt','A was deleted. Return the stored evidence and finish without sending another command.']:
+        status==='unknown'?['Reconcile','The first deletion might have succeeded. Keep the allowance reserved and use an authoritative read before deciding what remains.']:
+        ['Revalidate','The first attempt cannot take effect. Recheck the original identity, current state, policy and any required approval before a fresh attempt.'];
+    $('effectNext').textContent=decision;
+    $('effectWhy').textContent=reason;
+  }
+  ['firstEffect','nextEffect'].forEach(id=>$(id).addEventListener('change',display));display()
+})()
+</script>
