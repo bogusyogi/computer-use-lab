@@ -529,11 +529,11 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
         // Raising a window changes its tree for a moment, and then the engine rightly refuses. Try until the draft is there.
         let mut now = String::new();
         for _ in 0..8 {
+        front(i)();
         let (s, n) = area(ids[i])?;
         // Notepad marks a document as changed only when keys arrive, so the text goes in as typing there.
         let action = Action::SetValue(t.to_string());
         let o = if MAC { quick.clone() } else { ActOptions { min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..quick.clone() } };
-        front(i)();
         let _ = a.act(&s.id, Some(&n), action, &o);
         // Say so if the draft did not arrive, instead of blaming the save.
         let (s2, n2) = area(ids[i])?;
