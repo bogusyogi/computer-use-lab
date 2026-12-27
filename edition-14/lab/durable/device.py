@@ -40,14 +40,14 @@ class Device:
         self.operators=grants.get('operators',{})
         self.grants={}
         for g in grants['tasks']:
-            writes=[r for r in g['open']['requirements'] if r['limit']]
-            # One write per task keeps the slot arithmetic a database constraint. Refuse what is not enforced.
-            if len(writes)!=1 or writes[0]['limit']!=1 or g['open']['perception']['ceiling']!='off':raise ValueError('unsupported grant')
+            writes={r['key']:r for r in g['open']['requirements'] if r['limit']}
+            # Each write is one effect with its own permission, which keeps the arithmetic a database constraint. Refuse what is not enforced.
+            if not writes or any(w['limit']!=1 for w in writes.values()) or len({r['key'] for r in g['open']['requirements']})!=len(g['open']['requirements']) or g['open']['perception']['ceiling']!='off':raise ValueError('unsupported grant')
             # The host names each permission to write. It is never on the wire, so no caller can mint a second one.
             a=g.get('authorizations')
-            if type(a)!=dict or set(a)!={writes[0]['key']} or not all(type(v)==str and 0<len(v)<=512 for v in a.values()):raise ValueError('unsupported grant')
+            if type(a)!=dict or set(a)!=set(writes) or not all(type(v)==str and 0<len(v)<=512 for v in a.values()) or len(set(a.values()))!=len(a):raise ValueError('unsupported grant')
             if not set(g.get('operators',()))<=set(self.operators):raise ValueError('unsupported grant')
-            self.grants[g['open']['scope']]=dict(g,write=writes[0])
+            self.grants[g['open']['scope']]=dict(g,writes=writes)
         self.drivers=drivers
         self.hook=hook or (lambda place,task:None)
         self.ledger=self.ledger_type(store)
@@ -101,13 +101,8 @@ class Device:
             self.waits[r['id']]=dict(self.waits.get(r['id'],{}),at=time.monotonic()+step,step=step)
     def look_again(self,r):
         if r['phase']!='reserved':return self.follow_up(r)
-        g=self.grants.get(r['task'])
         with self.ledger.lock:t=self.ledger.task(self.ledger.db,r['task'])
-        if not g:found=dict(state='unknown',basis='grant_missing')
-        elif not self.unchanged(t):found=dict(state='unknown',basis='grant_changed')   # Another driver could misread this operation.
-        else:
-            try:found=self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),bool(t['revoked']))
-            except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
+        found=self.proof(r,bool(t['revoked']))
         self.settle(r['id'],r['task'],r['request'],found)
     def proof(self,r,cancel):
         """What the driver can establish about a stored operation right now. Never sends the effect."""
@@ -115,7 +110,8 @@ class Device:
         with self.ledger.lock:t=self.ledger.task(self.ledger.db,r['task'])
         if not g:return dict(state='unknown',basis='grant_missing')
         if not self.unchanged(t):return dict(state='unknown',basis='grant_changed')
-        try:return self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),cancel)
+        if r['requirement'] not in g['writes']:return dict(state='unknown',basis='grant_changed')
+        try:return self.drivers[g['driver']].outcome(r['id'],self.bound(g,r['requirement']),json.loads(r['before']),cancel)
         except Exception as e:return dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
     def follow_up(self,r):
         """A person closed this operation. Keep asking the target what really happened, and record it beside the decision."""
@@ -199,26 +195,39 @@ class Device:
     # Projections
     def head(self,t):return dict(v=3,session=t['session'],task=t['id'])
     def versions(self,t):return dict(intent_rev=1,policy_rev=self.grants[t['id']]['policy_rev'],lease_epoch=t['lease'])
-    def occupied(self,db,task):return any(self.allowance(db,task)[k] for k in ('reserved','consumed'))
-    def allowance(self,db,task,spend=None):
-        """Counts every stored operation of the task, whatever the current grant says. spend names one that is being consumed now."""
-        w=self.grants[task]['write']
-        rows=self.ledger.operations(db,task)
+    def bound(self,g,key):
+        """The grant as one driver call sees it: this write, and the private record that belongs to it."""
+        return dict(g,write=g['writes'][key],record=g.get('records',{}).get(key,g.get('record')))
+    def occupied(self,db,task,key):return any(self.allowance(db,task,key)[k] for k in ('reserved','consumed'))
+    def allowances(self,db,task,spend=None):return [self.allowance(db,task,k,spend) for k in self.grants[task]['writes']]
+    def allowance(self,db,task,key,spend=None):
+        """Counts every stored operation for one write, whatever the current grant says. spend names one that is being consumed now."""
+        w=self.grants[task]['writes'][key]
+        rows=[r for r in self.ledger.operations(db,task) if r['requirement']==key]
         pending=[r['id'] for r in rows if r['phase']=='reserved' and r['id']!=spend]
         # A decided operation has spent its authorization. That is accounting, not proof that anything happened.
         spent=sum(r['phase']!='reserved' and r['phase']!='released' for r in rows)
-        return dict(id='allow-'+w['key'],requirement=w['key'],authorized=1,reserved=len(pending),consumed=spent+bool(spend),pending=pending,binding=w['binding'])
+        return dict(id='allow-'+key,requirement=key,authorized=1,reserved=len(pending),consumed=spent+bool(spend),pending=pending,binding=w['binding'])
     def goal(self,db,t,spend=None):
-        reqs=[r['key'] for r in self.grants[t['id']]['open']['requirements']]
-        w=self.grants[t['id']]['write']['key']
-        a=self.allowance(db,t['id'],spend)
+        g=self.grants[t['id']]
+        reqs=[r['key'] for r in g['open']['requirements']]
+        ops=self.ledger.operations(db,t['id'])
+        attested=[r['id'] for r in ops if r['phase'].startswith('attested') and r['id']!=spend]
+        # Every stored unresolved write counts, including one the current grant no longer names.
+        pending=[r['id'] for r in ops if r['phase']=='reserved' and r['id']!=spend]
         facts=json.loads(t['facts'])
-        # A read made under an older lease is history. It cannot finish the task.
-        attested=[r['id'] for r in self.ledger.operations(db,t['id']) if r['phase'].startswith('attested') and r['id']!=spend]
-        met=[r for r in reqs if (a['consumed'] and not attested if r==w else facts.get(r)==[True,t['lease']])]
-        pending=[w] if a['reserved'] else []
+        met,waiting=[],[]
+        for r in reqs:
+            if r not in g['writes']:
+                # A read made under an older lease is history. It cannot finish the task.
+                if facts.get(r)==[True,t['lease']]:met.append(r)
+            elif self.done(db,t['id'],r,spend):met.append(r)
+            elif self.allowance(db,t['id'],r,spend)['reserved']:waiting.append(r)
         state='stopped' if t['revoked'] else 'reconciling' if pending else 'unverified' if attested else 'verified' if len(met)==len(reqs) else 'running'
-        return dict(state=state,satisfied=met,open=[r for r in reqs if r not in met+pending],uncertain=a['pending']+attested)
+        return dict(state=state,satisfied=met,open=[r for r in reqs if r not in met+waiting],uncertain=pending+attested)
+    def done(self,db,task,key,spend):
+        """Proven, not merely decided."""
+        return any(r['requirement']==key and (r['phase']=='consumed' or r['id']==spend) for r in self.ledger.operations(db,task))
     def receipt(self,db,row,task,rid,found,live):
         g=self.grants[task]
         d=self.drivers[g['driver']]
@@ -234,18 +243,30 @@ class Device:
                       proof=['driver_record',found['basis']],prompt_kind='none'),
             interruption=dict(prompts=0,remaining=0,state='clear'),goal=goal,usage=METER.copy(),
             evidence=[dict(found['evidence'],id='after-'+row['id'],source=d.source,snapshot='post-'+row['id'])],
-            allowance=self.allowance(db,task,row['id']))
+            allowance=self.allowance(db,task,row['requirement'],row['id']))
+    def look(self,g,task):
+        """Observe every write's target. A spent write whose target has moved on is left out, so it cannot block the others."""
+        with self.ledger.lock:spent={k for k in g['writes'] if self.allowance(self.ledger.db,task,k)['consumed']}
+        seen={}
+        for k in g['writes']:
+            try:seen[k]=self.drivers[g['driver']].observe(self.bound(g,k))
+            except Exception:
+                if k not in spent or len(spent)==len(g['writes']):raise
+        return seen
     def view(self,db,t,rid,seen):
         epoch=self.ledger.bump(db,t['id'],'epoch')
         snap=f"v{self.ledger.generation}-{epoch}"
-        ref=snap+':target'
         g=self.grants[t['id']]
-        ready=not seen['done'] and not self.occupied(db,t['id'])
-        self.views[t['id']]=dict(epoch=epoch,snapshot=snap,ref=ref,seen=seen)
+        d=self.drivers[g['driver']]
+        nodes,refs=[],{}
+        for key,one in seen.items():
+            refs[key]=f'{snap}:{key}'
+            ready=not one['done'] and not self.occupied(db,t['id'],key)
+            nodes.append(dict(one['node'],ref=refs[key],actions=[d.op] if ready else [],source=d.source))
+        self.views[t['id']]=dict(epoch=epoch,snapshot=snap,refs=refs,seen=seen)
         return dict(**self.head(t),request_id=rid,**self.versions(t),view_epoch=epoch,snapshot=snap,scope=t['id'],surface=g['surface'],
             complete=False,projection='matches_only',coverage=[dict(scope='bound target',complete=True),dict(scope='remaining surface',complete=False,reason='not_requested')],
-            nodes=[dict(seen['node'],ref=ref,actions=[self.drivers[g['driver']].op] if ready else [],source=self.drivers[g['driver']].source)],
-            more=['remaining surface'])
+            nodes=nodes,more=['remaining surface'])
 
     # Protocol
     def call(self,principal,q):
@@ -273,8 +294,10 @@ class Device:
             return t,old
         db.execute('insert into request(task,id,principal,method,digest,generation) values(?,?,?,?,?,?)',
                    (task,q['request_id'],principal,q['method'],d,self.ledger.generation))
+        self.prune(db,task)
         return t,None
     def halt(self,task):self.halted.add(task)
+    def prune(self,db,task):self.ledger.prune(db,task,self.grants[task].get('request_cap',64))
     def live(self,db,t):
         if t['revoked'] or t['id'] in self.halted:raise Refuse('stopped')
         if self.expired(db,t):raise Refuse('expired')
@@ -303,7 +326,7 @@ class Device:
                 if not self.unchanged(t):raise Refuse('grant_changed')
                 o=g['open']
                 return dict(**self.head(t),request_id=rid,**self.versions(t),requirements=[r['key'] for r in o['requirements']],
-                    capabilities=[*METHODS,self.drivers[g['driver']].op],planner=dict(kind='host',reason='direct_script'),allowances=[self.allowance(db,task)],
+                    capabilities=[*METHODS,self.drivers[g['driver']].op],planner=dict(kind='host',reason='direct_script'),allowances=self.allowances(db,task),
                     limits={k:o[k] for k in ('operating_profile','perception','placement','interaction','disclosure','budget')})
         except Refuse as e:return failure(rid,str(e))
     def observe(self,principal,q,task,g):
@@ -314,7 +337,7 @@ class Device:
                 if old:raise Refuse('replayed_read')
                 self.live(db,t)
                 if (q['surface'],q['scope'])!=(g['surface'],task) or set(q)-{'v','method','request_id','session','task','surface','scope'}:raise Refuse('unsupported_projection')
-            try:seen=self.drivers[g['driver']].observe(g)
+            try:seen=self.look(g,task)
             except Hold as e:raise Refuse('held_'+str(e))
             except Exception:raise Refuse('provider_failure')
             with self.ledger.tx() as db:
@@ -331,9 +354,9 @@ class Device:
                 self.live(db,t)
                 wanted=[r for r in g['open']['requirements'] if not r['limit']]
                 if q['scope']!=task or 'operation' in q or 'deadline_ms' in q or q['predicates']!=[{k:r[k] for k in (*EXPECT,'args') if k in r} for r in wanted]:raise Refuse('unsupported_predicate')
-                if not self.allowance(db,task)['consumed']:raise Refuse('write_first')
+                if not all(self.allowance(db,task,k)['consumed'] for k in g['writes']):raise Refuse('write_first')
                 lease=t['lease']
-            try:results=[self.drivers[g['driver']].check(g,r) for r in wanted]
+            try:results=[self.drivers[g['driver']].check(self.bound(g,next(iter(g['writes']))),r) for r in wanted]
             except Exception:raise Refuse('provider_failure')
             with self.ledger.tx() as db:
                 t=self.ledger.task(db,task)
@@ -347,8 +370,9 @@ class Device:
         try:
             with self.ledger.tx() as db:
                 t,_=self.admit(db,principal,q,task)
-                a=self.allowance(db,task)
-                r=dict(**self.head(t),request_id=rid,seq=self.ledger.bump(db,task),goal=self.goal(db,t),allowances=[a],reservations=a['pending'])
+                allow=self.allowances(db,task)
+                unresolved=[r['id'] for r in self.ledger.operations(db,task) if r['phase']=='reserved']
+                r=dict(**self.head(t),request_id=rid,seq=self.ledger.bump(db,task),goal=self.goal(db,t),allowances=allow,reservations=unresolved)
                 row=(self.ledger.operations(db,task) or [None])[-1]
                 phase='task'
                 if 'original_request_id' in q or 'operation' in q:
@@ -374,7 +398,7 @@ class Device:
                     self.ledger.log(db,task,'stopped',dict(request=rid))
                     t=self.ledger.task(db,task)
                 self.views.pop(task,None)
-                pending=self.allowance(db,task)['pending']
+                pending=[r['id'] for r in self.ledger.operations(db,task) if r['phase']=='reserved']
                 return dict(**self.head(t),request_id=rid,lease_epoch=t['lease'],queue_blocked=True,release='pending' if pending else 'released',in_flight=pending)
         except Refuse as e:return failure(rid,str(e))
         except (sqlite3.Error,Stale):
@@ -388,7 +412,7 @@ class Device:
         if row and row['phase'].startswith('attested'):raise Refuse('operator_decided')
         if row:raise Refuse('released_use_new_request')
         raise Refuse(old['outcome'] or ('interrupted_use_new_request' if old['generation']!=self.ledger.generation else 'in_progress'))
-    def book(self,op,t,g,w,rid,fresh):
+    def book(self,op,t,g,w,rid,fresh,asked):
         """The reservation. Returns only after it is committed, and nothing is sent until it returns."""
         task=t['id']
         with self.ledger.tx() as db:
@@ -397,11 +421,12 @@ class Device:
             if now['lease']!=t['lease']:raise Refuse('stale_lease')
             self.flying.add(op)
             if self.suspect(db,w['binding'],fresh,g['driver']):raise Refuse('object_suspect')
-            if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']]):raise Refuse('occupied')
+            if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']],asked):raise Refuse('occupied')
     def act(self,principal,q,task,g):
         rid=q['request_id']
         d=self.drivers[g['driver']]
-        w=g['write']
+        key=q.get('requirement')
+        w=g['writes'].get(key)
         try:
             with self.ledger.tx() as db:
                 t,old=self.admit(db,principal,q,task)
@@ -411,20 +436,25 @@ class Device:
             with self.ledger.tx() as db:
                 self.live(db,t)
                 view=self.views.pop(task,None)
-                if self.occupied(db,task):raise Refuse('occupied')
-                if not view:raise Refuse('observe_first')
+                if not w:raise Refuse('binding_mismatch')
+                if self.occupied(db,task,key):raise Refuse('occupied')
+                if not view or key not in view['refs']:raise Refuse('observe_first')
                 expected=dict(**self.head(t),request_id=rid,method='act',**self.versions(t),surface=g['surface'],view_epoch=view['epoch'],snapshot=view['snapshot'],
-                    requirement=w['key'],allowance_id='allow-'+w['key'],op=dict(kind=d.op,ref=view['ref']),expect={k:w[k] for k in EXPECT if k in w},deadline_ms=q['deadline_ms'])
+                    requirement=key,allowance_id='allow-'+key,op=dict(kind=d.op,ref=view['refs'][key]),expect={k:w[k] for k in EXPECT if k in w},deadline_ms=q['deadline_ms'])
                 if q!=expected:raise Refuse('binding_mismatch')
                 spent=db.execute("select count(*) from operation where task=? and (basis is null or basis not in ('never_delivered','never_started','stopped_before_send'))",(task,)).fetchone()[0]
                 if spent>=g['open']['budget']['dispatches']:raise Refuse('budget_exhausted')
-            try:fresh=d.observe(g)
+                # Withdrawn attempts cost no budget but do leave rows. Bound those too.
+                if len(self.ledger.operations(db,task))>=4*g['open']['budget']['dispatches']:raise Refuse('attempts_exhausted')
+            gw=self.bound(g,key)
+            seen=view['seen'][key]
+            try:fresh=d.observe(gw)
             except Hold as e:raise Refuse('held_'+str(e))
             except Exception:raise Refuse('provider_failure')
-            if (fresh['subject'],fresh['instance'])!=(view['seen']['subject'],view['seen']['instance']) or fresh['done']:raise Refuse('changed')
+            if (fresh['subject'],fresh['instance'])!=(seen['subject'],seen['instance']) or fresh['done']:raise Refuse('changed')
             self.hook('before_reserve',task)
             op='op-'+secrets.token_hex(8)
-            try:self.book(op,t,g,w,rid,fresh)
+            try:self.book(op,t,g,w,rid,fresh,(principal,digest(q)))
             except BaseException:
                 self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.
                 raise
@@ -433,7 +463,7 @@ class Device:
         try:
             self.hook('reserved',task)
             # This process has sent nothing yet, so a stop that arrived after admission can still win.
-            found=dict(state='never',basis='stopped_before_send',evidence={}) if self.stopped_late(task) else d.deliver(op,g,fresh,min(q['deadline_ms'],10000)/1000)
+            found=dict(state='never',basis='stopped_before_send',evidence={}) if self.stopped_late(task) else d.deliver(op,gw,fresh,min(q['deadline_ms'],10000)/1000)
             self.hook('delivered',task)
         except NotStarted:found=dict(state='never',basis='never_started',evidence={})
         except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
@@ -445,7 +475,7 @@ class Device:
         try:
             with self.ledger.lock:stopped=self.ledger.task(self.ledger.db,task)['revoked']
             if not stopped:
-                seen=d.observe(g)
+                seen=self.look(g,task)
                 with self.ledger.tx() as db:
                     t=self.ledger.task(db,task)
                     if not t['revoked']:next_view=self.view(db,t,rid,seen)

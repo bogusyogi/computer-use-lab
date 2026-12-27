@@ -43,7 +43,7 @@ create trigger follow_final before update on follow begin select raise(abort,'fo
 create trigger follow_keep before delete on follow begin select raise(abort,'follow'); end;
 create trigger keep_operation before delete on operation begin select raise(abort,'retained'); end;
 create trigger keep_task before delete on task begin select raise(abort,'retained'); end;
-create trigger keep_request before delete on request begin select raise(abort,'retained'); end;
+create trigger keep_request before delete on request when old.op is not null begin select raise(abort,'retained'); end;
 create trigger stop_is_final before update on task when old.revoked=1 and new.revoked=0 begin select raise(abort,'revoked'); end;
 create trigger grant_is_final before update on task when new.principal<>old.principal or new.opened<>old.opened or new.digest<>old.digest
   or new.expires_ms<>old.expires_ms or new.lease<old.lease begin select raise(abort,'grant'); end;
@@ -119,7 +119,14 @@ class Ledger:
     def operations(self,db,task):return db.execute('select * from operation where task=? order by rowid',(task,)).fetchall()
     def reserved(self,db):return db.execute("select * from operation where phase='reserved' order by rowid").fetchall()
     # Transitions
-    def reserve(self,db,op,task,requirement,request,binding,before,authorization):
+    def prune(self,db,task,cap):
+        """Keeps the newest cap requests that started no operation. A request that did is never dropped."""
+        db.execute('delete from request where task=? and op is null and rowid not in (select rowid from request where task=? and op is null order by rowid desc limit ?)',(task,task,cap))
+    def link(self,db,op,task,request,asked):
+        """Records which request started the operation, even if pruning took its row while it was being admitted."""
+        if not db.execute('update request set op=? where task=? and id=?',(op,task,request)).rowcount:
+            db.execute("insert into request(task,id,principal,method,digest,generation,op) values(?,?,?,'act',?,?,?)",(task,request,asked[0],asked[1],self.generation,op))
+    def reserve(self,db,op,task,requirement,request,binding,before,authorization,asked):
         """Returns False if any live effect or unresolved write already holds the slot."""
         try:
             db.execute("insert into operation values(?,?,?,?,?,?,?,?,?,'reserved',null,null,null)",(op,task,requirement,request,self.generation,
@@ -127,7 +134,7 @@ class Ledger:
         except sqlite3.IntegrityError as e:
             if 'UNIQUE' in str(e):return False
             raise
-        db.execute('update request set op=? where task=? and id=?',(op,task,request))
+        self.link(db,op,task,request,asked)
         self.log(db,task,'reserved',dict(op=op,request=request))
         return True
     # The host's authorization is the whole effect identity. The request, task, route and controller are deliberately absent.

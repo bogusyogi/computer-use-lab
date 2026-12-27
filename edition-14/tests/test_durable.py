@@ -332,7 +332,7 @@ class ControlTests(Case):
         self.assertEqual([other(v) for v in ('guarded','request_only','no_object_lock')],[1,1,2])
     def test_accounting_stays_true_without_the_guard(self):
         b=self.bed(Fake('unknown'),variant='no_object_lock')
-        b.d.occupied=lambda db,task:False
+        b.d.occupied=lambda db,task,key:False
         b.d.ledger.effect=lambda binding,op,authorization:op
         s=b.script()
         s.open()

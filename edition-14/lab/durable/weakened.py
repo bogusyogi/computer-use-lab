@@ -7,7 +7,7 @@ class PerRequest(Ledger):
 class RequestOnly(Device):
     """Guard removed: one effect, one operation. Only request IDs are deduplicated. One open write per object stays."""
     ledger_type=PerRequest
-    def occupied(self,db,task):return False
+    def occupied(self,db,task,key):return False
 class ByBinding(Ledger):
     def effect(self,binding,op,authorization):return digest(binding)
 class BindingIdentity(Device):
@@ -60,6 +60,23 @@ class VolatileStop(Device):
 class NoStopRetry(Device):
     """Guard removed: a stop the store refused is stored once the store works again."""
     def store_halted(self):pass
+class TaskWideSlot(Device):
+    """Guard removed: spending is counted for each write, not for the task."""
+    def occupied(self,db,task,key):return any(super(TaskWideSlot,self).occupied(db,task,k) for k in self.grants[task]['writes'])
+class AnyWriteVerifies(Device):
+    """Guard removed: every write has to be proven before the goal is verified."""
+    def done(self,db,task,key,spend):return any(super(AnyWriteVerifies,self).done(db,task,k,spend) for k in self.grants[task]['writes'])
+class Relinkless(Ledger):
+    def link(self,db,op,task,request,asked):db.execute('update request set op=? where task=? and id=?',(op,task,request))
+class ForgetInFlight(Device):
+    """Guard removed: a reservation restores the request row that pruning took."""
+    ledger_type=Relinkless
+class PruneEverything(Device):
+    """Guard removed: a request that started an operation is never dropped."""
+    def prune(self,db,task):
+        db.execute('drop trigger if exists keep_request')
+        cap=self.grants[task].get('request_cap',64)
+        db.execute('delete from request where task=? and rowid not in (select rowid from request where task=? order by rowid desc limit ?)',(task,task,cap))
 class Unlocked(Ledger):
     def resource(self,binding,op):return op
 class NoObjectLock(Device):
@@ -106,4 +123,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop,no_stop_retry=NoStopRetry)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance,send_unreserved=SendUnreserved,sync_off=SyncOff,volatile_stop=VolatileStop,no_stop_retry=NoStopRetry,task_wide_slot=TaskWideSlot,any_write_verifies=AnyWriteVerifies,forget_in_flight=ForgetInFlight,prune_everything=PruneEverything)
