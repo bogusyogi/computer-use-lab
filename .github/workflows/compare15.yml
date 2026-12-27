@@ -1,0 +1,32 @@
+name: compare15
+on:
+  push:
+    branches: [claude/edition-15]
+    paths: [.github/workflows/compare15.yml]
+permissions:
+  contents: read
+jobs:
+  matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [edition-14, edition-15]
+        copy: [1, 2, 3]
+    name: ${{ matrix.edition }}-${{ matrix.copy }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/setup-linux.sh
+      - run: |
+          set -o pipefail
+          mkdir -p /tmp/out; nproc | tee /tmp/out/cores.txt; cd ${{ matrix.edition }}/lab/durable
+          python3 -B shards.py restart.py /tmp/out/m.json 4 browser 3 2>&1 | tee /tmp/out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.edition }}-${{ matrix.copy }}
+          path: /tmp/out
