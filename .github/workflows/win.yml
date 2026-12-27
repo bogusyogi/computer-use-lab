@@ -11,16 +11,16 @@ jobs:
       matrix:
         os: [windows-2022, windows-2025]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q uiautomation==2.0.29
+      - run: pip install -q uiautomation==2.0.29 jsonschema==4.26.0
       - name: Probe
-        timeout-minutes: 6
-        run: python -B edition-15/lab/windows/probe.py out
+        timeout-minutes: 15
+        run: mkdir out; python -X utf8 -B edition-15/lab/stock/study.py out/notepad.json pilot notepad 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
