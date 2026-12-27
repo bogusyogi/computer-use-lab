@@ -6,6 +6,8 @@ Edition 13 finished milestone 1 for controlled targets and one route of mileston
 
 **Status: done for the targets in chapter 20.** Start at lab/durable. Still open, in this order:
 
+- Prove the lost-reply fault. Record the disconnect, derive `injected` from the timeline, make the audit require it and run a new cohort. See [ERRATA.md](ERRATA.md).
+- Allow a new authorization of an effect that was already completed. Add a host-issued authorization identity and test it in both directions.
 - Let an operator settle a held write. attention.py only shows it. A held write blocks its object until the target gives proof. Record who decided, on what evidence, and keep the decision apart from device receipts.
 - Allow more than one write per task. The device refuses such grants today.
 - Test power loss, a full disk and a store on a network filesystem.

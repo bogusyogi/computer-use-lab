@@ -20,6 +20,7 @@ The handoff includes the offline reader, all 20 numbered chapters, reference imp
 
 ## Authority when documents disagree
 
+- **[ERRATA.md](ERRATA.md) comes first.** It corrects chapter 20 and the reader, and lists what the campaign records do not prove.
 - Chapter 20 is the newest, then chapter 19. Their recordings update earlier status statements. Verification.md is historical and begins with Edition 11. The previous “not run” entry for the paired test now has evidence for controlled GTK and Chromium counters only. No production pair is qualified.
 - The durable device in lab/durable replaces the chart device in lab/device for new work. It ran the frozen fault schedule as one integrated service. It is qualified only for the controlled targets in chapter 20.
 - The chart device implements a narrow six-call profile and cannot restart. The fault campaign and two-app journey are separate programs. Their successes cannot be combined into a production guarantee.
