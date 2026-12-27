@@ -16,16 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Probe
         run: |
-          cd edition-15/lab/mac
-          sw_vers; id -un; stat -f %Su /dev/console; csrutil status; python3 --version; swift --version 2>&1 | head -1
-          swiftc -O axprobe.swift -o /tmp/axprobe
-          mkdir -p /tmp/t/a /tmp/t/b; echo one > /tmp/t/a/same.txt; echo two > /tmp/t/b/same.txt
-          defaults write com.apple.TextEdit NSQuitAlwaysKeepsWindows -bool false
-          open -a TextEdit /tmp/t/a/same.txt /tmp/t/b/same.txt; sleep 6
-          /tmp/axprobe
-          screencapture -x /tmp/screen.png || true
+          sw_vers
+          edition-15/lab/mac/probe2.sh 2>&1 | tee /tmp/probe2.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: probe-${{ matrix.os }}
-          path: /tmp/screen.png
+          path: |
+            /tmp/probe2.txt
+            /tmp/conflict.png
