@@ -15,7 +15,8 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 const MAC: bool = cfg!(target_os = "macos");
-const LIMITS: Limits = Limits { max_depth: 14, max_nodes: 1500 };
+const LIMITS: Limits = Limits { max_depth: 14, max_nodes: 4000 };
+const SCROLL: &str = if MAC { "scroll 190" } else { "scroll 600" };
 type Engine = Automation<NativePlatform>;
 type Res<T> = std::result::Result<T, String>;
 
@@ -269,9 +270,10 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
     // The accessibility tree and the window list agree only a moment after the window appears.
     let end = Instant::now() + Duration::from_secs(15);
     let target = loop {
-        let t = Target::window(f.pid, window(&a, f.pid, "Bench main")?);
-        match a.snapshot(t.clone(), LIMITS) {
-            Ok(s) if s.root.count() > 3 => break t,
+        // On macOS the main window is asked for through accessibility, because the window list hides titles and lists helpers.
+        let t = if MAC { Target::app(f.pid) } else { Target::window(f.pid, window(&a, f.pid, "Bench main")?) };
+        match a.snapshot(t, LIMITS) {
+            Ok(s) if s.root.count() > 12 && s.window_id.is_some() => break Target::window(f.pid, s.window_id.unwrap()),
             other if Instant::now() > end => return Err(format!("fixture unreadable: {:?}", other.err())),
             _ => ms(150),
         }
@@ -345,9 +347,9 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         "rows_scrolled_before" | "rows_scrolled_at_gate" => {
             let b = row_button(&snap.root, "Row 0004").ok_or("no button for Row 0004")?;
             if case.ends_with("before") {
-                f.tell("scroll 600");
+                f.tell(SCROLL);
             } else {
-                seam(&a, move || tell(&dir, n, "scroll 600"));
+                seam(&a, move || tell(&dir, n, SCROLL));
             }
             let r = a.act(&snap.id, Some(&b.id), Action::Press, &opts);
             ms(300);
@@ -392,7 +394,11 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
                     return Ok((answer(&r), f.log(), res, format!("count {before} then {after:?}")));
                 }
                 let r = a.act_verified(&snap.id, Some(&b.id), Action::Press, &opts).map_err(err)?;
-                (format!("{:?} verdict {:?}", r.outcome.receipt.result, r.verdict), f.log(), if format!("{:?}", r.verdict).contains("NoEffect") { "reported_no_effect" } else { "reported_effect" }, String::new())
+                (format!("{:?} verdict {:?}", r.outcome.receipt.result, r.verdict), f.log(), match format!("{:?}", r.verdict) {
+                    v if v.contains("NoEffect") => "reported_no_effect",
+                    v if v.contains("Unmeasured") => "reported_unproven",
+                    _ => "reported_effect",
+                }, String::new())
             }
         }
         // Two controllers were given the same wish. Each has looked, and each acts once.
@@ -520,15 +526,23 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
         }
     };
     for (i, t) in ["draft a", "draft b"].iter().enumerate() {
+        // Raising a window changes its tree for a moment, and then the engine rightly refuses. Try until the draft is there.
+        let mut now = String::new();
+        for _ in 0..8 {
         let (s, n) = area(ids[i])?;
         // Notepad marks a document as changed only when keys arrive, so the text goes in as typing there.
         let action = Action::SetValue(t.to_string());
         let o = if MAC { quick.clone() } else { ActOptions { min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..quick.clone() } };
         front(i)();
-        a.act(&s.id, Some(&n), action, &o).map_err(err)?;
+        let _ = a.act(&s.id, Some(&n), action, &o);
         // Say so if the draft did not arrive, instead of blaming the save.
         let (s2, n2) = area(ids[i])?;
-        let now = s2.root.by_id(&n2).and_then(|x| x.value.clone()).unwrap_or_default();
+        now = s2.root.by_id(&n2).and_then(|x| x.value.clone()).unwrap_or_default();
+        if now.trim_end() == *t {
+            break;
+        }
+        ms(300);
+        }
         if now.trim_end() != *t {
             quit();
             return Err(format!("the draft did not arrive: {now:?}"));

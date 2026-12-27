@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022]
+        os: [macos-15-intel]
         rules: [today, target, blind, best]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
@@ -28,13 +28,13 @@ jobs:
       - name: Build
         run: |
           cd compare; cargo build --release
-          if [ "$RUNNER_OS" = macOS ]; then swiftc -O fixtures/Bench.swift -o target/fixture; else
+          if [ "$RUNNER_OS" = macOS ]; then A=target/Bench.app/Contents; mkdir -p $A/MacOS; swiftc -O fixtures/Bench.swift -o $A/MacOS/Bench; cp fixtures/Info.plist $A/; codesign -f -s - target/Bench.app; else
             FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
             "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'; fi
       - name: Bench
         timeout-minutes: 60
         run: |
-          mkdir -p out; cd compare; F=target/fixture; [ "$RUNNER_OS" = Windows ] && F=target/fixture.exe
+          mkdir -p out; cd compare; F=target/Bench.app/Contents/MacOS/Bench; [ "$RUNNER_OS" = Windows ] && F=target/fixture.exe
           RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json pilot ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
