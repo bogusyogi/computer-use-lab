@@ -1,0 +1,35 @@
+name: mac
+on:
+  push:
+    branches: [claude/edition-15-mac]
+permissions:
+  contents: read
+concurrency:
+  group: mac
+  cancel-in-progress: true
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Study
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          python3 -m venv /tmp/v; /tmp/v/bin/pip install -q jsonschema==4.26.0 pyobjc-framework-ApplicationServices==12.1 || /tmp/v/bin/pip install -q jsonschema==4.26.0 pyobjc-framework-ApplicationServices
+          mkdir -p /tmp/out; /tmp/v/bin/pip freeze > /tmp/out/packages.txt
+          /tmp/v/bin/python -B edition-15/lab/stock/study.py /tmp/out/textedit.json edition15-final textedit 3 2>&1 | tee /tmp/out/log.txt
+          screencapture -x /tmp/out/end.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.os }}
+          path: /tmp/out

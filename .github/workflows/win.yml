@@ -1,0 +1,33 @@
+name: win
+on:
+  push:
+    branches: [claude/edition-15-win]
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q uiautomation==2.0.29 jsonschema==4.26.0
+      - run: mkdir out
+      - name: Notepad
+        timeout-minutes: 40
+        run: python -X utf8 -B edition-15/lab/stock/study.py out/notepad.json edition15-final notepad 5
+      - name: Rows
+        if: always()
+        timeout-minutes: 30
+        run: python -X utf8 -B edition-15/lab/windows/rows.py out/rows.json edition15-final 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: win-${{ matrix.os }}
+          path: out
