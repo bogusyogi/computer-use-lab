@@ -1,0 +1,291 @@
+diff --git a/crates/rightkit-automation/src/engine.rs b/crates/rightkit-automation/src/engine.rs
+index b62c98f..c299b05 100644
+--- a/crates/rightkit-automation/src/engine.rs
++++ b/crates/rightkit-automation/src/engine.rs
+@@ -3,6 +3,7 @@
+ //! `Platform`.
+ 
+ use crate::admission::{Admission, Admit, EffectKind, EffectRequest, Settled};
++use crate::experiment::{self, rules, Rules};
+ use crate::events::{Counters, DeniedBy, Journal, LifecycleEvent, Metrics};
+ use crate::focus::FocusWatch;
+ use crate::in_app::InApp;
+@@ -1315,6 +1316,58 @@ impl<P: Platform> Automation<P> {
+             FocusWatch::start(move || p.frontmost(), Duration::from_millis(10))
+         });
+ 
++        // Benchmark: the last gate before each native call, under the rules being compared.
++        let op = rc.seq;
++        let want_window = window_id;
++        let bound_label = label.clone();
++        let gate = |first: bool, menu: bool, keys: bool| -> std::result::Result<(), TierFail> {
++            let refuse = |why: String| TierFail { error: Error::Blocked(why), stop: true };
++            if rules() == Rules::Today {
++                return Ok(());
++            }
++            if first {
++                if opts.guard != Guard::Off {
++                    let fresh = self.snapshot(target.clone(), limits).map_err(|_| refuse("the target can no longer be read".into()))?;
++                    self.store.lock().unwrap().pop_back();
++                    if fresh.fingerprint != stored_fp {
++                        return Err(refuse("the target changed before it was sent".into()));
++                    }
++                }
++                if let (Some(e), Some((role, name, _))) = (&el, &bound_label) {
++                    let live = self.p.read(e).ok_or_else(|| refuse("the control is gone".into()))?;
++                    let now = live.name.clone().or_else(|| live.description.clone()).or_else(|| live.identifier.clone());
++                    if live.role != *role || now != *name {
++                        return Err(refuse("the control is another one now".into()));
++                    }
++                    if matches!(rules(), Rules::Blind | Rules::Best) && role == "button" {
++                        // What it is called, and what it shows. A person reads the second, a program the first.
++                        let mut shown: Vec<String> = live.description.iter().filter(|_| live.name.is_some()).cloned().collect();
++                        shown.extend(self.p.children(e).iter().filter_map(|c| self.p.read(c)).filter(|c| c.role == "text").filter_map(|c| c.name.or(c.value)));
++                        let key = |s: &str| s.trim().to_lowercase();
++                        if let Some(n) = &live.name {
++                            if shown.iter().any(|s| !key(s).is_empty() && key(s) != key(n)) {
++                                return Err(refuse("the control's two names disagree".into()));
++                            }
++                        }
++                    }
++                }
++                // A menu belongs to the main window, and global keys to the one in front.
++                if let Some(w) = want_window {
++                    let here = if menu {
++                        self.p.root(&Target::app(pid)).ok().and_then(|r| self.p.window_of(&r))
++                    } else if keys {
++                        self.p.frontmost().filter(|f| f.pid == pid).and_then(|f| f.window_id.or_else(|| self.p.root(&Target::app(pid)).ok().and_then(|r| self.p.window_of(&r))))
++                    } else {
++                        Some(w)
++                    };
++                    if here != Some(w) {
++                        return Err(refuse("another window would receive it".into()));
++                    }
++                }
++            }
++            experiment::admit(op, first).map_err(refuse)
++        };
++
+         // The ladder.
+         let mut last_err: Option<Error> = None;
+         let mut done = false;
+@@ -1345,6 +1398,7 @@ impl<P: Platform> Automation<P> {
+                 action,
+                 front0,
+                 &owner,
++                &gate,
+             ) {
+                 Ok(detail) => {
+                     rc.attempts.push(Attempt {
+@@ -1370,6 +1424,7 @@ impl<P: Platform> Automation<P> {
+                 }
+             }
+         }
++        experiment::finished(op);
+         if opts.settle_ms > 0 {
+             std::thread::sleep(Duration::from_millis(opts.settle_ms));
+         }
+@@ -1642,6 +1697,7 @@ impl<P: Platform> Automation<P> {
+         action: &Action,
+         front0: Option<i32>,
+         owner: &OwnerInput,
++        gate: &dyn Fn(bool, bool, bool) -> std::result::Result<(), TierFail>,
+     ) -> std::result::Result<String, TierFail> {
+         let skip = |s: &'static str| TierFail {
+             error: Error::Unsupported(s),
+@@ -1649,12 +1705,17 @@ impl<P: Platform> Automation<P> {
+         };
+         match tier {
+             Tier::Semantic => match action {
+-                Action::MenuPress(path) => self
+-                    .p
+-                    .menu_press(pid, path)
+-                    .map(|_| "menu AXPress".to_string())
+-                    .map_err(TierFail::soft),
+-                Action::TypeText(text) => self.semantic_type(pid, el, text),
++                Action::MenuPress(path) => {
++                    gate(true, true, false)?;
++                    self.p
++                        .menu_press(pid, path)
++                        .map(|_| "menu AXPress".to_string())
++                        .map_err(TierFail::native)
++                }
++                Action::TypeText(text) => {
++                    gate(true, false, false)?;
++                    self.semantic_type(pid, el, text)
++                }
+                 Action::FillSecret { secret, .. } => {
+                     let e = el.ok_or_else(|| TierFail {
+                         error: Error::Invalid("fill_secret needs an element".into()),
+@@ -1670,14 +1731,18 @@ impl<P: Platform> Automation<P> {
+                         error: Error::Invalid(format!("{} needs an element", action.name())),
+                         stop: true,
+                     })?;
+-                    self.p.semantic(e, action).map_err(TierFail::soft)
++                    gate(true, false, false)?;
++                    self.p.semantic(e, action).map_err(TierFail::native)
+                 }
+                 Action::Click {
+                     point: None,
+                     button: Button::Left,
+                     count: 1,
+                 } => match el {
+-                    Some(e) => self.p.semantic(e, &Action::Press).map_err(TierFail::soft),
++                    Some(e) => {
++                        gate(true, false, false)?;
++                        self.p.semantic(e, &Action::Press).map_err(TierFail::native)
++                    }
+                     None => Err(skip("click needs an element or a point")),
+                 },
+                 _ => Err(skip("no semantic form")),
+@@ -1733,9 +1798,10 @@ impl<P: Platform> Automation<P> {
+                     self.admit_keys(pid, window, &evs)?;
+                     let mut n = 0;
+                     for ev in &evs {
++                        gate(n == 0, false, false)?;
+                         self.p.post(pid, window, ev).map_err(|e| TierFail {
++                            stop: n > 0 || TierFail::unclear(&e),
+                             error: e,
+-                            stop: n > 0,
+                         })?;
+                         n += 1;
+                         if matches!(ev, InputEvent::Key(_)) && evs.len() > 1 {
+@@ -1774,6 +1840,7 @@ impl<P: Platform> Automation<P> {
+                     }
+                     let mut n = 0;
+                     for ev in &evs {
++                        gate(n == 0, false, true)?;
+                         // The owner touched the keyboard or mouse since the act began: stop before this
+                         // event, put the window that was in front back, and say whose hands are on it.
+                         if owner.used() {
+@@ -1934,6 +2001,16 @@ pub(crate) struct TierFail {
+     pub stop: bool,
+ }
+ impl TierFail {
++    /// The call may have worked although it reported an error. The published engine climbs on after any error.
++    fn unclear(e: &Error) -> bool {
++        rules() != Rules::Today && matches!(e, Error::Platform(..))
++    }
++    fn native(e: Error) -> Self {
++        TierFail {
++            stop: Self::unclear(&e),
++            error: e,
++        }
++    }
+     fn soft(e: Error) -> Self {
+         TierFail {
+             error: e,
+diff --git a/crates/rightkit-automation/src/experiment.rs b/crates/rightkit-automation/src/experiment.rs
+new file mode 100644
+index 0000000..3372e4f
+--- /dev/null
++++ b/crates/rightkit-automation/src/experiment.rs
+@@ -0,0 +1,96 @@
++//! Benchmark only. The same engine under three sets of rules, chosen by RK_RULES, so every arm runs one binary.
++//!
++//! today   the published engine, unchanged
++//! target  the written design: bind the exact effect, check it again against live state just before the native call, record the
++//!         step as in flight first, treat an unclear result as unknown and never send it again, stop between native calls
++//! blind   the separately built lab: one admission per operation under one lock with stop, two names must agree, the caller's
++//!         last look (such as a file revision) comes just before the admission, unclear results stay held
++//! best    target and blind together, with an admission for every native call
++use std::collections::HashSet;
++use std::sync::{Mutex, OnceLock};
++use std::time::Instant;
++
++#[derive(Clone, Copy, PartialEq, Eq, Debug)]
++pub enum Rules {
++    Today,
++    Target,
++    Blind,
++    Best,
++}
++pub fn rules() -> Rules {
++    static R: OnceLock<Rules> = OnceLock::new();
++    *R.get_or_init(|| match std::env::var("RK_RULES").as_deref() {
++        Ok("target") => Rules::Target,
++        Ok("blind") => Rules::Blind,
++        Ok("best") => Rules::Best,
++        _ => Rules::Today,
++    })
++}
++type Look = Box<dyn Fn() -> bool + Send>;
++/// What the caller binds to the next act, beside the snapshot.
++#[derive(Default)]
++pub struct Bound {
++    pub expires: Option<Instant>,
++    /// One wish of a person. It is spent by the first operation that is sent for it.
++    pub wish: Option<String>,
++    /// The caller's own last look, for things the engine cannot know. Used by blind and best only: the design has no such rule.
++    pub last_look: Option<Look>,
++}
++#[derive(Default)]
++struct State {
++    stopped: bool,
++    bound: Bound,
++    spent: HashSet<String>,
++    in_flight: Vec<u64>,
++}
++static STATE: OnceLock<Mutex<State>> = OnceLock::new();
++fn state() -> std::sync::MutexGuard<'static, State> {
++    STATE.get_or_init(Default::default).lock().unwrap_or_else(|p| p.into_inner())
++}
++pub fn bind(b: Bound) {
++    state().bound = b;
++}
++pub fn reset() {
++    *state() = State::default();
++    crate::policy::reset_kill();
++}
++/// Stop. Says which operations may already have left. Today's engine has no such answer, so there it is None.
++pub fn stop() -> Option<Vec<u64>> {
++    let mut s = state();
++    s.stopped = true;
++    crate::policy::kill();
++    (rules() != Rules::Today).then(|| s.in_flight.clone())
++}
++pub fn finished(op: u64) {
++    state().in_flight.retain(|x| *x != op);
++}
++/// The last gate before one native call. Recording the operation and asking about stop happen under one lock.
++pub fn admit(op: u64, first: bool) -> Result<(), String> {
++    let r = rules();
++    if r == Rules::Today {
++        return Ok(());
++    }
++    let mut s = state();
++    if !first && r == Rules::Blind {
++        return Ok(()); // One operation was admitted once. The lab never had an operation made of many inputs.
++    }
++    if s.stopped {
++        return Err("stopped before it was sent".into());
++    }
++    if s.bound.expires.is_some_and(|e| Instant::now() >= e) {
++        return Err("expired before it was sent".into());
++    }
++    // A second method of the same operation was already admitted, and has already spent the wish.
++    if first && !s.in_flight.contains(&op) {
++        if matches!(r, Rules::Blind | Rules::Best) && s.bound.last_look.as_ref().is_some_and(|f| !f()) {
++            return Err("the caller's last look failed".into());
++        }
++        if let Some(w) = s.bound.wish.clone() {
++            if !s.spent.insert(w) {
++                return Err("this wish was already carried out".into());
++            }
++        }
++        s.in_flight.push(op);
++    }
++    Ok(())
++}
+diff --git a/crates/rightkit-automation/src/lib.rs b/crates/rightkit-automation/src/lib.rs
+index f0c4196..9b28caa 100644
+--- a/crates/rightkit-automation/src/lib.rs
++++ b/crates/rightkit-automation/src/lib.rs
+@@ -44,6 +44,7 @@ pub mod delivery;
+ pub mod desktop;
+ pub mod engine;
+ pub mod events;
++pub mod experiment;
+ pub mod focus;
+ pub mod foreign;
+ pub mod hands;

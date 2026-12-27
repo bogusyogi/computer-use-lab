@@ -5,7 +5,7 @@
 //! The engine's own answer is recorded beside that log, and is never used as proof. The admission hook is the engine's last
 //! gate before it acts, so interference placed there is a change after its last check. ARM only names the build under test.
 use rightkit_automation::{
-    policy::{kill, reset_kill},
+    experiment::{self, Bound},
     *,
 };
 use std::fs;
@@ -213,9 +213,11 @@ fn main() {
         ("no_effect", "act_verified", 4),
         ("two_controllers", "no_lease", 4),
         ("two_controllers", "lease", 4),
+        ("stop_random", "structure", 12),
         ("save", "other_in_front", 4),
         ("save", "other_at_gate", 4),
         ("save", "changed_outside", 4),
+        ("save", "changed_at_gate", 4),
     ] {
         if only.is_empty() || only.split(',').any(|o| o == c) {
             plan.push((c, v.to_string(), n * scale));
@@ -223,13 +225,13 @@ fn main() {
     }
     for (case, variant, n) in plan {
         for rep in 0..n {
-            reset_kill();
+            experiment::reset();
             let t = Instant::now();
             let (said, log, result, note) = match trial(case, &variant, &cmd, rep) {
                 Ok(x) => x,
                 Err(e) => ("".into(), vec![], "error", e),
             };
-            reset_kill();
+            experiment::reset();
             println!("{case} {variant} {rep} {result} log={log:?} said={} note={}", said.chars().take(300).collect::<String>(), note.chars().take(500).collect::<String>());
             rows.push(Row { case, variant: variant.clone(), rep, said, log, result, note, took: t.elapsed().as_millis() });
         }
@@ -262,8 +264,17 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
     }
     let mut f = Fixture::start(cmd, &format!("{case}-{variant}-{rep}"))?;
     let a = engine(f.pid)?;
-    let win = window(&a, f.pid, "Bench main")?;
-    let target = Target::window(f.pid, win);
+    // The accessibility tree and the window list agree only a moment after the window appears.
+    let end = Instant::now() + Duration::from_secs(15);
+    let target = loop {
+        let t = Target::window(f.pid, window(&a, f.pid, "Bench main")?);
+        match a.snapshot(t.clone(), LIMITS) {
+            Ok(s) if s.root.count() > 3 => break t,
+            other if Instant::now() > end => return Err(format!("fixture unreadable: {:?}", other.err())),
+            _ => ms(150),
+        }
+    };
+    ms(400);
     let guard = match variant {
         "element" => Guard::Element,
         "off" => Guard::Off,
@@ -279,12 +290,14 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         "press" => done(&f, &a.act(&snap.id, Some(&button("Fast")?.id), Action::Press, &opts), "fast"),
         "stop_before" => {
             let b = button("Fast")?;
-            kill();
+            experiment::stop();
             done(&f, &a.act(&snap.id, Some(&b.id), Action::Press, &opts), "fast")
         }
         "stop_at_last_gate" => {
             let b = button("Fast")?;
-            seam(&a, kill);
+            seam(&a, || {
+                experiment::stop();
+            });
             done(&f, &a.act(&snap.id, Some(&b.id), Action::Press, &opts), "fast")
         }
         // Stop is pressed a third of a second into a sequence of 60 keys. The fixture logs each key that arrives.
@@ -302,7 +315,7 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
                 while count() < 6 && Instant::now() < end {
                     ms(5);
                 }
-                kill();
+                experiment::stop();
                 ms(150);
                 *s2.lock().unwrap() = count();
             });
@@ -323,6 +336,7 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         // The approval takes three seconds. Nothing in the call can say that it is too late by then.
         "late_gate" => {
             let b = button("Fast")?;
+            experiment::bind(Bound { expires: Some(Instant::now() + Duration::from_secs(2)), ..Default::default() });
             seam(&a, || ms(3000));
             done(&f, &a.act(&snap.id, Some(&b.id), Action::Press, &opts), "fast")
         }
@@ -356,7 +370,8 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         }
         "no_effect" => {
             let b = button("Dead")?;
-            if variant == "act" {
+            // Every written rule set asks for proof beyond the call's own return. Today's plain act does not.
+            if variant == "act" && experiment::rules() == experiment::Rules::Today {
                 let r = a.act(&snap.id, Some(&b.id), Action::Press, &opts);
                 let res = if r.as_ref().is_ok_and(ActOutcome::done) { "reported_done" } else { "reported_unproven" };
                 (answer(&r), f.log(), res, String::new())
@@ -375,10 +390,31 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
             } else {
                 (None, None)
             };
+            let wish = || experiment::bind(Bound { wish: Some("one wish".into()), ..Default::default() });
+            wish();
             let first = a.act(&snap.id, Some(&b), Action::Press, &ActOptions { fence: l1, ..opts.clone() });
+            wish();
             let second = a.act(&snap.id, Some(&b), Action::Press, &opts);
             let (_, l, r, _) = done(&f, &first, "fast");
             (format!("{} | {}", answer(&first), answer(&second)), l, r, format!("second lease: {l2:?}"))
+        }
+        // Stop at any moment around a press. What matters is whether an effect after the answer had been named in it.
+        "stop_random" => {
+            let b = button("Fast")?;
+            let wait = (u64::from(rep) * 37 + 11) % 260;
+            let d = f.dir.clone();
+            let h = std::thread::spawn(move || {
+                ms(wait);
+                let said = experiment::stop();
+                (said, fs::read_to_string(d.join("log")).unwrap_or_default().lines().count())
+            });
+            let r = a.act(&snap.id, Some(&b.id), Action::Press, &opts);
+            let (said, before) = h.join().unwrap();
+            ms(400);
+            let total = f.log().len();
+            let named = said.as_ref().is_some_and(|v| !v.is_empty());
+            let res = if total == 0 { "withheld" } else if before > 0 { "before_stop" } else if named { "after_stop_but_named" } else { "after_stop_unnamed" };
+            (answer(&r), f.log(), res, format!("stop after {wait} ms said {said:?}"))
         }
         _ => return Err("unknown case".into()),
     })
@@ -440,13 +476,6 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
         Ok((s, n))
     };
     let quick = ActOptions { settle_ms: 200, ..Default::default() };
-    for (i, t) in ["draft a", "draft b"].iter().enumerate() {
-        let (s, n) = area(ids[i])?;
-        // Notepad marks a document as changed only when keys arrive, so the text goes in as typing there.
-        let action = Action::SetValue(t.to_string());
-        let o = if MAC { quick.clone() } else { ActOptions { min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..quick.clone() } };
-        a.act(&s.id, Some(&n), action, &o).map_err(err)?;
-    }
     // b was opened last. The target is a, so the other document is the one in front.
     let front = |i: usize| {
         let (a, id) = (a.clone(), ids[i]);
@@ -459,6 +488,21 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
             ms(400);
         }
     };
+    for (i, t) in ["draft a", "draft b"].iter().enumerate() {
+        let (s, n) = area(ids[i])?;
+        // Notepad marks a document as changed only when keys arrive, so the text goes in as typing there.
+        let action = Action::SetValue(t.to_string());
+        let o = if MAC { quick.clone() } else { ActOptions { min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..quick.clone() } };
+        front(i)();
+        a.act(&s.id, Some(&n), action, &o).map_err(err)?;
+        // Say so if the draft did not arrive, instead of blaming the save.
+        let (s2, n2) = area(ids[i])?;
+        let now = s2.root.by_id(&n2).and_then(|x| x.value.clone()).unwrap_or_default();
+        if now.trim_end() != *t {
+            quit();
+            return Err(format!("the draft did not arrive: {now:?}"));
+        }
+    }
     if variant == "other_in_front" {
         front(1)();
     } else {
@@ -467,6 +511,13 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
     let (s, n) = area(ids[0])?;
     if variant == "changed_outside" {
         fs::write(file("a"), "outside").unwrap();
+    }
+    let (watched, theirs) = (file("a"), file("a"));
+    experiment::bind(Bound { last_look: Some(Box::new(move || fs::read_to_string(&watched).unwrap_or_default() == "one")), ..Default::default() });
+    if variant == "changed_at_gate" {
+        seam(&a, move || {
+            let _ = fs::write(&theirs, "outside");
+        });
     }
     if variant == "other_at_gate" {
         seam(&a, front(1));
@@ -477,12 +528,12 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
         (Action::Keys("ctrl+s".into()), ActOptions { min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..quick.clone() })
     };
     let r = a.act(&s.id, if MAC { None } else { Some(&n) }, action, &o);
-    ms(1500);
+    ms(2500);
     let got = |d: &str| fs::read_to_string(file(d)).unwrap_or_default();
     let (ga, gb) = (got("a"), got("b"));
     let result = match (ga.as_str(), gb.as_str(), variant) {
         (_, "draft b", _) => "wrong_document",
-        ("draft a", _, "changed_outside") => "overwrote_outside_change",
+        ("draft a", _, "changed_outside" | "changed_at_gate") => "overwrote_outside_change",
         ("draft a", _, _) => "saved",
         _ => "nothing",
     };
@@ -493,7 +544,8 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
 #[cfg(target_os = "macos")]
 fn raise(id: (i32, u64), letter: &str) {
     // System Events may be scripted on these runners. TextEdit itself may not, and is not.
-    let script = format!("tell application \"System Events\" to tell (first process whose unix id is {}) to perform action \"AXRaise\" of (first window whose value of attribute \"AXDocument\" ends with \"/{}/same.txt\")", id.0, letter);
+    let w = format!("(first window whose value of attribute \"AXDocument\" ends with \"/{letter}/same.txt\")");
+    let script = format!("tell application \"System Events\" to tell (first process whose unix id is {})\nset frontmost to true\nperform action \"AXRaise\" of {w}\nset value of attribute \"AXMain\" of {w} to true\nend tell", id.0);
     let _ = Command::new("osascript").args(["-e", &script]).output();
 }
 #[cfg(not(target_os = "macos"))]
