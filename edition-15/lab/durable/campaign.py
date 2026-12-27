@@ -14,7 +14,7 @@ from oracle import judge
 import environment,shards
 sys.path.insert(0,str(ROOT/'tests'))
 import reliability
-COHORT='linux-gtk-chromium-durable-14'
+COHORT='linux-gtk-chromium-durable-15'
 FILES=['lab/durable/'+n for n in (*shards.CORE,'campaign.py','audit.py','environment.py')]+['lab/paired/counter.py','lab/native/dummy.conf','tests/reliability.py','examples/Core.schema.json']
 def scopes(target):return target,target+'-rival'
 def freeze(out):
@@ -98,7 +98,7 @@ def one(svc,host,grants,x):
 def shard(out,part,i,n):
     plan=[x for x in json.loads((out/'schedule.json').read_text()) if x['trial']%n==i]
     from gtk_host import Gtk
-    with tempfile.TemporaryDirectory(prefix='cu-campaign-') as tmp,chromium(tmp) as (endpoint,page,version),Path(part).open('x') as f:
+    with tempfile.TemporaryDirectory(prefix='cu-campaign-',ignore_cleanup_errors=True) as tmp,chromium(tmp) as (endpoint,page,version),Path(part).open('x') as f:
         hosts=dict(browser=Browser(page),native=Gtk(tmp))
         drivers=dict(browser=dict(kind='click',endpoint=endpoint),native=dict(kind='gtk',socket=hosts['native'].path))
         grants={s:grant(x['target'],x['route'],task=s,wall=3600000) for x in plan for s in scopes(x['target'])}

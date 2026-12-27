@@ -5,18 +5,19 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 LAB=ROOT/'lab/durable'
 REC=LAB/'recorded14/final'
+OLD=LAB/'frozen14'   # The exact Edition 14 files these recordings name. The working code has changed since.
 sys.path.insert(0,str(LAB));sys.path.insert(0,str(ROOT/'tools'))
 import audit,shards
 def data(n):return json.loads((REC/(n+'.json')).read_text())
 FILES=[p.stem for p in REC.glob('*.json') if p.stem!='INDEX']
 class Pins(unittest.TestCase):
-    def test_every_recording_was_made_by_this_code(self):
+    def test_every_recording_was_made_by_the_kept_code(self):
         self.assertEqual(len(FILES),15)
         for n in FILES:
             sources=data(n)['sources']
             self.assertGreaterEqual(len(sources),18,n)
             for name,digest in sources.items():
-                self.assertEqual(shards.sha(LAB/name) if '/' not in name else shards.sha(ROOT/'lab'/name),digest,(n,name))
+                self.assertEqual(shards.sha(OLD/'lab'/(name if '/' in name else 'durable/'+name)),digest,(n,name))
 class Claims(unittest.TestCase):
     def test_guarded_rows_and_controls(self):
         for n in ('scenarios-g','live14-browser-g','live14-gtk-g'):
@@ -40,7 +41,8 @@ class Claims(unittest.TestCase):
         self.assertGreaterEqual(len(rows),1500)
         self.assertEqual(Counter((r['result'],r['inputs']) for r in rows),{('held',0):len(rows)})
     def test_campaign(self):
-        r=audit.check(REC/'campaign')
+        for name,digest in json.loads((REC/'campaign/manifest.json').read_text())['files'].items():self.assertEqual(shards.sha(OLD/name),digest,name)
+        r=audit.check(REC/'campaign',current=False)
         self.assertEqual((r['eligible_for_review'],r['cohort'],r['outcomes']),(True,'linux-gtk-chromium-durable-14',dict(browser=dict(verified=500),native=dict(verified=500))))
     def test_chapter_quotes_the_rows(self):
         from numbers14 import blocks

@@ -228,7 +228,7 @@ def main(out,shard=0,shards=1):
     rows=[]
     for n,x in enumerate(plan(),1):
         if n%shards!=shard:continue
-        with tempfile.TemporaryDirectory(prefix='cu-save-') as d:
+        with tempfile.TemporaryDirectory(prefix='cu-save-',ignore_cleanup_errors=True) as d:
             try:row=trial(d,n,x)
             except Exception as e:row=dict(result='error',faults=['error'],reason=repr(e)[-500:])
         rows.append(dict(id=n,variant=x['arm'],**x,**row))

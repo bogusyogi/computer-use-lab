@@ -1,9 +1,9 @@
 """Durable device state. SQLite enforces the invariants. Python only asks.
 
-One process owns the store at a time (flock, released by the kernel at death).
+One process owns the store at a time (a file lock, released by the kernel at death).
 Every boot is a new generation. A stale generation can neither admit nor settle.
 """
-import fcntl,hashlib,json,os,sqlite3,threading,time
+import hashlib,json,os,sqlite3,threading,time
 from contextlib import contextmanager
 
 VERSION=2   # Effects are now keyed by authorization. A version 1 store is refused: its spent effects have other keys.
@@ -55,6 +55,15 @@ INDEXES=("""create table if not exists handoff(operation text primary key refere
     "create index if not exists operation_task on operation(task)",
     "create index if not exists operation_attested on operation(resource) where phase in ('attested_applied','attested_not_applied')",
     "create index if not exists event_task on event(task,kind)")
+try:
+    import fcntl
+    def hold(f):fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+except ImportError:   # Windows. The kernel releases a byte-range lock when its process ends, as it does flock.
+    import msvcrt
+    def hold(f):
+        f.seek(0)
+        try:msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+        except OSError as e:raise BlockingIOError from e
 def canon(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(canon(value).encode()).hexdigest()
 def resource_key(b):return digest([b['account'],b['object']])
@@ -72,6 +81,7 @@ class Ledger:
         self.db.row_factory=sqlite3.Row
         for p in ('journal_mode=wal','synchronous='+self.durability,'foreign_keys=on','busy_timeout=2000'):self.db.execute('pragma '+p)
         self.generation=None
+        self.high=0   # The latest time this process has seen.
         if self.db.execute('pragma quick_check').fetchone()[0]!='ok':raise sqlite3.DatabaseError('store failed its integrity check')
         with self.tx(boot=True) as db:
             if not db.execute("select count(*) from sqlite_master where type='table' and name='meta'").fetchone()[0]:
@@ -92,7 +102,7 @@ class Ledger:
             self.log(db,None,'boot',{})
     def claim(self,path):
         owner=open(str(path)+'.lock','a')
-        try:fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        try:hold(owner)
         except BlockingIOError:
             owner.close()
             raise Busy('another process owns this store')
@@ -106,13 +116,18 @@ class Ledger:
                 yield self.db
             except BaseException:
                 self.db.execute('rollback')
+                # Refusing an expired task rolls back too. The time it was refused at must not be forgotten with it.
+                try:
+                    if self.high:self.db.execute('update meta set clock_ms=max(clock_ms,?)',(self.high,))
+                except sqlite3.Error:pass
                 raise
             self.db.execute('commit')
     def log(self,db,task,kind,detail):
         db.execute('insert into event(generation,ms,task,kind,detail) values(?,?,?,?,?)',(self.generation,time.time_ns()//10**6,task,kind,canon(detail)))
     def now(self,db):
         """Wall clock that never runs backwards, so a rollback cannot revive an expired grant."""
-        db.execute('update meta set clock_ms=max(clock_ms,?)',(time.time_ns()//10**6,))
+        self.high=max(self.high,time.time_ns()//10**6)
+        db.execute('update meta set clock_ms=max(clock_ms,?)',(self.high,))
         return db.execute('select clock_ms from meta').fetchone()[0]
     def close(self):
         with self.lock:self.db.close()   # Waits for a request thread that is inside a transaction.

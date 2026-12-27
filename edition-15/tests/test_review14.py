@@ -93,13 +93,16 @@ class Time(Case):
         s=b.script()
         s.open()
         time.sleep(.25)
-        s.observe()
+        self.assertEqual(s.observe()['error'],'expired')
         real=ledger.time.time_ns
         class Back:
             def __getattr__(self,k):return getattr(time,k)
             def time_ns(self):return real()-3600*10**9
         ledger.time=Back()
-        try:self.assertEqual(s.attempt()['error'],'expired')
+        try:
+            self.assertEqual(s.observe()['error'],'expired')
+            b.reboot()
+            self.assertEqual(s.observe()['error'],'expired')
         finally:ledger.time=time
 class Contract(Case):
     """Status speaks about what was opened. A grant changed later is said separately."""

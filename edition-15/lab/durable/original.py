@@ -112,7 +112,7 @@ def main(out,shard=0,shards=1):
     plan=[(p,'same','original',False) for p in PLACES]+[(p,'fresh',r,False) for r in ('original','counting','queued') for p in PLACES]+[(p,'fresh','queued',True) for p in PLACES]
     # A queued receiver never lets this device settle, so that kill point cannot be reached.
     plan=[x for x in plan if (x[0],x[2])!=('settled','queued')]
-    with tempfile.TemporaryDirectory(prefix='cu-original-') as tmp,chromium(tmp) as (endpoint,_,version):
+    with tempfile.TemporaryDirectory(prefix='cu-original-',ignore_cleanup_errors=True) as tmp,chromium(tmp) as (endpoint,_,version):
         from playwright.sync_api import sync_playwright
         for i,x in enumerate(plan):
             if i%shards!=shard:continue

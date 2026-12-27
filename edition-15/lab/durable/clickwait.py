@@ -18,7 +18,7 @@ def main(out,cohort,runs,shard=0,shards_=1):
         for n in range(1,int(runs)+1):
             if n%shards_!=shard:continue
             fn=cases[n%len(cases)]
-            with tempfile.TemporaryDirectory(dir=tmp) as d:
+            with tempfile.TemporaryDirectory(dir=tmp,ignore_cleanup_errors=True) as d:
                 made=[]
                 def make(grants):
                     made.append(Service(d,grants,drivers))

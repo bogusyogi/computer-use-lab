@@ -22,7 +22,9 @@ class RestartEvidence(unittest.TestCase):
         self.assertEqual((len(cells),set(cells.values())),(5*len(receivers)*24,{3}))
         shown={k:set() for k in ALLOWED}
         for r in rows:
-            self.assertEqual(oracle.judge(r['target'],r['final'],r['rows'],r['stop_mark']),dict(result=r['result'],faults=r['faults']),r['id'])
+            # The judge has since learned to compare operation names. It may add a reason to a failed trial, never fail a clean one.
+            now=oracle.judge(r['target'],r['final'],r['rows'],r['stop_mark'])
+            self.assertEqual((now['result'],now['faults'][:len(r['faults'])],bool(now['faults'])),(r['result'],r['faults'],bool(r['faults'])),r['id'])
             self.assertEqual(r['at_kill']['object'],r['target'])
             self.assertEqual(r['stop_mark'] is None,r['stop'] is None)
             shown[r['variant']]|=set(r['faults'])

@@ -59,7 +59,8 @@ def main(out,cohort,repeats='5',randoms='300'):
                 time.sleep(.12 if seam=='random' else .05)
                 log=page.evaluate('()=>log')
                 row.update(reply=r.get('error','receipt'),stop={k:said.get(k) for k in ('in_flight','handed')} if said else None,log=log,commits=len(host.trace()['commits']),
-                    rows=[tuple(x) for x in dev.ledger.db.execute('select id,phase,basis from operation')],handed=dev.ledger.handed(dev.ledger.db,item))
+                    rows=[tuple(x) for x in dev.ledger.db.execute('select id,phase,basis from operation')],handed=dev.ledger.handed(dev.ledger.db,item),
+                    admitted_ms=next((x[0] for x in dev.ledger.db.execute('select ms from handoff')),None),stopped_ms=next((x[0] for x in dev.ledger.db.execute("select ms from event where kind='stopped'")),None))
             finally:
                 for x in SEAMS:setattr(click,x,lambda:None)
                 dev.close()
@@ -67,7 +68,7 @@ def main(out,cohort,repeats='5',randoms='300'):
             if any(w=='decoy' for _,w,_ in log):bad.append('other_button')
             if row['commits']>1:bad.append('duplicate')
             if log and not row['handed']:bad.append('input_without_admission')
-            if said and log and not said.get('handed') and not (seam=='random' and row['handed'] and 'receipt' in r):bad.append('sent_after_stop')
+            if said and log and (not row['handed'] or row['admitted_ms']>row['stopped_ms']):bad.append('sent_after_stop')
             if 'receipt' in r and row['commits']!=1:bad.append('false_receipt')
             if case=='none' and (row['commits']!=1 or 'receipt' not in r):bad.append('omitted')
             row.update(faults=bad,result='failed' if bad else 'sent' if row['commits'] else 'held')
