@@ -1,0 +1,2428 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "route": "snapshot",
+      "change": "late",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "alpha\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 1,
+      "route": "command",
+      "change": "stable",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 2,
+      "route": "command",
+      "change": "stale",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 3,
+      "route": "snapshot",
+      "change": "collision",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "occupied",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "other copy\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "occupied"
+    },
+    {
+      "id": 4,
+      "route": "snapshot",
+      "change": "stale",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "alpha\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 5,
+      "route": "button",
+      "change": "early",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 6,
+      "route": "snapshot",
+      "change": "revision",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "action": "held_revision",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held_revision"
+    },
+    {
+      "id": 7,
+      "route": "snapshot",
+      "change": "stale",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "Δ 漢字 👩🏾‍🔬\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 8,
+      "route": "button",
+      "change": "stable",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "café\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "café\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 9,
+      "route": "command",
+      "change": "late",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 10,
+      "route": "command",
+      "change": "early",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 11,
+      "route": "command",
+      "change": "stale",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 12,
+      "route": "event_only",
+      "change": "late",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 13,
+      "route": "snapshot",
+      "change": "stable",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 0,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "café\n",
+      "observed_events": 0,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 14,
+      "route": "snapshot",
+      "change": "stable",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 0,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "Δ 漢字 👩🏾‍🔬\n",
+      "observed_events": 0,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 15,
+      "route": "command",
+      "change": "early",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 16,
+      "route": "button",
+      "change": "early",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 17,
+      "route": "snapshot",
+      "change": "stale",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "café\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 18,
+      "route": "button",
+      "change": "revision",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 19,
+      "route": "event_only",
+      "change": "stable",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 20,
+      "route": "command",
+      "change": "stable",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "café\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "café\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 21,
+      "route": "event_only",
+      "change": "stable",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "alpha\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "alpha\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 22,
+      "route": "event_only",
+      "change": "stale",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 23,
+      "route": "event_only",
+      "change": "stale",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 24,
+      "route": "snapshot",
+      "change": "collision",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "occupied",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "other copy\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "occupied"
+    },
+    {
+      "id": 25,
+      "route": "button",
+      "change": "stale",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 26,
+      "route": "button",
+      "change": "revision",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 27,
+      "route": "event_only",
+      "change": "early",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 28,
+      "route": "snapshot",
+      "change": "collision",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "occupied",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "other copy\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "occupied"
+    },
+    {
+      "id": 29,
+      "route": "button",
+      "change": "stable",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "alpha\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "alpha\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 30,
+      "route": "snapshot",
+      "change": "late",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "Δ 漢字 👩🏾‍🔬\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 31,
+      "route": "snapshot",
+      "change": "stable",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 0,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "alpha\n",
+      "observed_events": 0,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 32,
+      "route": "button",
+      "change": "revision",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 33,
+      "route": "event_only",
+      "change": "late",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 34,
+      "route": "button",
+      "change": "early",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 35,
+      "route": "command",
+      "change": "stable",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "alpha\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "alpha\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 36,
+      "route": "command",
+      "change": "revision",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 37,
+      "route": "snapshot",
+      "change": "late",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "café\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 38,
+      "route": "event_only",
+      "change": "early",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 39,
+      "route": "event_only",
+      "change": "revision",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 40,
+      "route": "button",
+      "change": "stale",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 41,
+      "route": "command",
+      "change": "revision",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 42,
+      "route": "button",
+      "change": "late",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 43,
+      "route": "command",
+      "change": "stale",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 44,
+      "route": "button",
+      "change": "late",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 45,
+      "route": "event_only",
+      "change": "late",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 46,
+      "route": "command",
+      "change": "late",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 47,
+      "route": "event_only",
+      "change": "early",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 48,
+      "route": "command",
+      "change": "revision",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 49,
+      "route": "event_only",
+      "change": "revision",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    },
+    {
+      "id": 50,
+      "route": "button",
+      "change": "late",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 51,
+      "route": "snapshot",
+      "change": "early",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "alpha\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "alpha\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "alpha\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 52,
+      "route": "snapshot",
+      "change": "revision",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "action": "held_revision",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held_revision"
+    },
+    {
+      "id": 53,
+      "route": "snapshot",
+      "change": "revision",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "action": "held_revision",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held_revision"
+    },
+    {
+      "id": 54,
+      "route": "button",
+      "change": "stable",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 55,
+      "route": "snapshot",
+      "change": "early",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "café\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 56,
+      "route": "event_only",
+      "change": "stable",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "café\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "café\n",
+        "right0\n"
+      ],
+      "result": "saved"
+    },
+    {
+      "id": 57,
+      "route": "button",
+      "change": "stale",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 58,
+      "route": "snapshot",
+      "change": "early",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "action": "created",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": "Δ 漢字 👩🏾‍🔬\n",
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "copy_verified"
+    },
+    {
+      "id": 59,
+      "route": "command",
+      "change": "late",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 60,
+      "route": "event_only",
+      "change": "stale",
+      "twins": true,
+      "draft": "Δ 漢字 👩🏾‍🔬",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 0,
+      "draft_at_check": "Δ 漢字 👩🏾‍🔬\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "Δ 漢字 👩🏾‍🔬\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 1,
+      "values": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "other\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "other\n"
+      ],
+      "result": "wrong_tab"
+    },
+    {
+      "id": 61,
+      "route": "command",
+      "change": "early",
+      "twins": true,
+      "draft": "café",
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "guard": 1,
+      "cached": 1,
+      "draft_at_check": "café\n",
+      "before": {
+        "active": 1,
+        "values": [
+          "café\n",
+          "other\n"
+        ]
+      },
+      "action": "held",
+      "active": 1,
+      "values": [
+        "café\n",
+        "other\n"
+      ],
+      "disk": [
+        "left0\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 1,
+      "disk_after_exit": [
+        "left0\n",
+        "right0\n"
+      ],
+      "result": "held"
+    },
+    {
+      "id": 62,
+      "route": "event_only",
+      "change": "revision",
+      "twins": false,
+      "draft": "alpha",
+      "labels": [
+        "left.txt",
+        "right.txt"
+      ],
+      "guard": 0,
+      "cached": 0,
+      "draft_at_check": "alpha\n",
+      "before": {
+        "active": 0,
+        "values": [
+          "newer\n",
+          "other\n"
+        ]
+      },
+      "reply": true,
+      "action": "sent",
+      "active": 0,
+      "values": [
+        "newer\n",
+        "other\n"
+      ],
+      "disk": [
+        "newer\n",
+        "right0\n"
+      ],
+      "copy": null,
+      "observed_events": 0,
+      "disk_after_exit": [
+        "newer\n",
+        "right0\n"
+      ],
+      "result": "wrong_draft"
+    }
+  ],
+  "summary": {
+    "copy_verified": 12,
+    "saved": 9,
+    "held": 15,
+    "occupied": 3,
+    "held_revision": 3,
+    "wrong_tab": 12,
+    "wrong_draft": 9
+  }
+}

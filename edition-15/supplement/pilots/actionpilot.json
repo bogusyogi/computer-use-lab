@@ -1,0 +1,624 @@
+{
+  "summary": {
+    "APPLICATION": 35,
+    "WINDOW": 67
+  },
+  "snapshot": {
+    "APPLICATION": [
+      {
+        "action": "mousepad-plugin-gspell",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "mousepad-plugin-shortcuts",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "preferences.file.add-last-end-of-line",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.file.auto-reload",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.file.make-backup",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.file.monitor-changes",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.auto-indent",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.color-scheme",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "preferences.view.highlight-current-line",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.indent-on-tab",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.insert-spaces",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.match-braces",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-line-endings",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-line-numbers",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-right-margin",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-whitespace",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-whitespace.inside",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-whitespace.leading",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.show-whitespace.trailing",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.smart-backspace",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.use-default-monospace-font",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.view.word-wrap",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.always-show-tabs",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.client-side-decorations",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.cycle-tabs",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.expand-tabs",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.path-in-title",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.remember-position",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.remember-size",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.remember-state",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.toolbar-visible",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "quit",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "state.search.highlight-all",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "state.search.incremental",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      }
+    ],
+    "WINDOW": [
+      {
+        "action": "decrease-font-size",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "document.filetype",
+        "enabled": true,
+        "parameter": "s",
+        "state": "s"
+      },
+      {
+        "action": "document.go-to-tab",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "document.line-ending",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "document.next-tab",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document.previous-tab",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "document.tab.tab-size",
+        "enabled": true,
+        "parameter": "i",
+        "state": "i"
+      },
+      {
+        "action": "document.viewer-mode",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "document.write-unicode-bom",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "edit.convert.spaces-to-tabs",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.strip-trailing-spaces",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.tabs-to-spaces",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.to-lowercase",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.to-opposite-case",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.to-title-case",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.to-uppercase",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.convert.transpose",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.copy",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.cut",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.decrease-indent",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.delete-line",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.delete-selection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.duplicate-line-selection",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.increase-indent",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.move.line-down",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.move.line-up",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.move.word-left",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.move.word-right",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.paste",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.paste-special.paste-as-column",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.paste-special.paste-from-history",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.redo",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.select-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "edit.undo",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.close-tab",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.close-window",
+        "enabled": true,
+        "parameter": null,
+        "state": "i"
+      },
+      {
+        "action": "file.detach-tab",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.new",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.new-from-template",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "file.new-from-template.new",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "file.new-window",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.open",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.open-recent",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "file.open-recent.clear-history",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.open-recent.new",
+        "enabled": true,
+        "parameter": "s",
+        "state": null
+      },
+      {
+        "action": "file.print",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.reload",
+        "enabled": true,
+        "parameter": "b",
+        "state": null
+      },
+      {
+        "action": "file.save",
+        "enabled": false,
+        "parameter": null,
+        "state": "i"
+      },
+      {
+        "action": "file.save-all",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "file.save-as",
+        "enabled": true,
+        "parameter": null,
+        "state": "i"
+      },
+      {
+        "action": "help.about",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "help.contents",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "increase-font-size",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "insensitive",
+        "enabled": false,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "preferences.window.menubar-visible",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.statusbar-visible",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "preferences.window.toolbar-visible",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "reset-font-size",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "search.find",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "search.find-and-replace",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "search.find-next",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "search.find-previous",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "search.go-to",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      },
+      {
+        "action": "textview.menubar",
+        "enabled": false,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "view.fullscreen",
+        "enabled": true,
+        "parameter": null,
+        "state": "b"
+      },
+      {
+        "action": "view.select-font",
+        "enabled": true,
+        "parameter": null,
+        "state": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Device-local held effect v1",
+ "description": "One reserved operation that the device cannot settle by itself, with the intervention it needs. For the operator only.",
+ "type": "object",
+ "required": [
+  "record_version",
+  "operation",
+  "task",
+  "principal",
+  "request",
+  "since_ms",
+  "basis",
+  "intervention",
+  "instruction",
+  "blocks",
+  "stopped",
+  "binding"
+ ],
+ "properties": {
+  "record_version": {
+   "const": 1
+  },
+  "operation": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "task": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "principal": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "request": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "since_ms": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "basis": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "intervention": {
+   "enum": [
+    "wait",
+    "wait_or_stop",
+    "inspect_target",
+    "restore_target",
+    "restore_grant"
+   ]
+  },
+  "instruction": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "blocks": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 512
+  },
+  "stopped": {
+   "type": "boolean"
+  },
+  "binding": {
+   "type": "object",
+   "required": [
+    "account",
+    "object",
+    "revision",
+    "verb",
+    "destination",
+    "payload"
+   ],
+   "properties": {
+    "account": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 512
+    },
+    "object": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 512
+    },
+    "revision": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 512
+    },
+    "verb": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 512
+    },
+    "destination": {
+     "type": "object",
+     "required": [
+      "kind"
+     ]
+    },
+    "payload": {
+     "type": "object",
+     "required": [
+      "kind"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+write {'state': 'running', 'satisfied': ['W1'], 'open': ['R2'], 'uncertain': []}
+fully clipped True
+fits [{'result': 'satisfied', 'reason': 'layout_geometry', 'evidence': ['bounds']}] {'state': 'verified', 'satisfied': ['W1', 'R2'], 'open': [], 'uncertain': []}
+write {'state': 'running', 'satisfied': ['W1'], 'open': ['R2'], 'uncertain': []}
+fully clipped True
+unsupported_predicate [{'result': 'satisfied', 'reason': 'layout_geometry', 'evidence': ['bounds']}] {'state': 'verified', 'satisfied': ['W1', 'R2'], 'open': [], 'uncertain': []}

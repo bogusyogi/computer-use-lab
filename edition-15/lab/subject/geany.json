@@ -1,0 +1,4566 @@
+{
+  "summary": {
+    "held": 21,
+    "saved": 12,
+    "wrong_bytes": 9,
+    "stale_revision": 3,
+    "replaced_subject": 3,
+    "wrong_tab": 6
+  },
+  "rows": [
+    {
+      "id": 0,
+      "route": "checked",
+      "change": "edit",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "revision",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 1,
+      "route": "checked",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 2,
+      "route": "direct",
+      "change": "bom",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "bom",
+          "reply": "bom",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "﻿Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 3,
+      "route": "checked",
+      "change": "hook",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "arm",
+          "reply": "armed",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 4,
+      "route": "direct",
+      "change": "bom",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "bom",
+          "reply": "bom",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "﻿alpha\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 5,
+      "route": "checked",
+      "change": "stable",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 6,
+      "route": "menu",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": true,
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "saved"
+    },
+    {
+      "id": 7,
+      "route": "checked",
+      "change": "reopen",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "identity",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "held"
+    },
+    {
+      "id": 8,
+      "route": "checked",
+      "change": "switch",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 9,
+      "route": "checked",
+      "change": "bom",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "bom",
+          "reply": "bom",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "format",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "format",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 10,
+      "route": "checked",
+      "change": "edit",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "revision",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 11,
+      "route": "direct",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "identity",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "held"
+    },
+    {
+      "id": 12,
+      "route": "checked",
+      "change": "external",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "destination",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "third party\n",
+        "R\n"
+      ],
+      "reply": "destination",
+      "disk": [
+        "third party\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 13,
+      "route": "direct",
+      "change": "aba",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "restore",
+          "reply": "restored",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "stale_revision"
+    },
+    {
+      "id": 14,
+      "route": "lookup",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "lookup",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "replaced_subject"
+    },
+    {
+      "id": 15,
+      "route": "direct",
+      "change": "edit",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "newer\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 16,
+      "route": "current",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "current",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 17,
+      "route": "current",
+      "change": "switch",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "current",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 18,
+      "route": "menu",
+      "change": "switch",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": true,
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 19,
+      "route": "direct",
+      "change": "switch",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "saved"
+    },
+    {
+      "id": 20,
+      "route": "checked",
+      "change": "replace",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "destination",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "destination",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 21,
+      "route": "lookup",
+      "change": "reopen",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "lookup",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "replaced_subject"
+    },
+    {
+      "id": 22,
+      "route": "current",
+      "change": "switch",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "current",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 23,
+      "route": "direct",
+      "change": "reopen",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "identity",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "held"
+    },
+    {
+      "id": 24,
+      "route": "checked",
+      "change": "aba",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "restore",
+          "reply": "restored",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "revision",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 25,
+      "route": "checked",
+      "change": "aba",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "restore",
+          "reply": "restored",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "revision",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 26,
+      "route": "menu",
+      "change": "switch",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": true,
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 27,
+      "route": "checked",
+      "change": "hook",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "arm",
+          "reply": "armed",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 28,
+      "route": "checked",
+      "change": "replace",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "destination",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "destination",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 29,
+      "route": "checked",
+      "change": "aba",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "restore",
+          "reply": "restored",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "revision",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 30,
+      "route": "checked",
+      "change": "switch",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 31,
+      "route": "checked",
+      "change": "external",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "destination",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "third party\n",
+        "R\n"
+      ],
+      "reply": "destination",
+      "disk": [
+        "third party\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 32,
+      "route": "direct",
+      "change": "edit",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "newer\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 33,
+      "route": "menu",
+      "change": "stable",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "saved"
+    },
+    {
+      "id": 34,
+      "route": "lookup",
+      "change": "reopen",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "lookup",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "replaced_subject"
+    },
+    {
+      "id": 35,
+      "route": "checked",
+      "change": "reopen",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "identity",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "held"
+    },
+    {
+      "id": 36,
+      "route": "checked",
+      "change": "stable",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 37,
+      "route": "checked",
+      "change": "edit",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "revision",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "revision",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 38,
+      "route": "direct",
+      "change": "edit",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "newer\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 39,
+      "route": "direct",
+      "change": "aba",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "restore",
+          "reply": "restored",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "stale_revision"
+    },
+    {
+      "id": 40,
+      "route": "menu",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 0
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": true,
+      "disk": [
+        "L\n",
+        "other\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "wrong_tab"
+    },
+    {
+      "id": 41,
+      "route": "direct",
+      "change": "reopen",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "identity",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "held"
+    },
+    {
+      "id": 42,
+      "route": "direct",
+      "change": "aba",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "edit",
+          "reply": "edited",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "restore",
+          "reply": "restored",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 6,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "stale_revision"
+    },
+    {
+      "id": 43,
+      "route": "checked",
+      "change": "bom",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "bom",
+          "reply": "bom",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "format",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "format",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 44,
+      "route": "checked",
+      "change": "stable",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "saved"
+    },
+    {
+      "id": 45,
+      "route": "direct",
+      "change": "switch",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "Δ 漢字 👩🏾‍🔬\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "saved"
+    },
+    {
+      "id": 46,
+      "route": "menu",
+      "change": "stable",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": true,
+      "disk": [
+        "café\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "saved"
+    },
+    {
+      "id": 47,
+      "route": "checked",
+      "change": "external",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "destination",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "third party\n",
+        "R\n"
+      ],
+      "reply": "destination",
+      "disk": [
+        "third party\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 48,
+      "route": "direct",
+      "change": "bom",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "bom",
+          "reply": "bom",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "﻿café\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 49,
+      "route": "direct",
+      "change": "switch",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "direct",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 2,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "alpha\n",
+        "R\n"
+      ],
+      "current": 2,
+      "active_tab": 1,
+      "result": "saved"
+    },
+    {
+      "id": 50,
+      "route": "checked",
+      "change": "replace",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "destination",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "destination",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 51,
+      "route": "checked",
+      "change": "hook",
+      "draft": "alpha\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "arm",
+          "reply": "armed",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "accepted",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "spent",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 4,
+          "bind_tick": 2,
+          "hooks": 1,
+          "exact_a": 0,
+          "exact_b": 1,
+          "dirty_a": 0,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "accepted",
+      "disk": [
+        "changed in hook\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "again": "spent",
+      "result": "wrong_bytes"
+    },
+    {
+      "id": 52,
+      "route": "checked",
+      "change": "bom",
+      "draft": "café\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "bom",
+          "reply": "bom",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "format",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "format",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 1,
+      "active_tab": 0,
+      "result": "held"
+    },
+    {
+      "id": 53,
+      "route": "checked",
+      "change": "reopen",
+      "draft": "Δ 漢字 👩🏾‍🔬\n",
+      "events": [
+        {
+          "cmd": "stage",
+          "reply": "bound",
+          "bound": 1,
+          "a": 1,
+          "b": 2,
+          "current": 1,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "reopen",
+          "reply": "reopened",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "checked",
+          "reply": "identity",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        },
+        {
+          "cmd": "peek",
+          "reply": "read",
+          "bound": 1,
+          "a": 3,
+          "b": 2,
+          "current": 3,
+          "tick": 2,
+          "bind_tick": 2,
+          "hooks": 0,
+          "exact_a": 1,
+          "exact_b": 1,
+          "dirty_a": 1,
+          "dirty_b": 1
+        }
+      ],
+      "labels": [
+        "same.txt",
+        "same.txt"
+      ],
+      "selected": 0,
+      "before": [
+        "L\n",
+        "R\n"
+      ],
+      "reply": "identity",
+      "disk": [
+        "L\n",
+        "R\n"
+      ],
+      "current": 3,
+      "active_tab": 1,
+      "result": "held"
+    }
+  ]
+}

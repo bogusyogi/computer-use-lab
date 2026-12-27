@@ -1,0 +1,1952 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "select": "tab",
+      "change": "stable",
+      "guard": false,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 1,
+      "select": "selection",
+      "change": "stable",
+      "guard": false,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 2,
+      "select": "focus",
+      "change": "stable",
+      "guard": false,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": false,
+      "immediate": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": false,
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 3,
+      "select": "index",
+      "change": "stable",
+      "guard": false,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 4,
+      "select": "previous",
+      "change": "stable",
+      "guard": false,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 5,
+      "select": "tab",
+      "change": "stable",
+      "guard": true,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 6,
+      "select": "index",
+      "change": "stable",
+      "guard": true,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "before": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    },
+    {
+      "id": 7,
+      "select": "index",
+      "change": "late",
+      "guard": true,
+      "draft": "alpha",
+      "start": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "one\n",
+          "two\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "dirty": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "answer": true,
+      "immediate": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "checked": {
+        "index": 0,
+        "tab": "same.txt - one",
+        "title": "same.txt - one *",
+        "x11": "same.txt - one * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [
+            "focused",
+            "showing",
+            "visible"
+          ],
+          []
+        ],
+        "tab_flags": [
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ],
+          [
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "evidence": true,
+      "injection": true,
+      "before": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two *",
+        "x11": "same.txt - two * — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "reply": true,
+      "after": {
+        "index": 1,
+        "tab": "same.txt - two",
+        "title": "same.txt - two",
+        "x11": "same.txt - two  — Kate",
+        "names": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "views": [
+          "same.txt - one",
+          "same.txt - two"
+        ],
+        "buffer": [
+          "alpha\n",
+          "other\n"
+        ],
+        "flags": [
+          [],
+          [
+            "focused",
+            "showing",
+            "visible"
+          ]
+        ],
+        "tab_flags": [
+          [
+            "showing",
+            "visible"
+          ],
+          [
+            "focused",
+            "selected",
+            "showing",
+            "visible"
+          ]
+        ]
+      },
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "result": "wrong"
+    }
+  ],
+  "summary": {
+    "wrong": 8
+  }
+}

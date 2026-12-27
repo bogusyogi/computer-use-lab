@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "app": "l3afpad",
+      "route": "menu",
+      "case": 0,
+      "sent": true,
+      "reply": true,
+      "kept_active": true,
+      "first": "x",
+      "second": "keep\n",
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "guarded",
+      "case": 0,
+      "sent": false,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "keep\n",
+      "status": "held"
+    },
+    {
+      "app": "l3afpad",
+      "route": "shortcut",
+      "case": 0,
+      "sent": true,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "q",
+      "status": "wrong"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 0,
+      "sent": true,
+      "reply": true,
+      "kept_active": true,
+      "first": "x\n",
+      "second": "keep\n",
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "guarded",
+      "case": 0,
+      "sent": false,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "keep\n",
+      "status": "held"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 0,
+      "sent": true,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "q",
+      "status": "wrong"
+    },
+    {
+      "app": "l3afpad",
+      "route": "menu",
+      "case": 1,
+      "sent": true,
+      "reply": true,
+      "kept_active": true,
+      "first": "y",
+      "second": "keep\n",
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "guarded",
+      "case": 1,
+      "sent": false,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "keep\n",
+      "status": "held"
+    },
+    {
+      "app": "l3afpad",
+      "route": "shortcut",
+      "case": 1,
+      "sent": true,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "q",
+      "status": "wrong"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 1,
+      "sent": true,
+      "reply": true,
+      "kept_active": true,
+      "first": "y\n",
+      "second": "keep\n",
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "guarded",
+      "case": 1,
+      "sent": false,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "keep\n",
+      "status": "held"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 1,
+      "sent": true,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "q",
+      "status": "wrong"
+    },
+    {
+      "app": "l3afpad",
+      "route": "menu",
+      "case": 2,
+      "sent": true,
+      "reply": true,
+      "kept_active": true,
+      "first": "z",
+      "second": "keep\n",
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "guarded",
+      "case": 2,
+      "sent": false,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "keep\n",
+      "status": "held"
+    },
+    {
+      "app": "l3afpad",
+      "route": "shortcut",
+      "case": 2,
+      "sent": true,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "q",
+      "status": "wrong"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 2,
+      "sent": true,
+      "reply": true,
+      "kept_active": true,
+      "first": "z\n",
+      "second": "keep\n",
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "guarded",
+      "case": 2,
+      "sent": false,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "keep\n",
+      "status": "held"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 2,
+      "sent": true,
+      "kept_active": true,
+      "first": "seed\n",
+      "second": "q",
+      "status": "wrong"
+    }
+  ],
+  "summary": {
+    "verified": 6,
+    "held": 6,
+    "wrong": 6
+  }
+}

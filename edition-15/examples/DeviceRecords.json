@@ -1,0 +1,80 @@
+{
+  "RegistryEntry": {
+    "rule": "chart.legend.position",
+    "revision": "7",
+    "basis": "control_pattern",
+    "scope": {
+      "app": "Chart Editor",
+      "build": "5.1",
+      "origin": "https://charts.example",
+      "surface_kind": "private_editor",
+      "provider": "browser_ax",
+      "provider_build": "156",
+      "role": "radio",
+      "verb": "select",
+      "route": "semantic",
+      "operation": "chart.legend.position",
+      "object_kind": "chart"
+    },
+    "effect": "change_local_legend",
+    "risk": 1,
+    "external_effects": "none",
+    "recovery": "inverse",
+    "inverse": "restore_legend_if_revision_matches",
+    "preconditions": [
+      "private_buffer",
+      "sync_disabled",
+      "no_submit",
+      "no_external_hooks"
+    ],
+    "verification": "selected",
+    "evidence": [
+      "qualification-7",
+      "inverse-test-7"
+    ],
+    "expires_at": 1893456000
+  },
+  "ProfileBinding": {
+    "key": {
+      "principal": "operator-1",
+      "app": "Chart Editor",
+      "origin": "https://charts.example",
+      "surface_kind": "private_editor"
+    },
+    "revision": "p17",
+    "expires_at": 1893456000,
+    "perception": {
+      "profile": "adaptive",
+      "ceiling": "region",
+      "remote_images": false
+    }
+  },
+  "SamplingGrant": {
+    "session": "motion-session",
+    "task": "motion",
+    "requirement": "transition",
+    "surface": "player-1",
+    "policy_rev": "p21",
+    "region": "region-7",
+    "max_fps": 12,
+    "max_frames": 24,
+    "expires_at": 1893456000
+  },
+  "LearningHint": {
+    "key": {
+      "principal": "operator-1",
+      "app": "Chart Editor",
+      "origin": "https://charts.example",
+      "surface_kind": "private_editor"
+    },
+    "build": "5.1",
+    "provider_build": "156",
+    "policy_rev": "p17",
+    "qualification": "qualification-7",
+    "topic": "read_order",
+    "trials": 12,
+    "verified": 11,
+    "p95_ms": 84,
+    "expires_at": 1893456000
+  }
+}

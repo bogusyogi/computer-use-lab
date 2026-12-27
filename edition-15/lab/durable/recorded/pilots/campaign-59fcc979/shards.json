@@ -1,0 +1,58 @@
+[
+ {
+  "shard": 0,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ },
+ {
+  "shard": 1,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ },
+ {
+  "shard": 2,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ },
+ {
+  "shard": 3,
+  "browser": "159.0.8154.112",
+  "store": {
+   "generation": 51,
+   "tasks": 400,
+   "requests": 2450,
+   "operations": {
+    "consumed": 250
+   },
+   "integrity": "ok"
+  },
+  "service_log": ""
+ }
+]

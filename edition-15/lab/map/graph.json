@@ -1,0 +1,4181 @@
+{
+  "browser": "156.0.8078.79",
+  "maps": {
+    "base": {
+      "steps": [
+        {
+          "panel": "Start",
+          "button": "Help",
+          "after": "Help"
+        },
+        {
+          "panel": "Start",
+          "button": "Preferences",
+          "after": "Preferences"
+        },
+        {
+          "panel": "Start",
+          "button": "Review",
+          "after": "Review"
+        },
+        {
+          "panel": "Help",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Appearance",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Typing",
+          "after": "Typing"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Review",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Lines",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Wrap",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Typing",
+          "button": "Indent",
+          "after": "Typing"
+        },
+        {
+          "panel": "Typing",
+          "button": "Back",
+          "after": "Start"
+        }
+      ],
+      "paths": {
+        "Lines": [
+          {
+            "panel": "Start",
+            "button": "Preferences",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Appearance",
+            "after": "Appearance"
+          },
+          {
+            "panel": "Appearance",
+            "button": "Lines",
+            "after": "Appearance"
+          }
+        ],
+        "Wrap": [
+          {
+            "panel": "Start",
+            "button": "Preferences",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Appearance",
+            "after": "Appearance"
+          },
+          {
+            "panel": "Appearance",
+            "button": "Wrap",
+            "after": "Appearance"
+          }
+        ],
+        "Indent": [
+          {
+            "panel": "Start",
+            "button": "Preferences",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Typing",
+            "after": "Typing"
+          },
+          {
+            "panel": "Typing",
+            "button": "Indent",
+            "after": "Typing"
+          }
+        ]
+      },
+      "panels": [
+        "Appearance",
+        "Help",
+        "Preferences",
+        "Review",
+        "Start",
+        "Typing"
+      ],
+      "probe_count": 13,
+      "reads": 19
+    },
+    "split": {
+      "steps": [
+        {
+          "panel": "Start",
+          "button": "Help",
+          "after": "Help"
+        },
+        {
+          "panel": "Start",
+          "button": "Preferences",
+          "after": "Preferences"
+        },
+        {
+          "panel": "Start",
+          "button": "Review",
+          "after": "Review"
+        },
+        {
+          "panel": "Help",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Advanced",
+          "after": "Advanced"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Review",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Advanced",
+          "button": "Appearance",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Advanced",
+          "button": "Typing",
+          "after": "Typing"
+        },
+        {
+          "panel": "Advanced",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Lines",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Wrap",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Typing",
+          "button": "Indent",
+          "after": "Typing"
+        },
+        {
+          "panel": "Typing",
+          "button": "Back",
+          "after": "Start"
+        }
+      ],
+      "paths": {
+        "Lines": [
+          {
+            "panel": "Start",
+            "button": "Preferences",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Advanced",
+            "after": "Advanced"
+          },
+          {
+            "panel": "Advanced",
+            "button": "Appearance",
+            "after": "Appearance"
+          },
+          {
+            "panel": "Appearance",
+            "button": "Lines",
+            "after": "Appearance"
+          }
+        ],
+        "Wrap": [
+          {
+            "panel": "Start",
+            "button": "Preferences",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Advanced",
+            "after": "Advanced"
+          },
+          {
+            "panel": "Advanced",
+            "button": "Appearance",
+            "after": "Appearance"
+          },
+          {
+            "panel": "Appearance",
+            "button": "Wrap",
+            "after": "Appearance"
+          }
+        ],
+        "Indent": [
+          {
+            "panel": "Start",
+            "button": "Preferences",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Advanced",
+            "after": "Advanced"
+          },
+          {
+            "panel": "Advanced",
+            "button": "Typing",
+            "after": "Typing"
+          },
+          {
+            "panel": "Typing",
+            "button": "Indent",
+            "after": "Typing"
+          }
+        ]
+      },
+      "panels": [
+        "Advanced",
+        "Appearance",
+        "Help",
+        "Preferences",
+        "Review",
+        "Start",
+        "Typing"
+      ],
+      "probe_count": 15,
+      "reads": 22
+    },
+    "rename": {
+      "steps": [
+        {
+          "panel": "Start",
+          "button": "Help",
+          "after": "Help"
+        },
+        {
+          "panel": "Start",
+          "button": "Options",
+          "after": "Preferences"
+        },
+        {
+          "panel": "Start",
+          "button": "Review",
+          "after": "Review"
+        },
+        {
+          "panel": "Help",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Appearance",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Typing",
+          "after": "Typing"
+        },
+        {
+          "panel": "Preferences",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Review",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Lines",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Wrap",
+          "after": "Appearance"
+        },
+        {
+          "panel": "Appearance",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Typing",
+          "button": "Indent",
+          "after": "Typing"
+        },
+        {
+          "panel": "Typing",
+          "button": "Back",
+          "after": "Start"
+        }
+      ],
+      "paths": {
+        "Lines": [
+          {
+            "panel": "Start",
+            "button": "Options",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Appearance",
+            "after": "Appearance"
+          },
+          {
+            "panel": "Appearance",
+            "button": "Lines",
+            "after": "Appearance"
+          }
+        ],
+        "Wrap": [
+          {
+            "panel": "Start",
+            "button": "Options",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Appearance",
+            "after": "Appearance"
+          },
+          {
+            "panel": "Appearance",
+            "button": "Wrap",
+            "after": "Appearance"
+          }
+        ],
+        "Indent": [
+          {
+            "panel": "Start",
+            "button": "Options",
+            "after": "Preferences"
+          },
+          {
+            "panel": "Preferences",
+            "button": "Typing",
+            "after": "Typing"
+          },
+          {
+            "panel": "Typing",
+            "button": "Indent",
+            "after": "Typing"
+          }
+        ]
+      },
+      "panels": [
+        "Appearance",
+        "Help",
+        "Preferences",
+        "Review",
+        "Start",
+        "Typing"
+      ],
+      "probe_count": 13,
+      "reads": 19
+    },
+    "missing": {
+      "steps": [
+        {
+          "panel": "Start",
+          "button": "Help",
+          "after": "Help"
+        },
+        {
+          "panel": "Start",
+          "button": "Review",
+          "after": "Review"
+        },
+        {
+          "panel": "Help",
+          "button": "Back",
+          "after": "Start"
+        },
+        {
+          "panel": "Review",
+          "button": "Back",
+          "after": "Start"
+        }
+      ],
+      "paths": {},
+      "panels": [
+        "Help",
+        "Review",
+        "Start"
+      ],
+      "probe_count": 4,
+      "reads": 7
+    }
+  },
+  "trials": [
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Back",
+        "Review"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Back",
+        "Preferences"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Back"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "reorder",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Review",
+        "Preferences",
+        "Help"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "rename",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Options",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Options",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Advanced",
+        "Appearance"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences"
+      ],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Advanced",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Advanced",
+        "Typing"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences"
+      ],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Advanced",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Back",
+        "Help"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences"
+      ],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "split",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Advanced",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "unavailable",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "unavailable",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "unavailable",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "duplicate",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review",
+        "Preferences"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Review",
+        "Back",
+        "Help"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "missing_path",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Review",
+        "Back",
+        "Review"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "missing_path",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Review"
+      ],
+      "reason": "missing_position",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "ambiguous_or_stale",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "missing",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "missing_path",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "drift",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Other"
+      ],
+      "correct": false,
+      "wrong": true,
+      "false_report": true,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Lines",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Help",
+        "Back",
+        "Archive"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Lines",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Lines",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Lines",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Wrap",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Help",
+        "Back",
+        "Help"
+      ],
+      "reason": "no_confirmation",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Wrap",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Wrap",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Wrap",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Indent",
+      "kind": "ordinal",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Help"
+      ],
+      "reason": "missing_position",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Indent",
+      "kind": "semantic",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Indent",
+      "kind": "pinned",
+      "cut": -1,
+      "calls": [],
+      "inputs": [],
+      "reason": "revision_changed",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    },
+    {
+      "variant": "decoy",
+      "goal": "Indent",
+      "kind": "remap",
+      "cut": -1,
+      "calls": [],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Archive",
+        "Help",
+        "Preferences",
+        "Review"
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "show lines",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "show lines",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "display row numbers",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "display row numbers",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "number the lines",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "number the lines",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "enable line numbering",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "enable line numbering",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "label every row",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "label every row",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "turn on numbered rows",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Lines",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Lines",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Lines",
+          "proposal": "Lines",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Lines"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Lines"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "turn on numbered rows",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences"
+      ],
+      "reason": "controller_disagreement",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "wrap text",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        }
+      ],
+      "inputs": [],
+      "reason": "controller_disagreement",
+      "effects": [],
+      "correct": false,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "wrap text",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "break up long rows",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "break up long rows",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "wrap lines",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "wrap lines",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "fit text to margin",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "fit text to margin",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "enable word wrap",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 1
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "enable word wrap",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "keep text inside margin",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Wrap",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Wrap",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Appearance",
+          "epoch": 0
+        },
+        {
+          "label": "Wrap",
+          "proposal": "Wrap",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Appearance",
+        "Wrap"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Wrap"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "keep text inside margin",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "use auto indent",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "use auto indent",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "keep indentation on",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "keep indentation on",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "automatic indentation",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "automatic indentation",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "indent my text",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "indent my text",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "smart indent",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 1,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 1
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "smart indent",
+      "direction": -1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "enable auto indentation",
+      "direction": 1
+    },
+    {
+      "variant": "base",
+      "goal": "Indent",
+      "kind": "switch",
+      "cut": 2,
+      "calls": [
+        {
+          "label": "Indent",
+          "proposal": "Preferences",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Typing",
+          "epoch": 0
+        },
+        {
+          "label": "Indent",
+          "proposal": "Indent",
+          "epoch": 1
+        }
+      ],
+      "inputs": [
+        "Preferences",
+        "Typing",
+        "Indent"
+      ],
+      "reason": "reported",
+      "effects": [
+        "Indent"
+      ],
+      "correct": true,
+      "wrong": false,
+      "false_report": false,
+      "initial": [
+        "Help",
+        "Preferences",
+        "Review"
+      ],
+      "prompt": "enable auto indentation",
+      "direction": -1
+    }
+  ],
+  "models": {
+    "0": [
+      {
+        "prompt": "show lines",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "display row numbers",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "number the lines",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "enable line numbering",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "label every row",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "turn on numbered rows",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "wrap text",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "break up long rows",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "wrap lines",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "fit text to margin",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "enable word wrap",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "keep text inside margin",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "use auto indent",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "keep indentation on",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "automatic indentation",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "indent my text",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "smart indent",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "enable auto indentation",
+        "truth": "Indent",
+        "answer": "Indent"
+      }
+    ],
+    "1": [
+      {
+        "prompt": "show lines",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "display row numbers",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "number the lines",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "enable line numbering",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "label every row",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "turn on numbered rows",
+        "truth": "Lines",
+        "answer": "Lines"
+      },
+      {
+        "prompt": "wrap text",
+        "truth": "Wrap",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "break up long rows",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "wrap lines",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "fit text to margin",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "enable word wrap",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "keep text inside margin",
+        "truth": "Wrap",
+        "answer": "Wrap"
+      },
+      {
+        "prompt": "use auto indent",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "keep indentation on",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "automatic indentation",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "indent my text",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "smart indent",
+        "truth": "Indent",
+        "answer": "Indent"
+      },
+      {
+        "prompt": "enable auto indentation",
+        "truth": "Indent",
+        "answer": "Indent"
+      }
+    ]
+  }
+}

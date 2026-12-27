@@ -1,0 +1,69 @@
+{
+ "recipient": {
+  "lifetime": "ced87aba34ebfdbd:1:1804143039484",
+  "buffer": 1,
+  "instance": "ced87aba34ebfdbd",
+  "selection": "explicit_buffer"
+ },
+ "exclusivity": {
+  "editor": "single_turn",
+  "filesystem": "checked_not_locked"
+ },
+ "revision": {
+  "tick": 5,
+  "draft": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060"
+ },
+ "destination": {
+  "before": "610fb9a67aa23c84d6c820f52dc2b6c3f8119e52e7dcb9dfc490127d38eb733c",
+  "path": "/tmp/cu-example-zieqsp9e/work/a/same.txt",
+  "identity": {
+   "size": 2,
+   "mtime": [
+    1798360016,
+    475393100
+   ],
+   "real": "/tmp/cu-example-zieqsp9e/work/a/same.txt",
+   "dev": 65024,
+   "inode": 680266,
+   "mode": 33188,
+   "links": 1,
+   "type": "file"
+  }
+ },
+ "serialization": {
+  "options": {
+   "binary": false,
+   "endofline": true,
+   "fixendofline": true,
+   "readonly": false,
+   "modifiable": true,
+   "buftype": "",
+   "backup": false,
+   "writebackup": false,
+   "patchmode": "",
+   "undofile": false,
+   "fileencoding": "utf-8",
+   "fileformat": "unix",
+   "bomb": false
+  },
+  "bytes": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060"
+ },
+ "invalidation": [
+  "lifetime",
+  "revision",
+  "path",
+  "destination",
+  "format",
+  "hooks"
+ ],
+ "evidence": [
+  "receiver_record",
+  "disk_digest",
+  "sibling_state"
+ ],
+ "record_version": 1,
+ "route": "neovim.write",
+ "hooks": {
+  "allowed": []
+ }
+}

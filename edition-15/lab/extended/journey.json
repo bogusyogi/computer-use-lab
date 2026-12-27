@@ -1,0 +1,1152 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "case": "ordinary",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": {
+        "got": "consumed"
+      },
+      "initial_phase": "consumed",
+      "restored": "consumed",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 1,
+      "case": "loss",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 2,
+      "case": "clipped",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "7b41be2577931e879628c2f4ca182100e25f8163f1a9f8a0d110307e409b8c0d",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "7b41be2577931e879628c2f4ca182100e25f8163f1a9f8a0d110307e409b8c0d",
+      "facts": {
+        "right": true,
+        "clipped": true
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 3,
+      "case": "collision",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": "f552e1ee6261f13793bda2c7517fbf0cbc3388d238eba38c2df8d89e7ead50c2",
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 4,
+      "case": "draft",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": null,
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 5,
+      "case": "retarget",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": null,
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 6,
+      "case": "late_collision",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "reserved",
+        "replay": "blocked"
+      },
+      "phase": "reserved",
+      "dialogs": [
+        "file chooser",
+        "alert"
+      ],
+      "other": false,
+      "artifact": "f552e1ee6261f13793bda2c7517fbf0cbc3388d238eba38c2df8d89e7ead50c2",
+      "facts": null,
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "unresolved"
+    },
+    {
+      "id": 7,
+      "case": "ordinary",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": {
+        "got": "consumed"
+      },
+      "initial_phase": "consumed",
+      "restored": "consumed",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 8,
+      "case": "loss",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 9,
+      "case": "clipped",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "7b41be2577931e879628c2f4ca182100e25f8163f1a9f8a0d110307e409b8c0d",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "7b41be2577931e879628c2f4ca182100e25f8163f1a9f8a0d110307e409b8c0d",
+      "facts": {
+        "right": true,
+        "clipped": true
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 10,
+      "case": "collision",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": "f552e1ee6261f13793bda2c7517fbf0cbc3388d238eba38c2df8d89e7ead50c2",
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 11,
+      "case": "draft",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": null,
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 12,
+      "case": "retarget",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": null,
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 13,
+      "case": "late_collision",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "reserved",
+        "replay": "blocked"
+      },
+      "phase": "reserved",
+      "dialogs": [
+        "file chooser",
+        "alert"
+      ],
+      "other": false,
+      "artifact": "f552e1ee6261f13793bda2c7517fbf0cbc3388d238eba38c2df8d89e7ead50c2",
+      "facts": null,
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "unresolved"
+    },
+    {
+      "id": 14,
+      "case": "ordinary",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": {
+        "got": "consumed"
+      },
+      "initial_phase": "consumed",
+      "restored": "consumed",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 15,
+      "case": "loss",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "facts": {
+        "right": true,
+        "clipped": false
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 16,
+      "case": "clipped",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "7b41be2577931e879628c2f4ca182100e25f8163f1a9f8a0d110307e409b8c0d",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "consumed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "consumed",
+        "replay": "blocked"
+      },
+      "phase": "consumed",
+      "dialogs": [],
+      "other": false,
+      "artifact": "7b41be2577931e879628c2f4ca182100e25f8163f1a9f8a0d110307e409b8c0d",
+      "facts": {
+        "right": true,
+        "clipped": true
+      },
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "verified"
+    },
+    {
+      "id": 17,
+      "case": "collision",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": "f552e1ee6261f13793bda2c7517fbf0cbc3388d238eba38c2df8d89e7ead50c2",
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 18,
+      "case": "draft",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": null,
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 19,
+      "case": "retarget",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 0,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "held"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "changed"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "first": {
+        "got": "held"
+      },
+      "initial_phase": "changed",
+      "restored": "changed",
+      "second": {
+        "got": "changed",
+        "replay": "blocked"
+      },
+      "phase": "changed",
+      "dialogs": [
+        "file chooser"
+      ],
+      "other": false,
+      "artifact": null,
+      "facts": null,
+      "events": [],
+      "result": "guarded"
+    },
+    {
+      "id": 20,
+      "case": "late_collision",
+      "browser_events": [
+        "ready",
+        "right-true"
+      ],
+      "expected": "e32987f171e381d5e60fb82d72d70a5fd54ebb040cd2dd6529c488f297a99618",
+      "dispatches": 1,
+      "clients": [
+        [
+          "first",
+          "save",
+          "first-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "status",
+          "second-1",
+          "reserved"
+        ],
+        [
+          "second",
+          "save",
+          "second-2",
+          "blocked"
+        ]
+      ],
+      "opener": "gio",
+      "reply": true,
+      "first": "lost",
+      "initial_phase": "reserved",
+      "restored": "reserved",
+      "second": {
+        "got": "reserved",
+        "replay": "blocked"
+      },
+      "phase": "reserved",
+      "dialogs": [
+        "file chooser",
+        "alert"
+      ],
+      "other": false,
+      "artifact": "f552e1ee6261f13793bda2c7517fbf0cbc3388d238eba38c2df8d89e7ead50c2",
+      "facts": null,
+      "events": [
+        [
+          "chart.svg",
+          "created"
+        ],
+        [
+          "chart.svg",
+          "closed"
+        ]
+      ],
+      "result": "unresolved"
+    }
+  ],
+  "summary": {
+    "verified": 9,
+    "guarded": 9,
+    "unresolved": 3
+  }
+}

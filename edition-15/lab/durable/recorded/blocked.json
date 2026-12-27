@@ -1,0 +1,90 @@
+{
+ "machine": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "checked": "command -v osascript, powershell, pwsh, wine. ls /dev/kvm.",
+ "rows": [
+  {
+   "milestone": "3",
+   "check": "macOS AX two-draft challenge and chart export",
+   "status": "blocked",
+   "reason": "This machine is Linux x86-64. There is no Accessibility framework, and osascript is absent."
+  },
+  {
+   "milestone": "3",
+   "check": "Windows UIA two-draft challenge and chart export",
+   "status": "blocked",
+   "reason": "This machine is Linux x86-64. There is no UI Automation provider, and powershell, pwsh and wine are absent. /dev/kvm is absent, so no licensed guest could be run either."
+  },
+  {
+   "milestone": "3",
+   "check": "1,000-run campaign on a Mac or Windows pair",
+   "status": "blocked",
+   "reason": "Needs the two platforms above."
+  },
+  {
+   "milestone": "3",
+   "check": "GTK overwrite prompts in the two-app journey",
+   "status": "not_run",
+   "reason": "Left for a later edition. No overwrite was approved."
+  },
+  {
+   "milestone": "4",
+   "check": "Three-arm cold-start protocol",
+   "status": "not_run",
+   "reason": "Needs a planner under test, reserved app families and independent graders. No model spend was allowed."
+  },
+  {
+   "milestone": "4",
+   "check": "Nine hypotheses of chapter 15, retested one by one",
+   "status": "not_run",
+   "reason": "Only the accelerator repair and the app inventory were taken further."
+  },
+  {
+   "milestone": "4",
+   "check": "Live process, focus, active window and selected document tracking",
+   "status": "not_run",
+   "reason": "The inventory covers installed applications only."
+  },
+  {
+   "milestone": "5",
+   "check": "Hosted model and harness pairs",
+   "status": "blocked",
+   "reason": "The working rules forbid model API spend, so no hosted model was called."
+  },
+  {
+   "milestone": "5",
+   "check": "Speech client, partial transcripts and negation",
+   "status": "not_run",
+   "reason": "No speech input or client was available to test."
+  },
+  {
+   "milestone": "5",
+   "check": "Embeddings, a GPU run and perception comparisons",
+   "status": "not_run",
+   "reason": "No held-out result argued for them, and a GPU run needs user approval."
+  },
+  {
+   "milestone": "1",
+   "check": "Power loss and disk failure during a commit",
+   "status": "not_run",
+   "reason": "Only process death by SIGKILL was tested. SQLite ran with synchronous=FULL."
+  },
+  {
+   "milestone": "1",
+   "check": "Stores on a network filesystem",
+   "status": "not_run",
+   "reason": "The single-owner lock relies on local flock semantics."
+  },
+  {
+   "milestone": "2",
+   "check": "Kate retained menu against toolbar, rerun",
+   "status": "not_run",
+   "reason": "Kate was not installed for this edition. The Edition 12 recordings stand."
+  },
+  {
+   "milestone": "2",
+   "check": "Clipboard preservation around a save",
+   "status": "not_run",
+   "reason": "Only the three editor registers named in editor.lua are read. The system clipboard was not tested."
+  }
+ ]
+}

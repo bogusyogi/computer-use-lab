@@ -1,0 +1,46 @@
+{
+ "browser": "159.0.8154.112",
+ "page_sha256": "45eb69bb2b6d9c222dd8dd1b42b66131f4de90cc26da6b664ed2ea63604949bb",
+ "rows": [
+  {
+   "width": 320,
+   "duplicate_ids": [],
+   "missing_anchors": [],
+   "sideways_overflow_px": 0,
+   "chapter20": true,
+   "controls_operated": 152,
+   "errors": [],
+   "network": []
+  },
+  {
+   "width": 390,
+   "duplicate_ids": [],
+   "missing_anchors": [],
+   "sideways_overflow_px": 0,
+   "chapter20": true,
+   "controls_operated": 152,
+   "errors": [],
+   "network": []
+  },
+  {
+   "width": 768,
+   "duplicate_ids": [],
+   "missing_anchors": [],
+   "sideways_overflow_px": 0,
+   "chapter20": true,
+   "controls_operated": 152,
+   "errors": [],
+   "network": []
+  },
+  {
+   "width": 1340,
+   "duplicate_ids": [],
+   "missing_anchors": [],
+   "sideways_overflow_px": 0,
+   "chapter20": true,
+   "controls_operated": 152,
+   "errors": [],
+   "network": []
+  }
+ ]
+}

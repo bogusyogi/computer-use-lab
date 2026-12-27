@@ -1,0 +1,8 @@
+EXPLORATORY probe, one repeat. Raw CDP mouse events sent while the renderer is stopped (sigstop) or busy, then nothing, a reload or a cross-origin navigation.
+sigstop none newdoc False inputs 1 commits 1
+sigstop reload newdoc True inputs 0 commits 0
+sigstop crossorigin newdoc True inputs 0 commits 0
+busy none newdoc False inputs 1 commits 1
+busy reload newdoc True inputs 0 commits 0
+busy crossorigin newdoc True inputs 0 commits 0
+No construction delivered old input to the new document. That does not show that none can.

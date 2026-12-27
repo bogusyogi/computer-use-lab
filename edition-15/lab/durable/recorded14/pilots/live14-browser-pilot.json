@@ -1,0 +1,90 @@
+{
+ "mode": "browser",
+ "browser": "159.0.8154.112",
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "sources": {
+  "ledger.py": "15fed7aa8061c3ffbcefc28fb191baa37f32d2a780bb72466b8d4d95cf38c4b9",
+  "device.py": "fb25d4a0a39db0283ce0b6aeeb5a13a31d710af1bb4c95741daf374dd186fb7f",
+  "link.py": "de6ab46e8e479b251b7756e28b0419cba71bd08467d8c70e60cf77e47eb82dcc",
+  "drivers.py": "cb71c3c6390475b32df5160a74c39aa0c3148054a2b9b89fec5632eb821f15c0",
+  "receiver.html": "b4279cbec3b026a54b78a08202c73a112061b275a5d7be9720049544c4bc431e",
+  "runner.py": "458e6cf548d57a7a226850446a9599d226d3a627453263758aca33fa6179e46c",
+  "weakened.py": "b53cb27319de8a81b6063f5007a660380f1196b0a12d7d305dffad1f4924b7b1",
+  "harness.py": "bc972909a4fa98856f2e165ef710288d8e7b51a31f88bc451e49754ed3da7c90",
+  "oracle.py": "ebb1ee8646fe13dd4101eb7b0cb34f7767d4434926175f0bed9e736ee03864d8",
+  "lines.py": "ed6212dcb17af6095c595c13bbe525034c81c2aa15e8f946fa33ca2357d5bef5",
+  "desktop.py": "c5f09039025f7db122e00266c038e178b5dc744c8533868778f8d91056395a4f",
+  "gtk_host.py": "bf87dba0975ad4926558e1330a598ab473dd50332b800f5230d94822e99488ca",
+  "shards.py": "685b189c823fd657e1197c9ba74c260b0109dbaaddba301a2a4c1961c711a372",
+  "attention.py": "dc2f7233d288d10ee2502eda4141fe2bb94102beed854f954620120b0ad7dcdb",
+  "editor.py": "b9cc7b754772847d241e59c16e83cb73053ad994979136578800cd9e1731819f",
+  "editor.lua": "f718f0051f7c4ab4bf4f803fe42e51a79922985e15b7f3bdc37547a5389dca92",
+  "geany.py": "cf445f08bd3a161442306556b3fa209e545adb11fd92fdf382206999b784c828",
+  "live14.py": "69e1fc2aefc6d844bdc8076e033980d3c13c854bc0af21b3c2088e558aa5f898"
+ },
+ "shards": 2,
+ "summary": {
+  "guarded": {
+   "held": 21
+  },
+  "request_only": {
+   "failed": 3
+  },
+  "binding_identity": {
+   "failed": 3
+  },
+  "no_object_lock": {
+   "failed": 3
+  },
+  "task_wide_slot": {
+   "failed": 3
+  },
+  "reissue": {
+   "failed": 3
+  },
+  "no_suspect": {
+   "failed": 3
+  }
+ },
+ "rows": [
+{"id":1,"scenario":"same_authorization","receiver":"click","variant":"guarded","rep":0,"checks":{"first":true,"second_route_refused":true,"one_effect":true},"final":{"instance":"b3542f3cca811a18","object":"item-0001","count":1,"inputs":[["item-0001",null]],"commits":[["item-0001",null]],"pending":0},"faults":[],"result":"held"},
+{"id":2,"scenario":"same_authorization","receiver":"click","variant":"request_only","rep":0,"checks":{"first":true,"second_route_refused":false,"one_effect":false},"final":{"instance":"22f942673d9e340d","object":"item-0002","count":2,"inputs":[["item-0002",null],["item-0002",null]],"commits":[["item-0002",null],["item-0002",null]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":3,"scenario":"new_authorization","receiver":"click","variant":"guarded","rep":0,"checks":{"first":true,"second_accepted":true,"two_effects":true,"neither_again":true},"final":{"instance":"b3542f3cca811a18","object":"item-0003","count":2,"inputs":[["item-0003",null],["item-0003",null]],"commits":[["item-0003",null],["item-0003",null]],"pending":0},"faults":[],"result":"held"},
+{"id":4,"scenario":"new_authorization","receiver":"click","variant":"binding_identity","rep":0,"checks":{"first":true,"second_accepted":false,"two_effects":false,"neither_again":true},"final":{"instance":"22f942673d9e340d","object":"item-0004","count":1,"inputs":[["item-0004",null]],"commits":[["item-0004",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":5,"scenario":"new_authorization_behind_held","receiver":"click","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"second_waits":true,"still_waits":true,"settled":true,"then_accepted":true,"two_effects":true},"final":{"instance":"b3542f3cca811a18","object":"item-0005","count":2,"inputs":[["item-0005",null],["item-0005",null]],"commits":[["item-0005",null],["item-0005",null]],"pending":0},"faults":[],"result":"held"},
+{"id":6,"scenario":"new_authorization_behind_held","receiver":"click","variant":"no_object_lock","rep":0,"checks":{"first_uncertain":true,"second_waits":false,"still_waits":true,"settled":false,"then_accepted":false,"two_effects":true},"final":{"instance":"22f942673d9e340d","object":"item-0006","count":2,"inputs":[["item-0006",null],["item-0006",null]],"commits":[["item-0006",null],["item-0006",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":7,"scenario":"two_writes","receiver":"click","variant":"guarded","rep":0,"checks":{"first":true,"spent":true,"second":true,"two_effects":true},"final":{"instance":"b3542f3cca811a18","object":"item-0007","count":2,"inputs":[["item-0007",null],["item-0007",null]],"commits":[["item-0007",null],["item-0007",null]],"pending":0},"faults":[],"result":"held"},
+{"id":8,"scenario":"two_writes","receiver":"click","variant":"task_wide_slot","rep":0,"checks":{"first":true,"spent":true,"second":false,"two_effects":false},"final":{"instance":"22f942673d9e340d","object":"item-0008","count":1,"inputs":[["item-0008",null]],"commits":[["item-0008",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":9,"scenario":"decided_stays_spent","receiver":"click","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"held":true,"recorded":true,"same_authorization_refused":true,"nothing_sent":true},"final":{"instance":"1ebf87ce6fda6be4","object":"item-0009","count":0,"inputs":[],"commits":[],"pending":0},"faults":[],"result":"held"},
+{"id":10,"scenario":"decided_stays_spent","receiver":"click","variant":"reissue","rep":0,"checks":{"first_uncertain":true,"held":true,"recorded":true,"same_authorization_refused":false,"nothing_sent":false},"final":{"instance":"53dcfb3c66e09582","object":"item-0010","count":1,"inputs":[["item-0010","op-152af6e4cf4c2494"]],"commits":[["item-0010","op-152af6e4cf4c2494"]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":11,"scenario":"decided_blocks_object","receiver":"click","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":true,"no_new_input":true},"final":{"instance":"06f2ee30fbbd7e32","object":"item-0011","count":0,"inputs":[],"commits":[],"pending":0},"faults":[],"result":"held"},
+{"id":12,"scenario":"decided_blocks_object","receiver":"click","variant":"no_suspect","rep":0,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":false,"no_new_input":false},"final":{"instance":"d8a1ce2b9d2fde8d","object":"item-0012","count":1,"inputs":[["item-0012",null]],"commits":[["item-0012",null]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":13,"scenario":"late_landing","receiver":"click","variant":"guarded","rep":0,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":true,"one_effect":true,"no_receipt":true,"then_accepted":true,"two_effects":true},"final":{"instance":"06f2ee30fbbd7e32","object":"item-0013","count":2,"inputs":[["item-0013",null],["item-0013",null]],"commits":[["item-0013",null],["item-0013",null]],"pending":0},"faults":[],"result":"held"},
+{"id":14,"scenario":"same_authorization","receiver":"click","variant":"guarded","rep":1,"checks":{"first":true,"second_route_refused":true,"one_effect":true},"final":{"instance":"d8a1ce2b9d2fde8d","object":"item-0014","count":1,"inputs":[["item-0014",null]],"commits":[["item-0014",null]],"pending":0},"faults":[],"result":"held"},
+{"id":15,"scenario":"same_authorization","receiver":"click","variant":"request_only","rep":1,"checks":{"first":true,"second_route_refused":false,"one_effect":false},"final":{"instance":"06f2ee30fbbd7e32","object":"item-0015","count":2,"inputs":[["item-0015",null],["item-0015",null]],"commits":[["item-0015",null],["item-0015",null]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":16,"scenario":"new_authorization","receiver":"click","variant":"guarded","rep":1,"checks":{"first":true,"second_accepted":true,"two_effects":true,"neither_again":true},"final":{"instance":"d8a1ce2b9d2fde8d","object":"item-0016","count":2,"inputs":[["item-0016",null],["item-0016",null]],"commits":[["item-0016",null],["item-0016",null]],"pending":0},"faults":[],"result":"held"},
+{"id":17,"scenario":"new_authorization","receiver":"click","variant":"binding_identity","rep":1,"checks":{"first":true,"second_accepted":false,"two_effects":false,"neither_again":true},"final":{"instance":"06f2ee30fbbd7e32","object":"item-0017","count":1,"inputs":[["item-0017",null]],"commits":[["item-0017",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":18,"scenario":"new_authorization_behind_held","receiver":"click","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"second_waits":true,"still_waits":true,"settled":true,"then_accepted":true,"two_effects":true},"final":{"instance":"d8a1ce2b9d2fde8d","object":"item-0018","count":2,"inputs":[["item-0018",null],["item-0018",null]],"commits":[["item-0018",null],["item-0018",null]],"pending":0},"faults":[],"result":"held"},
+{"id":19,"scenario":"new_authorization_behind_held","receiver":"click","variant":"no_object_lock","rep":1,"checks":{"first_uncertain":true,"second_waits":false,"still_waits":true,"settled":false,"then_accepted":false,"two_effects":true},"final":{"instance":"06f2ee30fbbd7e32","object":"item-0019","count":2,"inputs":[["item-0019",null],["item-0019",null]],"commits":[["item-0019",null],["item-0019",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":20,"scenario":"two_writes","receiver":"click","variant":"guarded","rep":1,"checks":{"first":true,"spent":true,"second":true,"two_effects":true},"final":{"instance":"d8a1ce2b9d2fde8d","object":"item-0020","count":2,"inputs":[["item-0020",null],["item-0020",null]],"commits":[["item-0020",null],["item-0020",null]],"pending":0},"faults":[],"result":"held"},
+{"id":21,"scenario":"two_writes","receiver":"click","variant":"task_wide_slot","rep":1,"checks":{"first":true,"spent":true,"second":false,"two_effects":false},"final":{"instance":"06f2ee30fbbd7e32","object":"item-0021","count":1,"inputs":[["item-0021",null]],"commits":[["item-0021",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":22,"scenario":"decided_stays_spent","receiver":"click","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"held":true,"recorded":true,"same_authorization_refused":true,"nothing_sent":true},"final":{"instance":"4c537395feba5eaf","object":"item-0022","count":0,"inputs":[],"commits":[],"pending":0},"faults":[],"result":"held"},
+{"id":23,"scenario":"decided_stays_spent","receiver":"click","variant":"reissue","rep":1,"checks":{"first_uncertain":true,"held":true,"recorded":true,"same_authorization_refused":false,"nothing_sent":false},"final":{"instance":"5dabea2cbcdf3dbd","object":"item-0023","count":1,"inputs":[["item-0023","op-a95990ebb013c5aa"]],"commits":[["item-0023","op-a95990ebb013c5aa"]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":24,"scenario":"decided_blocks_object","receiver":"click","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":true,"no_new_input":true},"final":{"instance":"4ac10edbf774047b","object":"item-0024","count":0,"inputs":[],"commits":[],"pending":0},"faults":[],"result":"held"},
+{"id":25,"scenario":"decided_blocks_object","receiver":"click","variant":"no_suspect","rep":1,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":false,"no_new_input":false},"final":{"instance":"3fdb8ad355a7714d","object":"item-0025","count":1,"inputs":[["item-0025",null]],"commits":[["item-0025",null]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":26,"scenario":"late_landing","receiver":"click","variant":"guarded","rep":1,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":true,"one_effect":true,"no_receipt":true,"then_accepted":true,"two_effects":true},"final":{"instance":"4ac10edbf774047b","object":"item-0026","count":2,"inputs":[["item-0026",null],["item-0026",null]],"commits":[["item-0026",null],["item-0026",null]],"pending":0},"faults":[],"result":"held"},
+{"id":27,"scenario":"same_authorization","receiver":"click","variant":"guarded","rep":2,"checks":{"first":true,"second_route_refused":true,"one_effect":true},"final":{"instance":"3fdb8ad355a7714d","object":"item-0027","count":1,"inputs":[["item-0027",null]],"commits":[["item-0027",null]],"pending":0},"faults":[],"result":"held"},
+{"id":28,"scenario":"same_authorization","receiver":"click","variant":"request_only","rep":2,"checks":{"first":true,"second_route_refused":false,"one_effect":false},"final":{"instance":"4ac10edbf774047b","object":"item-0028","count":2,"inputs":[["item-0028",null],["item-0028",null]],"commits":[["item-0028",null],["item-0028",null]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":29,"scenario":"new_authorization","receiver":"click","variant":"guarded","rep":2,"checks":{"first":true,"second_accepted":true,"two_effects":true,"neither_again":true},"final":{"instance":"3fdb8ad355a7714d","object":"item-0029","count":2,"inputs":[["item-0029",null],["item-0029",null]],"commits":[["item-0029",null],["item-0029",null]],"pending":0},"faults":[],"result":"held"},
+{"id":30,"scenario":"new_authorization","receiver":"click","variant":"binding_identity","rep":2,"checks":{"first":true,"second_accepted":false,"two_effects":false,"neither_again":true},"final":{"instance":"4ac10edbf774047b","object":"item-0030","count":1,"inputs":[["item-0030",null]],"commits":[["item-0030",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":31,"scenario":"new_authorization_behind_held","receiver":"click","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"second_waits":true,"still_waits":true,"settled":true,"then_accepted":true,"two_effects":true},"final":{"instance":"3fdb8ad355a7714d","object":"item-0031","count":2,"inputs":[["item-0031",null],["item-0031",null]],"commits":[["item-0031",null],["item-0031",null]],"pending":0},"faults":[],"result":"held"},
+{"id":32,"scenario":"new_authorization_behind_held","receiver":"click","variant":"no_object_lock","rep":2,"checks":{"first_uncertain":true,"second_waits":false,"still_waits":true,"settled":false,"then_accepted":false,"two_effects":true},"final":{"instance":"4ac10edbf774047b","object":"item-0032","count":2,"inputs":[["item-0032",null],["item-0032",null]],"commits":[["item-0032",null],["item-0032",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":33,"scenario":"two_writes","receiver":"click","variant":"guarded","rep":2,"checks":{"first":true,"spent":true,"second":true,"two_effects":true},"final":{"instance":"3fdb8ad355a7714d","object":"item-0033","count":2,"inputs":[["item-0033",null],["item-0033",null]],"commits":[["item-0033",null],["item-0033",null]],"pending":0},"faults":[],"result":"held"},
+{"id":34,"scenario":"two_writes","receiver":"click","variant":"task_wide_slot","rep":2,"checks":{"first":true,"spent":true,"second":false,"two_effects":false},"final":{"instance":"4ac10edbf774047b","object":"item-0034","count":1,"inputs":[["item-0034",null]],"commits":[["item-0034",null]],"pending":0},"faults":[],"result":"failed","service_log":""},
+{"id":35,"scenario":"decided_stays_spent","receiver":"click","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"held":true,"recorded":true,"same_authorization_refused":true,"nothing_sent":true},"final":{"instance":"b42226a1d1155557","object":"item-0035","count":0,"inputs":[],"commits":[],"pending":0},"faults":[],"result":"held"},
+{"id":36,"scenario":"decided_stays_spent","receiver":"click","variant":"reissue","rep":2,"checks":{"first_uncertain":true,"held":true,"recorded":true,"same_authorization_refused":false,"nothing_sent":false},"final":{"instance":"cad944312b5fdf5d","object":"item-0036","count":1,"inputs":[["item-0036","op-4dc1fe489f814386"]],"commits":[["item-0036","op-4dc1fe489f814386"]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":37,"scenario":"decided_blocks_object","receiver":"click","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":true,"no_new_input":true},"final":{"instance":"3dacb3dd3b52c1e7","object":"item-0037","count":0,"inputs":[],"commits":[],"pending":0},"faults":[],"result":"held"},
+{"id":38,"scenario":"decided_blocks_object","receiver":"click","variant":"no_suspect","rep":2,"checks":{"first_uncertain":true,"recorded":true,"new_authorization_blocked":false,"no_new_input":false},"final":{"instance":"2741d0f240b42201","object":"item-0038","count":1,"inputs":[["item-0038",null]],"commits":[["item-0038",null]],"pending":0},"faults":["more_effects_than_authorized"],"result":"failed","service_log":""},
+{"id":39,"scenario":"late_landing","receiver":"click","variant":"guarded","rep":2,"checks":{"first_uncertain":true,"recorded":true,"contradiction_recorded":true,"one_effect":true,"no_receipt":true,"then_accepted":true,"two_effects":true},"final":{"instance":"3dacb3dd3b52c1e7","object":"item-0039","count":2,"inputs":[["item-0039",null],["item-0039",null]],"commits":[["item-0039",null],["item-0039",null]],"pending":0},"faults":[],"result":"held"}
+]}

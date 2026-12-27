@@ -1,0 +1,159 @@
+{
+  "rows": [
+    {
+      "id": 0,
+      "route": "menu",
+      "change": "stable",
+      "draft": "alpha",
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ],
+      "edit_replies": [
+        true,
+        true
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "active_on_edit": 1,
+      "checked": 0,
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "selected": 0,
+      "result": "other"
+    },
+    {
+      "id": 1,
+      "route": "menu",
+      "change": "early",
+      "draft": "alpha",
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ],
+      "edit_replies": [
+        true,
+        true
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "active_on_edit": 1,
+      "checked": 1,
+      "disk": [
+        "one\n",
+        "two\n"
+      ],
+      "selected": 1,
+      "result": "held"
+    },
+    {
+      "id": 2,
+      "route": "menu",
+      "change": "late",
+      "draft": "alpha",
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ],
+      "edit_replies": [
+        true,
+        true
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "active_on_edit": 1,
+      "checked": 0,
+      "reply": true,
+      "disk": [
+        "one\n",
+        "other\n"
+      ],
+      "selected": 1,
+      "result": "other"
+    },
+    {
+      "id": 3,
+      "route": "save_all",
+      "change": "late",
+      "draft": "alpha",
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ],
+      "edit_replies": [
+        true,
+        true
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "active_on_edit": 1,
+      "checked": 0,
+      "reply": true,
+      "disk": [
+        "alpha\n",
+        "other\n"
+      ],
+      "selected": 1,
+      "result": "both"
+    },
+    {
+      "id": 4,
+      "route": "detach",
+      "change": "stable",
+      "draft": "alpha",
+      "actions": [
+        [
+          "Press",
+          "Triggers the action",
+          ""
+        ]
+      ],
+      "edit_replies": [
+        true,
+        true
+      ],
+      "staged": [
+        "alpha\n",
+        "other\n"
+      ],
+      "active_on_edit": 1,
+      "checked": 0,
+      "detach": true,
+      "frames": [
+        "same.txt - two *",
+        "same.txt - one *"
+      ],
+      "result": "error",
+      "reason": "Error"
+    }
+  ],
+  "summary": {
+    "other": 2,
+    "held": 1,
+    "both": 1,
+    "error": 1
+  }
+}

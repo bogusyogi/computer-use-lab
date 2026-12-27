@@ -1,0 +1,360 @@
+{
+  "rows": [
+    {
+      "app": "mousepad",
+      "route": "gio",
+      "case": 0,
+      "sent": true,
+      "count": 67,
+      "matches": [
+        "file.save"
+      ],
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "menu",
+      "case": 0,
+      "sent": true,
+      "count": 319,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "shortcut",
+      "case": 0,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "gio",
+      "case": 0,
+      "sent": false,
+      "status": "no_export"
+    },
+    {
+      "app": "l3afpad",
+      "route": "menu",
+      "case": 0,
+      "sent": true,
+      "count": 54,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "shortcut",
+      "case": 0,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "gio",
+      "case": 0,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 0,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 0,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "legacy",
+      "route": "gio",
+      "case": 0,
+      "sent": true,
+      "count": 67,
+      "matches": [
+        "file.save"
+      ],
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "legacy",
+      "route": "menu",
+      "case": 0,
+      "sent": true,
+      "count": 319,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "legacy",
+      "route": "shortcut",
+      "case": 0,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "gio",
+      "case": 1,
+      "sent": true,
+      "count": 67,
+      "matches": [
+        "file.save"
+      ],
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "menu",
+      "case": 1,
+      "sent": true,
+      "count": 319,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "shortcut",
+      "case": 1,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "gio",
+      "case": 1,
+      "sent": false,
+      "status": "no_export"
+    },
+    {
+      "app": "l3afpad",
+      "route": "menu",
+      "case": 1,
+      "sent": true,
+      "count": 54,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "shortcut",
+      "case": 1,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "gio",
+      "case": 1,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 1,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 1,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "legacy",
+      "route": "gio",
+      "case": 1,
+      "sent": true,
+      "count": 67,
+      "matches": [
+        "file.save"
+      ],
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "legacy",
+      "route": "menu",
+      "case": 1,
+      "sent": true,
+      "count": 319,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "legacy",
+      "route": "shortcut",
+      "case": 1,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "gio",
+      "case": 2,
+      "sent": true,
+      "count": 67,
+      "matches": [
+        "file.save"
+      ],
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "menu",
+      "case": 2,
+      "sent": true,
+      "count": 319,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "mousepad",
+      "route": "shortcut",
+      "case": 2,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "gio",
+      "case": 2,
+      "sent": false,
+      "status": "no_export"
+    },
+    {
+      "app": "l3afpad",
+      "route": "menu",
+      "case": 2,
+      "sent": true,
+      "count": 54,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "l3afpad",
+      "route": "shortcut",
+      "case": 2,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "geany",
+      "route": "gio",
+      "case": 2,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "geany",
+      "route": "menu",
+      "case": 2,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "geany",
+      "route": "shortcut",
+      "case": 2,
+      "sent": false,
+      "status": "no_target"
+    },
+    {
+      "app": "legacy",
+      "route": "gio",
+      "case": 2,
+      "sent": true,
+      "count": 67,
+      "matches": [
+        "file.save"
+      ],
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "legacy",
+      "route": "menu",
+      "case": 2,
+      "sent": true,
+      "count": 319,
+      "matches": 1,
+      "reply": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    },
+    {
+      "app": "legacy",
+      "route": "shortcut",
+      "case": 2,
+      "sent": true,
+      "target": true,
+      "other": true,
+      "status": "verified"
+    }
+  ],
+  "summary": {
+    "verified": 24,
+    "no_export": 3,
+    "no_target": 9
+  }
+}

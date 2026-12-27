@@ -1,0 +1,70 @@
+<div id="experiments" class="lab">
+ <div class="ex-top"><span class="kicker">Field notes &nbsp; / &nbsp; 5 experiments</span><a id="ex-method" href="#c12">Read the method</a></div>
+ <div class="ex-tabs" role="group" aria-label="Choose an experiment"></div>
+ <div id="ex-fig" aria-live="polite" aria-atomic="true">
+  <div id="ex-title"></div>
+  <div id="ex-note"></div>
+  <div id="ex-key"></div>
+  <div id="ex-results"></div>
+  <div id="ex-take"></div>
+ </div>
+ <noscript>All findings and reproductions are in <a href="#c12">chapter 12</a>.</noscript>
+</div>
+<script>
+(()=>{
+const measured=[[REPORT]];
+const items=[
+ ['native','Save','Which document did Save actually write?',
+ 'Mousepad on Linux  ·  6 forced switches per layout  ·  No image input',
+ ['Intended file','Held','Missing','Other file'],
+ [['tabs','Two tabs'],['windows','Two windows'],['processes','Two processes']],
+ 'All 18 calls reported success. After a last-moment switch, only the tabs followed the wrong document. Separate windows sufficed here.','save'],
+ ['active','Charts','Can a key reveal more than a screenshot?',
+ 'Chromium  ·  80 main cases, then 30 precision checks including 20 repeats',
+ ['Correct','Held','Missing','Wrong'],
+ [['results-passive','Initial tree'],['results-bounded','Bounded arrows'],['results-reckless','Ignore limits'],['edges-bounded','Follow-up / tree'],['edges-edge','Add 2 pixels']],
+ 'The bounded reader got all ten truthful values. The unrestricted reader also triggered 30 simulated commits. Two pixels rejected ten false heights and missed ten errors within a height bucket.','charts'],
+ ['perception','Pixels','Can we safely read less of a picture?',
+ 'Chromium  ·  First set of 112, new set of 16, then 8 motion trials',
+ ['Correct','Held on tie','Missed','Wrong'],
+ [['results-jitter','Sparse lines'],['results-target','One crop'],['stripes-jitter','New stripes / lines'],['stripes-target','New stripes / crop'],['motion-stable','Static strips'],['motion-moving','Moving strips'],['motion-after','One final frame']],
+ 'On the moving canvas every complete frame had the same winner. Combining strips across time reversed it in all eight trials. The DOM watcher recorded zero changes.','pixels'],
+ ['twins','Side effects','Can a preview make focus safe?',
+ 'Chromium  ·  32 cases per comparison  ·  Two monitored write channels',
+ ['Clean','Held','Failed','Extra write'],
+ [['live','Bare focus'],['short','Early preview *'],['long','Late preview *'],['network','Block connections'],['both','Block both'],['snapshot','Restore one read'],['hold','Hold all *']],
+ 'A local dictionary snapshot restored four tasks. Four more still depended on storage. The marked strategies replay decisions over recorded traces. Each other row ran with its own browser intervention.','effects'],
+ ['delivery','Retries','What happens after a lost reply?',
+ 'Chromium  ·  500 trials per key, then 40 per crash policy',
+ ['Once','Held','Missing','Twice'],
+ [['request','Request ID'],['effect','Effect reservation'],['replay','Crash / replay'],['hold','Crash / hold'],['drain','Crash / drain']],
+ 'A quiet counter can still have a queued change. The fixture could close that queue before checking again. Ordinary interfaces may lack that capability. The full native and browser qualification remains open.','retries']
+];
+const root=document.querySelector('#experiments'), $=s=>root.querySelector(s);
+const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+function paint(i){
+ const [arm,,title,note,key,rows,take,slug]=items[i];
+ $('.ex-tabs').querySelectorAll('button').forEach((e,n)=>e.setAttribute('aria-pressed',n===i));
+ $('#ex-title').textContent=title;$('#ex-note').textContent=note;
+ $('#ex-method').href='#c12-'+slug;
+ const active=[0,1,2,3].filter(k=>rows.some(([r])=>measured[arm][r][k]));
+ $('#ex-key').replaceChildren(...active.map(k=>make('span','ex-label tone'+k,key[k])));
+ const body=$('#ex-results');body.replaceChildren();
+ for(const [r,label] of rows){
+   const counts=measured[arm][r], total=counts.reduce((a,b)=>a+b,0);
+   const row=make('div','ex-row',''),line=make('div','ex-track','');
+   row.append(make('div','ex-labeltext',label),line);
+   counts.forEach((n,k)=>{
+     if(!n)return;
+     const bit=make('div','ex-seg tone'+k,n/total>=.09?String(n):'');
+     bit.style.width=(n/total*100)+'%';bit.title=key[k]+' '+n;bit.setAttribute('aria-label',bit.title);
+     line.append(bit);
+   });
+   row.append(make('span','ex-den','n='+total));body.append(row);
+ }
+ $('#ex-take').textContent=take;
+}
+items.forEach((item,i)=>{const b=make('button','',item[1]);b.type='button';b.onclick=()=>paint(i);$('.ex-tabs').append(b)});
+paint(0);
+})();
+</script>

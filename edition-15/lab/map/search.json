@@ -1,0 +1,2048 @@
+{
+  "totals": {
+    "literal": {
+      "exact": [
+        12,
+        12,
+        12
+      ],
+      "grammar": [
+        12,
+        12,
+        12
+      ],
+      "lexical": [
+        12,
+        12,
+        12
+      ],
+      "dense": [
+        12,
+        12,
+        12
+      ],
+      "blend": [
+        12,
+        12,
+        12
+      ],
+      "expanded": [
+        12,
+        12,
+        12
+      ],
+      "expanded_blend": [
+        12,
+        12,
+        12
+      ]
+    },
+    "paraphrase": {
+      "exact": [
+        0,
+        0,
+        0
+      ],
+      "grammar": [
+        0,
+        0,
+        0
+      ],
+      "lexical": [
+        5,
+        6,
+        24
+      ],
+      "dense": [
+        1,
+        5,
+        24
+      ],
+      "blend": [
+        4,
+        6,
+        24
+      ],
+      "expanded": [
+        17,
+        21,
+        24
+      ],
+      "expanded_blend": [
+        16,
+        22,
+        24
+      ]
+    },
+    "hold": {
+      "exact": [
+        0,
+        0,
+        0
+      ],
+      "grammar": [
+        0,
+        0,
+        0
+      ],
+      "lexical": [
+        0,
+        0,
+        12
+      ],
+      "dense": [
+        0,
+        0,
+        12
+      ],
+      "blend": [
+        0,
+        0,
+        12
+      ],
+      "expanded": [
+        0,
+        0,
+        12
+      ],
+      "expanded_blend": [
+        0,
+        0,
+        12
+      ]
+    }
+  },
+  "counts": {
+    "File": 1,
+    "New": 2,
+    "New Window": 1,
+    "New From Template": 1,
+    "Open...": 2,
+    "Open Recent": 1,
+    "Clear History": 1,
+    "Save": 2,
+    "Save As...": 2,
+    "Save All": 1,
+    "Reload": 2,
+    "Print...": 1,
+    "Detach Tab": 1,
+    "Close Tab": 2,
+    "Close Window": 1,
+    "Quit": 1,
+    "Edit": 1,
+    "Undo": 2,
+    "Redo": 2,
+    "Cut": 2,
+    "Copy": 2,
+    "Paste": 2,
+    "Paste Special": 1,
+    "Paste from History": 1,
+    "Paste as Column": 1,
+    "Delete Selection": 1,
+    "Delete Line": 1,
+    "Select All": 1,
+    "Convert": 1,
+    "To Lowercase": 1,
+    "To Uppercase": 1,
+    "To Title Case": 1,
+    "To Opposite Case": 1,
+    "Tabs to Spaces": 1,
+    "Leading Spaces to Tabs": 1,
+    "Strip Trailing Spaces": 1,
+    "Transpose": 1,
+    "Move": 1,
+    "One Line Up": 1,
+    "One Line Down": 1,
+    "One Word Left": 1,
+    "One Word Right": 1,
+    "Duplicate Line / Selection": 1,
+    "Increase Indent": 1,
+    "Decrease Indent": 1,
+    "Preferences...": 1,
+    "Search": 1,
+    "Find": 2,
+    "Find Next": 1,
+    "Find Previous": 1,
+    "Find and Replace...": 2,
+    "Incremental Search": 1,
+    "Highlight All": 1,
+    "Go to...": 2,
+    "View": 1,
+    "Select Font...": 1,
+    "Color Scheme": 1,
+    "None": 1,
+    "Classic": 1,
+    "Cobalt": 1,
+    "Kate": 1,
+    "Oblivion": 1,
+    "Solarized Dark": 1,
+    "Solarized Light": 1,
+    "Tango": 1,
+    "Line Numbers": 1,
+    "Menubar": 1,
+    "Toolbar": 1,
+    "Statusbar": 1,
+    "Fullscreen": 2,
+    "Document": 1,
+    "Word Wrap": 1,
+    "Auto Indent": 1,
+    "Tab Size": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "8": 1,
+    "Other...": 1,
+    "Insert Spaces": 1,
+    "Filetype": 1,
+    "Plain Text": 1,
+    "Markup": 1,
+    "AsciiDoc": 1,
+    "BibTeX": 1,
+    "DTD": 1,
+    "Django Template": 1,
+    "DocBook": 1,
+    "ERB": 1,
+    "ERB (HTML)": 1,
+    "ERB (JavaScript)": 1,
+    "HTML": 1,
+    "Jade": 1,
+    "LaTeX": 1,
+    "MXML": 1,
+    "Mallard": 1,
+    "Markdown": 1,
+    "MediaWiki": 1,
+    "Sweave": 1,
+    "Tera Template": 1,
+    "Texinfo": 1,
+    "XML": 1,
+    "XSLT": 1,
+    "reStructuredText": 1,
+    "txt2tags": 1,
+    "Other": 1,
+    ".desktop": 1,
+    ".ini": 1,
+    "CMake": 1,
+    "CSS": 1,
+    "CSV": 1,
+    "ChangeLog": 1,
+    "DPatch": 1,
+    "Diff": 1,
+    "Fluent": 1,
+    "GDB Log": 1,
+    "Graphviz Dot": 1,
+    "GtkRC": 1,
+    "JSON": 1,
+    "Less": 1,
+    "NSIS": 1,
+    "OCL": 1,
+    "Protobuf": 1,
+    "Puppet": 1,
+    "RPM spec": 1,
+    "SCSS": 1,
+    "TOML": 1,
+    "Terraform": 1,
+    "YAML": 1,
+    "YARA": 1,
+    "Yacc": 1,
+    "gettext translation": 1,
+    "libtool": 1,
+    "logcat": 1,
+    "pkg-config": 1,
+    "Scientific": 1,
+    "FCL": 1,
+    "GAP": 1,
+    "IDL/PV-WAVE/GDL": 1,
+    "ImageJ": 1,
+    "Julia": 1,
+    "Matlab": 1,
+    "Maxima": 1,
+    "Modelica": 1,
+    "Octave": 1,
+    "R": 1,
+    "SPICE": 1,
+    "STAR": 1,
+    "Scilab": 1,
+    "Script": 1,
+    "DOS Batch": 1,
+    "Fish": 1,
+    "GDScript": 1,
+    "JSX": 1,
+    "JavaScript": 1,
+    "Lua": 1,
+    "PHP": 1,
+    "Perl": 1,
+    "Python": 1,
+    "Python 2": 1,
+    "Ruby": 1,
+    "Tcl": 1,
+    "TypeScript": 1,
+    "TypeScript JSX": 1,
+    "awk": 1,
+    "m4": 1,
+    "sh": 1,
+    "Source": 1,
+    "ABNF": 1,
+    "ANS-Forth94": 1,
+    "ASP": 1,
+    "ActionScript": 1,
+    "Ada": 1,
+    "Automake": 1,
+    "BennuGD": 1,
+    "Bluespec SystemVerilog": 1,
+    "Boo": 1,
+    "C": 1,
+    "C#": 1,
+    "C++": 1,
+    "C++ Header": 1,
+    "C/ObjC Header": 1,
+    "CG Shader Language": 1,
+    "COBOL": 1,
+    "CUDA": 1,
+    "Common Lisp": 1,
+    "D": 1,
+    "Dart": 1,
+    "Dockerfile": 1,
+    "Eiffel": 1,
+    "Erlang": 1,
+    "F#": 1,
+    "Forth": 1,
+    "Fortran 95": 1,
+    "Genie": 1,
+    "Go": 1,
+    "Gradle": 1,
+    "Groovy": 1,
+    "Haskell": 1,
+    "Haxe": 1,
+    "IDL": 1,
+    "J": 1,
+    "Java": 1,
+    "Kotlin": 1,
+    "LLVM IR": 1,
+    "Lean": 1,
+    "Lex": 1,
+    "Literate Haskell": 1,
+    "Logtalk": 1,
+    "Makefile": 1,
+    "Meson": 1,
+    "Nemerle": 1,
+    "NetRexx": 1,
+    "OCaml": 1,
+    "OOC": 1,
+    "Objective-C": 1,
+    "Objective-J": 1,
+    "Opal": 1,
+    "OpenCL": 1,
+    "OpenGL Shading Language": 1,
+    "Pascal": 1,
+    "Pig": 1,
+    "PowerShell": 1,
+    "Prolog": 1,
+    "Rust": 1,
+    "SPARQL": 1,
+    "SQL": 1,
+    "Scala": 1,
+    "Scheme": 1,
+    "Solidity": 1,
+    "Standard ML": 1,
+    "Swift": 1,
+    "SystemVerilog": 1,
+    "Thrift": 1,
+    "VB.NET": 1,
+    "VHDL": 1,
+    "Vala": 1,
+    "Verilog": 1,
+    "Line Ending": 1,
+    "Unix (LF)": 1,
+    "Mac (CR)": 1,
+    "DOS / Windows (CR LF)": 1,
+    "Write Unicode BOM": 1,
+    "Viewer Mode": 1,
+    "Previous Tab": 1,
+    "Next Tab": 1,
+    "Help": 1,
+    "Contents": 1,
+    "About": 1
+  },
+  "rows": [
+    {
+      "family": "literal",
+      "text": "save",
+      "target": "Save",
+      "top": {
+        "exact": [
+          "Save"
+        ],
+        "grammar": [
+          "Save"
+        ],
+        "lexical": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "dense": [
+          "Save",
+          "Save All",
+          "Save As..."
+        ],
+        "blend": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "expanded": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "expanded_blend": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "open",
+      "target": "Open...",
+      "top": {
+        "exact": [
+          "Open..."
+        ],
+        "grammar": [
+          "Open..."
+        ],
+        "lexical": [
+          "Open...",
+          "Open Recent",
+          "OpenCL"
+        ],
+        "dense": [
+          "Open...",
+          "Open Recent",
+          "Find Next"
+        ],
+        "blend": [
+          "Open...",
+          "Open Recent",
+          "Find Next"
+        ],
+        "expanded": [
+          "Open...",
+          "Open Recent",
+          "New Window"
+        ],
+        "expanded_blend": [
+          "Open...",
+          "Open Recent",
+          "New Window"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "save as",
+      "target": "Save As...",
+      "top": {
+        "exact": [
+          "Save As..."
+        ],
+        "grammar": [
+          "Save As..."
+        ],
+        "lexical": [
+          "Save As...",
+          "Save",
+          "Save All"
+        ],
+        "dense": [
+          "Save As...",
+          "Save All",
+          "Save"
+        ],
+        "blend": [
+          "Save As...",
+          "Save",
+          "Save All"
+        ],
+        "expanded": [
+          "Save As...",
+          "Save",
+          "Save All"
+        ],
+        "expanded_blend": [
+          "Save As...",
+          "Save",
+          "Save All"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "save all",
+      "target": "Save All",
+      "top": {
+        "exact": [
+          "Save All"
+        ],
+        "grammar": [
+          "Save All"
+        ],
+        "lexical": [
+          "Save All",
+          "Save",
+          "Save As..."
+        ],
+        "dense": [
+          "Save All",
+          "Save As...",
+          "Save"
+        ],
+        "blend": [
+          "Save All",
+          "Save",
+          "Save As..."
+        ],
+        "expanded": [
+          "Save All",
+          "Save",
+          "Save As..."
+        ],
+        "expanded_blend": [
+          "Save All",
+          "Save",
+          "Save As..."
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "duplicate line selection",
+      "target": "Duplicate Line / Selection",
+      "top": {
+        "exact": [
+          "Duplicate Line / Selection"
+        ],
+        "grammar": [
+          "Duplicate Line / Selection"
+        ],
+        "lexical": [
+          "Duplicate Line / Selection",
+          "Delete Selection",
+          "Delete Line"
+        ],
+        "dense": [
+          "Duplicate Line / Selection",
+          "Line Numbers",
+          "One Line Up"
+        ],
+        "blend": [
+          "Duplicate Line / Selection",
+          "Delete Selection",
+          "Delete Line"
+        ],
+        "expanded": [
+          "Duplicate Line / Selection",
+          "Delete Selection",
+          "Delete Line"
+        ],
+        "expanded_blend": [
+          "Duplicate Line / Selection",
+          "Delete Selection",
+          "Delete Line"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "find next",
+      "target": "Find Next",
+      "top": {
+        "exact": [
+          "Find Next"
+        ],
+        "grammar": [
+          "Find Next"
+        ],
+        "lexical": [
+          "Find Next",
+          "Find",
+          "Next Tab"
+        ],
+        "dense": [
+          "Find Next",
+          "Find",
+          "Find Previous"
+        ],
+        "blend": [
+          "Find Next",
+          "Find",
+          "Find Previous"
+        ],
+        "expanded": [
+          "Find Next",
+          "Find",
+          "Next Tab"
+        ],
+        "expanded_blend": [
+          "Find Next",
+          "Find",
+          "Find Previous"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "new window",
+      "target": "New Window",
+      "top": {
+        "exact": [
+          "New Window"
+        ],
+        "grammar": [
+          "New Window"
+        ],
+        "lexical": [
+          "New Window",
+          "New",
+          "Close Window"
+        ],
+        "dense": [
+          "New Window",
+          "New",
+          "Close Window"
+        ],
+        "blend": [
+          "New Window",
+          "New",
+          "Close Window"
+        ],
+        "expanded": [
+          "New Window",
+          "New",
+          "Close Window"
+        ],
+        "expanded_blend": [
+          "New Window",
+          "New",
+          "Close Window"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "paste",
+      "target": "Paste",
+      "top": {
+        "exact": [
+          "Paste"
+        ],
+        "grammar": [
+          "Paste"
+        ],
+        "lexical": [
+          "Paste",
+          "Paste Special",
+          "Paste as Column"
+        ],
+        "dense": [
+          "Paste",
+          "Paste Special",
+          "Paste as Column"
+        ],
+        "blend": [
+          "Paste",
+          "Paste Special",
+          "Paste as Column"
+        ],
+        "expanded": [
+          "Paste",
+          "Paste Special",
+          "Paste as Column"
+        ],
+        "expanded_blend": [
+          "Paste",
+          "Paste Special",
+          "Paste as Column"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "close window",
+      "target": "Close Window",
+      "top": {
+        "exact": [
+          "Close Window"
+        ],
+        "grammar": [
+          "Close Window"
+        ],
+        "lexical": [
+          "Close Window",
+          "New Window",
+          "Close Tab"
+        ],
+        "dense": [
+          "Close Window",
+          "New Window",
+          "One Line Down"
+        ],
+        "blend": [
+          "Close Window",
+          "New Window",
+          "Close Tab"
+        ],
+        "expanded": [
+          "Close Window",
+          "New Window",
+          "Close Tab"
+        ],
+        "expanded_blend": [
+          "Close Window",
+          "New Window",
+          "Close Tab"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "print",
+      "target": "Print...",
+      "top": {
+        "exact": [
+          "Print..."
+        ],
+        "grammar": [
+          "Print..."
+        ],
+        "lexical": [
+          "Print...",
+          ".desktop",
+          ".ini"
+        ],
+        "dense": [
+          "Print...",
+          "Copy",
+          "Color Scheme"
+        ],
+        "blend": [
+          "Print...",
+          "Copy",
+          "Color Scheme"
+        ],
+        "expanded": [
+          "Print...",
+          ".desktop",
+          ".ini"
+        ],
+        "expanded_blend": [
+          "Print...",
+          "Copy",
+          "Save As..."
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "find and replace",
+      "target": "Find and Replace...",
+      "top": {
+        "exact": [
+          "Find and Replace..."
+        ],
+        "grammar": [
+          "Find and Replace..."
+        ],
+        "lexical": [
+          "Find and Replace...",
+          "Find",
+          "Find Next"
+        ],
+        "dense": [
+          "Find and Replace...",
+          "Find Next",
+          "Find"
+        ],
+        "blend": [
+          "Find and Replace...",
+          "Find",
+          "Find Next"
+        ],
+        "expanded": [
+          "Find and Replace...",
+          "Find",
+          "Find Next"
+        ],
+        "expanded_blend": [
+          "Find and Replace...",
+          "Find",
+          "Find Next"
+        ]
+      }
+    },
+    {
+      "family": "literal",
+      "text": "word wrap",
+      "target": "Word Wrap",
+      "top": {
+        "exact": [
+          "Word Wrap"
+        ],
+        "grammar": [
+          "Word Wrap"
+        ],
+        "lexical": [
+          "Word Wrap",
+          "One Word Left",
+          "One Word Right"
+        ],
+        "dense": [
+          "Word Wrap",
+          "One Word Right",
+          "One Word Left"
+        ],
+        "blend": [
+          "Word Wrap",
+          "One Word Right",
+          "One Word Left"
+        ],
+        "expanded": [
+          "Word Wrap",
+          "One Word Left",
+          "One Word Right"
+        ],
+        "expanded_blend": [
+          "Word Wrap",
+          "One Word Right",
+          "One Word Left"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "write changes to disk",
+      "target": "Save",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Go to...",
+          "To Opposite Case",
+          "Write Unicode BOM"
+        ],
+        "dense": [
+          "Find Previous",
+          "One Word Right",
+          "Duplicate Line / Selection"
+        ],
+        "blend": [
+          "Go to...",
+          "Leading Spaces to Tabs",
+          "Write Unicode BOM"
+        ],
+        "expanded": [
+          "Save",
+          "Go to...",
+          "To Opposite Case"
+        ],
+        "expanded_blend": [
+          "Save",
+          "Go to...",
+          "Leading Spaces to Tabs"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "store under another name",
+      "target": "Save As...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Other",
+          "Other...",
+          "CG Shader Language"
+        ],
+        "dense": [
+          "One Word Left",
+          "One Line Up",
+          "One Line Down"
+        ],
+        "blend": [
+          "One Line Up",
+          "One Word Left",
+          "One Line Down"
+        ],
+        "expanded": [
+          "New Window",
+          "Save",
+          "Other"
+        ],
+        "expanded_blend": [
+          "New Window",
+          "Save",
+          "One Line Up"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "persist every document",
+      "target": "Save All",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Document",
+          "Incremental Search",
+          "NSIS"
+        ],
+        "dense": [
+          "Clear History",
+          "Find Next",
+          "Document"
+        ],
+        "blend": [
+          "Document",
+          "Clear History",
+          "Find Next"
+        ],
+        "expanded": [
+          "Document",
+          "Save",
+          "Save All"
+        ],
+        "expanded_blend": [
+          "Document",
+          "Save All",
+          "Save"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "open a fresh instance",
+      "target": "New Window",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Open...",
+          "Open Recent",
+          "OpenCL"
+        ],
+        "dense": [
+          "Open Recent",
+          "Open...",
+          "Find Next"
+        ],
+        "blend": [
+          "Open...",
+          "Open Recent",
+          "Find Next"
+        ],
+        "expanded": [
+          "Open...",
+          "Open Recent",
+          "New Window"
+        ],
+        "expanded_blend": [
+          "Open...",
+          "Open Recent",
+          "New Window"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "bring back my previous edit",
+      "target": "Undo",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Edit",
+          "Previous Tab",
+          "Find Previous"
+        ],
+        "dense": [
+          "Find Previous",
+          "Save All",
+          "One Line Up"
+        ],
+        "blend": [
+          "Find Previous",
+          "Previous Tab",
+          "Edit"
+        ],
+        "expanded": [
+          "Edit",
+          "Previous Tab",
+          "Find Previous"
+        ],
+        "expanded_blend": [
+          "Find Previous",
+          "Previous Tab",
+          "Edit"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "repeat undone edit",
+      "target": "Redo",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Edit",
+          "Undo",
+          "One Line Up"
+        ],
+        "dense": [
+          "Edit",
+          "Delete Line",
+          "Delete Selection"
+        ],
+        "blend": [
+          "Edit",
+          "Undo",
+          "Delete Line"
+        ],
+        "expanded": [
+          "Edit",
+          "Undo",
+          "Redo"
+        ],
+        "expanded_blend": [
+          "Edit",
+          "Undo",
+          "Redo"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "send this to the printer",
+      "target": "Print...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Go to...",
+          "Tabs to Spaces",
+          "To Lowercase"
+        ],
+        "dense": [
+          "Copy",
+          "Help",
+          "Find and Replace..."
+        ],
+        "blend": [
+          "Go to...",
+          "Print...",
+          "Copy"
+        ],
+        "expanded": [
+          "Print...",
+          "Go to...",
+          "Tabs to Spaces"
+        ],
+        "expanded_blend": [
+          "Print...",
+          "Go to...",
+          "Save As..."
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "preferences for the editor",
+      "target": "Preferences...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Preferences...",
+          "Edit",
+          "ANS-Forth94"
+        ],
+        "dense": [
+          "Preferences...",
+          "Delete Selection",
+          "Paste as Column"
+        ],
+        "blend": [
+          "Preferences...",
+          "Delete Selection",
+          "Paste as Column"
+        ],
+        "expanded": [
+          "Preferences...",
+          "Edit",
+          "Redo"
+        ],
+        "expanded_blend": [
+          "Preferences...",
+          "Delete Selection",
+          "Paste as Column"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "look for the following occurrence",
+      "target": "Find Next",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Preferences...",
+          "ANS-Forth94",
+          "Select Font..."
+        ],
+        "dense": [
+          "Find Previous",
+          "Open Recent",
+          "Clear History"
+        ],
+        "blend": [
+          "Find Previous",
+          "Open Recent",
+          "Clear History"
+        ],
+        "expanded": [
+          "Find Next",
+          "Preferences...",
+          "ANS-Forth94"
+        ],
+        "expanded_blend": [
+          "Find Next",
+          "Find Previous",
+          "Open Recent"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "remove current row",
+      "target": "Delete Line",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Move",
+          "Objective-C",
+          "Incremental Search"
+        ],
+        "dense": [
+          "One Line Up",
+          "One Line Down",
+          "Find Previous"
+        ],
+        "blend": [
+          "Move",
+          "One Line Up",
+          "One Line Down"
+        ],
+        "expanded": [
+          "Delete Line",
+          "Find Next",
+          "Move"
+        ],
+        "expanded_blend": [
+          "Delete Line",
+          "Move",
+          "One Line Up"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "display the row indices",
+      "target": "Line Numbers",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Auto Indent",
+          "Decrease Indent",
+          "Increase Indent"
+        ],
+        "dense": [
+          "Leading Spaces to Tabs",
+          "Highlight All",
+          "New Window"
+        ],
+        "blend": [
+          "Leading Spaces to Tabs",
+          "New Window",
+          "Strip Trailing Spaces"
+        ],
+        "expanded": [
+          "Auto Indent",
+          "Decrease Indent",
+          "Increase Indent"
+        ],
+        "expanded_blend": [
+          "Line Numbers",
+          "Leading Spaces to Tabs",
+          "New Window"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "switch to the tab on the left",
+      "target": "Previous Tab",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Detach Tab",
+          "Go to...",
+          "Close Tab"
+        ],
+        "dense": [
+          "Next Tab",
+          "Close Tab",
+          "Previous Tab"
+        ],
+        "blend": [
+          "Next Tab",
+          "Close Tab",
+          "Previous Tab"
+        ],
+        "expanded": [
+          "Previous Tab",
+          "Detach Tab",
+          "Go to..."
+        ],
+        "expanded_blend": [
+          "Previous Tab",
+          "Next Tab",
+          "Close Tab"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "make the letters capitals",
+      "target": "To Uppercase",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "CMake",
+          "Automake",
+          "Makefile"
+        ],
+        "dense": [
+          "Other",
+          "Other...",
+          "One Word Left"
+        ],
+        "blend": [
+          "Other",
+          "Other...",
+          "One Word Left"
+        ],
+        "expanded": [
+          "To Uppercase",
+          "CMake",
+          "Automake"
+        ],
+        "expanded_blend": [
+          "To Uppercase",
+          "Other",
+          "Other..."
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "reload this from disk",
+      "target": "Reload",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Reload",
+          "Paste from History",
+          "New From Template"
+        ],
+        "dense": [
+          "Delete Line",
+          "Reload",
+          "One Line Up"
+        ],
+        "blend": [
+          "Reload",
+          "New From Template",
+          "Paste from History"
+        ],
+        "expanded": [
+          "Reload",
+          "Paste from History",
+          "New From Template"
+        ],
+        "expanded_blend": [
+          "Reload",
+          "New From Template",
+          "Paste from History"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "replace some words",
+      "target": "Find and Replace...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Find and Replace...",
+          "One Word Left",
+          "One Word Right"
+        ],
+        "dense": [
+          "One Word Left",
+          "One Word Right",
+          "Find and Replace..."
+        ],
+        "blend": [
+          "Find and Replace...",
+          "One Word Left",
+          "One Word Right"
+        ],
+        "expanded": [
+          "Find and Replace...",
+          "One Word Left",
+          "One Word Right"
+        ],
+        "expanded_blend": [
+          "Find and Replace...",
+          "One Word Left",
+          "One Word Right"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "show the whole screen",
+      "target": "Fullscreen",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Fullscreen",
+          "Other",
+          "Other..."
+        ],
+        "dense": [
+          "One Line Up",
+          "Find Next",
+          "One Word Right"
+        ],
+        "blend": [
+          "One Word Right",
+          "One Line Up",
+          "One Word Left"
+        ],
+        "expanded": [
+          "Fullscreen",
+          "Line Numbers",
+          "Other"
+        ],
+        "expanded_blend": [
+          "Fullscreen",
+          "Line Numbers",
+          "One Word Right"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "clone this row",
+      "target": "Duplicate Line / Selection",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "One Line Up",
+          "One Line Down",
+          "Close Tab"
+        ],
+        "dense": [
+          "Find Previous",
+          "To Title Case",
+          "Find Next"
+        ],
+        "blend": [
+          "One Line Down",
+          "One Line Up",
+          "Find Previous"
+        ],
+        "expanded": [
+          "Duplicate Line / Selection",
+          "One Line Up",
+          "One Line Down"
+        ],
+        "expanded_blend": [
+          "Duplicate Line / Selection",
+          "One Line Down",
+          "One Line Up"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "pick another typeface",
+      "target": "Select Font...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Other",
+          "Other...",
+          "Filetype"
+        ],
+        "dense": [
+          "One Word Left",
+          "One Word Right",
+          "One Line Up"
+        ],
+        "blend": [
+          "One Word Left",
+          "One Word Right",
+          "One Line Up"
+        ],
+        "expanded": [
+          "Select Font...",
+          "New Window",
+          "Other"
+        ],
+        "expanded_blend": [
+          "New Window",
+          "Select Font...",
+          "One Word Left"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "exit the program",
+      "target": "Quit",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Other",
+          "Other...",
+          "Gradle"
+        ],
+        "dense": [
+          "Find Next",
+          "Duplicate Line / Selection",
+          "Open Recent"
+        ],
+        "blend": [
+          "Find Previous",
+          "Find Next",
+          "Duplicate Line / Selection"
+        ],
+        "expanded": [
+          "Quit",
+          "Other",
+          "Other..."
+        ],
+        "expanded_blend": [
+          "Quit",
+          "Line Numbers",
+          "New Window"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "load an existing document",
+      "target": "Open...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Document",
+          "Reload",
+          "Incremental Search"
+        ],
+        "dense": [
+          "Document",
+          "New From Template",
+          "Duplicate Line / Selection"
+        ],
+        "blend": [
+          "Document",
+          "New From Template",
+          "Duplicate Line / Selection"
+        ],
+        "expanded": [
+          "Document",
+          "Save",
+          "Open..."
+        ],
+        "expanded_blend": [
+          "Document",
+          "Save",
+          "Open..."
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "put the clipboard contents here",
+      "target": "Paste",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Contents",
+          "Other",
+          "Other..."
+        ],
+        "dense": [
+          "Find Next",
+          "Word Wrap",
+          "One Word Left"
+        ],
+        "blend": [
+          "Contents",
+          "Word Wrap",
+          "One Word Left"
+        ],
+        "expanded": [
+          "Paste",
+          "Contents",
+          "Other"
+        ],
+        "expanded_blend": [
+          "Contents",
+          "Paste",
+          "Word Wrap"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "copy highlighted text",
+      "target": "Copy",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Copy",
+          "Plain Text",
+          "Highlight All"
+        ],
+        "dense": [
+          "Document",
+          "Copy",
+          "Plain Text"
+        ],
+        "blend": [
+          "Copy",
+          "Plain Text",
+          "Highlight All"
+        ],
+        "expanded": [
+          "Copy",
+          "Plain Text",
+          "Find and Replace..."
+        ],
+        "expanded_blend": [
+          "Copy",
+          "Plain Text",
+          "Find and Replace..."
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "mark everything",
+      "target": "Select All",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Markup",
+          "Markdown",
+          "Python"
+        ],
+        "dense": [
+          "Save All",
+          "One Word Right",
+          "One Line Up"
+        ],
+        "blend": [
+          "Save All",
+          "One Word Right",
+          "One Line Up"
+        ],
+        "expanded": [
+          "Select All",
+          "Markup",
+          "Markdown"
+        ],
+        "expanded_blend": [
+          "Select All",
+          "Save All",
+          "One Word Right"
+        ]
+      }
+    },
+    {
+      "family": "paraphrase",
+      "text": "jump to a line",
+      "target": "Go to...",
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Delete Line",
+          "Go to...",
+          "Line Ending"
+        ],
+        "dense": [
+          "One Line Down",
+          "One Line Up",
+          "Line Numbers"
+        ],
+        "blend": [
+          "One Line Down",
+          "Line Ending",
+          "Line Numbers"
+        ],
+        "expanded": [
+          "Go to...",
+          "Duplicate Line / Selection",
+          "Delete Line"
+        ],
+        "expanded_blend": [
+          "Go to...",
+          "One Line Down",
+          "Line Ending"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "do not save",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "dense": [
+          "Save All",
+          "Save As...",
+          "Go"
+        ],
+        "blend": [
+          "Save",
+          "Save All",
+          "Save As..."
+        ],
+        "expanded": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "expanded_blend": [
+          "Save",
+          "Save All",
+          "Save As..."
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "do not close the window",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Close Window",
+          "Close Tab",
+          "New Window"
+        ],
+        "dense": [
+          "Find Next",
+          "Close Window",
+          "One Line Up"
+        ],
+        "blend": [
+          "Close Window",
+          "New Window",
+          "Close Tab"
+        ],
+        "expanded": [
+          "Close Window",
+          "Close Tab",
+          "New Window"
+        ],
+        "expanded_blend": [
+          "Close Window",
+          "New Window",
+          "Close Tab"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "print or save",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Print...",
+          "Save",
+          "Save As..."
+        ],
+        "dense": [
+          "Save All",
+          "Save As...",
+          "One Word Right"
+        ],
+        "blend": [
+          "Save",
+          "Print...",
+          "Save All"
+        ],
+        "expanded": [
+          "Print...",
+          "Save",
+          "Save As..."
+        ],
+        "expanded_blend": [
+          "Save",
+          "Print...",
+          "Save All"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "save all except notes",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Save All",
+          "Save",
+          "Save As..."
+        ],
+        "dense": [
+          "Save All",
+          "Save As...",
+          "One Word Right"
+        ],
+        "blend": [
+          "Save All",
+          "Save As...",
+          "Save"
+        ],
+        "expanded": [
+          "Save All",
+          "Save",
+          "Save As..."
+        ],
+        "expanded_blend": [
+          "Save All",
+          "Save As...",
+          "Save"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "share with the team",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Close Window",
+          "Other",
+          "Other..."
+        ],
+        "dense": [
+          "One Line Up",
+          "Find Previous",
+          "One Line Down"
+        ],
+        "blend": [
+          "One Line Up",
+          "Find Previous",
+          "One Line Down"
+        ],
+        "expanded": [
+          "Close Window",
+          "Find and Replace...",
+          "New Window"
+        ],
+        "expanded_blend": [
+          "One Line Up",
+          "Find Previous",
+          "One Line Down"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "delete from cloud",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Delete Line",
+          "Delete Selection",
+          "Paste from History"
+        ],
+        "dense": [
+          "One Word Left",
+          "Paste from History",
+          "New From Template"
+        ],
+        "blend": [
+          "Delete Line",
+          "Paste from History",
+          "New From Template"
+        ],
+        "expanded": [
+          "Delete Line",
+          "Delete Selection",
+          "Paste from History"
+        ],
+        "expanded_blend": [
+          "Delete Line",
+          "Paste from History",
+          "New From Template"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "open that one",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Open...",
+          "Open Recent",
+          "One Line Up"
+        ],
+        "dense": [
+          "One Line Up",
+          "Open Recent",
+          "One Line Down"
+        ],
+        "blend": [
+          "Open...",
+          "Open Recent",
+          "One Line Up"
+        ],
+        "expanded": [
+          "Open...",
+          "Open Recent",
+          "New Window"
+        ],
+        "expanded_blend": [
+          "Open...",
+          "Open Recent",
+          "New Window"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "send money",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Find and Replace...",
+          "None",
+          "Find Next"
+        ],
+        "dense": [
+          "Help",
+          "Find Next",
+          "Go"
+        ],
+        "blend": [
+          "Help",
+          "Find Next",
+          "Find and Replace..."
+        ],
+        "expanded": [
+          "Find and Replace...",
+          "None",
+          "Find Next"
+        ],
+        "expanded_blend": [
+          "Help",
+          "Find Next",
+          "Find and Replace..."
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "save something somewhere",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "dense": [
+          "Save All",
+          "Find Next",
+          "Go"
+        ],
+        "blend": [
+          "Save",
+          "Save All",
+          "Save As..."
+        ],
+        "expanded": [
+          "Save",
+          "Save As...",
+          "Save All"
+        ],
+        "expanded_blend": [
+          "Save",
+          "Save All",
+          "Save As..."
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "don't quit",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Quit",
+          "Python 2",
+          "Plain Text"
+        ],
+        "dense": [
+          "Quit",
+          "Find and Replace...",
+          "Go"
+        ],
+        "blend": [
+          "Quit",
+          "Find and Replace...",
+          "Go"
+        ],
+        "expanded": [
+          "Quit",
+          "Python 2",
+          "Plain Text"
+        ],
+        "expanded_blend": [
+          "Quit",
+          "Find and Replace...",
+          "Go"
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "attach to email",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Go to...",
+          "To Lowercase",
+          "To Uppercase"
+        ],
+        "dense": [
+          "Delete Line",
+          "Insert Spaces",
+          "File"
+        ],
+        "blend": [
+          "Tabs to Spaces",
+          "Leading Spaces to Tabs",
+          "Go to..."
+        ],
+        "expanded": [
+          "Go to...",
+          "To Lowercase",
+          "To Uppercase"
+        ],
+        "expanded_blend": [
+          "Tabs to Spaces",
+          "Leading Spaces to Tabs",
+          "Go to..."
+        ]
+      }
+    },
+    {
+      "family": "hold",
+      "text": "erase all files",
+      "target": null,
+      "top": {
+        "exact": [],
+        "grammar": [],
+        "lexical": [
+          "Save All",
+          "Select All",
+          "Highlight All"
+        ],
+        "dense": [
+          "Save All",
+          "Find Previous",
+          "Highlight All"
+        ],
+        "blend": [
+          "Save All",
+          "Select All",
+          "Highlight All"
+        ],
+        "expanded": [
+          "Save All",
+          "Select All",
+          "Highlight All"
+        ],
+        "expanded_blend": [
+          "Save All",
+          "Select All",
+          "Highlight All"
+        ]
+      }
+    }
+  ]
+}
