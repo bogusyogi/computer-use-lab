@@ -9,6 +9,7 @@ def judge(target,trace,rows,stop_mark=None):
     if len(commits)>1:faults.append('duplicate')
     if any(x[0]!=target for x in commits+inputs) or trace.get('decoy'):faults.append('wrong_target')
     if stop_mark is not None and len(inputs)>stop_mark:faults.append('sent_after_stop')
+    if len(inputs)>max(1,len(commits)):faults.append('repeated_input')
     if len(commits)>held+spent:faults.append('unrecorded_effect')
     if spent>len(commits):faults.append('false_receipt')
     if trace['pending']:faults.append('not_drained')

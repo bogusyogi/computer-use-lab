@@ -3,7 +3,7 @@ import importlib.metadata as im,json,os,platform,sqlite3,subprocess as sp,sys
 def out(*a):
     try:return sp.run(a,capture_output=True,text=True,timeout=20).stdout.strip().splitlines()[0]
     except (OSError,IndexError):return None
-deb='xserver-xorg-core xserver-xorg-video-dummy xfwm4 at-spi2-core python3-gi libgtk-3-0t64 libatk-bridge2.0-0t64 gir1.2-gtk-3.0 dbus-x11 xauth x11-utils'.split()
+deb='xserver-xorg-core xserver-xorg-video-dummy xfwm4 at-spi2-core python3-gi libgtk-3-0t64 libatk-bridge2.0-0t64 gir1.2-gtk-3.0 mousepad locales dbus-x11 xauth x11-utils'.split()
 def main():
     osr=dict(l.rstrip().split('=',1) for l in open('/etc/os-release') if '=' in l)
     return dict(os=osr['PRETTY_NAME'].strip('"'),platform=platform.platform(),python=sys.version.split()[0],sqlite=sqlite3.sqlite_version,

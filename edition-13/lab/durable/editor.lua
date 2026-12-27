@@ -20,7 +20,7 @@ end
 local function identity(p)
   local s=uv.fs_lstat(p)
   if not s then return nil end
-  return {type=s.type,dev=s.dev,inode=s.ino,links=s.nlink,mode=s.mode,size=s.size,real=uv.fs_realpath(p)}
+  return {type=s.type,dev=s.dev,inode=s.ino,links=s.nlink,mode=s.mode,size=s.size,mtime={s.mtime.sec,s.mtime.nsec},real=uv.fs_realpath(p)}
 end
 local function draft(b)return table.concat(A.nvim_buf_get_lines(b,0,-1,true),'\n')..'\n' end
 local function options(b)
@@ -105,7 +105,9 @@ function CU.save(op,r)
   local b=r.recipient.buffer
   local near,where=others(b),focus()
   begun[op]=true   -- From here silence is not proof of absence.
-  local ok=pcall(buf_call,b,function()cmd('silent write')end)
+  -- The bang keeps Neovim from stopping to ask whether a file with a new time stamp may be overwritten. Everything it would
+  -- ask about was compared with the record a few lines above, in this same turn.
+  local ok=pcall(buf_call,b,function()cmd('silent write!')end)
   local bytes=digest(r.destination.path)
   if not ok or bytes~=r.serialization.bytes or vim.bo[b].modified or not same(near,others(b)) then return {state='unverified'} end
   done[op]={before=r.destination.before,after=bytes,path=r.destination.path,identity=identity(r.destination.path),siblings_unchanged=true,focus_unchanged=same(where,focus())}

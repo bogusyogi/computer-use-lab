@@ -22,8 +22,8 @@ class Page:
     source='browser_dom'
     rule_rev='1'
     impacts=['unsaved_edits']
-    def __init__(self,endpoint,keyed,check_instance=True):
-        self.endpoint,self.keyed,self.check_instance=endpoint,keyed,check_instance
+    def __init__(self,endpoint,keyed,check_instance=True,check_target=True):   # False only in negative controls.
+        self.endpoint,self.keyed,self.check_instance,self.check_target=endpoint,keyed,check_instance,check_target
         self.op='select' if keyed else 'invoke'
         self.deliver_kind='typed' if keyed else 'targeted'
         self.rule='lab.receiver.submit' if keyed else 'lab.counter.click'
@@ -60,11 +60,11 @@ class Page:
             if time.monotonic()>end:
                 self.unsent.add(op)
                 raise NotStarted
-            if (v['object'],v['revision'],v['instance'])!=(b['object'],b['revision'],before['instance']):return False
-            page.get_by_role('button',name=b['object'],exact=True).click(timeout=1000*(end-time.monotonic()))
+            if self.check_target and (v['object'],v['revision'],v['instance'])!=(b['object'],b['revision'],before['instance']):return False
+            (page.get_by_role('button',name=b['object'],exact=True) if self.check_target else page.locator('#control')).click(timeout=max(1,1000*(end-time.monotonic())))   # Zero would mean no limit.
             return True
         if not self.lane.run(press,timeout=timeout+1):return dict(state='refused',basis='receiver_refused',evidence={})
-        return self.outcome(op,g,before,False)
+        return after_send(lambda:self.outcome(op,g,before,False))
     def read(self,r):
         if r['state']=='applied':return dict(state='applied',basis='receiver_record',evidence=r['record'])
         return dict(zip(('state','basis'),dict(never=('never','never_delivered'),refused=('refused','receiver_refused'),queued=('queued','receiver_queue'),
@@ -78,6 +78,10 @@ class Page:
         ok=self.ask('()=>fits()')
         return dict(result='satisfied' if ok else 'contradicted',reason='layout_geometry',evidence=['bounds'])
 
+def after_send(look):
+    """Once input may have left, no failure of the readback says anything about the input. NotStarted here is about the read."""
+    try:return look()
+    except Exception as e:return dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
 def readback(now,before,g):
     def held(why):return dict(state='unknown',basis=why,evidence={})
     if not g.get('exclusive'):return held('shared_target')
@@ -117,7 +121,7 @@ class Counter:
             return dict(state='refused',basis='receiver_refused',evidence={})
         # AT-SPI acknowledges the call, not the click. Look for the result briefly, then let the reconciler finish.
         end=time.monotonic()+self.settle_s
-        while (r:=self.outcome(op,g,before,False))['state']!='applied' and time.monotonic()<end:time.sleep(.02)
+        while (r:=after_send(lambda:self.outcome(op,g,before,False)))['state']!='applied' and time.monotonic()<end:time.sleep(.02)
         return r
     def outcome(self,op,g,before,cancel):return readback(self.observe(g),before,g)
 
@@ -125,5 +129,5 @@ def editor(c):
     from editor import Editor
     return Editor(c['socket'])
 def build(conf):
-    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False),gtk=lambda c:Counter(c['socket']),editor=editor)
+    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True)),gtk=lambda c:Counter(c['socket']),editor=editor)
     return {k:kinds[c['kind']](c) for k,c in conf.items()}

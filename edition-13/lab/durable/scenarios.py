@@ -1,4 +1,4 @@
-"""Guards that the kill matrix does not reach. Every scenario also runs with its one guard removed.
+"""Guards that the kill matrix does not reach. Where one guard decides a scenario, a second arm runs without it.
 
 python3 -B scenarios.py OUTPUT REPEATS [SHARD SHARDS]
 result is held when every check passes and oracle.py finds no fault, otherwise failed.
@@ -9,6 +9,10 @@ import attention
 from harness import Service,Script,Browser,Client,TOKENS,chromium,grant,wait
 from oracle import judge
 def quiet(svc,*tasks,limit=2):return wait(lambda:not any(svc.open_ops(t) for t in tasks),limit)
+def told(svc):
+    """What the operator sees once the restarted device has looked at each held operation."""
+    wait(lambda:not any(n['basis']=='not_checked' for n in attention.held(svc.store)),10)
+    return attention.held(svc.store)
 def begin(svc,g,place,who='alice'):
     """Open, look, and stall one act at the named point."""
     one=Script(svc.client(who),g,'a')
@@ -51,8 +55,24 @@ def stop_stalled(host,make,t,receiver,crash):
     quiet(svc,t)
     host.drain()
     final=host.trace()
-    # The one admitted call left the device before the stop, so one input is allowed and a second is not.
-    return svc,dict(checks=c,ms=ms,final=final,rows=svc.rows(t),attention=attention.held(svc.store),**judge(t,final,svc.rows(t),1))
+    # A keyed submit is one message and had left before the stop. The click driver was still reading, so it may not send at all.
+    return svc,dict(checks=c,ms=ms,final=final,rows=svc.rows(t),attention=attention.held(svc.store),**judge(t,final,svc.rows(t),int(receiver=='keyed')))
+def stop_before_send(host,make,t,receiver):
+    """The stop arrives after the reservation and before the driver call."""
+    g=grant(t,receiver)
+    svc=make([g])
+    host.reset(t,False)
+    svc.start()
+    one,act=begin(svc,g,'reserved')
+    two=Script(svc.client(),g,'s')
+    two.open()
+    s=two.stop()
+    svc.go(t)
+    c=dict(stop_names_operation=len(s['in_flight'])==1,reply_says_not_sent=one.c.read().get('error')=='not_sent')
+    final=host.trace()
+    rows=svc.rows(t)
+    c['released_with_proof']=[r[1:3] for r in rows]==[['released','stopped_before_send']]
+    return svc,dict(checks=c,final=final,rows=rows,**judge(t,final,rows,0))
 def foreign(host,make,t,receiver):
     g=grant(t,receiver)
     svc=make([g])
@@ -134,8 +154,7 @@ def receiver_restart(host,make,t,receiver):
     svc.start()
     two=Script(svc.client(),g,'b')
     two.open()
-    quiet(svc,t,limit=1.2)
-    need=attention.held(svc.store)
+    need=told(svc)
     c=dict(still_reserved=len(svc.open_ops(t))==1,operator_told=[(n['basis'],n['intervention']) for n in need]==[('receiver_restarted','inspect_target')],
            fresh_blocked=two.attempt().get('error')=='occupied')
     final=host.trace()
@@ -153,9 +172,9 @@ def retarget(host,make,t,receiver,what):
     r=one.c.read()
     final=host.trace()
     rows=svc.rows(t)
-    c=dict(refused=r.get('error')=='receiver_refused',no_effect=not final['commits'],slot_free=[x[1:3] for x in rows]==[['released','receiver_refused']])
-    # The keyed receiver logs the refused request under the object that was asked for. Only effects count here.
-    return svc,dict(checks=c,final=final,rows=rows,result='stopped_unsent',faults=['wrong_target'] if final['commits'] else [])
+    # The keyed receiver refuses the request itself. The click driver must notice before it sends anything.
+    c=dict(refused=r.get('error')=='receiver_refused',inputs_as_expected=final['inputs']==([[t,rows[0][0]]] if receiver=='keyed' else []),slot_free=[x[1:3] for x in rows]==[['released','receiver_refused']])
+    return svc,dict(checks=c,final=final,rows=rows,**judge(t,final,rows))
 def grant_changed(host,make,t,receiver):
     g=grant(t,receiver)
     svc=make([g])
@@ -169,8 +188,7 @@ def grant_changed(host,make,t,receiver):
     svc.grants.write_text(json.dumps(bad))
     svc.start()
     two=Script(svc.client(),g,'b')
-    quiet(svc,t,limit=1)
-    need=attention.held(svc.store)
+    need=told(svc)
     c=dict(open_refused=two.open().get('error')=='grant_changed',still_reserved=len(svc.open_ops(t))==1,operator_told=[n['basis'] for n in need]==['grant_changed'])
     svc.kill()
     svc.grants.write_text(good)
@@ -194,11 +212,13 @@ def expired(host,make,t,receiver):
     return svc,dict(checks=c,final=final,rows=svc.rows(t),**judge(t,final,svc.rows(t),0))
 KEYED,CLICK=('keyed',),('click',)
 BOTH=KEYED+CLICK
-PLAN=[(stop_stalled,BOTH,((True,),(False,)),('guarded',)),(foreign,BOTH,((),),('guarded','any_principal')),(second_process,BOTH,((),),('guarded','no_owner')),
+PLAN=[(stop_stalled,BOTH,((True,),(False,)),('guarded',)),(stop_before_send,BOTH,((),),('guarded','late_send')),(foreign,BOTH,((),),('guarded','any_principal')),(second_process,BOTH,((),),('guarded','no_owner')),
       (competing_route,('keyed+click',),((),),('guarded','request_only')),(receiver_restart,BOTH,((),),('guarded','no_instance_check')),
-      (retarget,BOTH,(('object',),('revision',)),('guarded',)),(grant_changed,BOTH,((),),('guarded',)),(expired,BOTH,((),),('guarded',))]
+      (retarget,BOTH,(('object',),('revision',)),('guarded','no_target_check')),(grant_changed,BOTH,((),),('guarded','trust_grant')),(expired,BOTH,((),),('guarded','no_expiry'))]
+# These two live in one driver, so the other receiver has nothing to remove.
+DRIVER=dict(no_instance_check='keyed',no_target_check='click')
 def main(out,repeats,shard=0,shards=1):
-    plan=[(rep,fn,rec,args,arm) for rep in range(int(repeats)) for fn,recs,argss,arms in PLAN for rec in recs for args in argss for arm in arms if not (arm=='no_instance_check' and rec=='click')]
+    plan=[(rep,fn,rec,args,arm) for rep in range(int(repeats)) for fn,recs,argss,arms in PLAN for rec in recs for args in argss for arm in arms if DRIVER.get(arm,rec)==rec]
     rows=[]
     with tempfile.TemporaryDirectory(prefix='cu-durable-') as tmp,chromium(tmp) as (endpoint,page,version):
         host=Browser(page)
@@ -207,8 +227,8 @@ def main(out,repeats,shard=0,shards=1):
             with tempfile.TemporaryDirectory(dir=tmp) as d:
                 made=[]
                 def make(grants):
-                    drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint))
-                    made.append(Service(d,grants,drivers,'guarded' if arm=='no_instance_check' else arm))
+                    drivers=dict(keyed=dict(kind='keyed',endpoint=endpoint,check_instance=arm!='no_instance_check'),click=dict(kind='click',endpoint=endpoint,check_target=arm!='no_target_check'))
+                    made.append(Service(d,grants,drivers,'guarded' if arm in DRIVER else arm))
                     return made[-1]
                 row=dict(id=n,scenario=fn.__name__,receiver=rec,args=args,variant=arm,rep=rep)
                 try:

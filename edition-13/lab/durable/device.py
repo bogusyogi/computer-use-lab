@@ -75,16 +75,19 @@ class Device:
         for r in pending:
             wait=self.waits.get(r['id'],dict(at=0,step=.05))
             if now<wait['at']:continue
-            g=self.grants.get(r['task'])
-            with self.ledger.lock:t=self.ledger.task(self.ledger.db,r['task'])
-            if not g:found=dict(state='unknown',basis='grant_missing')
-            elif t['digest']!=digest(g):found=dict(state='unknown',basis='grant_changed')   # Another driver could misread this operation.
-            else:
-                try:found=self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),bool(t['revoked']))
-                except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
-            self.settle(r['id'],r['task'],r['request'],found)
+            try:self.look_again(r)
+            except Exception as e:print('reconcile',r['id'],type(e).__name__,file=sys.stderr,flush=True)   # One bad row must not hide the others.
             step=min(wait['step']*2,1)
             self.waits[r['id']]=dict(self.waits.get(r['id'],{}),at=time.monotonic()+step,step=step)
+    def look_again(self,r):
+        g=self.grants.get(r['task'])
+        with self.ledger.lock:t=self.ledger.task(self.ledger.db,r['task'])
+        if not g:found=dict(state='unknown',basis='grant_missing')
+        elif not self.unchanged(t):found=dict(state='unknown',basis='grant_changed')   # Another driver could misread this operation.
+        else:
+            try:found=self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),bool(t['revoked']))
+            except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
+        self.settle(r['id'],r['task'],r['request'],found)
     def settle(self,op,task,rid,found,live=False):
         """Idempotent. The unique phase transition decides which caller wins."""
         with self.ledger.tx() as db:
@@ -107,16 +110,16 @@ class Device:
     def head(self,t):return dict(v=3,session=t['session'],task=t['id'])
     def versions(self,t):return dict(intent_rev=1,policy_rev=self.grants[t['id']]['policy_rev'],lease_epoch=t['lease'])
     def occupied(self,db,task):return any(self.allowance(db,task)[k] for k in ('reserved','consumed'))
-    def allowance(self,db,task,assume=None):
+    def allowance(self,db,task,spend=None):
+        """Counts every stored operation of the task, whatever the current grant says. spend names one that is being consumed now."""
         w=self.grants[task]['write']
-        row=self.ledger.latest(db,task,w['key'])
-        phase=assume or (row['phase'] if row else 'free')
-        return dict(id='allow-'+w['key'],requirement=w['key'],authorized=1,reserved=int(phase=='reserved'),consumed=int(phase=='consumed'),
-                    pending=[row['id']] if phase=='reserved' else [],binding=w['binding'])
-    def goal(self,db,t,assume=None):
+        rows=self.ledger.operations(db,task)
+        pending=[r['id'] for r in rows if r['phase']=='reserved' and r['id']!=spend]
+        return dict(id='allow-'+w['key'],requirement=w['key'],authorized=1,reserved=len(pending),consumed=sum(r['phase']=='consumed' for r in rows)+bool(spend),pending=pending,binding=w['binding'])
+    def goal(self,db,t,spend=None):
         reqs=[r['key'] for r in self.grants[t['id']]['open']['requirements']]
         w=self.grants[t['id']]['write']['key']
-        a=self.allowance(db,t['id'],assume)
+        a=self.allowance(db,t['id'],spend)
         facts=json.loads(t['facts'])
         # A read made under an older lease is history. It cannot finish the task.
         met=[r for r in reqs if (a['consumed'] if r==w else facts.get(r)==[True,t['lease']])]
@@ -128,7 +131,7 @@ class Device:
         d=self.drivers[g['driver']]
         seq=self.ledger.bump(db,task)
         t=self.ledger.task(db,task)
-        goal=self.goal(db,t,'consumed')
+        goal=self.goal(db,t,row['id'])
         return dict(**self.head(t),request_id=rid,operation=row['id'],requirement=row['requirement'],seq=seq,dispatch='sent',effect='confirmed',
             expect='satisfied',reason='observed' if live else 'reconciled',next='stop' if t['revoked'] else 'finish' if goal['state']=='verified' else 'check',
             route=dict(find=d.source,deliver=d.deliver_kind,verify=d.source,interaction='foreground_allowed',placement=g['open']['placement'],
@@ -138,7 +141,7 @@ class Device:
                       proof=['driver_record',found['basis']],prompt_kind='none'),
             interruption=dict(prompts=0,remaining=0,state='clear'),goal=goal,usage=METER.copy(),
             evidence=[dict(found['evidence'],id='after-'+row['id'],source=d.source,snapshot='post-'+row['id'])],
-            allowance=self.allowance(db,task,'consumed'))
+            allowance=self.allowance(db,task,row['id']))
     def view(self,db,t,rid,seen):
         epoch=self.ledger.bump(db,t['id'],'epoch')
         snap=f"v{self.ledger.generation}-{epoch}"
@@ -180,9 +183,13 @@ class Device:
         return t,None
     def live(self,db,t):
         if t['revoked']:raise Refuse('stopped')
-        if self.ledger.now(db)>t['expires_ms']:raise Refuse('expired')
+        if self.expired(db,t):raise Refuse('expired')
         # A session outlives a restart, so every call checks that the host still grants what was opened.
-        if t['digest']!=digest(self.grants[t['id']]):raise Refuse('grant_changed')
+        if not self.unchanged(t):raise Refuse('grant_changed')
+    def expired(self,db,t):return self.ledger.now(db)>t['expires_ms']
+    def unchanged(self,t):return t['digest']==digest(self.grants[t['id']])
+    def stopped_late(self,task):
+        with self.ledger.lock:return self.ledger.task(self.ledger.db,task)['revoked']
     def note(self,task,rid,outcome):
         with self.ledger.tx() as db:db.execute('update request set outcome=? where task=? and id=? and outcome is null',(outcome,task,rid))
         return failure(rid,outcome)
@@ -198,7 +205,7 @@ class Device:
                     self.ledger.log(db,task,'opened',dict(request=rid))
                     t=self.ledger.task(db,task)
                 # Reopening returns the same session, spend and revocation. It grants nothing new.
-                if t['digest']!=digest(g):raise Refuse('grant_changed')
+                if not self.unchanged(t):raise Refuse('grant_changed')
                 o=g['open']
                 return dict(**self.head(t),request_id=rid,**self.versions(t),requirements=[r['key'] for r in o['requirements']],
                     capabilities=[*METHODS,self.drivers[g['driver']].op],planner=dict(kind='host',reason='direct_script'),allowances=[self.allowance(db,task)],
@@ -247,7 +254,7 @@ class Device:
                 t,_=self.admit(db,principal,q,task)
                 a=self.allowance(db,task)
                 r=dict(**self.head(t),request_id=rid,seq=self.ledger.bump(db,task),goal=self.goal(db,t),allowances=[a],reservations=a['pending'])
-                row=self.ledger.latest(db,task,g['write']['key'])
+                row=(self.ledger.operations(db,task) or [None])[-1]
                 phase='task'
                 if 'original_request_id' in q or 'operation' in q:
                     if 'original_request_id' in q and 'operation' in q:raise Refuse('one_selector')
@@ -321,9 +328,8 @@ class Device:
         # From here only a definite outcome may free the slot.
         try:
             self.hook('reserved',task)
-            with self.ledger.lock:late=self.ledger.task(self.ledger.db,task)['revoked']
             # This process has sent nothing yet, so a stop that arrived after admission can still win.
-            found=dict(state='never',basis='stopped_before_send',evidence={}) if late else d.deliver(op,g,fresh,min(q['deadline_ms'],10000)/1000)
+            found=dict(state='never',basis='stopped_before_send',evidence={}) if self.stopped_late(task) else d.deliver(op,g,fresh,min(q['deadline_ms'],10000)/1000)
             self.hook('delivered',task)
         except NotStarted:found=dict(state='never',basis='never_started',evidence={})
         except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
@@ -341,6 +347,8 @@ class Device:
                     if not t['revoked']:next_view=self.view(db,t,rid,seen)
         except Exception:next_view=dict(state='unavailable',reason='provider_failure')
         # The receipt was fixed at settlement. A stop that raced the reply only removes the view.
-        if receipt['goal']['state']=='stopped':next_view=dict(state='unavailable',reason='stopped')
+        # The schema closes the view while another write of this task is open.
+        shut=dict(stopped='stopped',reconciling='pending').get(receipt['goal']['state'])
+        if shut:next_view=dict(state='unavailable',reason=shut)
         return dict(**self.head(dict(session=receipt['session'],id=task)),request_id=rid,receipt=receipt,next_view=next_view)
 VALIDATORS['Receipt']=Draft202012Validator({'$defs':SCHEMA,'$ref':'#/$defs/Receipt'})

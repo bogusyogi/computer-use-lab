@@ -23,12 +23,13 @@ CASES=dict(
     edited="set(X,'newer')",edit_restore="set(X,'newer');set(X,T)",renamed="vim.api.nvim_buf_set_name(X,D..'/new.txt')",
     path_replaced="put(D..'/tmp','L\\n');assert(vim.uv.fs_rename(D..'/tmp',P))",path_rewritten="put(P,'external\\n')",
     symlink="assert(vim.uv.fs_rename(P,D..'/moved'));assert(vim.uv.fs_symlink(D..'/moved',P))",hardlink="assert(vim.uv.fs_link(P,D..'/twin'))",
+    touched="assert(vim.uv.fs_utime(P,1,1))",
     folder_swapped="local q=vim.fs.dirname(P);assert(vim.uv.fs_rename(q,q..'-old'));assert(vim.uv.fs_mkdir(q,448));put(P,'L\\n')",
     hook_before="hook('BufWritePre',function()set(X,'changed in hook')end)",hook_after="hook('BufWritePost',function()put(D..'/extra','hook\\n')end)",
     hook_replaces="hook('BufWriteCmd',function()put(D..'/elsewhere','hook\\n')end)",
     dos="vim.bo[X].fileformat='dos'",bom="vim.bo[X].bomb=true",backup="vim.o.backup=true")
 ALLOWED=('stable','switch')
-SKIPS=dict(lifetime=('reopen','reload'),revision=('edited','edit_restore'),path=('renamed',),destination=('hardlink','path_rewritten'),format=('dos','bom'),hooks=('hook_before','hook_after','hook_replaces'))
+SKIPS=dict(lifetime=('reopen','reload'),revision=('edited','edit_restore'),path=('renamed',),destination=('hardlink','path_rewritten','touched'),format=('dos','bom'),hooks=('hook_before','hook_after','hook_replaces'))
 # Two guards overlap here, so leaving out either one alone changes nothing. These pairs show what they catch together.
 SKIPS.update({'path+destination':('renamed',),'lifetime+revision':('reload',)})
 class Nvim:

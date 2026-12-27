@@ -50,6 +50,7 @@ def check(out,write=False):
         with (out/'results.json').open('x') as f:f.write(text)
     assert (out/'results.json').read_text()==text,'results do not follow from the traces'
     ends=parse((out/'shards.json').read_text())
+    assert sorted(e['shard'] for e in ends)==sorted({x['shard'] for x in rows}),'a shard has no closing record'
     assert all(e['store']['integrity']=='ok' for e in ends)
     crashes=sum(x['fault']=='worker_crash' for x in rows)
     score=reliability.score(data)

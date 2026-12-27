@@ -106,8 +106,7 @@ class Ledger:
     def bump(self,db,id,col='seq'):
         db.execute(f'update task set {col}={col}+1 where id=?',(id,))
         return self.task(db,id)[col]
-    def latest(self,db,task,requirement):
-        return db.execute('select * from operation where task=? and requirement=? order by rowid desc limit 1',(task,requirement)).fetchone()
+    def operations(self,db,task):return db.execute('select * from operation where task=? order by rowid',(task,)).fetchall()
     def reserved(self,db):return db.execute("select * from operation where phase='reserved' order by rowid").fetchall()
     # Transitions
     def reserve(self,db,op,task,requirement,request,binding,before):

@@ -36,9 +36,18 @@ class AnyPrincipal(Device):
     def call(self,principal,q):
         g=self.grants.get(q.get('scope') if q.get('method')=='open' else q.get('task')) if type(q)==dict else None
         return super().call(g['principal'] if g else principal,q)
+class LateSend(Device):
+    """Guard removed: a stop that arrives after the reservation is seen before the send."""
+    def stopped_late(self,task):return False
+class TrustGrant(Device):
+    """Guard removed: the host's grant must be the one that was opened."""
+    def unchanged(self,t):return True
+class NoExpiry(Device):
+    """Guard removed: a grant ends at its deadline."""
+    def expired(self,db,t):return False
 class Unowned(Ledger):
     def claim(self,path):return open(str(path)+'.lock','a')
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry)

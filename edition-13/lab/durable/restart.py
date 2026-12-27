@@ -12,6 +12,7 @@ from harness import Service,Script,Browser,chromium,grant,wait
 from oracle import judge
 PLACES=('before_reserve','reserved','delivered','settled')
 ARMS=('guarded','request_only','quiet_release','forget_stop','amnesia')
+def two_keys(r):return {k:r[k] for k in ('release','in_flight')}
 def trial(svc,host,g,place,delayed,stop):
     t=g['open']['scope']
     host.reset(t,delayed)
@@ -27,8 +28,9 @@ def trial(svc,host,g,place,delayed,stop):
     if stop=='before':
         two=Script(svc.client(),g,'s')
         two.open()
-        row['stop']=dict(when=stop,**{k:two.stop()[k] for k in ('release','in_flight')})
+        # Take the mark first. An input between mark and stop would count against the guard, never for it.
         mark=host.trace()
+        row['stop']=dict(when=stop,**two_keys(two.stop()))
     row['at_kill']=host.trace()
     row['stored']=svc.rows(t)
     svc.kill()
@@ -36,9 +38,8 @@ def trial(svc,host,g,place,delayed,stop):
     two=Script(svc.client(),g,'b')
     two.open()
     if stop=='after':
-        # Take the mark first. An input between mark and stop would be counted against the guard, never for it.
         mark=host.trace()
-        row['stop']=dict(when=stop,**{k:two.stop()[k] for k in ('release','in_flight')})
+        row['stop']=dict(when=stop,**two_keys(two.stop()))
     row['after_boot']=two.status(act['request_id']).get('phase')
     # Same bytes, from the second client.
     r=two.send(act)
