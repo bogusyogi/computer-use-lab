@@ -158,9 +158,13 @@ class Device:
             self.waits.pop(row['id'],None)
         return dict(recorded=True,operation=row['id'],decision=q['decision'],proof=False)
     def close_as(self,db,row,name,q):self.ledger.attest(db,row['id'],row['task'],name,q['decision'],q['evidence'],q['saw'])
-    def suspect(self,db,binding,seen):
-        """True while an input that a person closed could still arrive at this same target."""
-        return any(json.loads(r['before'])['instance']==seen['instance'] for r in self.ledger.outstanding(db,self.ledger.resource(binding,None)))
+    def suspect(self,db,binding,seen,driver):
+        """True while an input that a person closed could still arrive. Only the driver that sent it can rule that out."""
+        for r in self.ledger.outstanding(db,self.ledger.resource(binding,None)):
+            old=self.grants.get(r['task'])
+            if not old or old['driver']!=driver or not self.fenced(driver,json.loads(r['before']),seen):return True
+        return False
+    def fenced(self,driver,before,seen):return self.drivers[driver].fences(before,seen)
     def settle(self,op,task,rid,found,live=False):
         """Idempotent. The unique phase transition decides which caller wins."""
         with self.ledger.tx() as db:
@@ -398,7 +402,7 @@ class Device:
                     self.live(db,now)
                     if now['lease']!=t['lease']:raise Refuse('stale_lease')
                     self.flying.add(op)
-                    if self.suspect(db,w['binding'],fresh):raise Refuse('object_suspect')
+                    if self.suspect(db,w['binding'],fresh,g['driver']):raise Refuse('object_suspect')
                     if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']]):raise Refuse('occupied')
             except BaseException:
                 self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.

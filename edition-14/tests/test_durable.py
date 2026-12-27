@@ -20,6 +20,8 @@ class Fake:
     def __init__(self,mode='applied'):
         self.mode,self.log,self.done,self.cancelled,self.wrong,self.ops=mode,[],{},set(),None,[]
         self.block,self.instance=None,'i1'
+        self.restart_fences=True
+    def fences(self,before,seen):return self.restart_fences and before['instance']!=seen['instance']
     def observe(self,g):
         if self.wrong:raise Hold(self.wrong)
         return dict(subject=['x'],instance=self.instance,done=False,value=len(self.done),node=dict(role='button'))

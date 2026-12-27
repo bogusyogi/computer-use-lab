@@ -4,8 +4,14 @@ keyed    the receiver stores operation IDs and can atomically cancel one. Presen
 readback the receiver shows only a value. A change is provable under declared exclusive ownership. Absence is not.
 """
 from concurrent.futures import ThreadPoolExecutor
-import json,socket,time
+import json,socket,time,urllib.request
 from device import Hold,NotStarted
+
+class Driver:
+    def fences(self,before,seen):
+        """True only if input sent while the target was as in before can no longer arrive now that it is as in seen.
+        A restart is not enough by itself. Each driver has to have a reason, and the default is that it has none."""
+        return False
 
 class Lane:
     """One worker thread per target. A call that times out while still queued is withdrawn, so it cannot run later."""
@@ -17,7 +23,7 @@ class Lane:
             if f.cancel():raise NotStarted from None
             raise
 
-class Page:
+class Page(Driver):
     """One live Chromium page over CDP. The browser belongs to the host, so it outlives this process."""
     source='browser_dom'
     rule_rev='1'
@@ -30,6 +36,10 @@ class Page:
         self.lane=Lane()
         self.pw=self.browser=None
         self.unsent=set()   # Clicks withdrawn after their deadline, before any input. Known to this process only.
+    def fences(self,before,seen):
+        # A keyed receiver refuses another page instance itself. Raw mouse input goes to the browser and tab, and nothing
+        # shows that a reload discards it, so only a new browser process does.
+        return before['instance']!=seen['instance'] if self.keyed else before.get('browser')!=seen.get('browser')
     def live(self):
         """Runs on the lane. Connects on first use, so a dead target cannot stop the device from booting."""
         if not self.browser or not self.browser.is_connected():
@@ -37,6 +47,8 @@ class Page:
             self.pw=self.pw or sync_playwright().start()
             self.browser=self.pw.chromium.connect_over_cdp(self.endpoint,timeout=8000)
             self.page,=[p for c in self.browser.contexts for p in c.pages if p.title()=='Durable lab']
+            with urllib.request.urlopen(self.endpoint+'/json/version',timeout=5) as r:
+                self.browser_id=json.load(r)['webSocketDebuggerUrl'].rsplit('/',1)[1]   # One per browser process.
         return self.page
     def ask(self,js,arg=None,timeout=5):return self.lane.run(lambda:self.live().evaluate(js,arg),timeout=timeout)
     def observe(self,g):
@@ -48,7 +60,7 @@ class Page:
         done=v['count']>0 and b['verb']=='select'   # An increment has no visible finished state. Only the ledger knows.
         role=dict(role='radio',group='Legend position',name=dict(state='known',value='Right'),selected=dict(state='known',value=done)) if b['verb']=='select' else dict(
             role='button',name=dict(state='known',value=v['object']),properties=dict(count=dict(state='known',value=v['count'])))
-        return dict(subject=subject,instance=v['instance'],done=done,value=v['count'],node=role)
+        return dict(subject=subject,instance=v['instance'],browser=self.browser_id,done=done,value=v['count'],node=role)
     def deliver(self,op,g,before,timeout):
         if self.keyed:return self.read(self.ask('([o,b,i])=>submit(o,b,i)',[op,g['write']['binding'],before['instance']],timeout))
         # Real input cannot carry the binding. Name, revision and lifetime are checked just before the click.
@@ -90,7 +102,7 @@ def readback(now,before,g):
         return dict(state='applied',basis='exclusive_readback',evidence=dict(before=before['value'],after=now['value']))
     return held('no_authoritative_absence')   # Zero is not proof that nothing is still queued.
 
-class Counter:
+class Counter(Driver):
     """AT-SPI press on a private GTK window through the bridge owned by the host (gtk_host.py)."""
     source='at_spi'
     rule='lab.gtk.press'
@@ -99,6 +111,7 @@ class Counter:
     deliver_kind='semantic'
     impacts=[]
     settle_s=.3
+    def fences(self,before,seen):return before['instance']!=seen['instance']   # A press names the old application's bus address.
     def __init__(self,path):
         self.path=path
         self.lane=Lane()
@@ -128,6 +141,26 @@ class Counter:
 def editor(c):
     from editor import Editor
     return Editor(c['socket'])
+class FileCounter(Driver):
+    """Lab receiver for storage faults. A file outside the store counts inputs, so it survives the device and sees every send."""
+    source,rule_rev,op,deliver_kind,impacts='lab_file','1','invoke','typed',[]
+    def __init__(self,path,keyed):
+        self.path,self.keyed=path,keyed
+        self.rule='lab.file.keyed' if keyed else 'lab.file.count'
+    def lines(self):
+        try:return open(self.path).read().split()
+        except FileNotFoundError:return []
+    def observe(self,g):
+        n=len(self.lines())
+        return dict(subject=[g['write']['binding']['object']],instance=self.path,done=False,value=n,node=dict(role='button'))
+    def deliver(self,op,g,before,timeout):
+        with open(self.path,'a') as f:f.write(op+'\n')
+        return self.outcome(op,g,before,False)
+    def outcome(self,op,g,before,cancel):
+        if not self.keyed:return readback(self.observe(g),before,g)
+        if op in self.lines():return dict(state='applied',basis='receiver_record',evidence={})
+        return dict(state='never',basis='never_delivered',evidence={}) if cancel else dict(state='unknown',basis='no_authoritative_absence',evidence={})
+
 def build(conf):
-    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True)),gtk=lambda c:Counter(c['socket']),editor=editor)
+    kinds=dict(keyed=lambda c:Page(c['endpoint'],True,c.get('check_instance',True)),click=lambda c:Page(c['endpoint'],False,check_target=c.get('check_target',True),by_name=c.get('by_name',True)),gtk=lambda c:Counter(c['socket']),editor=editor,file=lambda c:FileCounter(c['path'],c.get('keyed',False)))
     return {k:kinds[c['kind']](c) for k,c in conf.items()}

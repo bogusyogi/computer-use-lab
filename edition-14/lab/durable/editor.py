@@ -1,7 +1,7 @@
 """Neovim save driver. editor.lua runs inside the editor and checks the whole private driver record in the same turn as the write."""
 import json,os,subprocess as sp
 from device import Hold
-from drivers import Lane
+from drivers import Driver,Lane
 def call(server,fn,*args,timeout=5):
     # The arguments cross as one JSON string inside a Vim literal string, where only a quote is special.
     literal="'"+json.dumps(args).replace("'","''")+"'"
@@ -9,7 +9,7 @@ def call(server,fn,*args,timeout=5):
              capture_output=True,text=True,timeout=timeout,stdin=sp.DEVNULL)
     if r.returncode:raise RuntimeError('editor')
     return json.loads(r.stdout or r.stderr)
-class Editor:
+class Editor(Driver):
     source='editor_api'
     rule='lab.editor.save'
     rule_rev='1'
@@ -20,6 +20,7 @@ class Editor:
         self.server=server
         self.lane=Lane()
     def ask(self,fn,*args,timeout=5):return self.lane.run(lambda:call(self.server,fn,*args,timeout=timeout),timeout=timeout+1)
+    def fences(self,before,seen):return before['instance']!=seen['instance']   # The receiver refuses a record made for another instance.
     def observe(self,g):
         v=self.ask('look',g['record'])
         if v['state']!='bound':raise Hold(v['why'])

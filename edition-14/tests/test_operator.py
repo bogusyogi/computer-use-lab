@@ -52,6 +52,23 @@ class Settle(Case):
         b.driver.instance='i2'   # The target restarted. Input queued in the old one is gone.
         self.assertEqual(self.attempt(b,1,'d'),'sent')
         self.assertEqual(len(b.driver.log),2)
+    def test_a_new_instance_unblocks_only_if_the_driver_says_it_rules_out_late_input(self):
+        for variant,fences,want in (('guarded',False,'object_suspect'),('guarded',True,'sent'),('trusting_instance',False,'sent')):
+            b,s,act=self.held(variant)
+            self.decide(b)
+            b.driver.mode,b.driver.instance,b.driver.restart_fences='applied','i2',fences
+            self.assertEqual(self.attempt(b,1,'b'),want,(variant,fences))
+    def test_drivers_declare_no_fence_unless_they_can_show_one(self):
+        from drivers import Driver,FileCounter,Page
+        a,b=dict(instance='x',browser='1'),dict(instance='y',browser='1')
+        self.assertFalse(Driver.fences(None,a,b))
+        self.assertFalse(FileCounter('p',False).fences(a,b))
+        click=Page.__new__(Page)
+        click.keyed=False
+        self.assertFalse(click.fences(a,b))                        # A reload is not enough for raw input.
+        self.assertTrue(click.fences(a,dict(b,browser='2')))       # A new browser process is.
+        click.keyed=True
+        self.assertTrue(click.fences(a,b))                         # The receiver itself checks the page instance.
     def test_same_authorization_is_never_reissued(self):
         b,s,act=self.held(authorizations=('A','A'))
         self.decide(b)

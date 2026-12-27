@@ -26,7 +26,10 @@ class AnyOperator(Device):
     def may_decide(self,name,task):return name in self.operators
 class NoSuspect(Device):
     """Guard removed: an input that may still arrive blocks new writes to the object."""
-    def suspect(self,db,binding,seen):return False
+    def suspect(self,db,binding,seen,driver):return False
+class TrustingInstance(Device):
+    """Guard removed: a changed target instance is not by itself proof that old input is gone."""
+    def fenced(self,driver,before,seen):return before['instance']!=seen['instance']
 class Reissuing(Ledger):
     def __init__(self,path):
         super().__init__(path)
@@ -88,4 +91,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt,trusting_instance=TrustingInstance)
