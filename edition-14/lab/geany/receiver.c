@@ -29,6 +29,12 @@ static char *sha_file(const char *path) {
   return h;
 }
 static char *text_of(GeanyDocument *doc) { return sci_get_contents(doc->editor->sci, -1); }
+static gsize strlen_of(GeanyDocument *doc) {
+  char *t = text_of(doc);
+  gsize n = strlen(t);
+  g_free(t);
+  return n;
+}
 static char *sha_doc(GeanyDocument *doc) {
   char *t = text_of(doc), *h = sha_bytes(t, strlen(t));
   g_free(t);
@@ -104,6 +110,8 @@ static const char *check(JsonObject *r) {
   GeanyDocument *doc = document_find_by_id(num(obj(r, "recipient"), "document"));
   if (!doc || !doc->is_valid) return "lifetime";
   if (on("lifetime") && g_strcmp0(g_hash_table_lookup(lives, GUINT_TO_POINTER(doc->id)), str(obj(r, "recipient"), "lifetime"))) return "lifetime";
+  /* Everything below reads the buffer as a C string. A NUL would cut the text short, so such a draft is refused. */
+  if (on("format") && (gsize)sci_get_length(doc->editor->sci) != strlen_of(doc)) return "format";
   if (on("revision")) {
     char *h = sha_doc(doc);
     int bad = tick(doc->id) != num(obj(r, "revision"), "tick") || strcmp(h, str(obj(r, "revision"), "draft"));
@@ -155,10 +163,12 @@ static char *state(const char *s, const char *why, const char *record) {
   return record ? g_strdup_printf("{\"state\":\"%s\",\"record\":%s}", s, record)
                 : why ? g_strdup_printf("{\"state\":\"%s\",\"why\":\"%s\"}", s, why) : g_strdup_printf("{\"state\":\"%s\"}", s);
 }
-static char *save(const char *op, JsonObject *r) {
+static char *save(const char *op, JsonObject *r, gint64 deadline) {
   if (g_hash_table_contains(done, op)) return state("applied", NULL, g_hash_table_lookup(done, op));
   if (g_hash_table_contains(cancelled, op)) return state("never", NULL, NULL);
   if (g_hash_table_contains(begun, op)) return state("unverified", NULL, NULL);
+  /* The caller stops waiting at the deadline. A request that sat behind a busy or modal editor must not act after it. */
+  if (on("deadline") && g_get_monotonic_time() > deadline) { g_hash_table_add(cancelled, g_strdup(op)); return state("never", "expired", NULL); }
   const char *why = check(r);
   if (why) return state("refused", why, NULL);
   GeanyDocument *doc = document_find_by_id(num(obj(r, "recipient"), "document"));
@@ -176,16 +186,42 @@ static char *save(const char *op, JsonObject *r) {
   g_free(near); g_free(after); g_free(before); g_free(bytes);
   return out;
 }
+/* Nothing from a socket is used before its type is checked. A wrong shape is an answer, never a crash. */
+static int is_str(JsonNode *n) { return n && JSON_NODE_HOLDS_VALUE(n) && json_node_get_value_type(n) == G_TYPE_STRING; }
+static int is_int(JsonNode *n) { return n && JSON_NODE_HOLDS_VALUE(n) && json_node_get_value_type(n) == G_TYPE_INT64; }
+static int is_bool(JsonNode *n) { return n && JSON_NODE_HOLDS_VALUE(n) && json_node_get_value_type(n) == G_TYPE_BOOLEAN; }
+static JsonObject *member_object(JsonObject *o, const char *k) {
+  JsonNode *n = json_object_has_member(o, k) ? json_object_get_member(o, k) : NULL;
+  return n && JSON_NODE_HOLDS_OBJECT(n) ? json_node_get_object(n) : NULL;
+}
+static int has_str(JsonObject *o, const char *k) { return json_object_has_member(o, k) && is_str(json_object_get_member(o, k)); }
+static int has_int(JsonObject *o, const char *k) { return json_object_has_member(o, k) && is_int(json_object_get_member(o, k)); }
+static int is_record(JsonNode *n) {
+  if (!n || !JSON_NODE_HOLDS_OBJECT(n)) return 0;
+  JsonObject *r = json_node_get_object(n), *who = member_object(r, "recipient"), *rev = member_object(r, "revision"),
+             *dest = member_object(r, "destination"), *ser = member_object(r, "serialization");
+  return who && rev && dest && ser && has_str(who, "instance") && has_int(who, "document") && has_str(who, "lifetime") && has_int(rev, "tick") &&
+         has_str(rev, "draft") && has_str(dest, "path") && member_object(dest, "identity") && has_str(dest, "before") && has_str(ser, "bytes");
+}
+/* One letter for each argument: s string, i integer, b boolean, r record. */
+static int fits(JsonArray *a, const char *shape) {
+  if (json_array_get_length(a) != strlen(shape)) return 0;
+  for (guint i = 0; shape[i]; i++) {
+    JsonNode *n = json_array_get_element(a, i);
+    if (!(shape[i] == 's' ? is_str(n) : shape[i] == 'i' ? is_int(n) : shape[i] == 'b' ? is_bool(n) : is_record(n))) return 0;
+  }
+  return 1;
+}
 static char *receiver_call(const char *call, JsonArray *a) {
-  guint n = json_array_get_length(a);
-  if (!strcmp(call, "look") && n == 1) {
+  if (!strcmp(call, "look") && fits(a, "r")) {
     JsonObject *r = json_array_get_object_element(a, 0);
     if (applied(r)) return g_strdup("{\"state\":\"bound\",\"saved\":true}");
     const char *why = check(r);
     return why ? state("held", why, NULL) : g_strdup("{\"state\":\"bound\",\"saved\":false}");
   }
-  if (!strcmp(call, "save") && n == 2) return save(json_array_get_string_element(a, 0), json_array_get_object_element(a, 1));
-  if (!strcmp(call, "settle") && n == 2) {
+  if (!strcmp(call, "save") && fits(a, "sri"))
+    return save(json_array_get_string_element(a, 0), json_array_get_object_element(a, 1), json_array_get_int_element(a, 2));
+  if (!strcmp(call, "settle") && fits(a, "ss")) {
     const char *op = json_array_get_string_element(a, 0);
     if (g_strcmp0(json_array_get_string_element(a, 1), instance)) return state("lost", NULL, NULL);
     if (g_hash_table_contains(done, op)) return state("applied", NULL, g_hash_table_lookup(done, op));
@@ -193,7 +229,7 @@ static char *receiver_call(const char *call, JsonArray *a) {
     g_hash_table_add(cancelled, g_strdup(op)); /* A save still waiting in the socket can never run now, so absence is proven. */
     return state("never", NULL, NULL);
   }
-  if (!strcmp(call, "verify") && n == 1) {
+  if (!strcmp(call, "verify") && fits(a, "r")) {
     JsonObject *r = json_array_get_object_element(a, 0);
     char *f = sha_file(str(obj(r, "destination"), "path"));
     int ok = !strcmp(f, str(obj(r, "serialization"), "bytes"));
@@ -229,7 +265,15 @@ static void lab_hook(GObject *o, GeanyDocument *doc, gpointer d) {
 }
 static gboolean dismiss(gpointer w) { gtk_dialog_response(w, GTK_RESPONSE_CLOSE); return FALSE; }
 /* Lab host only. */
+static gboolean busy(gpointer ms) { g_usleep(GPOINTER_TO_INT(ms) * 1000); return FALSE; }
 static char *lab_call(const char *call, JsonArray *a) {
+  static const char *shapes[][2] = {{"open", "s"}, {"docs", ""}, {"hookstate", "s"}, {"hook", "ss"}, {"pref", ""}, {"modal", "i"}, {"busy", "i"}, {"ambient", ""},
+                                    {"bind", "i"}, {"select", "i"}, {"edit", "is"}, {"reload", "i"}, {"close", "i"}, {"rename", "is"}, {"nul", "i"}};
+  int known = 0;
+  for (guint i = 0; i < G_N_ELEMENTS(shapes); i++)
+    if (!strcmp(call, shapes[i][0])) known = fits(a, shapes[i][1]);
+  if (!known) return g_strdup("{\"error\":\"unknown_call\"}");
+  if (!strcmp(call, "busy")) { g_timeout_add(20, busy, GINT_TO_POINTER((int)json_array_get_int_element(a, 0))); return g_strdup("true"); }
   if (!strcmp(call, "open")) {
     GeanyDocument *doc = document_open_file(json_array_get_string_element(a, 0), FALSE, NULL, NULL);
     life(doc->id);
@@ -248,6 +292,12 @@ static char *lab_call(const char *call, JsonArray *a) {
   }
   if (!strcmp(call, "hookstate")) return g_strdup_printf("[%d,%d,%d]", handlers(json_array_get_string_element(a, 0)), own_before, own_after);
   if (!strcmp(call, "hook")) { g_signal_connect(geany_data->object, json_array_get_string_element(a, 1), G_CALLBACK(lab_hook), g_strdup(json_array_get_string_element(a, 0))); return g_strdup("true"); }
+  if (!strcmp(call, "nul")) { /* JSON strings stop at NUL here, so the lab builds this draft directly. */
+    GeanyDocument *d = document_find_by_id(json_array_get_int_element(a, 0));
+    scintilla_send_message(d->editor->sci, SCI_CLEARALL, 0, 0);
+    scintilla_send_message(d->editor->sci, SCI_ADDTEXT, 6, (sptr_t)"ab\0cd\n");
+    return g_strdup("true");
+  }
   if (!strcmp(call, "rename")) { GeanyDocument *d = document_find_by_id(json_array_get_int_element(a, 0)); g_free(d->file_name); d->file_name = g_strdup(json_array_get_string_element(a, 1)); return g_strdup("true"); }
   if (!strcmp(call, "pref")) { geany_data->file_prefs->strip_trailing_spaces = TRUE; return g_strdup("true"); }
   if (!strcmp(call, "modal")) {
@@ -267,27 +317,64 @@ static char *lab_call(const char *call, JsonArray *a) {
   if (!strcmp(call, "close")) { doc->changed = FALSE; return g_strdup(document_close(doc) ? "true" : "false"); }
   return g_strdup("{\"error\":\"unknown_call\"}");
 }
-static gboolean incoming(GSocketService *s, GSocketConnection *c, GObject *src, gpointer lab) {
-  GDataInputStream *in = g_data_input_stream_new(g_io_stream_get_input_stream(G_IO_STREAM(c)));
-  g_socket_set_timeout(g_socket_connection_get_socket(c), 2);
-  char *line = g_data_input_stream_read_line(in, NULL, NULL, NULL);
-  if (line) {
-    JsonParser *p = json_parser_new();
-    char *reply = NULL;
-    if (strlen(line) < 65536 && json_parser_load_from_data(p, line, -1, NULL) && JSON_NODE_HOLDS_OBJECT(json_parser_get_root(p))) {
-      JsonObject *q = json_node_get_object(json_parser_get_root(p));
-      if (json_object_has_member(q, "call") && json_object_has_member(q, "args"))
-        reply = lab ? lab_call(str(q, "call"), json_object_get_array_member(q, "args")) : receiver_call(str(q, "call"), json_object_get_array_member(q, "args"));
-    }
-    if (!reply) reply = g_strdup("{\"error\":\"malformed\"}");
-    GOutputStream *out = g_io_stream_get_output_stream(G_IO_STREAM(c));
-    g_output_stream_write_all(out, reply, strlen(reply), NULL, NULL, NULL);
-    g_output_stream_write_all(out, "\n", 1, NULL, NULL, NULL);
-    g_free(reply);
-    g_free(line);
-    g_object_unref(p);
+/* One request for each connection, read without ever blocking Geany's main loop. */
+#define LIMIT 65536
+#define CONNECTIONS 8
+typedef struct { GSocketConnection *c; GByteArray *got; GCancellable *stop; guint timer; gpointer lab; guint8 chunk[4096]; } Client;
+static int open_clients;
+static void drop(Client *k) {
+  if (k->timer) g_source_remove(k->timer);
+  g_io_stream_close(G_IO_STREAM(k->c), NULL, NULL);
+  g_object_unref(k->c);
+  g_object_unref(k->stop);
+  g_byte_array_free(k->got, TRUE);
+  g_free(k);
+  open_clients--;
+}
+static char *answer(const char *line, gpointer lab) {
+  JsonParser *p = json_parser_new();
+  char *reply = NULL;
+  if (json_parser_load_from_data(p, line, -1, NULL) && json_parser_get_root(p) && JSON_NODE_HOLDS_OBJECT(json_parser_get_root(p))) {
+    JsonObject *q = json_node_get_object(json_parser_get_root(p));
+    JsonNode *args = json_object_has_member(q, "args") ? json_object_get_member(q, "args") : NULL;
+    if (has_str(q, "call") && args && JSON_NODE_HOLDS_ARRAY(args))
+      reply = lab ? lab_call(str(q, "call"), json_node_get_array(args)) : receiver_call(str(q, "call"), json_node_get_array(args));
   }
-  g_object_unref(in);
+  g_object_unref(p);
+  return reply ? reply : g_strdup("{\"error\":\"malformed\"}");
+}
+static void more(GObject *src, GAsyncResult *res, gpointer data) {
+  Client *k = data;
+  gssize n = g_input_stream_read_finish(G_INPUT_STREAM(src), res, NULL);
+  if (n <= 0 || k->got->len + n > LIMIT) { drop(k); return; }
+  g_byte_array_append(k->got, k->chunk, n);
+  guint8 *end = memchr(k->got->data, '\n', k->got->len);
+  if (!end) { g_input_stream_read_async(G_INPUT_STREAM(src), k->chunk, sizeof k->chunk, G_PRIORITY_DEFAULT, k->stop, more, k); return; }
+  *end = 0;
+  char *reply = answer((const char *)k->got->data, k->lab);
+  GOutputStream *out = g_io_stream_get_output_stream(G_IO_STREAM(k->c));
+  g_socket_set_timeout(g_socket_connection_get_socket(k->c), 1); /* replies are short and fit the socket buffer */
+  g_output_stream_write_all(out, reply, strlen(reply), NULL, NULL, NULL);
+  g_output_stream_write_all(out, "\n", 1, NULL, NULL, NULL);
+  g_free(reply);
+  drop(k);
+}
+static gboolean too_slow(gpointer data) {
+  Client *k = data;
+  k->timer = 0;
+  g_cancellable_cancel(k->stop);
+  return FALSE;
+}
+static gboolean incoming(GSocketService *s, GSocketConnection *c, GObject *src, gpointer lab) {
+  if (open_clients >= CONNECTIONS) return TRUE; /* dropped: the last reference goes with this return */
+  Client *k = g_new0(Client, 1);
+  open_clients++;
+  k->c = g_object_ref(c);
+  k->got = g_byte_array_new();
+  k->stop = g_cancellable_new();
+  k->lab = lab;
+  k->timer = g_timeout_add_seconds(10, too_slow, k);
+  g_input_stream_read_async(g_io_stream_get_input_stream(G_IO_STREAM(c)), k->chunk, sizeof k->chunk, G_PRIORITY_DEFAULT, k->stop, more, k);
   return TRUE;
 }
 static GSocketService *serve(const char *path, gpointer lab) {

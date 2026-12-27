@@ -435,7 +435,7 @@ class EditorTests(unittest.TestCase):
             try:
                 r=ed.bind('A')
                 self.assertEqual(call(ed.sock,'look',r)['state'],'bound')
-                for name,args in (('bind',[1]),('nvim_exec_lua',['vim.cmd("qa!")',[]]),('__index',[]),('look',[r,r]),('save',['op'])):
+                for name,args in (('bind',[1]),('nvim_exec_lua',['vim.cmd("qa!")',[]]),('__index',[]),('look',[r,r]),('save',['op']),('save',['op',r])):
                     with self.assertRaises(RuntimeError,msg=name):call(ed.sock,name,*args)
                 with socket.socket(socket.AF_UNIX) as s:   # The msgpack-RPC that the lab uses means nothing here.
                     s.settimeout(3)
@@ -460,11 +460,11 @@ class EditorTests(unittest.TestCase):
                 life=r['recipient']['instance']
                 self.assertEqual(call(ed.sock,'settle','op-0',False,'other')['state'],'lost')
                 self.assertEqual(call(ed.sock,'settle','op-0',False,life)['state'],'never')
-                self.assertEqual(call(ed.sock,'save','op-0',r)['state'],'never')
-                self.assertEqual(call(ed.sock,'save','op-1',r)['state'],'applied')
+                self.assertEqual(call(ed.sock,'save','op-0',r,10**15)['state'],'never')
+                self.assertEqual(call(ed.sock,'save','op-1',r,10**15)['state'],'applied')
                 (ed.dir/'a/same.txt').write_text('later\n')
-                self.assertEqual(call(ed.sock,'save','op-1',r)['state'],'applied')
+                self.assertEqual(call(ed.sock,'save','op-1',r,10**15)['state'],'applied')
                 self.assertEqual((ed.dir/'a/same.txt').read_text(),'later\n')
-                self.assertEqual(call(ed.sock,'save','op-2',r)['state'],'refused')
+                self.assertEqual(call(ed.sock,'save','op-2',r,10**15)['state'],'refused')
             finally:ed.close()
 if __name__=='__main__':unittest.main()

@@ -1,5 +1,5 @@
 """Geany save driver. lab/geany/receiver.c runs inside Geany and checks the whole record in the same turn as the save."""
-import json,socket
+import json,socket,time
 from device import Hold
 from drivers import Driver,Lane
 def call(path,name,*args,timeout=5):
@@ -29,7 +29,9 @@ class Geany(Driver):
         r=g['record']
         return dict(subject=[r['recipient']['lifetime'],r['revision']['tick']],instance=r['recipient']['instance'],done=v['saved'],value=int(v['saved']),
             node=dict(role='document',name=dict(state='known',value=g['write']['binding']['object']),properties=dict(modified=dict(state='known',value=not v['saved']))))
-    def deliver(self,op,g,before,timeout):return self.read(self.ask('save',op,g['record'],timeout=timeout))
+    def deliver(self,op,g,before,timeout):
+        # Both processes read the same monotonic clock. The receiver refuses to start a save after this instant.
+        return self.read(self.ask('save',op,g['record'],int((time.monotonic()+timeout)*1e6),timeout=timeout))
     def outcome(self,op,g,before,cancel):return self.read(self.ask('settle',op,before['instance']))
     def read(self,r):
         if r['state']=='applied':return dict(state='applied',basis='receiver_record',evidence=r['record'])

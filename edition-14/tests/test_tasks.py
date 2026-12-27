@@ -103,6 +103,20 @@ class BoundedRequests(Case):
         return w.s.status(act['request_id'])['phase']
     def test_a_request_pruned_while_admitting_is_restored_with_its_operation(self):
         self.assertEqual(self.pruned_before_reserving('guarded'),'reconciling')
+    def test_another_request_that_reused_the_id_does_not_take_the_operation(self):
+        b=self.bed(Fake('unknown'),[task('a',cap=4)])
+        w=Writer(b)
+        z=b.script(prefix='z')
+        z.session=w.s.session
+        act=w.action('W1')
+        def reuse():
+            for _ in range(12):z.status()
+            self.assertNotIn('error',b.d.call('alice',dict(z.base('status'),request_id=act['request_id'])))
+        b.places['before_reserve']=reuse
+        w.s.send(act)
+        self.assertEqual(w.s.status(act['request_id'])['phase'],'reconciling')
+        self.assertEqual(b.d.call('alice',act)['error'],'uncertain_check_status')
+        self.assertEqual(len(b.driver.log),1)
     def test_control_forget_in_flight(self):
         self.assertEqual(self.pruned_before_reserving('forget_in_flight'),'absent')
     def test_database_refuses_to_drop_a_request_with_an_operation(self):

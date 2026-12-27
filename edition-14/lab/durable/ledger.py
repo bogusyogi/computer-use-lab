@@ -123,8 +123,10 @@ class Ledger:
         """Keeps the newest cap requests that started no operation. A request that did is never dropped."""
         db.execute('delete from request where task=? and op is null and rowid not in (select rowid from request where task=? and op is null order by rowid desc limit ?)',(task,task,cap))
     def link(self,db,op,task,request,asked):
-        """Records which request started the operation, even if pruning took its row while it was being admitted."""
-        if not db.execute('update request set op=? where task=? and id=?',(op,task,request)).rowcount:
+        """Records which request started the operation. Pruning may have taken its row during admission, and a stop or
+        status may since have used the same ID. The act keeps the ID: the other request started nothing and is replaced."""
+        if not db.execute("update request set op=? where task=? and id=? and method='act' and digest=?",(op,task,request,asked[1])).rowcount:
+            db.execute('delete from request where task=? and id=? and op is null',(task,request))
             db.execute("insert into request(task,id,principal,method,digest,generation,op) values(?,?,?,'act',?,?,?)",(task,request,asked[0],asked[1],self.generation,op))
     def reserve(self,db,op,task,requirement,request,binding,before,authorization,asked):
         """Returns False if any live effect or unresolved write already holds the slot."""

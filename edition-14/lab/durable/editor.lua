@@ -75,6 +75,8 @@ local function check(r)
   local b=r.recipient.buffer
   if not A.nvim_buf_is_valid(b) or not A.nvim_buf_is_loaded(b) then return 'lifetime' end
   if on('lifetime') and lives[b]~=r.recipient.lifetime then return 'lifetime' end
+  -- A NUL cannot go through the digest function, and is not a qualified form of text file.
+  if on('format') then for _,l in ipairs(A.nvim_buf_get_lines(b,0,-1,true)) do if l:find('\0',1,true) then return 'format' end end end
   if on('revision') and (A.nvim_buf_get_changedtick(b)~=r.revision.tick or fn.sha256(draft(b))~=r.revision.draft) then return 'revision' end
   if on('path') and A.nvim_buf_get_name(b)~=r.destination.path then return 'path' end
   if on('format') and not same(options(b),r.serialization.options) then return 'format' end
@@ -99,10 +101,12 @@ function CU.look(r)
   if why then return {state='held',why=why} end
   return {state='bound',saved=false}
 end
-function CU.save(op,r)
+function CU.save(op,r,deadline)
   if done[op] then return {state='applied',record=done[op]} end
   if cancelled[op] then return {state='never'} end
   if begun[op] then return {state='unverified'} end
+  -- Microseconds of the monotonic clock. A request that waited behind a prompt must not act after its caller gave up.
+  if not skip.deadline and uv.hrtime()/1000>deadline then cancelled[op]=true;return {state='never',why='expired'} end
   local why=check(r)
   if why then return {state='refused',why=why} end
   local b=r.recipient.buffer
@@ -124,7 +128,7 @@ function CU.settle(op,cancel,life)
   return {state='never'}
 end
 function CU.verify(r)return {match=digest(r.destination.path)==r.serialization.bytes} end
-local ARITY={look=1,save=2,settle=3,verify=1}
+local ARITY={look=1,save=3,settle=3,verify=1}
 local function answer(line)
   local ok,q=pcall(vim.json.decode,line)
   if not ok or type(q)~='table' or type(q.call)~='string' or type(q.args)~='table' then return {error='malformed'} end

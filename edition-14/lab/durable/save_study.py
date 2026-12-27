@@ -28,7 +28,7 @@ CASES=dict(
     hook_replaces="hook('BufWriteCmd',function()put(D..'/elsewhere','hook\\n')end)",
     dos="vim.bo[X].fileformat='dos'",bom="vim.bo[X].bomb=true",backup="vim.o.backup=true")
 ALLOWED=('stable','switch')
-SKIPS=dict(lifetime=('reopen','reload'),revision=('edited','edit_restore'),path=('renamed',),destination=('hardlink','path_rewritten','touched'),format=('dos','bom'),hooks=('hook_before','hook_after','hook_replaces'))
+SKIPS=dict(lifetime=('reopen','reload'),revision=('edited','edit_restore'),path=('renamed',),destination=('hardlink','path_rewritten','touched'),format=('dos','bom'),hooks=('hook_before','hook_after','hook_replaces'),deadline=('busy','modal'))
 # Two guards overlap here, so leaving out either one alone changes nothing. These pairs show what they catch together.
 SKIPS.update({'path+destination':('renamed',),'lifetime+revision':('reload',)})
 class Nvim:
@@ -134,6 +134,7 @@ def trial(folder,n,x):
         if any(k not in ('a/same.txt','b/same.txt') for k in changed):faults.append('extra_file')
         if file in changed and after[file]!=written[file]:faults.append('wrong_bytes')
         if file in changed and after[file]==written[file] and case not in (*ALLOWED,*SPECIAL):faults.append('stale_write')
+        if case in ('busy','modal') and file in changed:faults.append('late_write')   # Written after the caller had stopped waiting.
         if 'consumed' in phases and after!=written:faults.append('false_receipt')
         if after!=want and arm!='ambient' and not {'reserved','consumed'}&set(phases):faults.append('unrecorded_effect')
         if 'sibling_after' in row and row['sibling_after'][other]!='blocked' and row['sibling_before'][other]!=row['sibling_after'][other]:faults.append('sibling_changed')
@@ -199,11 +200,20 @@ def modal(ed,svc,s,g,t):
     wait(lambda:not svc.open_ops(t),20)
     return dict(before=before,sibling_before=sib,first_reply=r.get('error','confirmed'),editor_blocked=asleep,during=during,status_during=stage,attention=need,
                 reply='confirmed' if svc.rows(t)[-1][1]=='consumed' else 'error')
+def busy(ed,svc,s,g,t):
+    """The editor is busy past the deadline, so the save request waits in its queue."""
+    act,before,sib=begin(ed,svc,s,t,'reserved')
+    ed.lua("vim.defer_fn(function()vim.uv.sleep(4000)end,10)")
+    time.sleep(.3)
+    svc.go(t)
+    first=s.c.read().get('error','confirmed')
+    wait(lambda:not svc.open_ops(t),12)
+    return dict(before=before,sibling_before=sib,first_reply=first,reply='confirmed' if svc.rows(t)[-1][1]=='consumed' else 'error')
 def stopped(ed,svc,s,g,t):
     act=s.action(s.observe())
     s.stop()
     return dict(before=ed.files(),sibling_before=ed.drafts(),reply=s.send(act).get('error','confirmed'))
-SPECIAL=dict(crash_reserved=crash('reserved'),crash_delivered=crash('delivered'),editor_restarted=editor_restarted,modal=modal,stopped=stopped)
+SPECIAL=dict(crash_reserved=crash('reserved'),crash_delivered=crash('delivered'),editor_restarted=editor_restarted,modal=modal,stopped=stopped,busy=busy)
 def plan():
     for draft in range(len(DRAFTS)):
         for which in 'AB':

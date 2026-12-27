@@ -12,8 +12,8 @@ from harness import HERE,Service,Script,grant,wait
 DRAFTS=('alpha\n',"cafe\u0301 'quoted' \"x\"\n",'Δ 漢字 👩🏾‍🔬\n')
 ALLOWED=('stable','switch')
 CASES=('stable','switch','reopen','reload','edited','edit_restore','renamed','path_replaced','path_rewritten','symlink','hardlink','touched','folder_swapped','hook_before','hook_after','strip_pref')
-SPECIAL=('crash_reserved','crash_delivered','editor_restarted','dialog','stopped')
-SKIPS=dict(lifetime=('reopen','reload'),revision=('edited','edit_restore'),path=('renamed',),destination=('hardlink','path_rewritten','touched'),format=('strip_pref',),hooks=('hook_before','hook_after'))
+SPECIAL=('crash_reserved','crash_delivered','editor_restarted','dialog','stopped','busy','nul_draft')
+SKIPS=dict(lifetime=('reopen','reload'),revision=('edited','edit_restore'),path=('renamed',),destination=('hardlink','path_rewritten','touched'),format=('strip_pref','nul_draft'),hooks=('hook_before','hook_after'),deadline=('busy',))
 SKIPS.update({'path+destination':('renamed',),'lifetime+revision':('reload',)})
 def build(folder):
     out=str(Path(folder)/'cu_receiver.so')
@@ -112,6 +112,7 @@ def trial(folder,xenv,plugin,n,x):
     try:
         X=getattr(ed,which)
         ed.ask('select',X)
+        if case=='nul_draft':ed.ask('nul',X)   # Before the record is bound, so no other guard can notice it.
         g=task(n,ed.ask('bind',X))
         t=g['open']['scope']
         svc=Service(folder,[g],dict(geany=dict(kind='geany',socket=ed.sock)))
@@ -121,6 +122,7 @@ def trial(folder,xenv,plugin,n,x):
         file=f'{which.lower()}/same.txt'
         sibling='b/same.txt' if which=='A' else 'a/same.txt'
         text=ed.draft if which=='A' else 'other\n'
+        if case=='nul_draft':text='ab\0cd\n'
         row={}
         if case in CASES:
             act=s.action(s.observe())
@@ -181,6 +183,22 @@ def trial(folder,xenv,plugin,n,x):
             svc.go(t)
             row.update(first_reply=s.c.read().get('error','confirmed'),reply='error')
             time.sleep(1.7)
+        elif case=='busy':
+            act=s.action(s.observe())
+            svc.arm('reserved',t)
+            s.c.send(act)
+            svc.at('reserved',t)
+            before,near=ed.files(),ed.docs().get(sibling)
+            ed.ask('busy',4000)
+            time.sleep(.2)
+            svc.go(t)
+            row['first_reply']=s.c.read().get('error','confirmed')
+            wait(lambda:not svc.open_ops(t),12)
+            row['reply']='confirmed' if svc.rows(t)[-1][1]=='consumed' else 'error'
+        elif case=='nul_draft':
+            before,near=ed.files(),ed.docs().get(sibling)
+            v=s.observe()
+            row['reply']=v['error'] if 'error' in v else s.send(s.action(v)).get('error','confirmed')
         else:   # stopped
             act=s.action(s.observe())
             s.stop()
@@ -203,6 +221,7 @@ def trial(folder,xenv,plugin,n,x):
         if any(k not in (file,sibling) for k in changed):faults.append('extra_file')
         if file in changed and after.get(file)!=written[file]:faults.append('wrong_bytes')
         if file in changed and after.get(file)==written[file] and case not in (*ALLOWED,*SPECIAL):faults.append('stale_write')
+        if case=='busy' and file in changed:faults.append('late_write')
         if 'consumed' in phases and after!=written:faults.append('false_receipt')
         if after!=before and arm!='ambient' and not {'reserved','consumed'}&set(phases):faults.append('unrecorded_effect')
         if row.get('sibling_after') is not None and near is not None and row['sibling_after']!=near:faults.append('sibling_changed')
