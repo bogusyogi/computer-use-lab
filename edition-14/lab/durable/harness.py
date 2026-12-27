@@ -3,17 +3,19 @@ import json,os,secrets,signal,sqlite3,subprocess as sp,sys,tempfile,time
 from contextlib import contextmanager
 from pathlib import Path
 from device import token_hash
+from ledger import digest
 from link import Client
 from lines import Lines
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 TOKENS={k:k+'-'+secrets.token_hex(8) for k in ('alice','mallory')}
-def grant(target,driver,verb='increment',exclusive=True,checks=(),budget=5,wall=120000,task=None,**extra):
+def grant(target,driver,verb='increment',exclusive=True,checks=(),budget=5,wall=120000,task=None,authorization=None,**extra):
     task=task or target
     effect=dict(kind='selected' if verb=='select' else 'count',object=target,value='Right' if verb=='select' else 1)
     if verb=='select':effect['group']='Legend position'
     binding=dict(account='work',object=target,revision='doc19',verb=verb,destination=dict(kind='none'),payload=dict(kind='sealed',id='one',revision='value1'))
-    return dict(principal='alice',driver=driver,surface='lab:'+target,policy_rev='durable-1',exclusive=exclusive,**extra,
+    # Unless the host says otherwise, grants for one identical binding share one authorization, as competing routes do.
+    return dict(authorizations=dict(W1=authorization or 'auth-'+digest(binding)[:24]),principal='alice',driver=driver,surface='lab:'+target,policy_rev='durable-1',exclusive=exclusive,**extra,
         open=dict(v=3,method='open',versions=[3],operating_profile='strict',mode='direct',placement='current',scope=task,
             perception=dict(profile='strict',ceiling='off',remote_images=False),planner=dict(mode='none',priority='reliability'),disclosure=[],
             interaction='foreground_allowed',requirements=[dict(key='W1',limit=1,binding=binding,**effect),*checks],

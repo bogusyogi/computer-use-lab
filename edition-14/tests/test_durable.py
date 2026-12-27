@@ -9,7 +9,7 @@ import attention,harness,oracle
 from device import Device,Hold,NotStarted,VALIDATORS
 from drivers import Lane,after_send,readback
 from harness import Script,grant
-from ledger import Busy,Ledger,Stale,effect_key
+from ledger import Busy,Ledger,Stale
 from link import service
 from weakened import VARIANTS
 HELD=Draft202012Validator(json.loads((ROOT/'examples/HeldEffect.schema.json').read_text()))
@@ -119,11 +119,6 @@ class LedgerTests(Case):
             db.execute('update meta set clock_ms=?',(9*10**15,))
             self.assertEqual(a.now(db),9*10**15)
         a.close()
-    def test_effect_identity_ignores_route_and_request_only(self):
-        b=grant('item','fake')['open']['requirements'][0]['binding']
-        for k in b:
-            other=dict(b,**{k:dict(kind='path',id='/x') if k=='destination' else dict(kind='none') if k=='payload' else 'other'})
-            self.assertNotEqual(effect_key(b),effect_key(other),k)
 
 class DeviceTests(Case):
     def test_replay_returns_the_same_receipt_without_sending(self):
@@ -272,6 +267,7 @@ class DeviceTests(Case):
         s.attempt()
         op,=b.d.ledger.db.execute('select id from operation').fetchone()
         b.grants['tasks'][0]['open']['requirements'][0]['key']='W2'
+        b.grants['tasks'][0]['authorizations']=dict(W2=b.grants['tasks'][0]['authorizations']['W1'])
         b.reboot()
         z=b.script(prefix='z')
         z.session=s.session
@@ -306,6 +302,7 @@ class ControlTests(Case):
         def other(variant):
             tasks=[grant('item','fake',task='one'),grant('item','fake',task='two')]
             tasks[1]['open']['requirements'][0]['binding']['payload']['revision']='value2'
+            tasks[1]['authorizations']=dict(W1='another-permission')
             b=self.bed(Fake('unknown'),tasks,variant=variant)
             for i in (0,1):
                 s=b.script(prefix=str(i),task=i)
@@ -316,7 +313,7 @@ class ControlTests(Case):
     def test_accounting_stays_true_without_the_guard(self):
         b=self.bed(Fake('unknown'),variant='no_object_lock')
         b.d.occupied=lambda db,task:False
-        b.d.ledger.effect=lambda binding,op:op
+        b.d.ledger.effect=lambda binding,op,authorization:op
         s=b.script()
         s.open()
         s.attempt()

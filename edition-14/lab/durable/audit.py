@@ -11,10 +11,10 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tests'))
 import reliability
 parse=lambda s:json.loads(s,object_pairs_hook=reliability.unique_keys)
-def frozen(out):
+def frozen(out,current=True):
     m=parse((out/'manifest.json').read_text())
     assert shards.sha(out/'schedule.json')==m['plan'] and parse((out/'schedule.json').read_text())==reliability.schedule(),'schedule changed'
-    for n,h in m['files'].items():assert shards.sha(ROOT/n)==h,n+' changed after the freeze'
+    for n,h in (m['files'].items() if current else ()):assert shards.sha(ROOT/n)==h,n+' changed after the freeze'
     return m
 def injected(x):
     """True only if the injector's own record shows that the scheduled fault was applied."""
@@ -54,9 +54,9 @@ def assemble(x,plan):
     done=x['result']=='verified'
     return dict(base,injected=injected(x) is True,challenged=challenged(x) is True,complete=not x['after']['pending'],reconciled=all(r[1]!='reserved' for r in x['rows']),
                 delivery='confirmed' if done else 'unknown',dispatches=[i[0] for i in x['after']['inputs']],effects=[c[0] for c in x['after']['commits']],before=x['before']['count'],after=x['after']['count'])
-def check(out,write=False):
+def check(out,write=False,current=True):   # current=False replays a recording made by an earlier edition's code.
     if not __debug__:raise RuntimeError('Normal Python assertions required')
-    m=frozen(out)
+    m=frozen(out,current)
     rows=[parse(s) for s in (out/'traces.jsonl').read_text().splitlines()]
     plan=reliability.schedule()
     assert len(rows)==len(plan),'missing rows'

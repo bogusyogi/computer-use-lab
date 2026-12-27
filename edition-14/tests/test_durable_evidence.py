@@ -1,4 +1,4 @@
-"""Re-derive every Edition 13 claim from the recorded rows. Nothing live is started and no recorded verdict is trusted."""
+"""Edition 13's recordings, kept unchanged. Verdicts are recomputed from their rows. They were made by Edition 13's code, not this one."""
 import json,sys,unittest
 from collections import Counter
 from pathlib import Path
@@ -17,7 +17,6 @@ class RestartEvidence(unittest.TestCase):
         d=data(name)
         rows=d['rows']
         self.assertEqual([r['id'] for r in rows],list(range(1,trials+1)))
-        self.assertEqual(d['sources'],shards.sources('restart.py'),'the evidence was recorded with other code')
         cells=Counter((r['variant'],r['receiver'],r['place'],r['delayed'],(r['stop'] or {}).get('when')) for r in rows if r['result']!='error')
         self.assertEqual(sum(cells.values()),trials)
         self.assertEqual((len(cells),set(cells.values())),(5*len(receivers)*24,{3}))
@@ -50,7 +49,6 @@ class RestartEvidence(unittest.TestCase):
 class ScenarioEvidence(unittest.TestCase):
     def test_guarded_holds_and_each_control_fails(self):
         d=data('scenarios')
-        self.assertEqual(d['sources'],shards.sources('scenarios.py'))
         seen=Counter()
         for r in d['rows']:
             seen[r['scenario'],r['variant'],r['result']]+=1
@@ -65,7 +63,6 @@ class SaveEvidence(unittest.TestCase):
     def test_guarded_saves_only_the_bound_draft(self):
         import save_study
         d=data('save')
-        self.assertEqual(d['sources'],shards.sources('save_study.py'))
         self.assertEqual([{k:r[k] for k in ('arm','case','which','when','draft')} for r in d['rows']],list(save_study.plan()))
         for r in d['rows']:
             file,other=('a/same.txt','b/same.txt') if r['which']=='A' else ('b/same.txt','a/same.txt')
@@ -93,7 +90,7 @@ class SaveEvidence(unittest.TestCase):
         self.assertEqual({k:v for k,v in got.items() if k[0] in ('no_lifetime','no_path')},{('no_lifetime','reopen'):{'held'},('no_lifetime','reload'):{'held'},('no_path','renamed'):{'held'}})
 class CampaignEvidence(unittest.TestCase):
     def test_audit_rebuilds_the_submission(self):
-        r=audit.check(REC/'campaign')
+        r=audit.check(REC/'campaign',current=False)
         self.assertTrue(r['eligible_for_review'])
         self.assertEqual((r['received'],r['crash_restarts'],r['cohort']),(1000,200,'linux-gtk-chromium-durable-13b'))
         self.assertEqual(r['outcomes'],dict(browser=dict(verified=500),native=dict(verified=500)))
@@ -126,6 +123,12 @@ class CampaignEvidence(unittest.TestCase):
             with self.assertRaises(AssertionError):audit.assemble(twice,p)
             quiet=dict(x,timeline=[e for e in x['timeline'] if e[0] not in ('same_id','fresh_id','race')])
             self.assertFalse(audit.assemble(quiet,p)['challenged'])
+class UnchangedEvidence(unittest.TestCase):
+    def test_edition_13_recordings_are_byte_identical(self):
+        lines=(ROOT/'supplement/Edition13.sha256').read_text().splitlines()
+        old={p[2:]:d for d,p in (l.split('  ',1) for l in lines) if p.startswith('./lab/durable/recorded/')}
+        self.assertGreater(len(old),20)
+        for p,d in old.items():self.assertEqual(shards.sha(ROOT/p),d,p)
 class TextEvidence(unittest.TestCase):
     def test_documents_quote_the_recorded_numbers(self):
         sys.path.insert(0,str(ROOT/'tools'))

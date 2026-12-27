@@ -6,7 +6,7 @@ Every boot is a new generation. A stale generation can neither admit nor settle.
 import fcntl,hashlib,json,os,sqlite3,threading,time
 from contextlib import contextmanager
 
-VERSION=1
+VERSION=2   # Effects are now keyed by authorization. A version 1 store is refused: its spent effects have other keys.
 DDL="""
 create table meta(version int not null, generation int not null, clock_ms int not null);
 create table task(id text primary key, principal text not null, session text not null unique,
@@ -20,7 +20,7 @@ create table operation(id text primary key, task text not null references task(i
   basis text, evidence text, receipt text,
   check((phase='reserved')=(basis is null)), check((phase='consumed')=(receipt is not null)));
 create table event(n integer primary key autoincrement, generation int not null, ms int not null, task text, kind text not null, detail text not null);
--- One authorized effect, whichever request, controller or route asks for it.
+-- One effect for each authorization, whichever request, task, controller, route or binding asks for it.
 create unique index one_effect on operation(effect) where phase in ('reserved','consumed');
 -- An unresolved write blocks every other write to the same resource.
 create unique index one_pending on operation(resource) where phase='reserved';
@@ -40,9 +40,6 @@ create trigger log_keep before delete on event begin select raise(abort,'append 
 """
 def canon(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def digest(value):return hashlib.sha256(canon(value).encode()).hexdigest()
-def effect_key(b):
-    """Names the consequence. The route, request, task and controller are deliberately absent."""
-    return digest([b['account'],b['object'],b['revision'],b['verb'],b['destination'],b['payload']])
 def resource_key(b):return digest([b['account'],b['object']])
 
 class Busy(Exception):pass
@@ -109,18 +106,19 @@ class Ledger:
     def operations(self,db,task):return db.execute('select * from operation where task=? order by rowid',(task,)).fetchall()
     def reserved(self,db):return db.execute("select * from operation where phase='reserved' order by rowid").fetchall()
     # Transitions
-    def reserve(self,db,op,task,requirement,request,binding,before):
+    def reserve(self,db,op,task,requirement,request,binding,before,authorization):
         """Returns False if any live effect or unresolved write already holds the slot."""
         try:
             db.execute("insert into operation values(?,?,?,?,?,?,?,?,?,'reserved',null,null,null)",(op,task,requirement,request,self.generation,
-                       self.effect(binding,op),self.resource(binding,op),canon(binding),canon(before)))
+                       self.effect(binding,op,authorization),self.resource(binding,op),canon(binding),canon(before)))
         except sqlite3.IntegrityError as e:
             if 'UNIQUE' in str(e):return False
             raise
         db.execute('update request set op=? where task=? and id=?',(op,task,request))
         self.log(db,task,'reserved',dict(op=op,request=request))
         return True
-    def effect(self,binding,op):return effect_key(binding)
+    # The host's authorization is the whole effect identity. The request, task, route and controller are deliberately absent.
+    def effect(self,binding,op,authorization):return authorization
     def resource(self,binding,op):return resource_key(binding)
     def consume(self,db,op,basis,evidence,receipt):
         n=db.execute("update operation set phase='consumed',basis=?,evidence=?,receipt=? where id=? and phase='reserved'",

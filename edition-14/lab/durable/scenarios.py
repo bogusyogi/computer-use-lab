@@ -143,6 +143,7 @@ def other_effect(host,make,t,receiver):
     """A second task asks for a different change to the same object while the first write is still open."""
     a,b=grant(t,'keyed',task=t+'-a'),grant(t,'click',task=t+'-b')
     b['open']['requirements'][0]['binding']['payload']['revision']='value2'
+    b['authorizations']=dict(W1='another-permission')   # Only the open write may hold it back.
     svc=make([a,b])
     host.reset(t,True)
     svc.start()

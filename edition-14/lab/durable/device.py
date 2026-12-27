@@ -42,6 +42,9 @@ class Device:
             writes=[r for r in g['open']['requirements'] if r['limit']]
             # One write per task keeps the slot arithmetic a database constraint. Refuse what is not enforced.
             if len(writes)!=1 or writes[0]['limit']!=1 or g['open']['perception']['ceiling']!='off':raise ValueError('unsupported grant')
+            # The host names each permission to write. It is never on the wire, so no caller can mint a second one.
+            a=g.get('authorizations')
+            if type(a)!=dict or set(a)!={writes[0]['key']} or not all(type(v)==str and 0<len(v)<=512 for v in a.values()):raise ValueError('unsupported grant')
             self.grants[g['open']['scope']]=dict(g,write=writes[0])
         self.drivers=drivers
         self.hook=hook or (lambda place,task:None)
@@ -320,7 +323,7 @@ class Device:
                     self.live(db,now)
                     if now['lease']!=t['lease']:raise Refuse('stale_lease')
                     self.flying.add(op)
-                    if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh):raise Refuse('occupied')
+                    if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']]):raise Refuse('occupied')
             except BaseException:
                 self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.
                 raise

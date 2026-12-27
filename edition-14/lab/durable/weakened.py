@@ -3,11 +3,21 @@ import sqlite3,os
 from ledger import Ledger,digest
 from device import Device
 class PerRequest(Ledger):
-    def effect(self,binding,op):return digest([binding,op])
+    def effect(self,binding,op,authorization):return digest([authorization,op])
 class RequestOnly(Device):
     """Guard removed: one effect, one operation. Only request IDs are deduplicated. One open write per object stays."""
     ledger_type=PerRequest
     def occupied(self,db,task):return False
+class ByBinding(Ledger):
+    def effect(self,binding,op,authorization):return digest(binding)
+class BindingIdentity(Device):
+    """Guard removed: the authorization is the identity. This is Edition 13, where the binding was."""
+    ledger_type=ByBinding
+class PerBindingToo(Ledger):
+    def effect(self,binding,op,authorization):return digest([authorization,binding])
+class PerBinding(Device):
+    """Guard removed: an authorization is one effect, whatever it is applied to."""
+    ledger_type=PerBindingToo
 class Unlocked(Ledger):
     def resource(self,binding,op):return op
 class NoObjectLock(Device):
@@ -54,4 +64,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding)
