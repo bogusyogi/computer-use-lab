@@ -19,10 +19,10 @@ class Fake:
     source,rule,rule_rev,op,deliver_kind,impacts='fake','fake.rule','1','invoke','typed',[]
     def __init__(self,mode='applied'):
         self.mode,self.log,self.done,self.cancelled,self.wrong,self.ops=mode,[],{},set(),None,[]
-        self.block=None
+        self.block,self.instance=None,'i1'
     def observe(self,g):
         if self.wrong:raise Hold(self.wrong)
-        return dict(subject=['x'],instance='i1',done=False,value=len(self.done),node=dict(role='button'))
+        return dict(subject=['x'],instance=self.instance,done=False,value=len(self.done),node=dict(role='button'))
     def deliver(self,op,g,before,timeout):
         if self.mode=='not_started':raise NotStarted
         self.log.append(op)
@@ -36,12 +36,12 @@ class Fake:
         return dict(state='unknown',basis='no_authoritative_absence',evidence={})
 class Bed:
     """One device on a temporary store, driven through the public protocol only."""
-    def __init__(self,driver=None,tasks=None,variant='guarded',store=None,principals=('alice','mallory')):
+    def __init__(self,driver=None,tasks=None,variant='guarded',store=None,principals=('alice','mallory'),operators=None):
         self.tmp=tempfile.TemporaryDirectory()
         self.store=store or os.path.join(self.tmp.name,'s.sqlite')
         self.driver=driver or Fake()
         self.tasks=tasks or [grant('item','fake')]
-        self.grants=dict(principals={k:harness.token_hash(k) for k in principals},tasks=self.tasks)
+        self.grants=dict(principals={k:harness.token_hash(k) for k in principals},tasks=self.tasks,**(dict(operators=operators) if operators else {}))
         self.places={}
         self.variant=variant
         self.d=self.boot()

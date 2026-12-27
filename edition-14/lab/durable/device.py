@@ -37,6 +37,7 @@ class Device:
     ledger_type=Ledger
     def __init__(self,store,grants,drivers,hook=None):
         self.principals=grants['principals']
+        self.operators=grants.get('operators',{})
         self.grants={}
         for g in grants['tasks']:
             writes=[r for r in g['open']['requirements'] if r['limit']]
@@ -45,6 +46,7 @@ class Device:
             # The host names each permission to write. It is never on the wire, so no caller can mint a second one.
             a=g.get('authorizations')
             if type(a)!=dict or set(a)!={writes[0]['key']} or not all(type(v)==str and 0<len(v)<=512 for v in a.values()):raise ValueError('unsupported grant')
+            if not set(g.get('operators',()))<=set(self.operators):raise ValueError('unsupported grant')
             self.grants[g['open']['scope']]=dict(g,write=writes[0])
         self.drivers=drivers
         self.hook=hook or (lambda place,task:None)
@@ -53,6 +55,7 @@ class Device:
         self.flying=set()  # Operations whose delivery call has not returned in this process.
         self.serial={k:threading.Lock() for k in self.grants}
         self.waits={}      # Why each reserved operation is still held, and when to look again.
+        self.deciding=threading.Lock()
         self.closing=threading.Event()
         # Reconciliation runs beside the service. A dead or stalled driver must not delay stop or status after a boot.
         self.janitor=threading.Thread(target=self.watch,daemon=True)
@@ -61,11 +64,13 @@ class Device:
         self.closing.set()
         self.janitor.join(5)
         self.ledger.close()
-    def principal(self,token):
+    def who(self,known,token):
         if not isinstance(token,str):return None
         h=token_hash(token)
-        hits=[k for k,v in self.principals.items() if hmac.compare_digest(v,h)]
+        hits=[k for k,v in known.items() if hmac.compare_digest(v,h)]
         return hits[0] if len(hits)==1 else None
+    def principal(self,token):return self.who(self.principals,token)
+    def operator_name(self,token):return self.who(self.operators,token)
 
     # Reconciliation. Reads authoritative operation state. Never sends the effect.
     def watch(self):
@@ -74,7 +79,7 @@ class Device:
             except Exception as e:print('reconcile',type(e).__name__,file=sys.stderr,flush=True)
     def reconcile(self):
         now=time.monotonic()
-        with self.ledger.lock:pending=[dict(r) for r in self.ledger.reserved(self.ledger.db) if r['id'] not in self.flying]
+        with self.ledger.lock:pending=[dict(r) for r in (*self.ledger.reserved(self.ledger.db),*self.ledger.unproven(self.ledger.db)) if r['id'] not in self.flying]
         for r in pending:
             wait=self.waits.get(r['id'],dict(at=0,step=.05))
             if now<wait['at']:continue
@@ -83,6 +88,7 @@ class Device:
             step=min(wait['step']*2,1)
             self.waits[r['id']]=dict(self.waits.get(r['id'],{}),at=time.monotonic()+step,step=step)
     def look_again(self,r):
+        if r['phase']!='reserved':return self.follow_up(r)
         g=self.grants.get(r['task'])
         with self.ledger.lock:t=self.ledger.task(self.ledger.db,r['task'])
         if not g:found=dict(state='unknown',basis='grant_missing')
@@ -91,6 +97,70 @@ class Device:
             try:found=self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),bool(t['revoked']))
             except Exception as e:found=dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
         self.settle(r['id'],r['task'],r['request'],found)
+    def proof(self,r,cancel):
+        """What the driver can establish about a stored operation right now. Never sends the effect."""
+        g=self.grants.get(r['task'])
+        with self.ledger.lock:t=self.ledger.task(self.ledger.db,r['task'])
+        if not g:return dict(state='unknown',basis='grant_missing')
+        if not self.unchanged(t):return dict(state='unknown',basis='grant_changed')
+        try:return self.drivers[g['driver']].outcome(r['id'],g,json.loads(r['before']),cancel)
+        except Exception as e:return dict(state='unknown',basis='driver_unavailable',evidence=dict(error=type(e).__name__))
+    def follow_up(self,r):
+        """A person closed this operation. Keep asking the target what really happened, and record it beside the decision."""
+        with self.ledger.lock:
+            said=self.ledger.db.execute('select decision from settlement where operation=?',(r['id'],)).fetchone()[0]
+        found=self.proof(r,said=='not_applied')   # Ask a receiver that can cancel to make sure it never applies.
+        kind=dict(applied='applied',never='never',refused='never').get(found['state'])
+        if not kind:return
+        with self.ledger.tx() as db:
+            if db.execute('insert or ignore into follow values(?,?,?,?,?)',(r['id'],kind,found['basis'],canon(found.get('evidence',{})),self.ledger.now(db))).rowcount:
+                self.ledger.log(db,r['task'],'followed',dict(op=r['id'],found=kind,agrees=(kind=='applied')==(said=='applied')))
+    def may_decide(self,name,task):return name in self.grants.get(task,{}).get('operators',())
+    def fresh_enough(self,db,row,saw):return saw==self.ledger.held_version(db,row['id'],row['task'])
+    def operator(self,name,q):
+        """A separate, local protocol for a person. A caller's token never reaches it."""
+        try:return self.decision(name,q)
+        except (sqlite3.Error,Stale):return dict(error='ledger_unavailable')
+    def decision(self,name,q):
+        def no(why):return dict(error=why)
+        if name is None:return no('scope')
+        if q==dict(verb='held'):
+            with self.ledger.lock:
+                held=[dict(operation=r['id'],task=r['task'],saw=self.ledger.held_version(self.ledger.db,r['id'],r['task']),basis=self.waits.get(r['id'],{}).get('basis','not_checked'),
+                           binding=json.loads(r['binding'])) for r in self.ledger.reserved(self.ledger.db) if self.may_decide(name,r['task'])]
+                wrong=[dict(operation=r['id'],task=r['task'],decision=r['decision'],found=r['found']) for r in self.ledger.db.execute(
+                    "select o.id,o.task,s.decision,f.found from follow f join settlement s using(operation) join operation o on o.id=f.operation where (f.found='applied')<>(s.decision='applied')")
+                    if self.may_decide(name,r['task'])]
+            return dict(held=held,contradicted=wrong)
+        e=q.get('evidence') if type(q)==dict else None
+        if (type(q)!=dict or set(q)!={'verb','operation','saw','decision','evidence'} or q['verb']!='settle' or q['decision'] not in ('applied','not_applied') or type(q['operation'])!=str or type(q['saw'])!=int
+            or type(e)!=dict or set(e)!={'kind','statement'} or e['kind'] not in ('inspection','receiver_history','external_record') or type(e['statement'])!=str or not 20<=len(e['statement'])<=2000):
+            return no('malformed')
+        with self.deciding:
+            with self.ledger.lock:row=self.ledger.db.execute('select * from operation where id=?',(q['operation'],)).fetchone()
+            # An unknown operation and someone else's read the same.
+            if not row or not self.may_decide(name,row['task']):return no('scope')
+            row=dict(row)
+            if row['phase']!='reserved':return no('not_held')
+            if row['id'] in self.flying:return no('in_flight')
+            with self.ledger.lock:
+                if not self.fresh_enough(self.ledger.db,row,q['saw']):return no('stale')
+            # Proof comes first. A decision is only for what the device cannot establish.
+            found=self.proof(row,False)
+            if found['state'] in ('applied','never','refused'):
+                self.settle(row['id'],row['task'],row['request'],found)
+                return no('superseded_by_proof')
+            with self.ledger.tx() as db:
+                now=db.execute('select phase from operation where id=?',(row['id'],)).fetchone()
+                if now['phase']!='reserved':return no('not_held')
+                if not self.fresh_enough(db,row,q['saw']):return no('stale')
+                self.close_as(db,row,name,q)
+            self.waits.pop(row['id'],None)
+        return dict(recorded=True,operation=row['id'],decision=q['decision'],proof=False)
+    def close_as(self,db,row,name,q):self.ledger.attest(db,row['id'],row['task'],name,q['decision'],q['evidence'],q['saw'])
+    def suspect(self,db,binding,seen):
+        """True while an input that a person closed could still arrive at this same target."""
+        return any(json.loads(r['before'])['instance']==seen['instance'] for r in self.ledger.outstanding(db,self.ledger.resource(binding,None)))
     def settle(self,op,task,rid,found,live=False):
         """Idempotent. The unique phase transition decides which caller wins."""
         with self.ledger.tx() as db:
@@ -118,17 +188,20 @@ class Device:
         w=self.grants[task]['write']
         rows=self.ledger.operations(db,task)
         pending=[r['id'] for r in rows if r['phase']=='reserved' and r['id']!=spend]
-        return dict(id='allow-'+w['key'],requirement=w['key'],authorized=1,reserved=len(pending),consumed=sum(r['phase']=='consumed' for r in rows)+bool(spend),pending=pending,binding=w['binding'])
+        # A decided operation has spent its authorization. That is accounting, not proof that anything happened.
+        spent=sum(r['phase']!='reserved' and r['phase']!='released' for r in rows)
+        return dict(id='allow-'+w['key'],requirement=w['key'],authorized=1,reserved=len(pending),consumed=spent+bool(spend),pending=pending,binding=w['binding'])
     def goal(self,db,t,spend=None):
         reqs=[r['key'] for r in self.grants[t['id']]['open']['requirements']]
         w=self.grants[t['id']]['write']['key']
         a=self.allowance(db,t['id'],spend)
         facts=json.loads(t['facts'])
         # A read made under an older lease is history. It cannot finish the task.
-        met=[r for r in reqs if (a['consumed'] if r==w else facts.get(r)==[True,t['lease']])]
+        attested=[r['id'] for r in self.ledger.operations(db,t['id']) if r['phase'].startswith('attested') and r['id']!=spend]
+        met=[r for r in reqs if (a['consumed'] and not attested if r==w else facts.get(r)==[True,t['lease']])]
         pending=[w] if a['reserved'] else []
-        state='stopped' if t['revoked'] else 'reconciling' if pending else 'verified' if len(met)==len(reqs) else 'running'
-        return dict(state=state,satisfied=met,open=[r for r in reqs if r not in met+pending],uncertain=a['pending'])
+        state='stopped' if t['revoked'] else 'reconciling' if pending else 'unverified' if attested else 'verified' if len(met)==len(reqs) else 'running'
+        return dict(state=state,satisfied=met,open=[r for r in reqs if r not in met+pending],uncertain=a['pending']+attested)
     def receipt(self,db,row,task,rid,found,live):
         g=self.grants[task]
         d=self.drivers[g['driver']]
@@ -268,6 +341,7 @@ class Device:
                     phase='absent'
                 if row:
                     if row['phase']=='reserved':phase='dispatching' if row['id'] in self.flying else 'reconciling'
+                    elif row['phase'].startswith('attested'):phase='settled'   # Closed, with no receipt.
                     elif row['phase']=='consumed':r.update(receipt=json.loads(row['receipt']),evidence=['after-'+row['id']]);phase='settled'
                 return dict(r,phase=phase)
         except Refuse as e:return failure(rid,str(e))
@@ -289,6 +363,7 @@ class Device:
         if row and row['receipt']:
             return dict(**self.head(t),request_id=rid,receipt=json.loads(row['receipt']),next_view=dict(state='unavailable',reason='replay'))
         if row and row['phase']=='reserved':raise Refuse('uncertain_check_status')
+        if row and row['phase'].startswith('attested'):raise Refuse('operator_decided')
         if row:raise Refuse('released_use_new_request')
         raise Refuse(old['outcome'] or ('interrupted_use_new_request' if old['generation']!=self.ledger.generation else 'in_progress'))
     def act(self,principal,q,task,g):
@@ -323,6 +398,7 @@ class Device:
                     self.live(db,now)
                     if now['lease']!=t['lease']:raise Refuse('stale_lease')
                     self.flying.add(op)
+                    if self.suspect(db,w['binding'],fresh):raise Refuse('object_suspect')
                     if not self.ledger.reserve(db,op,task,w['key'],rid,w['binding'],fresh,g['authorizations'][w['key']]):raise Refuse('occupied')
             except BaseException:
                 self.flying.discard(op)   # Nothing was sent. If the commit is ambiguous the reconciler owns the row.

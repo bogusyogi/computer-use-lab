@@ -9,14 +9,16 @@ class Handler(socketserver.StreamRequestHandler):
     def handle(self):
         self.connection.settimeout(30)
         try:
-            who=None
+            who,serve,d=None,None,self.server.device
             if peer_uid(self.connection)==os.getuid():
                 auth=decode(self.rfile.readline(16385))
-                if type(auth)==dict and set(auth)=={'token'}:who=self.server.device.principal(auth['token'])
+                # The first line picks one role for the whole connection.
+                if type(auth)==dict and set(auth)=={'token'}:who,serve=d.principal(auth['token']),d.call
+                elif type(auth)==dict and set(auth)=={'operator_token'}:who,serve=d.operator_name(auth['operator_token']),d.operator
             if who is None:return self.reply(failure(None,'unauthenticated'))
             while line:=self.rfile.readline(16385):
                 if not line.endswith(b'\n'):raise ValueError
-                self.reply(self.server.device.call(who,decode(line)))
+                self.reply(serve(who,decode(line)))
         except (ValueError,RecursionError):self.reply(failure(None,'framing'))
         except (TimeoutError,BrokenPipeError,ConnectionResetError):pass
     def reply(self,r):

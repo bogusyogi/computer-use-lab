@@ -18,6 +18,30 @@ class PerBindingToo(Ledger):
 class PerBinding(Device):
     """Guard removed: an authorization is one effect, whatever it is applied to."""
     ledger_type=PerBindingToo
+class StaleOk(Device):
+    """Guard removed: a decision must be about what the device knows now."""
+    def fresh_enough(self,db,row,saw):return True
+class AnyOperator(Device):
+    """Guard removed: only an operator named on the task may decide."""
+    def may_decide(self,name,task):return name in self.operators
+class NoSuspect(Device):
+    """Guard removed: an input that may still arrive blocks new writes to the object."""
+    def suspect(self,db,binding,seen):return False
+class Reissuing(Ledger):
+    def __init__(self,path):
+        super().__init__(path)
+        self.db.execute('drop index one_effect')
+        self.db.execute("create unique index one_effect on operation(effect) where phase in ('reserved','consumed')")
+class Reissue(Device):
+    """Guard removed: a decided authorization stays spent."""
+    ledger_type=Reissuing
+class ForgedReceipt(Device):
+    """Guard removed: a decision never becomes a device receipt."""
+    def close_as(self,db,row,name,q):
+        if q['decision']=='applied':
+            receipt=self.receipt(db,row,row['task'],row['request'],dict(basis='exclusive_readback',evidence={}),False)
+            self.ledger.consume(db,row['id'],'exclusive_readback',{},receipt)
+        else:super().close_as(db,row,name,q)
 class Unlocked(Ledger):
     def resource(self,binding,op):return op
 class NoObjectLock(Device):
@@ -64,4 +88,4 @@ class Unowned(Ledger):
 class NoOwner(Device):
     """Guard removed: one process owns the store."""
     ledger_type=Unowned
-VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding)
+VARIANTS=dict(guarded=Device,request_only=RequestOnly,quiet_release=QuietRelease,forget_stop=ForgetStop,amnesia=Amnesia,any_principal=AnyPrincipal,no_owner=NoOwner,late_send=LateSend,trust_grant=TrustGrant,no_expiry=NoExpiry,no_object_lock=NoObjectLock,binding_identity=BindingIdentity,per_binding=PerBinding,stale_ok=StaleOk,any_operator=AnyOperator,no_suspect=NoSuspect,reissue=Reissue,forged_receipt=ForgedReceipt)

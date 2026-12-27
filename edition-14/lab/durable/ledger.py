@@ -16,12 +16,12 @@ create table request(task text not null, id text not null, principal text not nu
   digest text not null, generation int not null, op text, outcome text, primary key(task,id));
 create table operation(id text primary key, task text not null references task(id), requirement text not null,
   request text not null, generation int not null, effect text not null, resource text not null, binding text not null,
-  before text not null, phase text not null check(phase in ('reserved','consumed','released')),
+  before text not null, phase text not null check(phase in ('reserved','consumed','released','attested_applied','attested_not_applied')),
   basis text, evidence text, receipt text,
   check((phase='reserved')=(basis is null)), check((phase='consumed')=(receipt is not null)));
 create table event(n integer primary key autoincrement, generation int not null, ms int not null, task text, kind text not null, detail text not null);
 -- One effect for each authorization, whichever request, task, controller, route or binding asks for it.
-create unique index one_effect on operation(effect) where phase in ('reserved','consumed');
+create unique index one_effect on operation(effect) where phase<>'released';
 -- An unresolved write blocks every other write to the same resource.
 create unique index one_pending on operation(resource) where phase='reserved';
 create trigger settled_is_final before update on operation when old.phase<>'reserved' begin select raise(abort,'settled'); end;
@@ -29,6 +29,18 @@ create trigger identity_is_final before update on operation
   when new.id<>old.id or new.effect<>old.effect or new.resource<>old.resource or new.binding<>old.binding or new.before<>old.before
   or new.task<>old.task or new.request<>old.request or new.requirement<>old.requirement or new.generation<>old.generation
   begin select raise(abort,'identity'); end;
+-- A person's decision about a held write. It is kept apart from receipts, which only proof can create.
+create table settlement(operation text primary key references operation(id), operator text not null, decision text not null check(decision in ('applied','not_applied')),
+  evidence text not null, saw int not null, generation int not null, ms int not null);
+-- What the device later proved about an operation a person had already closed. Proof never edits the decision.
+create table follow(operation text primary key references settlement(operation), found text not null check(found in ('applied','never')), basis text not null, evidence text not null, ms int not null);
+create trigger decided_only before update on operation
+  when new.phase like 'attested%' and not exists(select 1 from settlement where operation=new.id and 'attested_'||decision=new.phase)
+  begin select raise(abort,'no decision'); end;
+create trigger decision_final before update on settlement begin select raise(abort,'decision'); end;
+create trigger decision_keep before delete on settlement begin select raise(abort,'decision'); end;
+create trigger follow_final before update on follow begin select raise(abort,'follow'); end;
+create trigger follow_keep before delete on follow begin select raise(abort,'follow'); end;
 create trigger keep_operation before delete on operation begin select raise(abort,'retained'); end;
 create trigger keep_task before delete on task begin select raise(abort,'retained'); end;
 create trigger keep_request before delete on request begin select raise(abort,'retained'); end;
@@ -125,6 +137,19 @@ class Ledger:
                      (basis,canon(evidence),canon(receipt),op)).rowcount
         assert n==1
         self.log(db,receipt['task'],'consumed',dict(op=op,basis=basis))
+    def held_version(self,db,op,task):
+        """Changes whenever the device learns something new about a held operation, and after every restart that looks again."""
+        rows=db.execute("select n,detail from event where task=? and kind in ('reserved','held') order by n desc",(task,))
+        return next(r['n'] for r in rows if json.loads(r['detail'])['op']==op)
+    def attest(self,db,op,task,operator,decision,evidence,saw):
+        db.execute('insert into settlement values(?,?,?,?,?,?,?)',(op,operator,decision,canon(evidence),saw,self.generation,self.now(db)))
+        n=db.execute("update operation set phase=?,basis='operator_decision' where id=? and phase='reserved'",('attested_'+decision,op)).rowcount
+        assert n==1
+        self.log(db,task,'attested',dict(op=op,operator=operator,decision=decision))
+    def outstanding(self,db,resource):
+        """Closed by a person, with no proof yet about the input. It may still arrive."""
+        return db.execute("select o.* from operation o left join follow f on f.operation=o.id where o.resource=? and o.phase like 'attested%' and f.operation is null",(resource,)).fetchall()
+    def unproven(self,db):return db.execute("select o.* from operation o left join follow f on f.operation=o.id where o.phase like 'attested%' and f.operation is null order by o.rowid").fetchall()
     def release(self,db,op,task,basis,evidence):
         """Only for authoritative proof that this operation did not and cannot take effect."""
         n=db.execute("update operation set phase='released',basis=?,evidence=? where id=? and phase='reserved'",(basis,canon(evidence),op)).rowcount
