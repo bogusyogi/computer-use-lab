@@ -20,6 +20,7 @@ jobs:
           pip install -q numpy scikit-learn mcp
           mkdir -p /tmp/out; cd edition-15
           python3 -B tools/render.py 2>&1 | tee /tmp/out/render.txt
+          mkdir -p lab/durable/recorded15/reader; python3 -B tools/check_reader.py lab/durable/recorded15/reader/reader.json > /tmp/out/reader.txt
           python3 -B -m unittest discover -s tests 2>&1 | tee /tmp/out/tests.txt
           python3 -B tools/package.py /tmp/out/Computer-Use-Edition-15.zip | tee /tmp/out/package.txt
           mkdir /tmp/fresh; cd /tmp/fresh; unzip -q /tmp/out/Computer-Use-Edition-15.zip; cd Computer-Use-Edition-15

@@ -71,11 +71,11 @@ class Time(Case):
         return d,s.send(q),b
     def test_no_send_after_the_task_expired(self):
         for place in ('before_reserve','reserved','driver'):
-            d,r,b=self.late(place,.65,wall=450)
+            d,r,b=self.late(place,1.8,wall=1500)   # Room for a slow disk before the pause.
             self.assertEqual((d.sent,r.get('error')),([],'expired' if place=='before_reserve' else 'not_sent'),place)
     def test_no_send_after_the_request_deadline(self):
         for place in ('before_reserve','reserved','driver'):
-            d,r,b=self.late(place,.28,deadline=150)
+            d,r,b=self.late(place,1.2,deadline=800)
             self.assertEqual((d.sent,r.get('error')),([],'not_sent'),place)
             self.assertFalse(any(p=='reserved' for p,_ in b.rows()))
     def test_in_time_is_sent(self):

@@ -159,7 +159,7 @@ class OtherEvidence(unittest.TestCase):
         self.assertTrue(any(p['wrong_before_listing'] for p in rows['listing']['phases']))
         self.assertTrue(all(r['forgotten'] and not r['unapproved_rows'] for r in rows.values()))
     def test_reader_record_is_for_this_page(self):
-        d=json.loads((ROOT/'lab/durable/recorded14/reader.json').read_text())   # Each edition records its own page.
+        d=json.loads((ROOT/'lab/durable/recorded15/reader/reader.json').read_text())   # Each edition records its own page.
         self.assertEqual(d['page_sha256'],shards.sha(ROOT/'Computer-Use.html'))
         for r in d['rows']:self.assertEqual([r[k] for k in ('duplicate_ids','missing_anchors','sideways_overflow_px','errors','network')],[[],[],0,[],[]],r['width'])
     def test_blocked_work_is_not_claimed(self):
