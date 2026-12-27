@@ -30,6 +30,7 @@ class Lane:
             if f.cancel():raise NotStarted from None
             raise
 
+CLICK_MS=100   # The longest the last click call may wait. Part of the window a stop cannot close.
 class Page(Driver):
     """One live Chromium page over CDP. The browser belongs to the host, so it outlives this process."""
     source='browser_dom'
@@ -41,6 +42,8 @@ class Page(Driver):
         self.deliver_kind='typed' if keyed else 'targeted'
         self.rule='lab.receiver.submit' if keyed else 'lab.counter.click'
         self.lane=Lane()
+        self.before_click=self.at_click=lambda:None   # Lab seams for late_checks.py: before the last check, and after it.
+        self.check_last,self.force=True,False   # Changed only by the controls in late_checks.py.
         self.pw=self.browser=None
         self.unsent=set()   # Clicks withdrawn after their deadline, before any input. Known to this process only.
     def fences(self,before,seen):
@@ -79,28 +82,41 @@ class Page(Driver):
             self.unsent.add(op)
             raise NotStarted
         def press():
-            from playwright.sync_api import TimeoutError as NotReady
             page,b=self.live(),g['write']['binding']
             button=page.get_by_role('button',name=b['object'],exact=True) if self.by_name else page.locator('#control')
-            def same():
-                if not self.check_target:return True
-                v=page.evaluate('()=>look()')
-                return (v['object'],v['revision'],v['instance'])==(b['object'],b['revision'],before['instance'])
-            while True:
-                if not same():return False
-                left=end-time.monotonic()
-                if left<=0:late()
-                # Waiting for the button is done by a trial click, which sends nothing. A stop or a change can arrive while it waits.
-                try:button.click(trial=True,timeout=max(1,1000*min(.2,left)))
-                except NotReady:
-                    if self.recheck and allowed and not allowed():late()
-                    continue
+            def look():
+                """One read of the page: is this still the bound target, and could a click reach the button now? Sends nothing."""
+                v=page.evaluate("""([name,byName])=>{const el=byName?[...document.querySelectorAll('button')].find(x=>x.textContent===name):document.getElementById('control');
+                    let ready=false;if(el){const r=el.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+                    ready=!el.disabled&&r.width>0&&r.height>0&&(top===el||el.contains(top))}return Object.assign(look(),{ready})}""",[b['object'],self.by_name])
+                same=not self.check_target or (v['object'],v['revision'],v['instance'])==(b['object'],b['revision'],before['instance'])
+                return same,v['ready']
+            def wanted():
                 if self.recheck and allowed and not allowed():late()
-                if not same():return False
+            while True:
                 if time.monotonic()>end:late()
-                # No further waiting: force skips the readiness wait that the trial has just passed.
-                button.click(force=True,timeout=max(1,1000*(end-time.monotonic())))
-                return True
+                same,ready=look()
+                if not same:return False
+                if ready:break
+                wanted()   # A stop can arrive while the button is not ready.
+                time.sleep(.05)
+            self.before_click()
+            # The stop question comes last. Looking at the target can itself wait, on a busy page, for as long as it is busy.
+            if self.check_last:
+                same,ready=look()
+                wanted()
+            else:
+                wanted()
+                same,ready=look()
+            if not same:return False
+            if time.monotonic()>end or not ready:late()
+            self.at_click()
+            # The only call here that can send input. A normal click keeps the browser's own hit test, so an input aimed at
+            # the target cannot land on something that has covered it since. The limit is short, so no long wait follows the
+            # last check. If it runs out, whether anything was sent is not known, and the write stays reserved.
+            if self.force:button.click(force=True,timeout=max(1,1000*(end-time.monotonic())))
+            else:button.click(timeout=CLICK_MS)
+            return True
         if not self.lane.run(press,timeout=timeout+1,allowed=allowed):return dict(state='refused',basis='receiver_refused',evidence={})
         return after_send(lambda:self.outcome(op,g,before,False))
     def read(self,r):
