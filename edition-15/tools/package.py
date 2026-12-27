@@ -6,7 +6,7 @@ import hashlib,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main(out):
-    files=sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name!='SHA256SUMS')
+    files=sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p!=ROOT/'SHA256SUMS')
     assert not any(p.is_symlink() for p in ROOT.rglob('*'))
     (ROOT/'SHA256SUMS').write_text(''.join(f'{hashlib.sha256((ROOT/f).read_bytes()).hexdigest()}  {f}\n' for f in files))
     Path(out).parent.mkdir(parents=True,exist_ok=True)
