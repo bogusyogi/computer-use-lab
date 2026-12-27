@@ -1,0 +1,47 @@
+name: last
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [.github/workflows/last.yml]
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: The engine as published, at one fixed commit
+        run: |
+          git init -q rightkit; cd rightkit; git remote add origin https://github.com/bogusyogi/rightkit
+          git config core.longpaths true; git config core.autocrlf false
+          git fetch -q --depth 1 origin 73e65420874358927ca69615bdbc1f333cf5140a; git checkout -q FETCH_HEAD; git log -1 --format=%H
+          git apply ../compare/rules.patch
+          rustup toolchain install 1.98.0 --profile minimal; rustup override set 1.98.0 --path ..
+      - name: Build
+        run: |
+          cd compare; cargo build --release
+          if [ "$RUNNER_OS" = macOS ]; then A=target/Bench.app/Contents; mkdir -p $A/MacOS; swiftc -O fixtures/Bench.swift -o $A/MacOS/Bench; cp fixtures/Info.plist $A/; codesign -f -s - target/Bench.app; else
+            FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
+            "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'; fi
+      - name: Bench
+        timeout-minutes: 60
+        run: |
+          mkdir -p out; cd compare; F=target/Bench.app/Contents/MacOS/Bench; [ "$RUNNER_OS" = Windows ] && F=target/fixture.exe
+          C=press,clock_beside,rows_scrolled_at_gate,rows_shifted_before,rows_shifted_at_gate,relabelled_at_gate
+          N="1 2 3"; V="today target blind best lean"
+          if [ "$RUNNER_OS" = macOS ]; then N=1; V="today target blind lean"; C=press,clock_beside,rows_shifted_at_gate; fi
+          # One machine, versions taking turns, so their times can be compared.
+          for n in $N; do for r in $V; do echo "== $n $r"; ONLY=$C RK_RULES=$r ./target/release/bench ../out/$r-$n.json same-machine-$n $r "$F" 2>&1; done; done | tee ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: last-${{ matrix.os }}
+          path: out

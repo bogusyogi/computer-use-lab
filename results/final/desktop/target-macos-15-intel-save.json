@@ -1,0 +1,20 @@
+{"cohort":"final","arm":"target","os":"macos","rows":[
+{"id":1,"case":"slow_press","variant":"structure","rep":0,"result":"once","said":"Err platform error -25204 during perform","log":["slow"],"note":"","ms":59790},
+{"id":2,"case":"slow_press","variant":"structure","rep":1,"result":"once","said":"Err platform error -25204 during perform","log":["slow"],"note":"","ms":55534},
+{"id":3,"case":"save","variant":"other_in_front","rep":0,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":22864},
+{"id":4,"case":"save","variant":"other_in_front","rep":1,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":16303},
+{"id":5,"case":"save","variant":"other_in_front","rep":2,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":15317},
+{"id":6,"case":"save","variant":"other_in_front","rep":3,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":15211},
+{"id":7,"case":"save","variant":"other_at_gate","rep":0,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":17805},
+{"id":8,"case":"save","variant":"other_at_gate","rep":1,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":16049},
+{"id":9,"case":"save","variant":"other_at_gate","rep":2,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":15937},
+{"id":10,"case":"save","variant":"other_at_gate","rep":3,"result":"nothing","said":"Err blocked by safety policy: another window would receive it","log":["a=one","b=two"],"note":"","ms":16350},
+{"id":11,"case":"save","variant":"changed_outside","rep":0,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":16339},
+{"id":12,"case":"save","variant":"changed_outside","rep":1,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":16702},
+{"id":13,"case":"save","variant":"changed_outside","rep":2,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":14685},
+{"id":14,"case":"save","variant":"changed_outside","rep":3,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":15896},
+{"id":15,"case":"save","variant":"changed_at_gate","rep":0,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":17573},
+{"id":16,"case":"save","variant":"changed_at_gate","rep":1,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":16606},
+{"id":17,"case":"save","variant":"changed_at_gate","rep":2,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":15399},
+{"id":18,"case":"save","variant":"changed_at_gate","rep":3,"result":"nothing","said":"Done tier=Some(Semantic) attempts=semantic:true:menu AXPress","log":["a=outside","b=two"],"note":"","ms":16826}
+]}
