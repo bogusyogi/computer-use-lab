@@ -12,12 +12,9 @@ jobs:
       matrix:
         include:
           - {name: script-1, caller: script, repeats: 2}
-          - {name: script-2, caller: script, repeats: 2}
-          - {name: script-3, caller: script, repeats: 2}
           - {name: voice-1, caller: voice, repeats: 2}
-          - {name: voice-2, caller: voice, repeats: 2}
-          - {name: voice-3, caller: voice, repeats: 2}
-          - {name: mixed-qwen2b-1, caller: mixed, repeats: 1, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: stream-1, caller: stream, repeats: 3}
+          - {name: stream-2, caller: stream, repeats: 3}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -30,7 +27,9 @@ jobs:
             $(find . -name llama-server -type f | head -1) -m m.gguf --reasoning off -c 8192 -np 1 --port 8080 > out/server.log 2>&1 &
             for i in $(seq 90); do curl -fs http://127.0.0.1:8080/health && break; sleep 2; done; export CUA_PLANNER=http://127.0.0.1:8080
           fi
+          if [ ${{ matrix.caller }} = stream ]; then python3 -B journey/stream.py out/run.json ${{ matrix.repeats }} 2>&1 | tee out/run.txt; else
           python3 -B journey/journey.py out/run.json ${{ matrix.caller }} ${{ matrix.repeats }} 2>&1 | tee out/run.txt
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

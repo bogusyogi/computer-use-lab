@@ -7,7 +7,10 @@ Mixed    the rules of Voice first, and the model below only for what they do not
 Planner  a local model turns each finished sentence into one call. It sees the job's state. The yes is never its to give: the person's own
          words must hold one, checked by the client and not by the model.
 """
-import json,os,re,urllib.request
+import json,os,re,sys,urllib.request
+from pathlib import Path
+sys.path.append(str(Path(__file__).parent.parent/'requests'))
+from whole import checked
 class Script:
     """The others are asked the same questions."""
     def __init__(s,c,goal):s.c=c;s.goal=goal
@@ -112,6 +115,28 @@ class Mixed(Planner):
     def ask_status(s):return s.hear('How far along are you?')
     def hush(s):return s.hear("You don't need to talk right now.")
     def cancel(s):return s.hear('Forget the whole thing.')
+class Stream(Voice):
+    """The microphone stays on. Takes the events of a listening front end one by one and never waits for the work: draft, final, interrupt, kws."""
+    def __init__(s,c,goal):super().__init__(c,goal);s.asks=[]
+    def event(s,e):
+        k=e['kind']
+        if k=='interrupt':return s.c('hush',job=s.job or '',final=False) # the person talks over the voice
+        if k=='kws':
+            # HeardRight's own listener. It works on sound, before any sentence is finished.
+            if e['word']=='ZEPHYR_STOP':return s.c('halt',final=False)
+            if e['word']=='ZEPHYR_CANCEL':s.c('halt',final=False);return s.c('cancel',job=s.job) if s.job else None
+        if k=='final':return s.sentence(e['text'])
+    def sentence(s,text):
+        call,a=s.understand(clean(text))
+        # "The first one" belongs to the job only while the job asks. Otherwise it is about the page.
+        if call and (s.job or call=='begin') and not(call=='choose' and s.c('status',job=s.job)['state'] not in('choose','confirm')):r=s.make(call,a)
+        elif re.fullmatch(r'(?:no,? )?(?:i meant? )?the other one',clean(text)):r=s.c('other')
+        else:
+            steps,kind,why=checked(text)
+            if kind=='talk':return None
+            r=s.c('do',steps=steps) if kind=='known' else dict(ok=False,ask=why or 'I did not understand all of that.')
+        if not r['ok']:s.asks.append((text,r.get('ask') or r.get('why')))
+        return r
 CALLERS=dict(script=Script,voice=Voice,planner=Planner,mixed=Mixed)
 def selftest():
     made=[]

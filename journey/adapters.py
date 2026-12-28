@@ -56,6 +56,38 @@ class Site:
             if s.page.locator('#state').inner_text()=='archived':return True
             if time.time()>end:return False
             time.sleep(.2)
+class Tab:
+    """One browser tab for ordinary steps. It outlives the program that drives it."""
+    LINKS="[...document.querySelectorAll('main a[href],[role=main] a[href]')].filter(e=>e.offsetParent)"
+    def __init__(s,id,places):
+        from playwright.sync_api import sync_playwright
+        s.places=places;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);k=s.browser.contexts[0];s.page=next((p for p in k.pages if s.name(p)==id),None) if id else None;s.page=s.page or k.new_page();s.id=s.name(s.page);s.page.set_default_timeout(8000)
+    def name(s,p):c=p.context.new_cdp_session(p);i=c.send('Target.getTargetInfo')['targetInfo']['targetId'];c.detach();return i
+    def close(s):s.play.stop() # the tab stays
+    def do(s,step):
+        """Returns what is worth remembering. Raises when it did not work."""
+        v,a=step[0],(step[1:]+[None])[0];p=s.page
+        if v=='open_browser':return ''
+        if v=='go':h,_,rest=a.partition('/');p.goto(s.places.get(h,f'https://{h}')+('/'+rest if rest else ''),wait_until='domcontentloaded');return p.url
+        if v=='search':
+            b=p.locator('input[type=search],[role=searchbox],input[name=q]')
+            if b.count()!=1:raise RuntimeError(f'{b.count()} search boxes here')
+            b.fill(a)
+            with p.expect_navigation(wait_until='domcontentloaded'):b.press('Enter')
+            return p.url
+        if v=='click':
+            # Only a link among the page's own results. A button may do something that cannot be undone, so that is never pressed from here.
+            n=p.evaluate(s.LINKS+'.length');i=n if a==-1 else a
+            if not 1<=i<=n:raise RuntimeError(f'there are {n} here')
+            with p.expect_navigation(wait_until='domcontentloaded'):p.evaluate(f'{s.LINKS}[{i-1}].click()')
+            return json.dumps(dict(picked=i,of=n,at=p.url))
+        if v in('back','forward','reload'):
+            r=dict(back=p.go_back,forward=p.go_forward,reload=p.reload)[v](wait_until='domcontentloaded')
+            if r is None and v!='reload':raise RuntimeError(f'nowhere to go {v}')
+            return p.url
+        if v=='scroll':p.mouse.wheel(0,600 if a=='down' else -600);return ''
+        if v=='new_tab':s.page=p.context.new_page();s.page.set_default_timeout(8000);s.id=s.name(s.page);return ''
+        raise RuntimeError(f'{v} is not known')
 def document(path,base):
     if os.environ.get('CUA_DESK')!='1':return Document(path)
     from desk import AppDocument;return AppDocument(path,base)
