@@ -31,6 +31,9 @@ func setup() throws -> Scene {
     sh("/usr/bin/open", ["-a", "TextEdit", path("a")]); nap(2500); sh("/usr/bin/open", ["-a", "TextEdit", path("b")]); nap(1800)
     guard let r = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.TextEdit").first else { throw Bad(description: "no TextEdit") }
     let app = AXUIElementCreateApplication(r.processIdentifier)
+    r.activate(); nap(400)
+    // The preference for tabs is not followed for files opened this way, so the two windows are joined by the application's own command.
+    if (get(app, kAXWindowsAttribute) as? [El] ?? []).count == 2 { guard let m = menu(app, "Window", ["Merge All Windows"]), press(m) else { throw Bad(description: "could not merge") }; nap(1200) }
     guard let w = get(app, kAXMainWindowAttribute) else { throw Bad(description: "no main window") }
     let win = w as! El, radios = find(win, kAXTabGroupRole).flatMap { find($0, kAXRadioButtonRole, 2) }
     guard radios.count == 2 else { throw Bad(description: "\(radios.count) tabs, \((get(app, kAXWindowsAttribute) as? [El] ?? []).count) windows") }
@@ -47,10 +50,11 @@ func setup() throws -> Scene {
     _ = press(tabs["a"]!); nap(400)
     return Scene(app: app, win: get(app, kAXMainWindowAttribute) as! El, tabs: tabs)
 }
-func item(_ app: El) -> El? {
+func menu(_ app: El, _ top: String, _ names: [String]) -> El? {
     guard let bar = get(app, kAXMenuBarAttribute) else { return nil }
-    return kids(bar as! El).first { str($0, kAXTitleAttribute) == "File" }.flatMap { kids($0).first }.flatMap { kids($0).first { ["Save", "Save…"].contains(str($0, kAXTitleAttribute)) } }
+    return kids(bar as! El).first { str($0, kAXTitleAttribute) == top }.flatMap { kids($0).first }.flatMap { kids($0).first { names.contains(str($0, kAXTitleAttribute)) } }
 }
+func item(_ app: El) -> El? { menu(app, "File", ["Save", "Save…"]) }
 func trial(_ arm: String, _ when: String, _ rep: Int) -> [String: Any] {
     do {
         let s = try setup(); guard shown(s.win).hasSuffix("/a/same.txt") else { return ["result": "error", "note": "the wanted tab is not in front"] }
