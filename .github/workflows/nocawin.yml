@@ -35,4 +35,4 @@ jobs:
         with:
           name: nocawin-${{ matrix.shard }}
           path: out
-# Round 4: the window is chosen by its title. Five machines, three tries each.
+# Round 5: the window is chosen by its title and by the capabilities NOCA's manual names. Five machines, three tries each.
