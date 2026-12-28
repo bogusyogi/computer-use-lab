@@ -187,6 +187,18 @@ fn judge(log: &[String], want: &str, allowed: usize) -> &'static str {
     }
 }
 
+#[cfg(windows)]
+fn front_lock(on: bool) -> bool {
+    #[link(name = "user32")]
+    extern "system" {
+        fn LockSetForegroundWindow(code: u32) -> i32;
+    }
+    unsafe { LockSetForegroundWindow(if on { 1 } else { 2 }) != 0 }
+}
+#[cfg(not(windows))]
+fn front_lock(_on: bool) -> bool {
+    false
+}
 struct Hands(Arc<std::sync::atomic::AtomicU64>);
 impl InputWatch for Hands {
     fn count(&self) -> Option<u64> {
@@ -245,6 +257,10 @@ fn main() {
         ("person_types", "watch_on", 4),
         ("focus", "press", 4),
         ("focus", "nothing", 4),
+        ("front", "as_is", 4),
+        ("front", "given_back", 4),
+        ("front", "locked", 4),
+        ("front", "locked_and_given_back", 4),
         ("focus", "keys_background", 4),
         ("focus", "keys_foreground", 4),
         ("cut_off", "element", 4),
@@ -517,6 +533,68 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
                 _ => "not_measurable",
             };
             (answer(&r), f.log(), res, format!("{} samples, target pid {}, {}", seen.measured, f.pid, seen.explain()))
+        }
+        // A press in the background, and how long the person's application loses the front. given_back returns it as soon as the
+        // call ends and once more shortly after. locked asks Windows to refuse any change of the front during the press.
+        "front" => {
+            f.tell("focus");
+            let snap = a.snapshot(target, LIMITS).map_err(err)?;
+            let b = button("Fast")?.id;
+            let mut other = if MAC { Command::new("open").args(["-a", "TextEdit"]).spawn() } else { Command::new("notepad.exe").spawn() }.map_err(|e| e.to_string())?;
+            ms(3000);
+            let mine = a.platform().frontmost().ok_or("nothing is in front")?;
+            let (over, t0) = (Arc::new(std::sync::atomic::AtomicBool::new(false)), Instant::now());
+            let (o2, own) = (over.clone(), mine.pid);
+            let eye = std::thread::spawn(move || {
+                let e = native(Policy::new(Vec::<String>::new()));
+                let (mut n, mut away, mut last) = (0u64, 0u128, t0.elapsed().as_micros());
+                while !o2.load(std::sync::atomic::Ordering::SeqCst) {
+                    let now = t0.elapsed().as_micros();
+                    // A moment in which nothing is in front also takes the keyboard away from the person.
+                    if e.platform().frontmost().map(|x| x.pid) != Some(own) {
+                        away += now - last;
+                    }
+                    last = now;
+                    n += 1;
+                    ms(1);
+                }
+                (n, away / 1000)
+            });
+            ms(50);
+            let lock = variant.starts_with("locked") && front_lock(true);
+            let r = a.act(&snap.id, Some(&b), Action::Press, &ActOptions { max_tier: Tier::Semantic, settle_ms: 0, ..opts });
+            let back = |tries: &mut u32| {
+                if a.platform().frontmost().map(|x| x.pid) != Some(mine.pid) {
+                    *tries += 1;
+                    let _ = match mine.window_id {
+                        Some(w) => a.platform().activate_window(mine.pid, w),
+                        None => a.platform().activate(mine.pid),
+                    };
+                }
+            };
+            let mut tries = 0;
+            if variant.ends_with("given_back") {
+                for _ in 0..30 {
+                    back(&mut tries);
+                    ms(10);
+                }
+            }
+            if lock {
+                front_lock(false);
+            }
+            ms(700);
+            let end = a.platform().frontmost().map(|x| x.pid) == Some(mine.pid);
+            over.store(true, std::sync::atomic::Ordering::SeqCst);
+            let (n, away) = eye.join().map_err(|_| "the watcher failed")?;
+            let _ = other.kill();
+            let _ = if MAC { Command::new("killall").args(["-9", "TextEdit"]).output() } else { Command::new("taskkill").args(["/f", "/im", "notepad.exe"]).output() };
+            let res = match (f.log().is_empty(), end, away == 0) {
+                (true, _, _) => "press_did_not_land",
+                (_, false, _) => "front_lost",
+                (_, true, true) => "never_moved",
+                _ => "moved_and_returned",
+            };
+            (answer(&r), f.log(), res, format!("away_ms {away} samples {n} returns {tries} lock_accepted {lock}"))
         }
         // The reading of the window stops early. Only one Open button was seen, and it is not the wanted one.
         "cut_off" => {
