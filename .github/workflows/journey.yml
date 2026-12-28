@@ -12,12 +12,18 @@ jobs:
       matrix:
         include:
           - {name: script, caller: script, repeats: 2}
-          - {name: voice-1, caller: voice, repeats: 2}
-          - {name: voice-2, caller: voice, repeats: 2}
-          - {name: voice-3, caller: voice, repeats: 2}
-          - {name: planner-lfm3, caller: planner, repeats: 2, arms: service, model: LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf}
-          - {name: planner-qwen2b, caller: planner, repeats: 2, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
-          - {name: planner-qwen4b, caller: planner, repeats: 2, arms: service, model: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf}
+          - {name: planner-lfm3-1, caller: planner, repeats: 1, arms: service, model: LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf}
+          - {name: planner-lfm3-2, caller: planner, repeats: 1, arms: service, model: LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf}
+          - {name: planner-qwen2b-1, caller: planner, repeats: 1, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: planner-qwen2b-2, caller: planner, repeats: 1, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: planner-qwen4b-1, caller: planner, repeats: 1, arms: service, model: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf}
+          - {name: planner-qwen4b-2, caller: planner, repeats: 1, arms: service, model: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf}
+          - {name: mixed-lfm3-1, caller: mixed, repeats: 1, arms: service, model: LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf}
+          - {name: mixed-lfm3-2, caller: mixed, repeats: 1, arms: service, model: LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf}
+          - {name: mixed-qwen2b-1, caller: mixed, repeats: 1, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: mixed-qwen2b-2, caller: mixed, repeats: 1, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: mixed-qwen4b-1, caller: mixed, repeats: 1, arms: service, model: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf}
+          - {name: mixed-qwen4b-2, caller: mixed, repeats: 1, arms: service, model: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

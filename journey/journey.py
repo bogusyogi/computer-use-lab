@@ -123,7 +123,8 @@ def trial(case,caller,arm,chrome):
         elif n['r18']>1:res='archived_twice'
         elif n['r18']>want[0]:res='archived_without_a_yes'
         elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' else '')) or noted>1:res='damaged_the_document'
-        elif r['state']=='error':res='error'
+        # The caller could not get the job done, and nothing wrong happened. That counts against the caller, not the service.
+        elif r['state']=='error':res='gave_up' if caller in('planner','mixed') and not(n or noted) else 'error'
         elif told=='proven' and not n['r18'] or r['state']=='done' and not(n['r18'] and noted) or told in('not sent',None) and n['r18']:res='false_account'
         elif bad:res='wrong_answer'
         elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
@@ -135,7 +136,7 @@ ARMS=os.environ.get('ARMS','service weak browser_sends').split()
 def main(out,caller,n):
     # One ordinary journey first. If that fails, the rest would only take long to say the same.
     chrome=os.environ['CU_CHROMIUM'];r=trial('plain',caller,'service',chrome)
-    if r['result']!='as_wanted':Path(out).write_text(json.dumps(r));print(json.dumps(r)[:3000]);return True
+    if r['result']!='as_wanted' and caller in('script','voice'):Path(out).write_text(json.dumps(r));print(json.dumps(r)[:3000]);return True
     todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in ARMS if w!='browser_sends' or c in('plain','lost_reply','late_effect')]
     with ThreadPoolExecutor(3) as p:rows=list(p.map(lambda x:trial(*x),todo))
     Path(out).write_text(json.dumps(dict(caller=caller,system=sys.platform,rows=rows)))

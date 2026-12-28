@@ -1,8 +1,9 @@
-"""Three callers of the same service. None of them holds any authority.   python3 -B callers.py selftest
+"""Four callers of the same service. None of them holds any authority.   python3 -B callers.py selftest
 
 Script   fixed calls, no model.
 Voice    sentences as a recogniser delivers them: growing unfinished pieces, then the finished one. No model. Only a finished sentence makes a call,
          and only if the whole of it is understood. Anything else becomes a question. An unfinished piece can only stop the voice.
+Mixed    the rules of Voice first, and the model below only for what they do not understand.
 Planner  a local model turns each finished sentence into one call. It sees the job's state. The yes is never its to give: the person's own
          words must hold one, checked by the client and not by the model.
 """
@@ -76,7 +77,8 @@ class Voice(Script):
 CALLS=['begin','choose','allow','status','hush','cancel','take_back','ask']
 class Planner(Voice):
     """The same sentences, through a small local model on a llama.cpp server at CUA_PLANNER. Its answer is held to a list of calls, and then checked."""
-    SCHEMA=dict(type='object',required=['call'],additionalProperties=False,properties=dict(call=dict(enum=CALLS),report=dict(type='string'),document=dict(type='string'),which=dict(enum=['first','second','other'])))
+    # Each call may only have, and must have, the arguments it needs.
+    SCHEMA=dict(anyOf=[dict(type='object',required=['call',*a],additionalProperties=False,properties=dict(call=dict(enum=c),**a)) for c,a in((['begin'],dict(report=dict(type='string'),document=dict(type='string'))),(['choose'],dict(which=dict(enum=['first','second','other']))),([c for c in CALLS if c not in('begin','choose')],{}))])
     TELL='''You turn one sentence from a person into one call for a computer job. Answer with JSON only.
 begin: start a job. Give report (the report's name, ending in "report") and document (the document's name).
 choose: the person picks or corrects which item. Give which: first, second or other.
@@ -100,7 +102,17 @@ cancel: they want the whole job stopped. take_back: they withdraw their yes, or 
             a=y.groupdict()
         if call=='begin' and not{'report','document'}<=set(a) or call=='choose' and 'which' not in a:call=None
         return s.make(None if call=='ask' else call,{x:clean(y) if isinstance(y,str) else y for x,y in a.items()},**k)
-CALLERS=dict(script=Script,voice=Voice,planner=Planner)
+class Mixed(Planner):
+    """Rules first, and the model only for a sentence they do not understand whole. The person words things freely here, except for the yes."""
+    def final(s,text,**k):
+        call,a=s.understand(clean(text));return s.make(call,a,**k) if call else super().final(text,**k)
+    def begin(s):s.hear('Could you dig out the Northwind report, file it in the archive, and jot its reference down in the Northwind notes?');return s.job
+    def first(s):return s.hear("Let's go with the top one.")
+    def other(s):return s.hear('Hmm, actually I wanted the other one.')
+    def ask_status(s):return s.hear('How far along are you?')
+    def hush(s):return s.hear("You don't need to talk right now.")
+    def cancel(s):return s.hear('Forget the whole thing.')
+CALLERS=dict(script=Script,voice=Voice,planner=Planner,mixed=Mixed)
 def selftest():
     made=[]
     def c(call,**k):made.append((call,k));return dict(ok=True,job='j',state='confirm',generation=2,item=dict(id='r18',by='Finance team'),choices=[dict(by='Sales team'),dict(by='Finance team')])
