@@ -1,6 +1,7 @@
 """Published browser tools on the faults of ../browser/src/main.rs.   python web.py OUT TOOL REPEATS PART
 
-TOOL = playwright-mcp, browser-use or ours (../fixes/guard.js, driven by Playwright in this same harness).
+TOOL = playwright-mcp, browser-use, ours (../fixes/guard.js, driven by Playwright in this same harness) or ours-once (the same, and a request
+that changes something is sent by the driver a single time, as ../journey/adapters.py does).
 Each trial loads the page afresh, looks with the tool, lets one thing change, then presses with what it saw.
 The test server's own record decides what happened: the page reports every press it received to it. What the tool
 answered is kept beside that. `fired` says whether the page's fault happened at all: a press that never moves the
@@ -165,7 +166,15 @@ class Ours:
             s.p.wait_for_timeout(100);said=s.saw[-1] if s.saw else {}
         how=said.get('how','unknown');return how=='delivered',json.dumps(said),{'delivered':'delivered','not delivered':'not delivered','partly delivered':'partly'}.get(how,'unknown')
 
-TOOLS={'playwright-mcp':PlaywrightMcp,'browser-use':BrowserUse,'ours':Ours}
+class OursOnce(Ours):
+    def press(s,sel):
+        s.p.route('**/*',s.send);r=super().press(sel);s.p.wait_for_timeout(300);return r
+    def send(s,route):
+        if route.request.method in('GET','HEAD','OPTIONS'):return route.continue_()
+        try:route.fulfill(response=route.fetch(max_redirects=0,max_retries=0,timeout=5000))
+        except Exception:route.abort()
+
+TOOLS={'playwright-mcp':PlaywrightMcp,'browser-use':BrowserUse,'ours':Ours,'ours-once':OursOnce}
 # a: the faults that need no wait. b: the faults a tool may wait on. c: timing, changes before the press, and the lost reply.
 PARTS=dict(a=['plain','hover_tip','since_the_look','replaced_before','two_names','renamed_same','row_changes','acts_on_press','formaction','acts_then_changes','leaves_on_click','leaves_on_press'],
  # Each job carries the plain press too, so a broken job cannot pass for a safe tool.
