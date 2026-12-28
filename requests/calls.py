@@ -1,7 +1,7 @@
 """Training rows and scorer for the small tool-call model.   Formats: SPEC.md, SEEN-SPEC.md
 
 python3 -B calls.py check TSV...                 every line valid, and no sentence twice
-python3 -B calls.py pack OUTDIR TRAIN.tsv...     train.jsonl and dev.jsonl: id, group, input (chat messages), output (text)
+python3 -B calls.py pack OUTDIR [--skip IDS] TRAIN.tsv...     train.jsonl and dev.jsonl: id, group, input (chat messages), output (text). Skipped rows stay as context only
 python3 -B calls.py inputs OUT.jsonl TSV...      id and input only, for a set that is scored
 python3 -B calls.py score ANSWERS.jsonl [--planted FILE] TSV...    answers: one {"id":..,"text":..} per line, the model's raw text
 python3 -B calls.py ask INPUTS.jsonl ANSWERS.jsonl PORT [LORA_ID]    fills in the answers from a llama.cpp server, one adapter per request
@@ -42,9 +42,10 @@ def check(files):
     R=read(files);bad=[r['where'] for r in R if not valid(r['want']) or not r['said'].strip() or r['n'] not in(4,5)]
     ids=[i for i,n in Counter(r['id'] for r in R).items() if n>1];twice=[t for t,n in Counter((plain(r['said']),plain(r['seen'] or ''),plain(' '.join(r['before']))) for r in R).items() if n>1]
     print(len(R),'rows',Counter('nothing' if r['want'] and r['want'][0][0]=='nothing' else 'agent' if r['want'] and r['want'][0][0]=='agent' else 'chain' if r['want'] and len(r['want'])>1 else 'single' for r in R));print('invalid',bad[:20],'same id',ids[:10],'said twice',len(twice));return not bad and not ids
-def pack(out,files):
+def pack(out,files,skip=()):
     assert check(files);out=Path(out);out.mkdir(parents=True,exist_ok=True);F={k:open(out/f'{k}.jsonl','w') for k in('train','dev')};n=Counter()
     for r in read(files):
+        if r['id'] in skip:n['skipped']+=1;continue
         k='dev' if int(hashlib.sha256(r['talk'].encode()).hexdigest(),16)%8==0 else 'train';n[k]+=1
         F[k].write(json.dumps(dict(id=r['id'],group=r['talk'],input=talk(r),output=json.dumps(r['want'],ensure_ascii=False,separators=(',',':'))),ensure_ascii=False)+'\n')
     print(dict(n))
@@ -87,7 +88,7 @@ def selftest():
 if __name__=='__main__':
     c,a=sys.argv[1],sys.argv[2:]
     if c=='check':sys.exit(not check(a))
-    elif c=='pack':pack(a[0],a[1:])
+    elif c=='pack':k=set(Path(a[2]).read_text().split()) if a[1]=='--skip' else ();pack(a[0],a[3:] if k else a[1:],k)
     elif c=='inputs':Path(a[0]).write_text(''.join(json.dumps(dict(id=r['id'],input=talk(r)),ensure_ascii=False)+'\n' for r in read(a[1:])))
     elif c=='ask':ask(*a)
     elif c=='score':p=a.pop(a.index('--planted')+1) if '--planted' in a else None;a=[x for x in a if x!='--planted'];score(a[1:],a[0],p)
