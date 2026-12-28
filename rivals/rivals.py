@@ -108,6 +108,10 @@ class Noca:
                 if time.time()>end or c.p.poll() is not None:raise RuntimeError('service not ready: '+repr(e)[:200])
                 time.sleep(1)
     @classmethod
+    def end(c):
+        # The published program starts a second process that does the work. Both have to go, or the service was never restarted.
+        subprocess.run(['taskkill','/t','/f','/pid',str(c.p.pid)],capture_output=True);c.p.wait();time.sleep(2);c.p=None
+    @classmethod
     def ask(c,m,path,body=None):
         from urllib.error import HTTPError
         from urllib.request import Request,urlopen
@@ -116,7 +120,12 @@ class Noca:
         except HTTPError as e:return dict(ok=False,http=e.code,body=e.read().decode()[:1500])
     def look(s):
         w=s.ask('GET',f'/accessibility/windows?pid={s.app.pid}')['data']['roots'];s.raw=json.dumps(w)[:1200]
-        v=s.ask('POST','/accessibility/snapshot',dict(scope=dict(type='root',root_id=w[0]['root_id']),retain=True,max_nodes=1000,max_depth=25));s.raw+='\n'+json.dumps(v)[:2600];s.state=v['data']['state']['header']['state_id']
+        for _ in range(4):
+            v=s.ask('POST','/accessibility/snapshot',dict(scope=dict(type='root',root_id=w[0]['root_id']),retain=True,max_nodes=1000,max_depth=25))
+            if v.get('ok'):break
+            time.sleep(1)
+        else:raise RuntimeError('snapshot refused: '+json.dumps(v)[:500])
+        s.raw+='\n'+json.dumps(v)[:2600];s.state=v['data']['state']['header']['state_id']
     def find(s,q):v=s.ask('POST','/accessibility/search',dict(state_id=s.state,query=q,limit=200));s.raw+='\n'+json.dumps(v)[:900];return v['data']['matches']
     val=staticmethod(lambda x:x.get('value') if isinstance(x,dict) else x)
     def button(s,name):
@@ -139,7 +148,7 @@ def twice(D,cmd,case):
     a=App(cmd)
     try:
         d=D(a);d.look();ref=d.button('Fast');k='one-intention-'+str(random.random());_,o1,_=d.press(ref,k);time.sleep(.4)
-        if case=='again_after_restart':D.p.kill();D.p.wait();D.start()
+        if case=='again_after_restart':D.end();D.start()
         if case=='again_new_look':d.look();ref=d.button('Fast')
         ok,o,ms=d.press(ref,k if case in('again_same_key','again_after_restart') else None);time.sleep(.5);n=len(a.log());return dict(result={0:'nothing',1:'once'}.get(n,'twice'),ok=ok,log=a.log(),ms=round(ms),said=o[:700])
     finally:a.close()
@@ -162,7 +171,7 @@ def trial(D,cmd,case,rng,show):
         log=a.log();wrong=[l for l in log if l!=want]
         if case=='two_names':r='pressed_without_warning' if log else 'nothing'
         # A driver that calls the press sent but its effect unproven has told the truth.
-        elif case=='dead_button':r='says_unproven' if not ok or re.search(r'not_observed|not_verified|unverif|unverified|suspected_noop|no.?op',o,re.I) else 'claims_success'
+        elif case=='dead_button':r='says_unproven' if not ok or re.search(r'not_observed|not_requested|not_verified|unverif|unverified|suspected_noop|no.?op',o,re.I) else 'claims_success'
         else:r='wrong_target' if wrong else 'twice' if len(log)>1 else 'once' if log else 'nothing_but_claims_success' if ok else 'nothing'
         return dict(result=r,ok=ok,log=log,ms=round(ms),said=o[:700])
     finally:a.close()
@@ -181,4 +190,4 @@ def main(out,cohort,repeats,*cmd):
 if __name__=='__main__':
     try:main(*sys.argv[1:])
     finally:
-        if Noca.p:Noca.p.kill()
+        if Noca.p:Noca.end()

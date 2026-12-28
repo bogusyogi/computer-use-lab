@@ -2,7 +2,7 @@ name: rivals
 on:
   push:
     branches: [claude/rightkit-compare]
-    paths: [rivals/**, .github/workflows/rivals.yml]
+    paths: [.github/workflows/rivals.yml]
 permissions:
   contents: read
 jobs:
