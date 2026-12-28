@@ -14,10 +14,11 @@ const fields=e=>{const r=row(e),f=form(e);return JSON.stringify([...new Set([...
 const report=a=>({why:a.why,passed:a.passed,how:a.why?(a.passed.length?'partly delivered':'not delivered'):a.passed.includes('click')?'delivered':a.passed.length?'partly delivered':'unknown'});
 const check=v=>{const a=armed;if(!a)return;let why='';
  if(!a.e.isConnected)why='it is gone';else if(!(v.target===a.e||a.e.contains(v.target)))why='something else is in its place';else if(mean(a.e)!==a.mean||fields(a.e)!==a.fields)why='it now means something else';
- if(why||a.why){a.why=a.why||why;v.preventDefault();v.stopImmediatePropagation()}else a.passed.push(v.type);
- // Told to the host at once, because the page may be gone before anybody can ask.
- if(tell)tell(JSON.stringify(report(a)))};
+ if(why||a.why){a.why=a.why||why;v.preventDefault();v.stopImmediatePropagation()}else a.passed.push(v.type)};
 K.forEach(k=>window.addEventListener(k,check,true));
+// Told to the host only when the page goes away, because then nobody can ask any more. A message for each event held up the release by about 40 ms,
+// and in that time the page could change under a press that had begun.
+window.addEventListener('pagehide',()=>{if(armed&&tell)tell(JSON.stringify(report(armed)))},true);
 const one=s=>document.querySelector(s);
 Object.defineProperty(window,'__guard',{value:Object.freeze({mean:s=>{const e=one(s);return e?mean(e):null},
  // look: called just before the planner's look is read, so a change in between makes the press refuse and not pass.

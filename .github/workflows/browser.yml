@@ -7,6 +7,10 @@ permissions:
   contents: read
 jobs:
   bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [faults, menu_random, shift_random, replace_random]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
@@ -23,9 +27,9 @@ jobs:
       - run: cd browser; cargo build --release
       - run: |
           mkdir -p out; export RIGHTKIT_CHROME_FOR_TESTING=/opt/c/chrome-linux64/chrome
-          for r in blind keep; do echo "== $r"; RK_RULES=$r ./browser/target/release/browserbench out/$r.json final $r 20; done 2>&1 | tee out/log.txt
+          PART=${{ matrix.part }} RK_RULES=keep ./browser/target/release/browserbench out/${{ matrix.part }}.json final keep 20 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser
+          name: browser-${{ matrix.part }}
           path: out

@@ -66,7 +66,9 @@ async fn main() {
     o.extra_args.push("no-sandbox".into());
     let session = BrowserSession::launch(o).await.expect("launch");
     let mut rows: Vec<Value> = vec![];
-    for case in CASES {
+    // PART: one case by name, or faults for all that are not timing tries.
+    let part = std::env::var("PART").unwrap_or_default();
+    for case in CASES.into_iter().filter(|c| part.is_empty() || part == *c || part == "faults" && !c.ends_with("random")) {
         let random = case.ends_with("random");
         for rep in 0..(if random { repeats * 40 } else { repeats }) {
             let wait = if random { 1 + rep % 16 } else { 0 };
