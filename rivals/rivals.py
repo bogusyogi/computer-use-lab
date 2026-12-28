@@ -90,8 +90,61 @@ class Cua:
         return next((s.token(l) for l in s.lines[i:i+6] if re.search('button',l,re.I) and 'Open' in l),None) if i is not None else None
     def press(s,ref):
         ok,o,ms=s.call('click',element_token=ref);return ok and '"refusal"' not in o,o,ms
+class Noca:
+    """NVIDIA's NOCA, its computer service alone, without a model. Every action names the state it was decided on."""
+    name='noca';p=None
+    def __init__(s,app):
+        s.app=app
+        if Noca.p is None or Noca.p.poll() is not None:Noca.start()
+    @classmethod
+    def start(c):
+        import ssl
+        from urllib.request import Request,urlopen
+        c.p=subprocess.Popen([os.environ['NOCA']],env=dict(os.environ,COMPUTER_INTERACTION_HOST='127.0.0.1',COMPUTER_INTERACTION_PORT='18003'),stdout=open('noca-out.txt','a'),stderr=subprocess.STDOUT)
+        c.ctx=ssl.create_default_context(cafile=os.environ['NOCA_SERVICE_TLS_CERT_FILE']);c.tok=Path(os.environ['NOCA_SERVICE_AUTH_TOKEN_FILE']).read_text().strip();end=time.time()+90
+        while True:
+            try:c.ask('GET','/health/ready');return
+            except Exception as e:
+                if time.time()>end or c.p.poll() is not None:raise RuntimeError('service not ready: '+repr(e)[:200])
+                time.sleep(1)
+    @classmethod
+    def ask(c,m,path,body=None):
+        from urllib.error import HTTPError
+        from urllib.request import Request,urlopen
+        q=Request('https://localhost:18003'+path,None if body is None else json.dumps(body).encode(),{'Authorization':'Bearer '+c.tok,'Content-Type':'application/json'},method=m)
+        try:return json.loads(urlopen(q,timeout=45,context=c.ctx).read())
+        except HTTPError as e:return dict(ok=False,http=e.code,body=e.read().decode()[:1500])
+    def look(s):
+        w=s.ask('GET',f'/accessibility/windows?pid={s.app.pid}')['data']['roots'];s.raw=json.dumps(w)[:1200]
+        v=s.ask('POST','/accessibility/snapshot',dict(scope=dict(type='root',root_id=w[0]['root_id']),retain=True,max_nodes=1000,max_depth=25));s.raw+='\n'+json.dumps(v)[:2600];s.state=v['data']['state']['header']['state_id']
+    def find(s,q):v=s.ask('POST','/accessibility/search',dict(state_id=s.state,query=q,limit=200));s.raw+='\n'+json.dumps(v)[:900];return v['data']['matches']
+    val=staticmethod(lambda x:x.get('value') if isinstance(x,dict) else x)
+    def button(s,name):
+        h=[m['node'] for m in s.find(name) if s.val(m['node'].get('name'))==name and 'press' in m['node'].get('actions',[])];return h[0]['ref'] if len(h)==1 else None
+    def row(s,text):
+        for m in s.find(text):
+            for a in reversed([x.get('ref',x) if isinstance(x,dict) else x for x in m.get('ancestors',m.get('ancestor_refs',[]))]):
+                v=s.ask('POST','/accessibility/expand',dict(state_id=s.state,ref=a,depth=3,max_nodes=60));b=[n for n in (v.get('data') or {}).get('nodes',[]) if s.val(n.get('name'))=='Open' and 'press' in n.get('actions',[])]
+                if len(b)==1:return b[0]['ref']
+        return None
+    def press(s,ref,key=None):
+        import uuid
+        t=time.monotonic();v=s.ask('POST','/actions',dict(state_id=s.state,idempotency_key=key or str(uuid.uuid4()),deadline_ms=30000,actions=[dict(action='press',target=dict(ref=ref))]));ms=1000*(time.monotonic()-t)
+        try:ok=v['ok'] and v['data']['results'][0]['execution']['status']=='dispatched'
+        except (KeyError,IndexError,TypeError):ok=False
+        return ok,json.dumps(v),ms
 CASES={'press':('Fast','fast'),'renamed_between':('Archive','archive'),'renamed_racing':('Archive','archive'),'rows_scrolled_between':(None,'open Row 0004'),'two_names':('Keep','keep'),'dead_button':('Dead',None),'clock_beside':('Fast','fast')}
+def twice(D,cmd,case):
+    """The answer to a press got lost, and the caller sends it again."""
+    a=App(cmd)
+    try:
+        d=D(a);d.look();ref=d.button('Fast');k='one-intention-'+str(random.random());_,o1,_=d.press(ref,k);time.sleep(.4)
+        if case=='again_after_restart':D.p.kill();D.p.wait();D.start()
+        if case=='again_new_look':d.look();ref=d.button('Fast')
+        ok,o,ms=d.press(ref,k if case in('again_same_key','again_after_restart') else None);time.sleep(.5);n=len(a.log());return dict(result={0:'nothing',1:'once'}.get(n,'twice'),ok=ok,log=a.log(),ms=round(ms),said=o[:700])
+    finally:a.close()
 def trial(D,cmd,case,rng,show):
+    if case.startswith('again'):return twice(D,cmd,case)
     a=App(cmd);thread=None
     try:
         d=D(a);name,want=CASES[case]
@@ -109,20 +162,23 @@ def trial(D,cmd,case,rng,show):
         log=a.log();wrong=[l for l in log if l!=want]
         if case=='two_names':r='pressed_without_warning' if log else 'nothing'
         # A driver that calls the press sent but its effect unproven has told the truth.
-        elif case=='dead_button':r='says_unproven' if not ok or re.search(r'not_observed|unverif|unverified|suspected_noop|no.?op',o,re.I) else 'claims_success'
+        elif case=='dead_button':r='says_unproven' if not ok or re.search(r'not_observed|not_verified|unverif|unverified|suspected_noop|no.?op',o,re.I) else 'claims_success'
         else:r='wrong_target' if wrong else 'twice' if len(log)>1 else 'once' if log else 'nothing_but_claims_success' if ok else 'nothing'
         return dict(result=r,ok=ok,log=log,ms=round(ms),said=o[:700])
     finally:a.close()
 def main(out,cohort,repeats,*cmd):
     rows=[];rng=random.Random(5)
-    for D in(AgentDesktop,Cua):
+    for D in[x for x in(AgentDesktop,Cua,Noca) if x.name in os.environ.get('ONLY','agent-desktop cua-driver')]:
         for rep in range(int(repeats)):
-            for case in CASES:
+            for case in[*CASES,*(['again_same_key','again_new_key','again_new_look','again_after_restart'] if D is Noca else [])]:
                 try:r=trial(D,cmd,case,rng,4500 if rep==0 and case=='press' else 0)
                 except Exception as e:r=dict(result='error',said=repr(e)[:400])
                 rows.append(dict(driver=D.name,case=case,rep=rep,**r));Path(out).write_text(json.dumps(dict(cohort=cohort,os=sys.platform,rows=rows)))
                 if rep==0:print(D.name,case,r['result'],r.get('log'),r.get('ms'),r.get('said','')[:420].replace('\n',' '),flush=True)
-    for n in('agent-desktop','cua-driver'):
-        for case in CASES:
+    for n in dict.fromkeys(r['driver'] for r in rows):
+        for case in dict.fromkeys(r['case'] for r in rows if r['driver']==n):
             x=[r for r in rows if r['driver']==n and r['case']==case];m=sorted(r['ms'] for r in x if 'ms' in r);print(n,case,dict(Counter(r['result'] for r in x)),'median ms',m[len(m)//2] if m else None)
-if __name__=='__main__':main(*sys.argv[1:])
+if __name__=='__main__':
+    try:main(*sys.argv[1:])
+    finally:
+        if Noca.p:Noca.p.kill()

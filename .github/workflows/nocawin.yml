@@ -1,0 +1,31 @@
+name: nocawin
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [.github/workflows/nocawin.yml]
+permissions:
+  contents: read
+jobs:
+  noca:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out n; cd compare; mkdir -p target; FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
+          "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'; cd ../n
+          B=https://github.com/NVIDIA/NOCA/releases/download/v0.0.2; F=noca-controllers-windows-v0.0.2.zip; curl -fsSLO $B/$F; curl -fsSLO $B/controller-checksums.txt; curl -fsSLO $B/checksums.txt; sha256sum $F | tee ../out/sum.txt; grep -h "$F" *checksums.txt | tee -a ../out/sum.txt
+          mkdir c; /c/Windows/System32/tar.exe -xf $F -C c; find c -name '*.exe' | tee ../out/files.txt; X=$(find "$PWD/c" -name 'computer_controller*.exe' | head -1)
+          # A throwaway certificate and token, made here and gone with this machine.
+          MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:3072 -noenc -sha256 -days 2 -keyout key.pem -out cert.pem -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' -addext 'basicConstraints=critical,CA:FALSE' -addext 'extendedKeyUsage=serverAuth' 2>/dev/null
+          python -c "import secrets;open('token','w').write(secrets.token_urlsafe(32)+'\n')"; for f in key.pem token cert.pem; do icacls "$(cygpath -w "$PWD/$f")" /inheritance:r /grant:r "$USERNAME:F" > /dev/null; done
+          export NOCA_SERVICE_TLS_CERT_FILE="$(cygpath -w "$PWD/cert.pem")" NOCA_SERVICE_TLS_KEY_FILE="$(cygpath -w "$PWD/key.pem")" NOCA_SERVICE_TLS_CA_FILE="$(cygpath -w "$PWD/cert.pem")" NOCA_SERVICE_AUTH_TOKEN_FILE="$(cygpath -w "$PWD/token")" NOCA="$(cygpath -w "$X")" ONLY=noca PYTHONIOENCODING=utf-8
+          cd ..; python -B rivals/rivals.py out/noca.json pilot 2 "$(cygpath -w "$PWD/compare/target/fixture.exe")" 2>&1 | tee out/log.txt; tail -c 3000 noca-out.txt > out/service.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nocawin
+          path: out
