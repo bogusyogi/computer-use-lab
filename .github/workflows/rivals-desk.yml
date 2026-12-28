@@ -1,0 +1,82 @@
+name: rivals-desk
+on:
+  push:
+    branches: [claude/cua-rivals]
+    paths: [rivals/desk.py, .github/workflows/rivals-desk.yml]
+permissions:
+  contents: read
+env:
+  REPS: 2
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [terminator-selector, terminator-number, windows-mcp]
+        part: ['1', '2', '3']
+    runs-on: windows-2022
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Test application and the published tool
+        run: |
+          cd compare; mkdir -p target ../out
+          FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
+          "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'
+          cd ..
+          case ${{ matrix.arm }} in
+            windows-mcp) python -m venv wm; wm/Scripts/pip install -q windows-mcp==0.9.1; wm/Scripts/pip freeze > out/packages.txt ;;
+            *) N=terminator-mcp-agent-win32-x64-msvc.zip; curl -fsSLO https://github.com/mediar-ai/terminator/releases/download/v0.24.32/$N; sha256sum $N | tee out/packages.txt; mkdir t; /c/Windows/System32/tar.exe -xf $N -C t; find t -type f | tee -a out/packages.txt ;;
+          esac
+      - name: Faults
+        run: |
+          export PYTHONIOENCODING=utf-8 ERR=out/stderr.txt ANONYMIZED_TELEMETRY=false POSTHOG_DISABLED=true SENTRY_DISABLED=true TERMINATOR_ANALYTICS_DISABLED=true OTEL_SDK_DISABLED=true
+          case ${{ matrix.arm }} in
+            windows-mcp) export WINDOWS_MCP=$(cygpath -w "$PWD/wm/Scripts/windows-mcp.exe") PINS=windows-mcp==0.9.1 ;;
+            *) export TERMINATOR=$(cygpath -w "$(find "$PWD/t" -name 'terminator-mcp-agent*.exe' | head -1)") PINS=terminator-v0.24.32 ;;
+          esac
+          set -o pipefail; python -B rivals/desk.py out/${{ matrix.arm }}-${{ matrix.part }}.json ${{ matrix.arm }} $REPS ${{ matrix.part }} "$(cygpath -w "$PWD/compare/target/fixture.exe")" 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desk-windows-${{ matrix.arm }}-${{ matrix.part }}
+          path: out
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['1', '2', '3']
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test application and Peekaboo as released
+        run: |
+          cd compare; mkdir -p target/Bench.app/Contents/MacOS ../out; A=target/Bench.app/Contents
+          swiftc -O fixtures/Bench.swift -o $A/MacOS/Bench; cp fixtures/Info.plist $A/; codesign -f -s - target/Bench.app; cd ..
+          B=https://github.com/openclaw/Peekaboo/releases/download/v4.11.1; N=peekaboo-macos-x86_64.tar.gz
+          curl -fsSLO $B/checksums.txt; curl -fsSLO $B/$N; shasum -a 256 $N | tee out/packages.txt; grep "$N" checksums.txt | tee -a out/packages.txt
+          [ "$(grep "$N" checksums.txt | cut -d' ' -f1)" = "$(shasum -a 256 $N | cut -d' ' -f1)" ]
+          mkdir p; tar xzf $N -C p; find p -type f | head | tee -a out/packages.txt
+      - name: Faults
+        run: |
+          export PYTHONIOENCODING=utf-8 ERR=out/stderr.txt PINS=peekaboo-v4.11.1
+          export PEEKABOO=$(find "$PWD/p" -type f -name peekaboo | head -1)
+          # What the system has granted, as the tool itself reports it. Nothing here asks for or changes a permission.
+          "$PEEKABOO" --version > out/version.txt 2>&1 || true; sw_vers >> out/version.txt
+          "$PEEKABOO" permissions status --all-sources --json > out/permissions.json 2>&1 || true; cat out/version.txt out/permissions.json
+          set -o pipefail; python3 -B rivals/desk.py out/peekaboo-${{ matrix.part }}.json peekaboo $REPS ${{ matrix.part }} "$PWD/compare/target/Bench.app/Contents/MacOS/Bench" 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desk-mac-peekaboo-${{ matrix.part }}
+          path: out
