@@ -119,12 +119,14 @@ class Noca:
         try:return json.loads(urlopen(q,timeout=45,context=c.ctx).read())
         except HTTPError as e:return dict(ok=False,http=e.code,body=e.read().decode()[:1500])
     def look(s):
-        w=s.ask('GET',f'/accessibility/windows?pid={s.app.pid}')['data']['roots'];s.raw=json.dumps(w)[:1200]
-        for _ in range(4):
+        # A window id can go stale between listing and reading, so every try lists the windows again.
+        for _ in range(8):
+            w=s.ask('GET',f'/accessibility/windows?pid={s.app.pid}')['data']['roots'];s.raw=json.dumps(w)[:1200]
+            if not w:time.sleep(1);continue
             v=s.ask('POST','/accessibility/snapshot',dict(scope=dict(type='root',root_id=w[0]['root_id']),retain=True,max_nodes=1000,max_depth=25))
             if v.get('ok'):break
             time.sleep(1)
-        else:raise RuntimeError('snapshot refused: '+json.dumps(v)[:500])
+        else:raise RuntimeError('snapshot refused: '+(json.dumps(v)[:500] if w else 'no window'))
         s.raw+='\n'+json.dumps(v)[:2600];s.state=v['data']['state']['header']['state_id']
     def find(s,q):v=s.ask('POST','/accessibility/search',dict(state_id=s.state,query=q,limit=200));s.raw+='\n'+json.dumps(v)[:900];return v['data']['matches']
     val=staticmethod(lambda x:x.get('value') if isinstance(x,dict) else x)

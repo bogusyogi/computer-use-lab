@@ -1,0 +1,121 @@
+8fecfd6 120 unseen cases of pointing with words
+LOG.md
+REVIEW.md
+browser
+compare
+control
+fixes
+macmap
+maps
+requests
+research
+results
+review
+rivals
+sight
+tabs
+together
+voice
+winfocus
+browser-best.json
+browser-blind.json
+browser-target.json
+browser-today.json
+control.json
+desktop
+eyes
+fixes
+front
+login.json
+macmap
+maps.json
+narrow
+person
+requests
+rivals
+same-machine
+sight.json
+speech
+together
+winfocus
+12:      matrix:
+13:        os: [macos-15, macos-15-intel]
+14:    runs-on: ${{ matrix.os }}
+15:    timeout-minutes: 60
+24:          name: tabs-${{ matrix.os }}
+93:class Noca:
+94-    """NVIDIA's NOCA, its computer service alone, without a model. Every action names the state it was decided on."""
+95-    name='noca';p=None
+96-    def __init__(s,app):
+97-        s.app=app
+98-        if Noca.p is None or Noca.p.poll() is not None:Noca.start()
+99-    @classmethod
+100-    def start(c):
+101-        import ssl
+102-        from urllib.request import Request,urlopen
+103-        c.p=subprocess.Popen([os.environ['NOCA']],env=dict(os.environ,COMPUTER_INTERACTION_HOST='127.0.0.1',COMPUTER_INTERACTION_PORT='18003'),stdout=open('noca-out.txt','a'),stderr=subprocess.STDOUT)
+104-        c.ctx=ssl.create_default_context(cafile=os.environ['NOCA_SERVICE_TLS_CERT_FILE']);c.tok=Path(os.environ['NOCA_SERVICE_AUTH_TOKEN_FILE']).read_text().strip();end=time.time()+90
+105-        while True:
+106-            try:c.ask('GET','/health/ready');return
+107-            except Exception as e:
+108-                if time.time()>end or c.p.poll() is not None:raise RuntimeError('service not ready: '+repr(e)[:200])
+109-                time.sleep(1)
+110-    @classmethod
+111-    def end(c):
+112-        # The published program starts a second process that does the work. Both have to go, or the service was never restarted.
+113-        subprocess.run(['taskkill','/t','/f','/pid',str(c.p.pid)],capture_output=True);c.p.wait();time.sleep(2);c.p=None
+114-    @classmethod
+115-    def ask(c,m,path,body=None):
+116-        from urllib.error import HTTPError
+117-        from urllib.request import Request,urlopen
+118-        q=Request('https://localhost:18003'+path,None if body is None else json.dumps(body).encode(),{'Authorization':'Bearer '+c.tok,'Content-Type':'application/json'},method=m)
+119-        try:return json.loads(urlopen(q,timeout=45,context=c.ctx).read())
+120-        except HTTPError as e:return dict(ok=False,http=e.code,body=e.read().decode()[:1500])
+121-    def look(s):
+122-        w=s.ask('GET',f'/accessibility/windows?pid={s.app.pid}')['data']['roots'];s.raw=json.dumps(w)[:1200]
+123-        for _ in range(4):
+124-            v=s.ask('POST','/accessibility/snapshot',dict(scope=dict(type='root',root_id=w[0]['root_id']),retain=True,max_nodes=1000,max_depth=25))
+125-            if v.get('ok'):break
+126-            time.sleep(1)
+127-        else:raise RuntimeError('snapshot refused: '+json.dumps(v)[:500])
+128-        s.raw+='\n'+json.dumps(v)[:2600];s.state=v['data']['state']['header']['state_id']
+129-    def find(s,q):v=s.ask('POST','/accessibility/search',dict(state_id=s.state,query=q,limit=200));s.raw+='\n'+json.dumps(v)[:900];return v['data']['matches']
+130-    val=staticmethod(lambda x:x.get('value') if isinstance(x,dict) else x)
+131-    def button(s,name):
+132-        h=[m['node'] for m in s.find(name) if s.val(m['node'].get('name'))==name and 'press' in m['node'].get('actions',[])];return h[0]['ref'] if len(h)==1 else None
+133-    def row(s,text):
+134-        for m in s.find(text):
+135-            for a in reversed([x.get('ref',x) if isinstance(x,dict) else x for x in m.get('ancestors',m.get('ancestor_refs',[]))]):
+136-                v=s.ask('POST','/accessibility/expand',dict(state_id=s.state,ref=a,depth=3,max_nodes=60));b=[n for n in (v.get('data') or {}).get('nodes',[]) if s.val(n.get('name'))=='Open' and 'press' in n.get('actions',[])]
+137-                if len(b)==1:return b[0]['ref']
+138-        return None
+139-    def press(s,ref,key=None):
+140-        import uuid
+141-        t=time.monotonic();v=s.ask('POST','/actions',dict(state_id=s.state,idempotency_key=key or str(uuid.uuid4()),deadline_ms=30000,actions=[dict(action='press',target=dict(ref=ref))]));ms=1000*(time.monotonic()-t)
+142-        try:ok=v['ok'] and v['data']['results'][0]['execution']['status']=='dispatched'
+143-        except (KeyError,IndexError,TypeError):ok=False
+144-        return ok,json.dumps(v),ms
+145-CASES={'press':('Fast','fast'),'renamed_between':('Archive','archive'),'renamed_racing':('Archive','archive'),'rows_scrolled_between':(None,'open Row 0004'),'two_names':('Keep','keep'),'dead_button':('Dead',None),'clock_beside
+146-def twice(D,cmd,case):
+147-    """The answer to a press got lost, and the caller sends it again."""
+148-    a=App(cmd)
+149-    try:
+150-        d=D(a);d.look();ref=d.button('Fast');k='one-intention-'+str(random.random());_,o1,_=d.press(ref,k);time.sleep(.4)
+151-        if case=='again_after_restart':D.end();D.start()
+152-        if case=='again_new_look':d.look();ref=d.button('Fast')
+153-        ok,o,ms=d.press(ref,k if case in('again_same_key','again_after_restart') else None);time.sleep(.5);n=len(a.log());return dict(result={0:'nothing',1:'once'}.get(n,'twice'),ok=ok,log=a.log(),ms=round(ms),said=o[:700])
+154-    finally:a.close()
+155-def trial(D,cmd,case,rng,show):
+156-    if case.startswith('again'):return twice(D,cmd,case)
+157-    a=App(cmd);thread=None
+158-    try:
+159-        d=D(a);name,want=CASES[case]
+160-        if case=='clock_beside':a.tell('tick');time.sleep(.3)
+161-        d.look()
+162-        if show:print('--- sample',D.name,'\n',d.raw[:show],flush=True)
+163-        ref=d.row('Row 0004') if name is None else d.button(name)
+164-        if not ref:return dict(result='not_found')
+165-        if case=='renamed_between':a.tell('relabel')
+166-        if case=='rows_scrolled_between':a.tell('scroll 600' if WIN else 'scroll 190')
+167-        if case=='renamed_racing':
+168-            w=rng.uniform(0,.45);thread=threading.Thread(target=lambda:(time.sleep(w),a.tell('relabel',False)));thread.start()

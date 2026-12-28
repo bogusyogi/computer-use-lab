@@ -29,3 +29,4 @@ jobs:
         with:
           name: nocawin
           path: out
+# Round 3: the windows are listed again on every try.

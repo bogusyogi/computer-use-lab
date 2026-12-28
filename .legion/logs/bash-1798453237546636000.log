@@ -1,0 +1,83 @@
+.github/workflows/browser.yml:5:    paths: [browser/**, .github/workflows/browser.yml]
+.github/workflows/compare.yml:5:    paths: [.github/workflows/compare.yml]
+.github/workflows/compare.yml:33:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/control.yml:5:    paths: [control/control.py, .github/workflows/control.yml]
+.github/workflows/eyes.yml:5:    paths: [sight/eyes.py, sight/vision.swift, .github/workflows/eyes.yml]
+.github/workflows/fixes.yml:5:    paths: [fixes/**, .github/workflows/fixes.yml]
+.github/workflows/front.yml:5:    paths: [.github/workflows/front.yml]
+.github/workflows/front.yml:27:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/last.yml:5:    paths: [.github/workflows/last.yml]
+.github/workflows/last.yml:24:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/lfm.yml:5:    paths: [.github/workflows/lfm.yml]
+.github/workflows/login.yml:5:    paths: [control/login.py, .github/workflows/login.yml]
+.github/workflows/macmap.yml:5:    paths: [macmap/**, .github/workflows/macmap.yml]
+.github/workflows/maps.yml:5:    paths: [maps/**, .github/workflows/maps.yml]
+.github/workflows/narrow.yml:5:    paths: [.github/workflows/narrow.yml]
+.github/workflows/narrow.yml:30:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/noca.yml:5:    paths: [noca/**, .github/workflows/noca.yml]
+.github/workflows/nocawin.yml:5:    paths: [.github/workflows/nocawin.yml]
+.github/workflows/person.yml:5:    paths: [.github/workflows/person.yml]
+.github/workflows/person.yml:27:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/plan.yml:5:    paths: [requests/heldout.tsv, requests/plan.py, .github/workflows/plan.yml]
+.github/workflows/point.yml:5:    paths: [requests/pointing.jsonl, .github/workflows/point.yml]
+.github/workflows/record.yml:5:    paths: [.github/workflows/record.yml]
+.github/workflows/record.yml:25:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/requests.yml:5:    paths: [requests/src/**, requests/requests.txt, .github/workflows/requests.yml]
+.github/workflows/requests.yml:22:          git init -q rightkit; cd rightkit; git remote add origin https://github.com/bogusyogi/rightkit; git config core.longpaths true
+.github/workflows/rivals.yml:5:    paths: [.github/workflows/rivals.yml]
+.github/workflows/sight.yml:5:    paths: [sight/sight.py, .github/workflows/sight.yml]
+.github/workflows/tabs.yml:5:    paths: [tabs/**, .github/workflows/tabs.yml]
+.github/workflows/together.yml:5:    paths: [.github/workflows/together.yml]
+.github/workflows/together.yml:26:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/voice.yml:5:    paths: [.github/workflows/voice.yml]
+.github/workflows/voice.yml:26:          git config core.longpaths true; git config core.autocrlf false
+.github/workflows/winfocus.yml:5:    paths: [winfocus/**, .github/workflows/winfocus.yml]
+results/final: browser-best.json browser-blind.json browser-target.json browser-today.json control.json desktop eyes fixes front login.json macmap maps.json narrow person requests rivals same-machine sight.json speech together winfocus  results/pilots: browser-best.json browser-blind.json browser-target.json browser-today.json control front lfm mac3-best.json mac3-blind.json mac3-target.json mac3-today.json macmap person record requests-lfm3-both.json requests-lfm3-model.json requests-qwen-both.json requests-qwen-model.json rivals sight speech split tabs together windows1-best.json windows1-blind.json windows1-target.json windows1-today.json windows2-best.json windows2-blind.json windows2-target.json windows2-today.json winfocus 
+review/Coverage.md:22:| 11 | A/B/C on a real Mac app | Done | TextEdit, 320 trials on Intel and Apple chips. The saved map wins after a restart |
+review/Coverage.md:52:| 36 | TextEdit scripting on the owner's Mac | Blocked | macOS asks for permission |
+review/Coverage.md:70:| 43 | More apps and editors | Done | Second editor on Linux, Notepad, TextEdit |
+review/Coverage.md:75:| 47 | Two-draft test on Mac and Windows, no screen capture | Done | Notepad and TextEdit |
+review/Coverage.md:109:| NOCA: checks in stages, recovery rules | Running | Its Windows service on the same faults; machine restore next |
+review/Coverage.md:122:| TextEdit through scripting | Permission | macOS asked a person to allow Automation in Edition 15; being tried again on GitHub | A person granting it |
+review/Coverage.md:125:| A button whose program changes with nothing visible | Technical | Got through both guards, 20 of 20 | Proof from the app or site itself |
+review/Coverage.md:134:| Wrong tab in TextEdit | Test written, running |
+review/Coverage.md:136:| Full job that survives a crash after Archive | Open |
+review/Report.md:11:- **"Hold the exact element" is not enough.** If the same button changes its meaning during the press, the guard lets it through.
+review/Report.md:14:- **TextEdit with two tabs in one window is still unsafe.** The full job never tested it.
+review/Report.md:61:- **File overwriting** happened with Notepad. TextEdit did not overwrite in this test.
+review/Report.md:125:**On a real Mac app.** TextEdit: select all, make upper case, save. Only the saved file counted. 10 trials per box, typical times in ms, including 360 ms of fixed waits:
+review/Report.md:166:**Mac, 8 trials per case, 64 per version:** wrong actions in 40 (today), 0 (ZIP), 8 (blind) and **0 (winners together)**. The ZIP version did better here than on Windows because TextEdit never overwrote the outside change, in any version.
+review/Report.md:262:6. **Test with hundreds of repeats, and with each guard removed.** The plan's five repeats would not have found the 100-in-2,400 browser fault reliably.
+review/Report.md:270:- **Not run:** Skydive's other journeys on real Mac apps, Cua Driver on Mac, iPhone, real accounts, production apps, TextEdit scripting (needs a macOS permission), models, audio, Apple-chip Macs in these comparisons.
+review/Report.md:275:- **My mistakes, corrected:** I first mixed your design with today's code. I said Enter was doubled, and it is not. I said TextEdit lost another program's change, which is not shown; Edition 15 still has that error. An early speed comparison used different machines and is withdrawn; the times above are from 
+
+# Where this stopped, 28 December 2026
+
+Paused on purpose. Nothing here needs a running computer.
+
+## GitHub runs left to finish by themselves. Each saves its own results as an artifact
+| Run | What it answers |
+|---|---|
+| 52237089675 plan | Rules, small models, or both, on 160 unseen requests |
+| 52237425159 winfocus | The Windows focus setting, 20 trials per case |
+| 52237425288 front | The same setting built into the engine |
+| 52237612791 tabs | Saving the right one of two TextEdit tabs |
+
+## Written, not yet compiled or run
+`together/src/record.rs` and `.github/workflows/record.yml`: the full job with a written record, cut off at eleven places and finished by a second process.
+
+## Next, in this order
+1. Read the four runs above, file them under results/final, update review/Report.md and review/Coverage.md.
+2. Compile and run the job with a record. Then checks between keys, and a slow last look.
+3. Build the approval claim and the new browser guard (fixes/) into the library patches.
+4. The twelve experiments in research/approaches.md and the ten in research/os-capabilities.md, "the other one" worked out in code first.
+5. Peekaboo, Terminator, Playwright MCP and Browser Use on the same faults. Small button-finding models.
+6. The map with replay off, closed apps, apps never seen, Electron. The pointer.
+3c3
+< 28 December 2026. *ZIP* means Prana's design documents, which are not in this repository. They were only an opponent to measure against. The goal is the best final design.
+---
+> 28 December 2026. **Private.** Most raw results are public. The public repository has no ZIP text and doesn't name Prana, but its test code does contain rules built from the ZIP: `compare/rules.patch`, `browser/rules.patch` and `control/control.py`.
+279c279
+< - Every raw result is in `results/`.
+---
+> - Section 6 raw results are private: `/Volumes/D/scratch/prana-private-results`.

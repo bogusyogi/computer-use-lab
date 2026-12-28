@@ -130,10 +130,10 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | Finding | State |
 |---|---|
 | Two callers use one yes at the same moment | Reproduced. Repaired in a test: ten cases, 10 of 10 each, separate processes, two of them with a real kill |
-| The held button changes its meaning | Reproduced. Repaired for everything the page shows: 20 of 20 on each of eight changes. Not yet built into the library |
-| Wrong tab in TextEdit | Test written, running |
+| The held button changes its meaning | Reproduced. Repaired for everything the page shows: 20 of 20 on each of eight changes. Now inside the browser library: 220 of 220 bad presses held back, 2,440 of 2,440 good ones went through |
+| Wrong tab in TextEdit | Repaired on an Intel Mac: 60 of 60 right with either file-based way, 10 of 10 wrong with a window check when the tab changes late. Apple chip running |
 | Checks between keys, and a slow last look | Open |
-| Full job that survives a crash after Archive | Open |
+| Full job that survives a crash after Archive | Repaired on Windows: 195 jobs, never archived twice; 165 finished, 30 stopped and said where. Without a record 120 of 195 archived twice or more. The browser step is not in it |
 | Partial work shown in the tables | Corrected |
 | Map tested with replay off, closed apps, unseen apps | Open |
 | Pointer never checked | Open |

@@ -8,10 +8,12 @@
 
 An independent review recounted the rows and ran its own checks ([review/audit](audit/AUDIT.md)). It agrees with the counts and shows that some conclusions went too far. Until the repairs in `fixes/` are proven, read the rest with these in mind:
 
-- **"Hold the exact element" is not enough.** If the same button changes its meaning during the press, the guard lets it through.
+- **"Hold the exact element" was not enough, and is repaired in the browser library.** The old guard pressed 80 of 80 when the same button changed its meaning or the page acted early. The new one held back all 80, and 2,440 of 2,440 ordinary presses still went through once. A change that shows nowhere on the page still gets through.
 - **"One yes is used once" was tested one after another only.** Two callers at the same moment can both send.
 - **"No wrong actions" is not "finished".** Of the winners' 160 Windows jobs, 100 finished and 60 stopped partway. In 20 of those 60, Archive had already happened.
-- **TextEdit with two tabs in one window is still unsafe.** The full job never tested it.
+- **TextEdit with two tabs: repaired by naming the file.** On an Intel Mac, asking the system to read or write that file saved the right one in 60 of 60. Checking the window first saved the wrong one 10 of 10 when the tab changed late. The full job does not use this yet.
+- **A job killed partway now resumes safely.** 13 crash cases, 15 tries each, on Windows. With a written record: never archived twice, 165 finished, 30 stopped and said where. Without one: 120 of 195 archived twice or more. The browser step is not in this job.
+- **"The other one" is worked out in code.** On 120 unseen cases, code alone got 102 right with 9 wrong actions. The best small model alone got 94 with 26. Code first, model second got at most 105, with 11 or more wrong actions. Code alone is safest.
 - **These compare my builds of the designs.** Several things differ at once between versions, so a win belongs to the build, not to one rule.
 - **The browser figure of 0.13% does not carry over to real sites.** It comes from three page changes at 16 fixed delays.
 
