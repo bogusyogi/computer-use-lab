@@ -42,7 +42,7 @@
 | 29 | Layout against picture check | Done | Colour was known in advance |
 | 30 | Real text reading or a vision model on unknown screens | Done | Six readers, 80 screens. Apple's was best. Drawn screens, not real apps |
 | 31 | Command rules on typed sentences | Done | 20 new sentences |
-| 32 | Spoken stop while the computer types | Running | Link proven; now using HeardRight's "Zephyr stop" |
+| 32 | Spoken stop while the computer types | Done | "Zephyr stop" halts it in under a second, including saying it |
 | 33 | LFM3-Audio | Running | Pilot too small to judge; sentences next |
 | 34 | LFM3-Omni and other full-duplex models | Missing | |
 | | **Needs the owner** | | |

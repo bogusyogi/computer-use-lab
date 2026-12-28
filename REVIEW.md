@@ -41,7 +41,7 @@ Everything needed to recount the results is here, except Prana's design document
 - `lean` in the browser was never run. The browser winner is the `blind` rule alone.
 - The other drivers were called over a connection, mine directly. Cua Driver has no Mac result, because macOS needs a person to grant access.
 - Giving the front back on Windows: in half of the trials where a person switches apps, the simulated switch itself was refused, so that case is not settled.
-- Speech: "Zephyr stop" is being measured now. No spoken request has gone from microphone to finished task yet.
+- Speech: no spoken request has gone from microphone to finished task yet.
 
 ## Mistakes already found and corrected
 

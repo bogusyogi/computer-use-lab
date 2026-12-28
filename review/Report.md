@@ -225,7 +225,17 @@ The label works only where the service refuses a label it has already seen. Ever
 
 Renamed at a random moment during the press on Mac: agent-desktop pressed the wrong action in 4 of 20. The winning mix has fewer Mac trials (8) in most cases, and was called directly while the others were called over a connection, so small time differences mean little. Cua Driver has no Mac result: macOS needs a person to grant it access.
 
-**Speech.** After a stop signal, the winning mix stopped typing within 4 ms; today's code went on for about 10 seconds (40 clips each, Windows). A bare "stop" heard through live transcription was caught in only 12 of 20 clips by Voice's count. HeardRight's own "Zephyr stop" spotter will be used instead.
+**Speech.** Computer-made voices for "Zephyr", public recordings of people for the bare word. Clips played while the computer typed about 48 letters a second on Windows; the app's own log was counted. HeardRight's phrases and settings, in a close copy of its spotter.
+
+| Said | Halted | From the start of speech to the halt | Letters typed in that time |
+|---|---|---|---|
+| "Zephyr stop" | 7 of 8 | 0.96 s | 46 |
+| "Zephyr cancel" | 7 of 8 | 1.34 s | 64 |
+| Bare "stop", through live transcription | 12 of 20 | 1.56 s | 75 |
+| "Stop", "the bus stop", "cancel that", "Zephyr" alone, "Zephyr send" | 0 of 40, as wanted | | |
+
+After the signal, typing ended within 5 ms. Those times include saying the phrase. Both misses were one very robotic voice. "Zephyr stop" stays as HeardRight ships it.
+
 **LFM3-Audio** wrote nothing for 10 one-word clips and ran about 8 times slower than live on a small virtual Mac. That is too little to judge it.
 
 ## 7. What to change in the ZIP design
