@@ -11,9 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022, macos-15-intel]
-        part: [0/3, 1/3, 2/3]
+        # Small parts, because GitHub cancels a Mac job that gets no machine in 15 minutes, and then only that part is lost.
+        part: [0/6, 1/6, 2/6, 3/6, 4/6, 5/6]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -26,7 +27,7 @@ jobs:
           else unzip -q c.zip -d chrome; PY=python3; export CU_CHROMIUM="$PWD/chrome/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
             python3 -m venv v; . v/bin/activate; swiftc -O journey/doc.swift -o journey/doc; defaults write com.apple.TextEdit RichText -bool false; defaults write com.apple.TextEdit NSQuitAlwaysKeepsWindows -bool false; sw_vers | tee out/system.txt; fi
           $PY -m pip install -q playwright==1.63.0; export CUA_DESK=1 PYTHONIOENCODING=utf-8 PART=${{ matrix.part }} ARMS="service weak"
-          $PY -B journey/journey.py out/run.json script 1 2>&1 | tee out/run.txt
+          $PY -B journey/journey.py out/run.json script 5 2>&1 | tee out/run.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

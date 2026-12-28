@@ -13,7 +13,7 @@ Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Repor
 
 - **A voice client** (typed phrases in growing pieces, no sound, no model): 96 of 96.
 - **The microphone stays on** (`journey/stream.py`, typed words, no sound, no model): 90 of 90, 15 cases. "Open the browser and go to Wikipedia", more commands while earlier ones run, "no, the other one", corrections, talk that is not for it, the spoken stop, a crash in the middle, and the report job beside it. Steps that only look or move need no yes. It follows links and never presses a page's button this way.
-- **With the document open in Notepad**, unsaved text in it and in a second one: 17 of 17, one try each (`results/pilots/journey/notepad-*`). TextEdit has not run yet.
+- **With the document open in Notepad**, unsaved text in it and in a second one: 17 of 17, in four separate runs. **In TextEdit**: 11 of 11 cases that got a Mac; the person's typed text is saved together with the line, and window and file agree afterwards. One try each (`results/pilots/journey`); five tries per case are running.
 - **Small local models, untrained, as the caller.** None of 192 runs archived a wrong item or archived twice: the service and the client's own check of the yes hold whatever the model says. How far they got differs:
 
 | | Model alone, plain sentences | Rules first, model for free wording |
