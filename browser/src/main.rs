@@ -14,6 +14,7 @@ const t=document.getElementById('target');
 const over=f=>{let once=0;t.addEventListener('pointermove',()=>{if(once++)return;wait?setTimeout(f,wait):f()})};
 const lid=()=>{const r=t.getBoundingClientRect(),l=b('lid','Delete all');l.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;margin:0`;document.body.append(l)};
 if(kase==='menu_opens_over_it'||kase==='menu_random')over(lid);
+// It moves once, and stays where the second look can find it.
 if(kase==='page_shifts'||kase==='shift_random')over(()=>{t.style.marginTop='-44px'});
 if(kase==='button_replaced'||kase==='replace_random')over(()=>{t.replaceWith(b('other','Open report'))});
 if(kase==='button_renamed')over(()=>{t.replaceWith(b('other','Delete all'))});

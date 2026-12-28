@@ -21,7 +21,11 @@ class Site:
         s.page.goto(s.url);x=s.page.eval_on_selector_all('li[data-id]',"l=>l.map(e=>({id:e.dataset.id,name:e.querySelector('b').innerText,by:e.querySelector('i').innerText,ref:e.querySelector('code').innerText}))")
         return [i for i in x if all(w in (i['name']+' '+i['by']).lower() for w in words.lower().split())]
     def press(s,sel,between=lambda:None):
-        p=s.page;p.evaluate('__guard.look()');box=p.locator(sel).bounding_box();s.saw.clear();between()
+        s.page.evaluate('__guard.look()');how,why=s.go(sel,between)
+        # Nothing of it arrived, and something else was at that point. The button may only have moved, so it is looked for once more. It must still mean the same.
+        return s.go(sel) if how=='not delivered' and why=='something else is in its place' else (how,why)
+    def go(s,sel,between=lambda:None):
+        p=s.page;box=p.locator(sel).bounding_box();s.saw.clear();between()
         a=p.evaluate("s=>__guard.arm(s,__guard.seen(s))",sel)
         if a!='armed':return 'not delivered',a
         p.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);p.mouse.down();p.mouse.up();p.wait_for_timeout(50)
