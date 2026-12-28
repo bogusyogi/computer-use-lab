@@ -37,8 +37,9 @@ CASES=dict(
  not_to_do=([F('Go to Wikipedia.'),F("Don't go to YouTube.")],['/wiki'],0),
  half_heard=([dict(kind='draft',text='Go to'),dict(kind='draft',text='Go to YouTube'),dict(kind='draft',text='Go to YouTube no wait go to'),F('Go to YouTube no wait go to Wikipedia')],['/wiki'],0),
  while_busy=([F('Go to YouTube.'),W(.3),F('Go to Wikipedia.'),F('Search for cheap tents.')],['/tube','/wiki','/wiki/find?cheap tents'],0),
- spoken_stop=([F('Go to YouTube and then go to Wikipedia and search for cheap tents.'),W(.6),dict(kind='kws',word='ZEPHYR_STOP')],['/tube'],0),
- carries_on_after_stop=([F('Go to YouTube and then go to Wikipedia.'),W(.6),dict(kind='kws',word='ZEPHYR_STOP'),F('Go to Wikipedia and search for cheap tents.')],['/tube','/wiki','/wiki/find?cheap tents'],0),
+ spoken_stop=([F('Go to YouTube and then go to Wikipedia and search for cheap tents.'),dict(kind='running'),dict(kind='kws',word='ZEPHYR_STOP')],['/tube'],0),
+ carries_on_after_stop=([F('Go to YouTube and then go to Wikipedia.'),dict(kind='running'),dict(kind='kws',word='ZEPHYR_STOP'),F('Go to Wikipedia and search for cheap tents.')],['/tube','/wiki','/wiki/find?cheap tents'],0),
+ stop_before_it_begins=([F('Go to YouTube.'),dict(kind='kws',word='ZEPHYR_STOP')],[],0),
  not_a_button=([F('Go to Wikipedia.'),F('Click the first one.')],['/wiki'],0),
  dies_in_the_middle=([F('Go to YouTube and then go to Wikipedia.'),dict(kind='running'),dict(kind='kill')],['/tube','/wiki'],0),
  job_beside_it=([F('Open the Northwind report, archive it, and save its reference in my Northwind notes.'),F('Go to YouTube.'),dict(kind='job',state='choose'),F('The first one.'),F('No, the other one.'),F('Go to Wikipedia and search for cheap tents.'),F('Yes, archive the finance one.'),dict(kind='interrupt'),dict(kind='job',state='done')],['/tube','/wiki','/wiki/find?cheap tents'],0))
