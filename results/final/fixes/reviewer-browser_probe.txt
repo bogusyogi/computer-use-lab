@@ -1,0 +1,5 @@
+{"browser": "159.0.8154.112", "case": "plain", "flag": false, "effects": ["Open A"]}
+{"browser": "159.0.8154.112", "case": "replace", "flag": true, "effects": []}
+{"browser": "159.0.8154.112", "case": "rename_same_node", "flag": false, "effects": ["Other A"]}
+{"browser": "159.0.8154.112", "case": "row_reuse", "flag": false, "effects": ["Open B"]}
+{"browser": "159.0.8154.112", "case": "earlier_listener", "flag": true, "effects": ["early other"]}

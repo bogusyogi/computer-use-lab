@@ -1,0 +1,30 @@
+name: requests
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [requests/**, .github/workflows/requests.yml]
+permissions:
+  contents: read
+jobs:
+  requests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git init -q rightkit; cd rightkit; git remote add origin https://github.com/bogusyogi/rightkit; git config core.longpaths true; git config core.autocrlf false
+          git fetch -q --depth 1 origin 73e65420874358927ca69615bdbc1f333cf5140a; git checkout -q FETCH_HEAD
+          rustup toolchain install 1.98.0 --profile minimal; rustup override set 1.98.0 --path ..
+          cd ../requests; mkdir -p ../out; cargo build --release; ./target/release/requests requests.txt ../out/requests.json | tee ../out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requests-${{ matrix.os }}
+          path: out

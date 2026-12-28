@@ -1,0 +1,38 @@
+# id | what is said (later lines of one talk continue the first) | what should happen, step by step. "agent" = needs understanding, not a fixed command. "nothing" = ordinary talk
+wiki-1|open the browser and go to Wikipedia|open browser; go wikipedia.org
+wiki-2|search for the moon landing|search moon landing
+wiki-3|open the first result|click first result
+wiki-4|no, the other one|agent
+wiki-5|go back|back
+safari-1|open safari|open Safari
+safari-2|go to YouTube|go youtube.com
+safari-3|search for lo-fi music and play the first one|search lo-fi music; click first result
+chain-1|open chrome then go to gmail and open the first email|open Chrome; go mail.google.com; click first email
+chain-2|open notes and make a new note|open Notes; new note
+chain-3|open calculator, then type 25 times 4|open Calculator; type 25*4
+chain-4|open the browser, go to Wikipedia, search for Alan Turing and scroll down|open browser; go wikipedia.org; search Alan Turing; scroll down
+tab-1|open a new tab and go to github dot com|new tab; go github.com
+tab-2|close this tab|close tab
+tab-3|switch to the first tab|select first tab
+plain-1|take me to the BBC website|go bbc.co.uk
+plain-2|can you pull up Google Maps please|go maps.google.com
+plain-3|go to news dot ycombinator dot com|go news.ycombinator.com
+plain-4|open Wikipedia|go wikipedia.org
+plain-5|scroll down a bit|scroll down
+plain-6|copy that and paste it in notes|copy; open Notes; paste
+plain-7|turn the volume down|volume down
+plain-8|take a screenshot|screenshot
+fix-1|open Slack, no wait, open Teams|open Teams
+fix-2|go to Amazon, actually eBay|go ebay.com
+fix-3|search for flights to Paris, sorry, to Rome|search flights to Rome
+think-1|find the cheapest flight to Rome next Friday|agent
+think-2|reply to Anna and say I'll be ten minutes late|agent
+think-3|what's on my calendar tomorrow|agent
+think-4|book the same table as last time|agent
+think-5|open the email from the bank and tell me what they want|agent
+talk-1|I'll go to the shop and open the window|nothing
+talk-2|we should open a new office in Rome next year|nothing
+talk-3|she said go to Wikipedia if you want to know|nothing
+talk-4|the search for the missing cat goes on|nothing
+talk-5|don't open Safari yet|nothing
+talk-6|I closed the tab and went to bed|nothing

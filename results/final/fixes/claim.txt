@@ -1,0 +1,10 @@
+one_caller old: {'as_wanted': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['done'] 1 
+one_after_another old: {'as_wanted': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['done', 'done'] 1 
+same_moment old: {'sent_twice': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['done', 'done', 'done', 'done'] 1 
+second_during_first old: {'sent_twice': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['done', 'done'] 1 
+first_dies_before old: {'as_wanted': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['killed', 'done'] 1 
+first_dies_after old: {'sent_twice': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['killed', 'done'] 1 
+taken_back_in_between old: {'sent_without_a_yes': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['refused'] 0 
+other_request old: {'sent_without_a_yes': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['refused'] 0 
+other_account old: {'sent_without_a_yes': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['refused'] 0 
+other_text old: {'as_wanted': 10} | claim: {'as_wanted': 10} | claim + label: {'as_wanted': 10} ['refused'] 0 

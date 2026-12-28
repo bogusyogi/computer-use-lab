@@ -1,0 +1,9 @@
+[package]
+name = "requests"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[dependencies]
+rightkit-voice-commands = { path = "../rightkit/crates/rightkit-voice-commands" }
+serde_json = "1"
+[workspace]
