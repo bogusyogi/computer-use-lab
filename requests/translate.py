@@ -60,6 +60,8 @@ def described(t):
     """Words for another thing, split into kind, colour and the rest."""
     k=next((k for k,v in KIND.items() if re.search(rf'\b(?:{v})\b',t.lower())),'any');co=next((w for w in words(t) if w in COLOURS),'any')
     return k,co,' '.join(w for w in words(t) if w not in STOP and w!=co and not re.fullmatch(KIND.get(k,'-'),w))
+# Words that make the other thing a place of its own: "the file just above the recipe", "the next one".
+NESTED=r'\b(?:next|previous|other|first|second|third|fourth|fifth|last|above|below|under|after|before|left|right|top|bottom|middle)\b'
 def form(clues,c=None):
     f=dict(BLANK)
     for x in clues:
@@ -76,7 +78,7 @@ def form(clues,c=None):
         elif a=='unsure':f['unsure']=True
         elif a=='where':
             k,co,n=described(x[2]);f['relation'],f['to_said']=x[1],x[2]
-            if (k,co,n)==('any','any',''):f['to']='last_click'
+            if (k,co,n)==('any','any','') and not re.search(NESTED,x[2].lower()):f['to']='last_click'
             else:f['to'],f['to_kind'],f['to_colour'],f['to_named']='thing',k,co,n
     return f
 def beside(a,P):
@@ -106,7 +108,7 @@ def find(f,c):
     if f['relation']!='none':
         if f['to']=='thing':
             A=[o for o in L if fits(o,f['to_kind'],f['to_colour'])];A=named(f['to_named'],A) if f['to_named'].strip() else A
-            if len(A)!=1 and f.get('to_said'):
+            if f.get('to_said') and (len(A)!=1 or re.search(NESTED,f['to_said'].lower())):
                 # "Delete the third one down": the other thing is itself pointed at. The buttons are not what is counted.
                 rest=[o for o in L if f['kind']=='any' or o['kind']!=f['kind']];n,_=code(dict(c,screen=[dict(o,n=i+1) for i,o in enumerate(rest)],before=[dict(b,n=[o['n'] for o in rest].index(b['n'])+1) if b['did']=='click' else b for b in c['before'] if b['did']!='click' or b['n'] in[o['n'] for o in rest]],said=f['to_said']));A=[rest[n-1]] if n!='ask' else []
         else:A=[by[last]] if last else []
