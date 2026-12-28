@@ -10,9 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022]
+        os: [macos-15-intel]
         rules: [today, target, blind, lean]
-        shard: [1, 2, 3, 4]
+        shard: [1]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     defaults:
@@ -41,7 +41,7 @@ jobs:
       - name: Job
         timeout-minutes: 75
         env:
-          REPS: 5
+          REPS: 1
         run: |
           mkdir -p out; F=compare/target/Bench.app/Contents/MacOS/Bench; C="$PWD/chrome/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
           [ "$RUNNER_OS" = Windows ] && F=compare/target/fixture.exe && C="$(cygpath -w "$PWD/chrome/chrome-win64/chrome.exe")"

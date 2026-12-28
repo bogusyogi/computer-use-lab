@@ -28,14 +28,16 @@ mod desk {
     pub fn enter(cmd: &[String], code: &str, fault: &str, tag: &str, did: &mut Did) -> Res<bool> {
         let mut f = Fixture::start(cmd, tag)?;
         let a = engine(f.pid)?;
-        let target = Target::window(f.pid, window(&a, f.pid, "Bench main")?);
+        // On macOS the main window is asked for through accessibility, because the window list hides titles and lists helpers.
         let end = Instant::now() + Duration::from_secs(20);
-        while !a.snapshot(target.clone(), LIMITS).is_ok_and(|s| s.root.count() > 12) {
-            if Instant::now() > end {
-                return Err("fixture unreadable".into());
+        let target = loop {
+            let t = if MAC { Target::app(f.pid) } else { Target::window(f.pid, window(&a, f.pid, "Bench main")?) };
+            match a.snapshot(t, LIMITS) {
+                Ok(s) if s.root.count() > 12 && s.window_id.is_some() => break Target::window(f.pid, s.window_id.unwrap()),
+                other if Instant::now() > end => return Err(format!("fixture unreadable: {:?}", other.err())),
+                _ => ms(150),
             }
-            ms(150);
-        }
+        };
         ms(400);
         let o = ActOptions { guard: Guard::Element, settle_ms: 200, ..Default::default() };
         let e = |e: Error| e.to_string();
