@@ -3,6 +3,8 @@
 28 December 2026. Sources: the ZIP (chapters 02, 06, 10, 14, 18, browser audit 07, Skydive v1.5), your first message (Edition 12) and GPT's review.
 **Done** = final numbers exist. It does not mean it passed. **Running** = started, no result yet. **Missing** = not started. **Blocked** = needs something only the owner can give.
 
+**Standing rule from you, 28 December:** fix every audit finding and, at the same time, keep pursuing every remaining tool, driver, model, system feature, paper and unusual design. Nothing is narrowed without your approval. An avenue closes only at a proven wall, listed below with its evidence.
+
 | # | Item | State | Note |
 |---|---|---|---|
 | | **Acting on the desktop** | | |
@@ -111,3 +113,27 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | LFM, OCRia, Kinglet, Swooplet, Dexter | LFM only | LFM3-VL and Omni done for finding buttons; the others if weights and licence allow |
 | MiniLM, EmbeddingGemma 2 | **No** | Only if plain word matching fails |
 | Voice models: LiquidLilly, Haru, Sophon, AmphionLive, RightNow Duplex | **No** | With Voice, after the cascade |
+
+## Walls hit so far
+
+| Avenue | Wall | Evidence | What would open it |
+|---|---|---|---|
+| Cua Driver on Mac | Permission | It answers "permissions_pending" for Accessibility or Screen Recording, 140 of 140 calls | A person granting it on a Mac |
+| TextEdit through scripting | Permission | macOS asked a person to allow Automation in Edition 15; being tried again on GitHub | A person granting it |
+| LFM3-Audio at live speed | Hardware | 38 to 59 s for 6 s of sound on GitHub's 7 GB virtual Mac | A real Apple computer or a paid graphics card |
+| Blocking the focus change on Windows | Technical, one method | Windows accepted the lock and still changed the front, 4 of 4 | Another method; still being looked for |
+| A button whose program changes with nothing visible | Technical | Got through both guards, 20 of 20 | Proof from the app or site itself |
+| iPhone, real accounts, signed release | Your sign-in and devices | Not tried | You |
+
+## Audit findings
+
+| Finding | State |
+|---|---|
+| Two callers use one yes at the same moment | Reproduced. Repaired in a test: ten cases, 10 of 10 each, separate processes, two of them with a real kill |
+| The held button changes its meaning | Reproduced. Repaired for everything the page shows: 20 of 20 on each of eight changes. Not yet built into the library |
+| Wrong tab in TextEdit | Test written, running |
+| Checks between keys, and a slow last look | Open |
+| Full job that survives a crash after Archive | Open |
+| Partial work shown in the tables | Corrected |
+| Map tested with replay off, closed apps, unseen apps | Open |
+| Pointer never checked | Open |
