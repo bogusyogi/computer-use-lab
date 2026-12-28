@@ -51,7 +51,12 @@ def read(reader,d,out):
         row['ms']=round(1000*(time.monotonic()-t));rows.append(row)
     Path(out).write_text(json.dumps(dict(reader=reader,rows=rows)))
 def boxes(a):
-    return [[float(v) for v in m] for m in re.findall(r'\[\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\]',a or '')]
+    """A box closed with the wrong bracket still counts, and the same box said twice is one box."""
+    out=[]
+    for m in re.findall(r'\[\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*[\]}]',a or ''):
+        x=[float(v) for v in m];w=lambda p,q,i:max(0,min(p[i+2],q[i+2])-max(p[i],q[i]))
+        if not any(w(x,o,0)*w(x,o,1)>=.5*max(1e-9,min((x[2]-x[0])*(x[3]-x[1]),(o[2]-o[0])*(o[3]-o[1]))) for o in out):out.append(x)
+    return out
 inside=lambda x,y,b:b['x']<=x<=b['x']+b['w'] and b['y']<=y<=b['y']+b['h']
 def hit(s,x,y):
     for b in s['items']:
