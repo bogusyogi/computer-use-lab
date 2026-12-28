@@ -6,10 +6,12 @@ Three things decide whether anything is sent, and they are read and written in o
   the worker still owns the job (epoch), the job still means the same (generation, not cancelled), and the yes is for exactly this, unused, in time.
 A step that adds something is sent once. Marked as sent and not proven is 'unknown': it is never sent again, and the job says so and stops there.
 """
-import hashlib,hmac,json,os,secrets,signal,sqlite3,subprocess,sys,threading,time
+import hashlib,hmac,json,os,secrets,signal,socket,sqlite3,subprocess,sys,threading,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from desk import seen
+# Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
+socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent
 TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0,base text default '');
 create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));

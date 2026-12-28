@@ -10,6 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from callers import CALLERS
+# Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
+socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent;DESK=os.environ.get('CUA_DESK')=='1';WIN=os.name=='nt';NL='\r\n' if DESK and WIN else '\n'
 MINE,THEIRS='My unsaved line','Their unsaved line'
 ITEMS=[dict(id='r17',name='Northwind quarterly report',by='Sales team',ref='NW-2041'),dict(id='r18',name='Northwind quarterly report',by='Finance team',ref='NW-2042'),dict(id='r19',name='Contoso quarterly report',by='Finance team',ref='CT-0007')]
