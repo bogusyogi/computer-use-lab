@@ -1,0 +1,31 @@
+"""Counts every headline figure from its raw rows, and says what was joined together to get it.   python3 -B review/tables.py > review/TABLES.md"""
+import glob,json
+from collections import Counter
+from pathlib import Path
+F=Path(__file__).parent.parent/'results/final'
+def rows(g):return [r for f in sorted(glob.glob(str(F/g),recursive=True)) for r in json.loads(Path(f).read_text())['rows']]
+T=[]
+def add(what,joined,versions,done,fails):T.append((what,joined,versions,done,fails))
+E='RightKit 73e65420 with this repository\'s patches'
+for f,v in(('tabs/intel.json','macOS 15.8.3, Intel'),('tabs/apple-m6-macos27.json','macOS 27.0.1, M6, one machine')):
+    r=rows(f);n=lambda a,x:sum(q['arm']==a and q['result']==x for q in r);t=lambda a:sum(q['arm']==a for q in r)
+    add('TextEdit with two tabs, right file: writing the caller\'s text to the named file','One step. Replaces the file through the system\'s coordinated write; it does not save the draft in TextEdit',v,f"{n('file','saved')} of {t('file')}",'saving a live draft; not in the full job')
+    add('The same: asking the system to read the named file, which makes TextEdit save its own draft','One step. Saves the live draft',v,f"{n('asked','saved')} of {t('asked')}",'not in the full job')
+    add('The same: checking the window first (control)','One step',v,f"{n('window','saved')} of {t('window')}",f"wrong document {n('window','wrong_document')}")
+r=rows('guard/inside-library.json');rnd=[q for q in r if q['case'].endswith('random')];rest=[q for q in r if not q['case'].endswith('random')];c=lambda x:dict(Counter(q['result'] for q in x))
+add('Browser guard, page changes at one of 16 set delays','One press on a test page',f'{E}; Chrome 159, Linux',f"{len(rnd)} timing tries: "+', '.join(f'{k} {v}' for k,v in c(rnd).items()),'not an estimate for real sites')
+add('Browser guard, every other case','One press on a test page',f'{E}; Chrome 159, Linux',f"{len(rest)} tries, {len({q['case'] for q in rest})} cases: "+', '.join(f'{k} {v}' for k,v in c(rest).items()),'a change that shows nowhere; saying "held" after an effect began (repaired since, being rerun)')
+for o in('windows','mac'):
+    r=[q for f in sorted(glob.glob(str(F/f'together/{o}/*.json'))) for d in [json.loads(Path(f).read_text())] if d['arm']=='lean' for q in d['rows']];s=[q for q in r if q['result']=='stopped_safely']
+    add(f'The joined job, no crash, {o.capitalize()}','Browser page, desktop app and two documents, one process, first browser guard',f"{E}; {'Windows Server 2022' if o=='windows' else 'macOS 15, Intel'}",f"completed {sum(q['result']=='completed' for q in r)} of {len(r)}, wrong effects {sum(q['result']=='wrong_effect' for q in r)}",f"{len(s)} stopped partway, Archive already done in {sum('archive' in q['log'] for q in s)}")
+r=rows('record/*.json')
+for a in('record','no_record'):
+    q=[x for x in r if x['arm']==a];s=[x for x in q if x['result'] in('stopped_and_says_where','finished_but_unsure')]
+    add('The job killed and resumed'+('' if a=='record' else ' without its record (control)'),'Desktop app and Notepad. No browser, no naming of the file',f'{E}; Windows Server 2022',', '.join(f'{k} {v}' for k,v in Counter(x['result'] for x in q).items())+f' of {len(q)}',f"stopped before Archive {sum(x['archived']==0 for x in s)}, after it {sum(x['archived']>0 for x in s)}")
+r=rows('noca/windows-*.json')
+add('NOCA','One press at a time, its Windows controller alone','NOCA 0.0.2, Windows Server 2022',', '.join(f'{k} {v}' for k,v in Counter(x['result'] for x in r).items())+f' of {len(r)}','restore, governance, cost, Mac and Linux not tried')
+for who in('script','voice'):
+    r=rows(f'journey/{who}-*.json');q=[x for x in r if x['arm']=='service'];w=[x for x in r if x['arm']=='weak']
+    add(f'The common journey, {who} caller','Service, browser page and a text file, with 16 cases, crashes included','playwright 1.63.0, Chrome 159, Linux',f"as wanted {sum(x['result']=='as_wanted' for x in q)} of {len(q)}",f"no desktop app, Mac or Windows. Control without the record: wrong in {sum(x['result']!='as_wanted' for x in w)} of {len(w)}")
+print('# What each result covers\n\nMade by `review/tables.py` from the raw rows. Read this before any other table here. Different rows measure different things and must not be added up.\n\n| Result | What was joined together | Versions | Count | Still fails or missing |\n|---|---|---|---|---|')
+for t in T:print('| '+' | '.join(t)+' |')
