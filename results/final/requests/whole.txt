@@ -1,0 +1,11 @@
+Measured once on dev.jsonl and heldout.tsv, after tuning on train.jsonl only:
+train/train.jsonl: sure and wrong 75 -> 11; right answers kept 341 of 363
+train/dev.jsonl: sure and wrong 14 -> 5; right answers kept 44 of 47
+heldout.tsv: sure and wrong 2 -> 0; right answers kept 89 of 92
+dev.tsv: sure and wrong 0 -> 0; right answers kept 25 of 25
+
+After two repairs made from what that measurement showed, so no longer unseen:
+train/train.jsonl: sure and wrong 75 -> 11; right answers kept 346 of 363
+train/dev.jsonl: sure and wrong 14 -> 4; right answers kept 46 of 47
+heldout.tsv: sure and wrong 2 -> 0; right answers kept 90 of 92
+dev.tsv: sure and wrong 0 -> 0; right answers kept 25 of 25
