@@ -1,6 +1,6 @@
 # Next assignment for CUA
 
-Keep the earlier cohorts and publish corrections separately. The durable work and native experiments are worth keeping. Pause the tool leaderboard and model sweep. Prove one full workflow survives an interruption and a second controller.
+Keep the earlier cohorts and publish corrections separately. The durable work and native experiments are worth keeping. Continue all tool, driver, model, OS and architecture comparisons alongside these fixes, including the [NOCA experiments](NOCA-CUA.md). Pursue each avenue until a demonstrated constraint blocks further work. Record the evidence for each blocker and continue the others. Prove one full workflow survives an interruption and a second controller.
 
 1. Reproduce the attached approval and browser cases on the pinned setup. The two-device test is sequential. Pausing one caller after validation produced two local sends in 5/5. Require one durable, exact claim across concurrent callers, crashes, changed permissions and retries. Keep a positive control that actually finishes.
 2. Retain live node binding and revalidate semantic intent. Your rename case replaces the node. Add same-node changes of action, row reuse, earlier pointer-down effects, frames and incomplete evidence. Score every receiving target. A blocked click alone cannot prove zero effects.
