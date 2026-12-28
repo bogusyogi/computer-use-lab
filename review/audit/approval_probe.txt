@@ -1,0 +1,15 @@
+yes 0 ('ok', '1') 1
+yes 1 ('ok', '1') 1
+yes 2 ('ok', '1') 1
+yes 3 ('ok', '1') 1
+yes 4 ('ok', '1') 1
+concurrent 0 ('missed', '0') 0
+concurrent 1 ('missed', '0') 0
+concurrent 2 ('missed', '0') 0
+concurrent 3 ('missed', '0') 0
+concurrent 4 ('missed', '0') 0
+staggered 0 ('sent_twice', '2') 2
+staggered 1 ('sent_twice', '2') 2
+staggered 2 ('sent_twice', '2') 2
+staggered 3 ('sent_twice', '2') 2
+staggered 4 ('sent_twice', '2') 2
