@@ -1,0 +1,44 @@
+name: rivals-web
+on:
+  push:
+    branches: [claude/cua-rivals]
+    paths: [rivals/web.py, .github/workflows/rivals-web.yml]
+permissions:
+  contents: read
+env:
+  REPS: 20
+jobs:
+  web:
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [playwright-mcp, browser-use, ours]
+        part: [a, b1, b2, c]
+        include:
+          - {tool: ours-once, part: c}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: One browser and the published tool
+        run: |
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
+          mkdir -p out
+          case ${{ matrix.tool }} in
+            playwright-mcp) npm install --silent --prefix r @playwright/mcp@0.0.88; (cd r; npm ls --all) > out/packages.txt ;;
+            browser-use) python3 -m venv bu; bu/bin/pip install -q browser-use==1.0.12; bu/bin/pip freeze > out/packages.txt ;;
+            ours*) pip install -q playwright==1.63.0; pip freeze | grep -i playwright > out/packages.txt ;;
+          esac
+      - name: Faults
+        run: |
+          export CU_CHROMIUM=/opt/c/chrome-linux64/chrome PYTHONIOENCODING=utf-8 ERR=out/stderr.txt PWMCP=$PWD/r/node_modules/@playwright/mcp/cli.js BROWSER_USE=$PWD/bu/bin/browser-use
+          export PINS="$(grep -iE '@playwright/mcp@|playwright(-core)?@|^browser-use=|^browser-harness=|^playwright=' out/packages.txt | tr -d '│├└─┬ ' | sort -u | tr '\n' ' ')"
+          set -o pipefail; python3 -B rivals/web.py out/${{ matrix.tool }}-${{ matrix.part }}.json ${{ matrix.tool }} $REPS ${{ matrix.part }} 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-${{ matrix.tool }}-${{ matrix.part }}
+          path: out

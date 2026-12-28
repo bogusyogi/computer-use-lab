@@ -102,9 +102,10 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | HeardRight's spotter and instant commands | **No, until you pointed it out** | Being joined to the desktop job |
 | Cua Driver | Yes, late | Windows done, Mac needs a permission |
 | agent-desktop 1.4.1 | Yes, late | Windows and Mac done |
-| Peekaboo, Pi Computer Use, OpenDive | **No** | Pick those that install cleanly, same faults |
-| Terminator, Windows-MCP | **No** | Same, on Windows |
-| Playwright MCP, Browser Use 1.x | **No** | Same page faults as the browser winner |
+| Peekaboo | Yes | 10 tries per case on a Mac, [Rivals.md](Rivals.md) |
+| Pi Computer Use, OpenDive | **No** | Same faults |
+| Terminator, Windows-MCP | Yes | 20 tries per case, [Rivals.md](Rivals.md) |
+| Playwright MCP, Browser Use 1.x | Yes | 20 tries per case, [Rivals.md](Rivals.md). Finding a moved button again was taken over from Playwright |
 | Screenpipe: reading limits, slowing down for heavy apps | **No** | Use its ideas in the idle-cost test, not its code (licence) |
 | NOCA: checks in stages, recovery rules | Windows service done | 165 tries. Good at not repeating, does not notice a changed meaning. Machine restore next |
 | MacWork, GUIrilla, OpenSky, Freefall: saved maps and replay | Read only | Compare in the map-without-replay test |
