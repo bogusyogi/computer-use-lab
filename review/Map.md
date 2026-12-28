@@ -1,6 +1,44 @@
 # Map or recipe (29 December)
 
-**No verdict.** The keep or drop bar in [mapstudy/PLAN.md](../mapstudy/PLAN.md) is scored on 10 tries a box. Only a 2-try Windows pilot has figures. No Mac figure exists. The full runs were stopped by a rule in the working session (see Walls), not by anything found in the study.
+## Verdict on Windows, 10 tries a box
+**The saved map does not meet the bar as a general feature. What earns its place is much smaller: remembering which menu or drop-down holds a hidden command.** The Mac has not run.
+
+Run 52379395630, windows-2022: Calculator, Paint, WordPad, 7-Zip and an Electron window of our own. 11 boxes, 110 tries per arm and condition. Rows in `results/final/mapstudy/windows`, scored by `mapstudy/score.py`. Times are medians over boxes of arm / live in the same job.
+
+| Arm | open | restart | out of date | wrong |
+|---|---:|---:|---:|---:|
+| live lookup | 1.00 | 1.00 | 1.00 | 0 |
+| map | 0.63 | 0.78 | 1.07 | 0 |
+| recipe | 0.86 | 0.93 | 1.01 | 0 |
+| both | 0.61 | 0.78 | 1.12 | 0 |
+| trust, no name check (control) | | | | 110 of 360 |
+
+Every arm that checks the live name finished all its tries, also with out-of-date data.
+
+**Against the bar, as worded beforehand**
+- Nothing lost, nothing wrong: met.
+- Fast enough (0.75 or less): met with the application open (0.63), missed after a restart (0.78).
+- Moves the pointer no more than live: missed by one try with the application open (30 against 29). A classic Windows menu moves it in every arm, so this is more likely chance than the map.
+- Repays its setup within 10 uses: in 5 of 11 boxes. In the others 14 uses to never.
+
+**Where the gain is** (split made after seeing the results)
+| | map, open | recipe, open | map, restart | recipe, restart |
+|---|---:|---:|---:|---:|
+| 6 commands under a menu or drop-down | 0.21 | 0.25 | 0.22 | 0.26 |
+| 5 controls already showing | 1.00 | 1.00 | 0.89 | 1.00 |
+
+- For hidden commands both save about three quarters. The map takes 3 to 20 KB and up to 7 s to build; the recipe 43 to 148 bytes.
+- So the thing to keep is the opener's name. That is tested on the Mac as a prediction written down first (PLAN.md).
+- The size of the gain depends on live lookup opening menus one at a time. A caller that guesses the right menu pays less.
+- Out of date, saved data costs 1 to 12% and does no harm, because the name is checked. Without the check it did the wrong thing in 110 of 360.
+
+**Closed applications:** 88 programs named from system information alone, starting nothing. 50 of 70 requests right either way; 248 ms read on request, 2 ms from a stored list. The control was then found in 40 of 40. Both kinds of miss repeat: Calculator's real program was named instead of its launcher (scored wrong, as fixed beforehand), and a video request that no application was meant to fit got Media Player.
+
+**Electron:** 16 named controls with or without the accessibility switch, 10 of 10. First find 264 ms by default, 35 ms with it.
+
+**Idle:** no measurable processor time in 20 s, and under 1 MB for holding the map or a live picture. Calculator only.
+
+# The pilot, 2 tries a box, replaced by the above
 
 Fixed before any run: targets, expected results, arms and bar (commit 3272b4a). Pilot code: b50a69e, [run 52376769202](https://github.com/bogusyogi/computer-use-lab/actions/runs/52376769202). windows-2022 (build 20348): Calculator, Paint, WordPad, 7-Zip 26.06 and an Electron 37.2.0 window of our own. Times are compared only inside one job.
 
@@ -63,7 +101,7 @@ Trusting the stored position pressed "Remove report" in the second Electron buil
 No macOS permission prompt has been met, because nothing has run there.
 
 ## Not run
-Every Mac figure (the Mac driver had not been compiled when this was written). Windows at 10 tries. The Calculator "shifted" condition. The corrected Electron map.
+Every Mac figure. The Mac driver typechecks and has not been run.
 
 ## To finish
-On `claude/cua-map`, write 10 into `mapstudy/reps-win` and `mapstudy/reps-mac`, commit without "skip ci" and push. Each file starts its own workflow. Check the Mac build job first, since a fault in `mapstudy/mac.swift` would only show there.
+On `claude/cua-map`, write 10 into `mapstudy/reps-mac`, commit without "skip ci" and push. Check the Mac build job first.

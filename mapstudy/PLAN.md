@@ -33,3 +33,10 @@ The same rule is applied to the recipe. What the map adds is "both" against "rec
 
 ## Closed applications
 Name the application from information on disk alone, starting nothing, then start it and find a live control. Two ways: **live** reads the information when asked; **map** reads a catalogue built earlier. Naming rule, fixed now: an application scores 4 if it declares the file extension asked for, plus 1 for each request word found among its name, document type names and menu titles. The highest score wins; a top score under 2 means "no application", a tie means "ambiguous".
+
+## Added after the Windows round, before any Mac run (29 December)
+The bar above stays as it is. On Windows the whole gain came from commands that are not showing until something is opened. That split was seen in the results, so on Windows it is a finding and not a test. Predicted for the Mac, to be scored there:
+1. Commands under a menu or drop-down: map median at or below 0.5 of live, in the open and the restart condition.
+2. Controls already showing: map median above 0.75 of live.
+3. For hidden commands the recipe alone, which is little more than the name of what to open, is within 0.1 of the map.
+Which targets are hidden is decided by whether live lookup had to open something to find them ("explored"), not by hand.
