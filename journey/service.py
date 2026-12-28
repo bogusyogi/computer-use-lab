@@ -9,8 +9,9 @@ A step that adds something is sent once. Marked as sent and not proven is 'unkno
 import hashlib,hmac,json,os,secrets,signal,sqlite3,subprocess,sys,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
+from desk import seen
 H=Path(__file__).parent
-TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0);
+TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0,base text default '');
 create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));
 create table if not exists steps(job text,name text,state text,note text,at real,primary key(job,name));
 create table if not exists calls(request text primary key,answer text);
@@ -26,6 +27,11 @@ class Tx:
 class No(Exception):pass
 def digest(job,item,document):return hashlib.sha256(json.dumps([job['id'],job['generation'],'archive once, then add its reference to the document',item,document],sort_keys=True).encode()).hexdigest()
 def alive(pid):
+    if os.name=='nt':
+        # There, os.kill(pid, 0) would end the process.
+        import ctypes;k=ctypes.WinDLL('kernel32');k.OpenProcess.restype=ctypes.c_void_p;h=k.OpenProcess(0x101000,False,pid) if pid else None
+        if not h:return False
+        w=k.WaitForSingleObject(ctypes.c_void_p(h),0);k.CloseHandle(ctypes.c_void_p(h));return w==258
     try:os.kill(pid,0);return pid>0
     except OSError:return False
 def say(c,job,text):c.execute("update speech set state='stopped' where job=? and state='playing'",(job,));c.execute("insert into speech(job,text,state) values(?,?,'playing')",(job,text))
@@ -56,7 +62,7 @@ class Service:
         return j
     def do_begin(s,c,m):
         g=m['goal'];assert set(g)=={'site','report','document'},'the goal names a site, a report and a document';job='j'+hashlib.sha256(m['request'].encode()).hexdigest()[:8]
-        with Tx(c):c.execute("insert or ignore into jobs(id,request,goal,state) values(?,?,?,'working')",(job,m['request'],json.dumps(g)));say(c,job,'Looking for the report.')
+        with Tx(c):c.execute("insert or ignore into jobs(id,request,goal,state,base) values(?,?,?,'working',?)",(job,m['request'],json.dumps(g),seen(g['document'])));say(c,job,'Looking for the report.')
         s.wake(c,job);return dict(ok=True,job=job)
     def do_choose(s,c,m):
         """which: a number, or 'other' where there are two."""
@@ -114,7 +120,7 @@ class Worker:
         """For the tests: die here, or wait here until told. Nothing is set in ordinary use."""
         r=s.c.execute('select state from hooks where name=?',(name,)).fetchone()
         if not r:return
-        if r['state']=='die':s.c.execute("update hooks set state='died' where name=?",(name,));os.kill(os.getpid(),signal.SIGKILL)
+        if r['state']=='die':s.c.execute("update hooks set state='died' where name=?",(name,));os.kill(os.getpid(),getattr(signal,'SIGKILL',signal.SIGTERM))
         if r['state']=='wait':
             s.c.execute("update hooks set state='waiting' where name=?",(name,));end=time.time()+20
             while time.time()<end and s.c.execute('select state from hooks where name=?',(name,)).fetchone()['state']=='waiting':time.sleep(.02)
@@ -149,8 +155,8 @@ class Worker:
             j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
             if j['state'] not in('working','ready') or j['pid']!=os.getpid() and alive(j['pid']):return
             c.execute('update jobs set pid=?,epoch=epoch+1 where id=?',(os.getpid(),s.id));s.epoch=j['epoch']+1
-        from adapters import Document,Site
-        g=json.loads(j['goal']);site=Site(g['site']);doc=Document(g['document'])
+        from adapters import Site,document
+        g=json.loads(j['goal']);site=Site(g['site']);doc=document(g['document'],j['base'])
         try:
             if j['state']=='working':
                 x=site.find(g['report']);s.hook('found')

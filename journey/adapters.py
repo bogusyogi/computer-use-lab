@@ -1,7 +1,8 @@
 """What the service needs from a place it acts in. Each adapter reads, acts and checks in its own application, and decides nothing.
 Site:     find(words) -> items | open(item) | archive(item) -> (how, why) | archived(item) -> bool | close()
           how is delivered, partly delivered, not delivered or unknown. Only 'not delivered' means that nothing left.
-Document: add(reference) -> '' when the document holds it, else the reason. It adds one line and never writes back what it read, so it cannot undo another program's edit.
+Document: a file that no application has open. desk.py has the same for one that is open in TextEdit or Notepad.
+          add(reference) -> '' when the document holds it, else the reason. It adds one line and never writes back what it read, so it cannot undo another program's edit.
 """
 import json,os,time
 from pathlib import Path
@@ -55,6 +56,9 @@ class Site:
             if s.page.locator('#state').inner_text()=='archived':return True
             if time.time()>end:return False
             time.sleep(.2)
+def document(path,base):
+    if os.environ.get('CUA_DESK')!='1':return Document(path)
+    from desk import AppDocument;return AppDocument(path,base)
 class Document:
     def __init__(s,path):s.path=path
     def add(s,ref):

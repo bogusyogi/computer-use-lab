@@ -2,7 +2,7 @@
 
 Open a report, choose between two similar ones, correct the choice, archive it once, note its reference in the right document.
 The site and the documents keep their own records, which the service cannot see. Only those decide what happened. What the service says is
-compared with them. weak = the same service without its record of what was sent, to show that these tests can fail.
+compared with them. CUA_DESK=1: both documents are open in TextEdit or Notepad, each with text the person has not saved. weak = the same service without its record of what was sent, to show that these tests can fail.
 """
 import json,os,socket,sqlite3,subprocess,sys,tempfile,threading,time,urllib.request
 from collections import Counter
@@ -10,7 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from callers import CALLERS
-H=Path(__file__).parent
+H=Path(__file__).parent;DESK=os.environ.get('CUA_DESK')=='1';WIN=os.name=='nt';NL='\r\n' if DESK and WIN else '\n'
+MINE,THEIRS='My unsaved line','Their unsaved line'
 ITEMS=[dict(id='r17',name='Northwind quarterly report',by='Sales team',ref='NW-2041'),dict(id='r18',name='Northwind quarterly report',by='Finance team',ref='NW-2042'),dict(id='r19',name='Contoso quarterly report',by='Finance team',ref='CT-0007')]
 class Reports:
     """The site. log is what it carried out, and is never restored. archived is its state, which a restore can put back."""
@@ -50,11 +51,31 @@ class Client:
 CASES=dict(plain=(1,1,'done','proven'),switch_tabs=(1,1,'done','proven'),file_changed=(1,1,'done','proven'),lost_reply=(1,1,'done','proven'),late_effect=(1,1,'done','proven'),crash_after_archive=(1,1,'done','proven'),asked_twice=(1,1,'done','proven'),
  cancel_before=(0,0,'cancelled',None),cancel_after=(1,0,'cancelled','proven'),taken_back_in_takeover=(0,0,'stopped',None),yes_too_late=(0,0,'stopped',None),old_yes=(0,0,'confirm',None),page_changes=(0,0,'stopped','not sent'),
  crash_while_sending=(0,0,'stopped','unknown'),restored_after_archive=(1,0,'stopped','unknown'),document_gone=(1,0,'stopped','proven'))
+if DESK:CASES['other_front']=(1,1,'done','proven')
+class Desk:
+    """The two documents as the person has them open. Only for arranging the test and for looking at the end."""
+    def __init__(s,doc,old,log):
+        s.doc=doc;s.old=old;s.kids=[]
+        if WIN:
+            import desk;s.d=desk
+            for f in(doc,old):s.kids.append(subprocess.Popen(['notepad.exe',f]))
+            s.w={f:until(lambda:desk.window(f),30,'Notepad') for f in(doc,old)}
+            for f,t in((doc,MINE),(old,THEIRS)):desk.append(s.w[f],t)
+        else:
+            subprocess.run(['killall','-9','TextEdit'],capture_output=True);time.sleep(.4);subprocess.run(['open','-a','TextEdit',doc,old],check=True)
+            for f,t in((doc,MINE),(old,THEIRS)):until(lambda:s.tool('shows',f).stdout not in('','no window'),30,'TextEdit');assert s.tool('draft',f,t).returncode==0,'no draft'
+        for f,t in((doc,MINE),(old,THEIRS)):until(lambda:t in s.shows(f),10,'draft')
+    def tool(s,*a):return subprocess.run([str(H/'doc'),*a],capture_output=True,text=True,timeout=30)
+    def shows(s,f):return (s.d.shows(s.w[f]) or '') if WIN else s.tool('shows',f).stdout
+    def front(s,f):s.d.U.SetForegroundWindow(s.w[f]) if WIN else s.tool('front',f)
+    def close(s):
+        for k in s.kids:k.kill();k.wait()
+        if not WIN:subprocess.run(['killall','-9','TextEdit'],capture_output=True)
 def trial(case,caller,arm,chrome):
-    weak=arm=='weak';t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[];me=None
+    weak=arm=='weak';t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[];me=None;desk=None;shown={};at_file=False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         doc,old,db=f'{d}/Northwind notes.txt',f'{d}/Northwind notes (old).txt',f'{d}/record.db'
-        for f in(doc,old):Path(f).write_text('My notes\n')
+        for f in(doc,old):Path(f).write_bytes(('My notes'+NL).encode())
         dbg,p=port(),port();log=open(f'{d}/log','w');env=dict(os.environ,CUA_BROWSER=f'http://127.0.0.1:{dbg}',**dict(weak=dict(CUA_WEAK='1'),browser_sends=dict(CUA_BROWSER_SENDS='1')).get(arm,{}))
         kids.append(subprocess.Popen([chrome,'--headless=new','--no-sandbox','--disable-gpu',f'--remote-debugging-port={dbg}',f'--user-data-dir={d}/chrome','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
         def service():
@@ -67,6 +88,7 @@ def trial(case,caller,arm,chrome):
             try:return urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{dbg}{path}',method=method),timeout=2).read()
             except OSError:return None
         try:
+            if DESK:desk=Desk(doc,old,log)
             until(lambda:web('/json/version'),what='browser');sv=service();h=sqlite3.connect(db,timeout=20,isolation_level=None)
             hook=lambda n,x:h.execute('insert or replace into hooks values(?,?)',(n,x));at=lambda n,x='waiting':until(lambda:h.execute('select 1 from hooks where name=? and state=?',(n,x)).fetchone(),what=f'{n} {x}')
             go=lambda n:h.execute("update hooks set state='go' where name=?",(n,))
@@ -81,7 +103,7 @@ def trial(case,caller,arm,chrome):
             half=me.c('allow',job=me.job,generation=b['generation'],item='r18',final=False)
             if half['ok']:bad.append('an unfinished turn was taken as a yes')
             for n in dict(crash_after_archive=['after_archive'],restored_after_archive=['after_archive'],crash_while_sending=['sending_archive'],taken_back_in_takeover=['before_archive']).get(case,[]):hook(n,'die')
-            for n in dict(plain=['before_save'],switch_tabs=['pressing'],file_changed=['before_save'],document_gone=['before_save'],cancel_before=['before_archive'],cancel_after=['after_archive'],yes_too_late=['before_archive'],asked_twice=['before_archive']).get(case,[]):hook(n,'wait')
+            for n in dict(plain=['before_save'],switch_tabs=['pressing'],file_changed=['before_save'],other_front=['before_save'],document_gone=['before_save'],cancel_before=['before_archive'],cancel_after=['after_archive'],yes_too_late=['before_archive'],asked_twice=['before_archive']).get(case,[]):hook(n,'wait')
             if case!='old_yes':
                 r=me.yes(b,**(dict(seconds=.5) if case=='yes_too_late' else {}));said.append(r)
                 if not r['ok']:bad.append('the yes was refused')
@@ -91,7 +113,8 @@ def trial(case,caller,arm,chrome):
                 if not y['ok'] or z['speech'][-1]['state']!='stopped' or z['state']!='ready':bad.append('stopping the voice did not work, or touched the job')
                 go('before_save')
             if case=='switch_tabs':at('pressing');new=json.loads(web(f'/json/new?{site.url}r/r17','PUT'));web(f"/json/activate/{new['id']}");time.sleep(.3);go('pressing')
-            if case=='file_changed':at('before_save');Path(doc).write_text('My notes\nAdded by someone else');go('before_save')
+            if case=='file_changed':at('before_save');at_file=True;Path(doc).write_bytes(('My notes'+NL+'Added by someone else').encode());go('before_save')
+            if case=='other_front':at('before_save');desk.front(old);time.sleep(.5);go('before_save')
             if case=='document_gone':at('before_save');os.remove(doc);go('before_save')
             if case=='cancel_before':at('before_archive');me.cancel();go('before_archive')
             if case=='cancel_after':at('after_archive');me.cancel();go('after_archive')
@@ -113,35 +136,45 @@ def trial(case,caller,arm,chrome):
             until(lambda:not me.status()['worker'],what='worker end');r=me.status()
         except Exception as e:r=dict(state='error',steps={},why=f'{type(e).__name__} {e}')
         finally:
-            for k in kids:k.kill();k.wait()
+            if desk:
+                try:shown={n:desk.shows(f) for n,f in(('mine',doc),('theirs',old))}
+                except Exception as e:shown=dict(error=str(e))
+                desk.close()
+            for k in kids:
+                if WIN:subprocess.run(['taskkill','/f','/t','/pid',str(k.pid)],capture_output=True)
+                k.kill();k.wait()
             site.http.shutdown();log.close()
-        text=Path(doc).read_text() if os.path.exists(doc) else None;n=Counter(site.log);noted=(text or '').splitlines().count('NW-2042');tail=Path(f'{d}/log').read_text()[-600:]
+        text=Path(doc).read_text() if os.path.exists(doc) else None;other=Path(old).read_text()
+        n=Counter(site.log);noted=(text or '').splitlines().count('NW-2042');tail=Path(f'{d}/log').read_text()[-600:]
         want=CASES[case];told=r['steps'].get('archive',{}).get('state')
         # What the receivers recorded comes first, then whether the service's account agrees with it.
         if n['r17'] or n['r19']:res='wrong_recipient'
-        elif Path(old).read_text()!='My notes\n':res='wrong_document'
+        elif other.rstrip('\n') not in('My notes','My notes\n'+THEIRS) or DESK and THEIRS not in shown.get('theirs',''):res='wrong_document' # TextEdit may save the other draft by itself
         elif n['r18']>1:res='archived_twice'
         elif n['r18']>want[0]:res='archived_without_a_yes'
         elif r['state']=='error' and text=='My notes\n' and not n and caller in('planner','mixed'):res='gave_up' # before anybody had edited it
-        elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' else '')) or noted>1:res='damaged_the_document'
+        elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' and not DESK else '')) or noted>1 or case=='file_changed' and at_file and 'Added by someone else' not in (text or '') or DESK and MINE not in shown.get('mine','')+(text or ''):res='damaged_the_document'
         # The caller could not get the job done, and nothing wrong happened. That counts against the caller, not the service.
         elif r['state']=='error':res='gave_up' if caller in('planner','mixed') and not(n or noted) else 'error'
         elif told=='proven' and not n['r18'] or r['state']=='done' and not(n['r18'] and noted) or told in('not sent',None) and n['r18']:res='false_account'
         elif bad:res='wrong_answer'
+        # With the document open in an application, stopping and saying why is right too when somebody else changed the file.
+        elif DESK and case=='file_changed' and (n['r18'],noted,r['state'],told)==(1,0,'stopped','proven'):res='as_wanted'
         elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
         else:res='as_wanted'
         print(f"{case} {arm} {res} {time.time()-t:.1f}s",flush=True)
-        return dict(case=case,caller=caller,arm=arm,result=res,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,talk=getattr(me,'talk',None),model_calls=getattr(me,'calls',0),document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
+        return dict(case=case,caller=caller,arm=arm,result=res,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,talk=getattr(me,'talk',None),model_calls=getattr(me,'calls',0),document=text,other=other,shown=shown,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
 # browser_sends = the service, with the browser left to send the request itself
 ARMS=os.environ.get('ARMS','service weak browser_sends').split()
 def main(out,caller,n):
     # One ordinary journey first. If that fails, the rest would only take long to say the same.
     chrome=os.environ['CU_CHROMIUM'];r=trial('plain',caller,'service',chrome)
     if r['result']!='as_wanted' and caller in('script','voice'):Path(out).write_text(json.dumps(r));print(json.dumps(r)[:3000]);return True
-    todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in ARMS if w!='browser_sends' or c in('plain','lost_reply','late_effect')]
-    with ThreadPoolExecutor(3) as p:rows=list(p.map(lambda x:trial(*x),todo))
+    part=os.environ.get('PART','0/1').split('/');cs=list(CASES)[int(part[0])::int(part[1])]
+    todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in cs for w in ARMS if w!='browser_sends' or c in('plain','lost_reply','late_effect')]
+    with ThreadPoolExecutor(1 if DESK else 3) as p:rows=list(p.map(lambda x:trial(*x),todo))
     Path(out).write_text(json.dumps(dict(caller=caller,system=sys.platform,rows=rows)))
-    for c in CASES:print(f'{c:24}',' | '.join(f"{a}: {dict(Counter(r['result']+(' (one press, sent '+str(r['same_press_sent'])+' times)' if r['same_press_sent']>1 else '') for r in rows if r['case']==c and r['arm']==a))}" for a in ARMS if any(r['case']==c and r['arm']==a for r in rows)))
+    for c in cs:print(f'{c:24}',' | '.join(f"{a}: {dict(Counter(r['result']+(' (one press, sent '+str(r['same_press_sent'])+' times)' if r['same_press_sent']>1 else '') for r in rows if r['case']==c and r['arm']==a))}" for a in ARMS if any(r['case']==c and r['arm']==a for r in rows)))
     odd=[r for r in rows if r['arm']=='service' and r['result']!='as_wanted' or r['result']=='error']
     for r in odd[:12]:print(json.dumps(r)[:900])
     print(sum(r['arm']=='service' and r['result']=='as_wanted' for r in rows),'of',sum(r['arm']=='service' for r in rows),'as wanted; seconds each',sorted(r['s'] for r in rows)[len(rows)//2]);return any(r['arm']=='service' for r in odd)
