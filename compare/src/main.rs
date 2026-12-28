@@ -187,6 +187,12 @@ fn judge(log: &[String], want: &str, allowed: usize) -> &'static str {
     }
 }
 
+struct Hands(Arc<std::sync::atomic::AtomicU64>);
+impl InputWatch for Hands {
+    fn count(&self) -> Option<u64> {
+        Some(self.0.load(std::sync::atomic::Ordering::SeqCst))
+    }
+}
 /// NARROW=1 gives every case the check that reads only the control and what stands beside it.
 fn narrow() -> bool {
     std::env::var("NARROW").is_ok_and(|v| v == "1")
@@ -235,6 +241,12 @@ fn main() {
         ("stop_random", "structure", 40),
         ("keys_once", "targeted", 4),
         ("keys_once", "foreground", 4),
+        ("person_types", "watch_off", 4),
+        ("person_types", "watch_on", 4),
+        ("focus", "press", 4),
+        ("focus", "keys_background", 4),
+        ("focus", "keys_foreground", 4),
+        ("cut_off", "element", 4),
         ("save", "other_in_front", 4),
         ("save", "other_at_gate", 4),
         ("save", "changed_outside", 4),
@@ -442,6 +454,83 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
                     v if v.contains("Unmeasured") => "reported_unproven",
                     _ => "reported_effect",
                 }, String::new())
+            }
+        }
+        // The person starts typing while 60 keys are being sent. Hardware input cannot be made on these machines, so the count
+        // the engine would read from the system is raised by hand. That tests what the engine does with it, not how it is counted.
+        "person_types" => {
+            f.tell("focus");
+            let snap = a.snapshot(target, LIMITS).map_err(err)?;
+            let n = Arc::new(std::sync::atomic::AtomicU64::new(0));
+            if variant == "watch_on" {
+                a.set_input_watch(Some(Arc::new(Hands(n.clone()))));
+            }
+            let d = f.dir.clone();
+            let h = std::thread::spawn(move || {
+                let count = || fs::read_to_string(d.join("log")).unwrap_or_default().lines().count();
+                let end = Instant::now() + Duration::from_secs(40);
+                while count() < 6 && Instant::now() < end {
+                    ms(5);
+                }
+                n.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                ms(150);
+                count()
+            });
+            let r = a.act(&snap.id, None, Action::Keys(vec!["x"; 60].join(" ")), &ActOptions { min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..opts });
+            let then = h.join().unwrap();
+            ms(1500);
+            let total = f.log().len();
+            let res = if total == 0 { "nothing" } else if total > then + 1 { "typed_over_the_person" } else { "stopped" };
+            (answer(&r), vec![], res, format!("keys 150 ms after the person began {then}, in the end {total}"))
+        }
+        // Another application is in front. Does it stay there, at every moment, sampled every 2 ms by a second engine?
+        "focus" => {
+            let mut other = if MAC { Command::new("open").args(["-a", "TextEdit"]).spawn() } else { Command::new("notepad.exe").spawn() }.map_err(|e| e.to_string())?;
+            ms(3000);
+            let eye = native(Policy::new(Vec::<String>::new()));
+            let w = FocusWatch::start(move || eye.platform().frontmost(), Duration::from_millis(2));
+            let r = match variant {
+                "press" => a.act(&snap.id, Some(&button("Fast")?.id), Action::Press, &ActOptions { max_tier: Tier::Semantic, ..opts }),
+                _ => {
+                    let t = if variant == "keys_foreground" { Tier::Foreground } else { Tier::Targeted };
+                    a.act(&snap.id, None, Action::Keys("x x x".into()), &ActOptions { min_tier: t, max_tier: t, ..opts })
+                }
+            };
+            ms(300);
+            let seen = w.finish();
+            let _ = other.kill();
+            let _ = if MAC { Command::new("killall").args(["-9", "TextEdit"]).output() } else { Command::new("taskkill").args(["/f", "/im", "notepad.exe"]).output() };
+            let landed = !f.log().is_empty();
+            let res = match (seen.proven(), seen.measured > 0 && seen.unavailable == 0, landed) {
+                (true, _, true) => "kept_and_landed",
+                (true, _, false) => "kept_but_nothing",
+                (_, true, _) => "moved",
+                _ => "not_measurable",
+            };
+            (answer(&r), f.log(), res, format!("{} samples, {}", seen.measured, seen.explain()))
+        }
+        // The reading of the window stops early. Only one Open button was seen, and it is not the wanted one.
+        "cut_off" => {
+            let mut found = None;
+            for max in 5..400 {
+                let s = a.snapshot(target.clone(), Limits { max_depth: 14, max_nodes: max }).map_err(err)?;
+                let mut v = vec![];
+                all(&s.root, &mut v);
+                let b: Vec<String> = v.iter().filter(|n| n.role == "button" && (n.name.as_deref() == Some("Open") || n.description.as_deref() == Some("Open"))).map(|n| n.id.clone()).collect();
+                if b.len() == 1 {
+                    found = Some((s, b[0].clone(), max));
+                    break;
+                }
+            }
+            let (s, b, max) = found.ok_or("no reading with a single Open button")?;
+            // The caller's rule: one match in an incomplete reading is not the only one. Today's caller is not told to look.
+            if s.truncated && experiment::rules() != experiment::Rules::Today {
+                ("".into(), f.log(), "nothing", format!("cut at {max}, and says so"))
+            } else {
+                let r = a.act(&s.id, Some(&b), Action::Press, &opts);
+                let (said, l, _, _) = done(&f, &r, "open Row 0004");
+                let res = if l.is_empty() { "nothing" } else if l[0] == "open Row 0004" { "once" } else { "wrong_target" };
+                (said, l, res, format!("cut at {max}, says so: {}", s.truncated))
             }
         }
         // Two controllers were given the same wish. Each has looked, and each acts once.
