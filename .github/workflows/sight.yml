@@ -2,7 +2,7 @@ name: sight
 on:
   push:
     branches: [claude/rightkit-compare]
-    paths: [sight/**, .github/workflows/sight.yml]
+    paths: [sight/sight.py, .github/workflows/sight.yml]
 permissions:
   contents: read
 jobs:

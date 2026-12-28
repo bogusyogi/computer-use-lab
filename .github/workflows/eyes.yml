@@ -1,0 +1,67 @@
+name: eyes
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [sight/eyes.py, sight/vision.swift, .github/workflows/eyes.yml]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; pip install -q playwright==1.63.0 numpy scipy pillow
+          CU_CHROMIUM=/opt/c/chrome-linux64/chrome python3 -B sight/eyes.py make screens 5
+      - uses: actions/upload-artifact@v4
+        with: {name: screens, path: screens}
+  read:
+    needs: make
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {reader: shapes, os: ubuntu-24.04}
+          - {reader: rapid, os: ubuntu-24.04}
+          - {reader: windows, os: windows-2022}
+          - {reader: apple, os: macos-15}
+          - {reader: vl, os: ubuntu-24.04, repo: LFM3-VL-2B-GGUF, model: LFM3-VL-2B-Q4_K_M.gguf, eye: mmproj-LFM3-VL-2B-Q8_0.gguf}
+          - {reader: omni, os: ubuntu-24.04, repo: LFM3-Omni-2B-GGUF, model: LFM3-Omni-2B-Q4_K_M.gguf, eye: mmproj-LFM3-Omni-2B-Q8_0.gguf}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: screens, path: screens}
+      - run: |
+          mkdir -p out; R=${{ matrix.reader }}
+          [ $R = apple ] || { python3 -m pip install -q numpy scipy pillow playwright==1.63.0 || python -m pip install -q numpy scipy pillow playwright==1.63.0; }
+          case $R in
+            shapes) sudo apt-get install -y -qq tesseract-ocr >/dev/null;;
+            rapid) pip install -q rapidocr==3.10.1 onnxruntime;;
+            windows) python -m pip install -q winocr;;
+            apple) swiftc -O sight/vision.swift -o v; ./v screens out/apple.json; exit;;
+            vl|omni) curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13741/llama-b13741-bin-ubuntu-x64.tar.gz | tar xz
+              for f in ${{ matrix.model }} ${{ matrix.eye }}; do curl -fsSLo $f https://huggingface.co/LiquidAI/${{ matrix.repo }}/resolve/main/$f; sha256sum $f; done
+              S=$(find . -name llama-server -type f | head -1); $S -m ${{ matrix.model }} --mmproj ${{ matrix.eye }} --reasoning off -c 8192 --port 8080 > server.log 2>&1 &
+              for i in $(seq 90); do curl -fs http://127.0.0.1:8080/health && break; sleep 2; done; tail -3 server.log;;
+          esac
+          P=python3; [ $R = windows ] && P=python; $P -B sight/eyes.py read $R screens out/$R.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: read-${{ matrix.reader }}, path: out}
+  score:
+    needs: read
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: all}
+      - run: pip install -q numpy scipy pillow playwright==1.63.0; cp all/read-*/*.json all/screens/; mkdir out; python3 -B sight/eyes.py score out/eyes.json $(ls all/screens/*.json | grep -v screens.json) | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: eyes, path: out}
