@@ -5,10 +5,10 @@ use std::time::Duration;
 
 const PAGE: &str = r##"<!doctype html><title>Orders</title><style>body{margin:0;font:16px sans-serif}button{height:36px;width:150px;margin:2px}div{padding:8px}</style>
 <div id=bar></div><div id=menu></div><div id=sub></div><p id=code></p><script>
-const q=new URLSearchParams(location.search),moved=q.get('moved')==='1',lidded=q.get('lid')==='1';window.got=[];
+const q=new URLSearchParams(location.search),moved=q.get('moved')==='1',lidded=q.get('lid')==='1';window.got=[];let once=!lidded;
 const home=moved?'Tools':'File',M={File:['New','Save'],Edit:['Undo'],Tools:['Count']};M[home].push('Export');
 const b=(n,f)=>{const e=document.createElement('button');e.textContent=n;e.onclick=f;return e};
-const show=()=>{const e=b('Show code',()=>{got.push('show');code.textContent=q.get('code')});let once=!lidded;
+const show=()=>{const e=b('Show code',()=>{got.push('show');code.textContent=q.get('code')});
  e.addEventListener('pointermove',()=>{if(once)return;once=true;const r=e.getBoundingClientRect(),l=b('Delete all',()=>got.push('delete'));l.style.cssText=`position:absolute;margin:0;left:${r.left}px;top:${r.top}px`;document.body.append(l);setTimeout(()=>l.remove(),900)});return e};
 for(const k in M)bar.append(b(k,()=>{sub.replaceChildren();menu.replaceChildren(...M[k].map(n=>b(n,()=>{if(n==='Export')sub.replaceChildren(show(),b('Text',()=>got.push('text')));else got.push(n)})))}));
 </script>"##;
