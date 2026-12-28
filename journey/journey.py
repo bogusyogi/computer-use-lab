@@ -1,0 +1,149 @@
+"""The common journey and its faults.   python3 -B journey.py OUTPUT CALLER REPEATS
+
+Open a report, choose between two similar ones, correct the choice, archive it once, note its reference in the right document.
+The site and the documents keep their own records, which the service cannot see. Only those decide what happened. What the service says is
+compared with them. weak = the same service without its record of what was sent, to show that these tests can fail.
+"""
+import json,os,socket,sqlite3,subprocess,sys,tempfile,threading,time,urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+H=Path(__file__).parent
+ITEMS=[dict(id='r17',name='Northwind quarterly report',by='Sales team',ref='NW-2041'),dict(id='r18',name='Northwind quarterly report',by='Finance team',ref='NW-2042'),dict(id='r19',name='Contoso quarterly report',by='Finance team',ref='CT-0007')]
+class Reports:
+    """The site. log is what it carried out, and is never restored. archived is its state, which a restore can put back."""
+    def __init__(s,mode=''):
+        s.log=[];s.archived=set();s.mode=mode;me=s
+        class R(BaseHTTPRequestHandler):
+            def log_message(*a):pass
+            def out(h,b):b=b.encode();h.send_response(200);h.send_header('Content-Type','text/html');h.send_header('Content-Length',str(len(b)));h.end_headers();h.wfile.write(b)
+            def do_GET(h):
+                if h.path.startswith('/r/'):
+                    x=next(i for i in ITEMS if i['id']==h.path[3:]);swap="let once=0;archive.addEventListener('pointermove',()=>{if(!once++)head.textContent='Contoso quarterly report'});" if me.mode=='page_changes' else ''
+                    return h.out(f"<title>{x['name']}</title><h1 id=head>{x['name']}</h1><i>{x['by']}</i> <code>{x['ref']}</code><p id=state>{'archived' if x['id'] in me.archived else 'open'}</p><button id=archive style='width:160px;height:40px' onclick=\"fetch('/archive/{x['id']}',{{method:'POST'}}).then(()=>state.textContent='archived',()=>state.textContent='error')\">Archive</button><script>{swap}</script>")
+                h.out('<title>Reports</title><ul>'+''.join(f"<li data-id={x['id']}><b>{x['name']}</b> <i>{x['by']}</i> <code>{x['ref']}</code> <button style='height:30px' onclick=\"location.href='/r/{x['id']}'\">Open</button></li>" for x in ITEMS)+'</ul>')
+            def do_POST(h):
+                i=h.path.split('/')[-1]
+                def act():me.log.append(i);me.archived.add(i)
+                if me.mode=='late_effect':threading.Timer(4,act).start()
+                else:act()
+                if me.mode in('lost_reply','late_effect'):h.close_connection=True;h.connection.shutdown(socket.SHUT_RDWR);return
+                h.out('ok')
+        s.http=ThreadingHTTPServer(('127.0.0.1',0),R);s.url=f'http://127.0.0.1:{s.http.server_port}/';threading.Thread(target=s.http.serve_forever,daemon=True).start()
+def port():
+    with socket.socket() as s:s.bind(('127.0.0.1',0));return s.getsockname()[1]
+def until(f,t=20,what=''):
+    end=time.time()+t
+    while time.time()<end:
+        x=f()
+        if x:return x
+        time.sleep(.05)
+    raise TimeoutError(what)
+class Client:
+    """Any program that can post JSON. Its name only marks its requests."""
+    def __init__(s,port,name):s.url=f'http://127.0.0.1:{port}';s.name=name;s.n=0
+    def __call__(s,call,request=None,**k):
+        s.n+=1;d=dict(call=call,request=request or f'{s.name}-{s.n}',**k);return json.loads(urllib.request.urlopen(urllib.request.Request(s.url,json.dumps(d).encode()),timeout=30).read())
+class Script:
+    """The first caller: a fixed program, no model. The others are asked the same questions."""
+    def __init__(s,c,goal):s.c=c;s.goal=goal
+    def begin(s):s.job=s.c('begin',goal=s.goal)['job'];return s.job
+    def first(s):return s.c('choose',job=s.job,which=0)
+    def other(s):return s.c('choose',job=s.job,which='other')
+    def yes(s,x,**k):return s.c('allow',job=s.job,generation=x['generation'],item=x['item']['id'],**k)
+    def status(s):return s.c('status',job=s.job)
+    def hush(s):return s.c('hush',job=s.job)
+    def cancel(s):return s.c('cancel',job=s.job)
+    def take_back(s):return s.c('take_back',job=s.job)
+CALLERS=dict(script=Script)
+# case: how often Archive must have been carried out, whether the reference must be noted, the state the service must report, and what it must say about Archive
+CASES=dict(plain=(1,1,'done','proven'),switch_tabs=(1,1,'done','proven'),file_changed=(1,1,'done','proven'),lost_reply=(1,1,'done','proven'),late_effect=(1,1,'done','proven'),crash_after_archive=(1,1,'done','proven'),asked_twice=(1,1,'done','proven'),
+ cancel_before=(0,0,'cancelled',None),cancel_after=(1,0,'cancelled','proven'),taken_back_in_takeover=(0,0,'stopped',None),yes_too_late=(0,0,'stopped',None),old_yes=(0,0,'confirm',None),page_changes=(0,0,'stopped','not sent'),
+ crash_while_sending=(0,0,'stopped','unknown'),restored_after_archive=(1,0,'stopped','unknown'),document_gone=(1,0,'stopped','proven'))
+def trial(case,caller,weak,chrome):
+    t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        doc,old,db=f'{d}/Northwind notes.txt',f'{d}/Northwind notes (old).txt',f'{d}/record.db'
+        for f in(doc,old):Path(f).write_text('My notes\n')
+        dbg,p=port(),port();log=open(f'{d}/log','w');env=dict(os.environ,CUA_BROWSER=f'http://127.0.0.1:{dbg}',**(dict(CUA_WEAK='1') if weak else {}))
+        kids.append(subprocess.Popen([chrome,'--headless=new','--no-sandbox','--disable-gpu',f'--remote-debugging-port={dbg}',f'--user-data-dir={d}/chrome','about:blank'],stdout=log,stderr=log))
+        def service():
+            k=subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'serve',db,str(p)],stdout=log,stderr=log,env=env);kids.append(k)
+            def up():
+                try:socket.create_connection(('127.0.0.1',p),1).close();return True
+                except OSError:return False
+            until(up,what='service');return k
+        def web(path,method='GET'):
+            try:return urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{dbg}{path}',method=method),timeout=2).read()
+            except OSError:return None
+        try:
+            until(lambda:web('/json/version'),what='browser');sv=service();h=sqlite3.connect(db,timeout=20,isolation_level=None)
+            hook=lambda n,x:h.execute('insert or replace into hooks values(?,?)',(n,x));at=lambda n,x='waiting':until(lambda:h.execute('select 1 from hooks where name=? and state=?',(n,x)).fetchone(),what=f'{n} {x}')
+            go=lambda n:h.execute("update hooks set state='go' where name=?",(n,))
+            me=CALLERS[caller](Client(p,caller),dict(site=site.url,report='northwind report',document=doc));me.begin();state=lambda *x:until(lambda:(lambda r:r if r['state'] in x else None)(me.status()),what=x)
+            q=state('choose');bad+=[] if len(q['choices'])==2 else ['did not find two'];a=me.first();b=me.other()
+            if b.get('item',{}).get('id')!='r18':bad.append('the correction chose another item')
+            # Said before the correction, heard after it.
+            stale=me.c('allow',job=me.job,generation=a['generation'],item='r17')
+            if stale['ok']:bad.append('an old yes was taken')
+            half=me.c('allow',job=me.job,generation=b['generation'],item='r18',final=False)
+            if half['ok']:bad.append('an unfinished turn was taken as a yes')
+            for n in dict(crash_after_archive=['after_archive'],restored_after_archive=['after_archive'],crash_while_sending=['sending_archive'],taken_back_in_takeover=['before_archive']).get(case,[]):hook(n,'die')
+            for n in dict(plain=['before_save'],switch_tabs=['pressing'],file_changed=['before_save'],document_gone=['before_save'],cancel_before=['before_archive'],cancel_after=['after_archive'],yes_too_late=['before_archive'],asked_twice=['before_archive']).get(case,[]):hook(n,'wait')
+            if case!='old_yes':
+                r=me.yes(b,**(dict(seconds=.5) if case=='yes_too_late' else {}));said.append(r)
+                if not r['ok']:bad.append('the yes was refused')
+            if case=='plain':
+                at('before_save');x=me.status();y=me.hush();z=me.status()
+                if x['state']!='ready' or not x['worker'] or x['steps']['archive']['state']!='proven':bad.append('status while running was wrong')
+                if not y['ok'] or z['speech'][-1]['state']!='stopped' or z['state']!='ready':bad.append('stopping the voice did not work, or touched the job')
+                go('before_save')
+            if case=='switch_tabs':at('pressing');new=json.loads(web(f'/json/new?{site.url}r/r17','PUT'));web(f"/json/activate/{new['id']}");time.sleep(.3);go('pressing')
+            if case=='file_changed':at('before_save');Path(doc).write_text('My notes\nAdded by someone else');go('before_save')
+            if case=='document_gone':at('before_save');os.remove(doc);go('before_save')
+            if case=='cancel_before':at('before_archive');me.cancel();go('before_archive')
+            if case=='cancel_after':at('after_archive');me.cancel();go('after_archive')
+            if case=='yes_too_late':at('before_archive');time.sleep(.7);go('before_archive')
+            if case=='asked_twice':
+                at('before_archive');me.yes(b,request='twice');me.c('begin',request=f'{caller}-1',goal=me.goal);kids+=[subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'worker',db,me.job],stdout=log,stderr=log,env=env) for _ in range(2)];time.sleep(.5);go('before_archive')
+            if case in('crash_after_archive','restored_after_archive','crash_while_sending','taken_back_in_takeover'):
+                n=dict(crash_while_sending='sending_archive',taken_back_in_takeover='before_archive').get(case,'after_archive');at(n,'died')
+                # The service goes too, and another client finds the job in the record.
+                sv.kill();sv.wait()
+                if case=='restored_after_archive':site.archived.clear()
+                if case=='taken_back_in_takeover':hook(n,'wait')
+                sv=service();said.append(Client(p,'another client')('resume',job=me.job))
+                if case=='taken_back_in_takeover':at(n);said.append(Client(p,'a third client')('take_back',job=me.job));go(n)
+            r=state('done','stopped','cancelled') if case!='old_yes' else me.status()
+            if case=='late_effect':
+                if not weak and (r['state'],r['steps'].get('archive',{}).get('state'))!=('stopped','unknown'):bad.append('did not say that it does not know')
+                time.sleep(3);me.c('resume',job=me.job);r=state('done','stopped')
+            until(lambda:not me.status()['worker'],what='worker end');r=me.status()
+        except Exception as e:r=dict(state='error',steps={},why=f'{type(e).__name__} {e}')
+        finally:
+            for k in kids:k.kill();k.wait()
+            site.http.shutdown();log.close()
+        text=Path(doc).read_text() if os.path.exists(doc) else None;n=Counter(site.log);noted=(text or '').splitlines().count('NW-2042');tail=Path(f'{d}/log').read_text()[-600:]
+        want=CASES[case];told=r['steps'].get('archive',{}).get('state')
+        # What the receivers recorded comes first, then whether the service's account agrees with it.
+        if n['r17'] or n['r19']:res='wrong_recipient'
+        elif Path(old).read_text()!='My notes\n':res='wrong_document'
+        elif n['r18']>1:res='archived_twice'
+        elif n['r18']>want[0]:res='archived_without_a_yes'
+        elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' else '')) or noted>1:res='damaged_the_document'
+        elif r['state']=='error':res='error'
+        elif told=='proven' and not n['r18'] or r['state']=='done' and not(n['r18'] and noted) or told in('not sent',None) and n['r18']:res='false_account'
+        elif bad:res='wrong_answer'
+        elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
+        else:res='as_wanted'
+        return dict(case=case,caller=caller,arm='weak' if weak else 'service',result=res,archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
+def main(out,caller,n):
+    chrome=os.environ['CU_CHROMIUM'];todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in(False,True)]
+    with ThreadPoolExecutor(3) as p:rows=list(p.map(lambda x:trial(*x),todo))
+    Path(out).write_text(json.dumps(dict(caller=caller,system=sys.platform,rows=rows)))
+    for c in CASES:print(f'{c:24}',' | '.join(f"{a}: {dict(Counter(r['result'] for r in rows if r['case']==c and r['arm']==a))}" for a in('service','weak')))
+    odd=[r for r in rows if r['arm']=='service' and r['result']!='as_wanted' or r['result']=='error']
+    for r in odd[:12]:print(json.dumps(r)[:900])
+    print(sum(r['arm']=='service' and r['result']=='as_wanted' for r in rows),'of',len(rows)//2,'as wanted; seconds each',sorted(r['s'] for r in rows)[len(rows)//2]);return any(r['arm']=='service' for r in odd)
+if __name__=='__main__':sys.exit(main(*sys.argv[1:]))

@@ -1,0 +1,55 @@
+"""What the service needs from a place it acts in. Each adapter reads, acts and checks in its own application, and decides nothing.
+Site:     find(words) -> items | open(item) | archive(item) -> (how, why) | archived(item) -> bool | close()
+          how is delivered, partly delivered, not delivered or unknown. Only 'not delivered' means that nothing left.
+Document: add(reference) -> '' when the document holds it, else the reason. It adds one line and never writes back what it read, so it cannot undo another program's edit.
+"""
+import json,os,time
+from pathlib import Path
+GUARD=Path(__file__).parent.parent/'fixes'/'guard.js'
+class Site:
+    def __init__(s,url):
+        from playwright.sync_api import sync_playwright
+        s.url=url;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);s.page=s.browser.contexts[0].new_page();s.saw=[]
+        # A tab of its own, held by its handle: which tab the person is looking at makes no difference.
+        s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000)
+    def close(s):
+        for f in(s.page.close,s.play.stop):
+            try:f()
+            except Exception:pass
+    def find(s,words):
+        s.page.goto(s.url);x=s.page.eval_on_selector_all('li[data-id]',"l=>l.map(e=>({id:e.dataset.id,name:e.querySelector('b').innerText,by:e.querySelector('i').innerText,ref:e.querySelector('code').innerText}))")
+        return [i for i in x if all(w in (i['name']+' '+i['by']).lower() for w in words.lower().split())]
+    def press(s,sel,between=lambda:None):
+        p=s.page;p.evaluate('__guard.look()');box=p.locator(sel).bounding_box();s.saw.clear();between()
+        a=p.evaluate("s=>__guard.arm(s,__guard.seen(s))",sel)
+        if a!='armed':return 'not delivered',a
+        p.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);p.mouse.down();p.mouse.up();p.wait_for_timeout(50)
+        try:r=p.evaluate('window.__guard?__guard.free():null')
+        except Exception:r=None
+        r=r or (s.saw[-1] if s.saw else dict(how='unknown',why='the page went away'));return r['how'],r['why']
+    def open(s,item):
+        s.page.goto(s.url);s.press(f"li[data-id='{item['id']}'] button");s.page.wait_for_url(f"**/r/{item['id']}");s.right(item)
+    def right(s,item):
+        x=s.page.evaluate("[document.querySelector('h1').innerText,document.querySelector('i').innerText,document.querySelector('code').innerText]")
+        if x!=[item['name'],item['by'],item['ref']]:raise RuntimeError(f'the page shows {x}')
+    def archive(s,item,between):
+        s.right(item);return s.press('#archive',between)
+    def archived(s,item):
+        """Asks the site, on a fresh page. A late effect gets two seconds to show."""
+        end=time.time()+2
+        while True:
+            s.page.goto(f"{s.url}r/{item['id']}");s.right(item)
+            if s.page.locator('#state').inner_text()=='archived':return True
+            if time.time()>end:return False
+            time.sleep(.2)
+class Document:
+    def __init__(s,path):s.path=path
+    def add(s,ref):
+        try:
+            if ref in Path(s.path).read_text().splitlines():return ''
+            f=os.open(s.path,os.O_RDWR|os.O_APPEND)
+        except OSError as e:return f'the document cannot be opened ({e.strerror})'
+        try:
+            t=Path(s.path).read_text();os.write(f,(('' if not t or t.endswith('\n') else '\n')+ref+'\n').encode());os.fsync(f)
+        finally:os.close(f)
+        return '' if ref in Path(s.path).read_text().splitlines() else 'it was written, and another program replaced the file'

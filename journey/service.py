@@ -1,0 +1,188 @@
+"""One computer-use service, for any caller.   python3 -B service.py serve RECORD PORT      python3 -B service.py worker RECORD JOB
+
+Callers only make calls (README.md). They hold no authority and may come and go. The record (SQLite) holds the job, the choice, the yes, every
+step and what was said. A worker is a process of its own that does the steps. It may die anywhere, and another one carries on from the record.
+Three things decide whether anything is sent, and they are read and written in one transaction just before it:
+  the worker still owns the job (epoch), the job still means the same (generation, not cancelled), and the yes is for exactly this, unused, in time.
+A step that adds something is sent once. Marked as sent and not proven is 'unknown': it is never sent again, and the job says so and stops there.
+"""
+import hashlib,json,os,signal,sqlite3,subprocess,sys,time
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+H=Path(__file__).parent
+TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0);
+create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));
+create table if not exists steps(job text,name text,state text,note text,at real,primary key(job,name));
+create table if not exists calls(request text primary key,answer text);
+create table if not exists speech(id integer primary key,job text,text text,state text);
+create table if not exists hooks(name text primary key,state text);'''
+def record(db):
+    c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES);return c
+class Tx:
+    """One transaction that holds the record from its first line."""
+    def __init__(s,c):s.c=c
+    def __enter__(s):s.c.execute('begin immediate');return s.c
+    def __exit__(s,kind,*_):s.c.execute('rollback' if kind else 'commit')
+class No(Exception):pass
+def digest(job,item,document):return hashlib.sha256(json.dumps([job['id'],job['generation'],'archive once, then add its reference to the document',item,document],sort_keys=True).encode()).hexdigest()
+def alive(pid):
+    try:os.kill(pid,0);return pid>0
+    except OSError:return False
+def say(c,job,text):c.execute("update speech set state='stopped' where job=? and state='playing'",(job,));c.execute("insert into speech(job,text,state) values(?,?,'playing')",(job,text))
+class Service:
+    def __init__(s,db):s.db=db;s.kids=[]
+    def wake(s,c,job):
+        """A worker for this job, if none is alive. Two at once are harmless: only one can own it."""
+        s.kids=[k for k in s.kids if k.poll() is None]
+        j=c.execute('select * from jobs where id=?',(job,)).fetchone()
+        if j['state'] in('working','ready') and not alive(j['pid']):s.kids.append(subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'worker',s.db,job]))
+    def call(s,m):
+        c=record(s.db)
+        try:
+            # The same request twice gets the same answer, and does its work once.
+            old=c.execute('select answer from calls where request=?',(m['request'],)).fetchone()
+            if old:return json.loads(old[0])
+            if m.get('final') is False and m['call']!='hush':return dict(ok=False,why='only a finished turn can start or change work')
+            try:a=getattr(s,'do_'+m['call'])(c,m)
+            except No as e:a=dict(ok=False,why=str(e))
+            if m['call']!='status':c.execute('insert or ignore into calls values(?,?)',(m['request'],json.dumps(a)))
+            return a
+        finally:c.close()
+    def job(s,c,m):
+        j=c.execute('select * from jobs where id=?',(m['job'],)).fetchone()
+        if not j:raise No('no such job')
+        # Something said about an earlier state of the job cannot steer the present one.
+        if 'generation' in m and m['generation']!=j['generation']:raise No(f"that was about step {m['generation']} of the conversation, and it is now {j['generation']}")
+        return j
+    def do_begin(s,c,m):
+        g=m['goal'];assert set(g)=={'site','report','document'},'the goal names a site, a report and a document';job='j'+hashlib.sha256(m['request'].encode()).hexdigest()[:8]
+        with Tx(c):c.execute("insert or ignore into jobs(id,request,goal,state) values(?,?,?,'working')",(job,m['request'],json.dumps(g)));say(c,job,'Looking for the report.')
+        s.wake(c,job);return dict(ok=True,job=job)
+    def do_choose(s,c,m):
+        """which: a number, or 'other' where there are two."""
+        with Tx(c):
+            j=s.job(c,m);n=len(json.loads(j['choices'] or '[]'));w=m['which']
+            if j['state'] not in('choose','confirm','ready'):raise No(f"nothing to choose now, the job is {j['state']}")
+            if w=='other':
+                if n!=2 or j['pick'] is None:raise No('"the other one" needs two, and one already picked')
+                w=1-j['pick']
+            if type(w) is not int or not 0<=w<n:raise No('no such choice')
+            if c.execute("select 1 from steps where job=? and name='archive'",(j['id'],)).fetchone():raise No('too late, Archive has already gone out')
+            # A new choice is a new meaning: whatever was allowed before no longer counts.
+            c.execute("update jobs set pick=?,state='confirm',generation=generation+1 where id=?",(w,j['id']));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
+            x=json.loads(j['choices'])[w];say(c,j['id'],f"Archive {x['name']}, {x['by']}, and note it in {json.loads(j['goal'])['document']}?")
+            return dict(ok=True,generation=j['generation']+1,item=x)
+    def do_allow(s,c,m):
+        """The yes. It names the item, and holds for that item, this document and this generation, once and for a limited time."""
+        with Tx(c):
+            j=s.job(c,m)
+            if 'generation' not in m:raise No('a yes must say which question it answers')
+            if j['state']!='confirm':raise No(f"nothing to allow now, the job is {j['state']}")
+            x=json.loads(j['choices'])[j['pick']]
+            if m.get('item')!=x['id']:raise No('the yes names another item')
+            c.execute("insert into yes values(?,?,?,?,'given')",(j['id'],j['generation'],digest(j,x,json.loads(j['goal'])['document']),time.time()+m.get('seconds',60)));c.execute("update jobs set state='ready' where id=?",(j['id'],))
+        s.wake(c,j['id']);return dict(ok=True)
+    def do_take_back(s,c,m):
+        with Tx(c):
+            j=s.job(c,m);n=c.execute("update yes set state='taken back' where job=? and state='given'",(j['id'],)).rowcount;sent=c.execute("select state from steps where job=? and name='archive'",(j['id'],)).fetchone()
+            return dict(ok=bool(n),why='' if n else f"Archive was already {sent['state']}" if sent else 'there was no open yes')
+    def do_cancel(s,c,m):
+        with Tx(c):
+            j=s.job(c,m)
+            if j['state'] in('done','cancelled'):return dict(ok=False,why=f"the job is already {j['state']}")
+            c.execute("update jobs set state='cancelled',why='cancelled by the person',generation=generation+1 where id=?",(j['id'],));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],));say(c,j['id'],'Cancelled.')
+        return dict(ok=True,**s.report(c,j['id']))
+    def do_hush(s,c,m):
+        """Stops the voice. It has no way to touch the job."""
+        return dict(ok=bool(c.execute("update speech set state='stopped' where job=? and state='playing'",(m['job'],)).rowcount))
+    def do_status(s,c,m):s.job(c,m);return dict(ok=True,**s.report(c,m['job']))
+    def do_resume(s,c,m):
+        with Tx(c):
+            j=s.job(c,m)
+            # Sent and not proven: look once more. That never sends anything, and a late effect may have shown itself since.
+            if j['state']=='stopped' and c.execute("select 1 from steps where job=? and name='archive' and state='unknown'",(j['id'],)).fetchone():c.execute("update jobs set state='ready',why='' where id=?",(j['id'],))
+        s.wake(c,j['id']);return dict(ok=True,**s.report(c,j['id']))
+    def report(s,c,job):
+        """What is known, and how. 'unknown' stays unknown until the application itself shows otherwise."""
+        j=c.execute('select * from jobs where id=?',(job,)).fetchone();st=c.execute('select name,state,note from steps where job=? order by at',(job,)).fetchall()
+        return dict(job=job,state=j['state'],why=j['why'],generation=j['generation'],choices=json.loads(j['choices'] or '[]'),pick=j['pick'],worker=alive(j['pid']),steps={x['name']:dict(state=x['state'],note=x['note']) for x in st},
+            speech=[dict(text=x['text'],state=x['state']) for x in c.execute('select text,state from speech where job=? order by id',(job,))])
+class Lost(Exception):pass
+class Worker:
+    def __init__(s,db,job):s.c=record(db);s.id=job;s.weak=os.environ.get('CUA_WEAK')=='1'
+    def hook(s,name):
+        """For the tests: die here, or wait here until told. Nothing is set in ordinary use."""
+        r=s.c.execute('select state from hooks where name=?',(name,)).fetchone()
+        if not r:return
+        if r['state']=='die':s.c.execute("update hooks set state='died' where name=?",(name,));os.kill(os.getpid(),signal.SIGKILL)
+        if r['state']=='wait':
+            s.c.execute("update hooks set state='waiting' where name=?",(name,));end=time.time()+20
+            while time.time()<end and s.c.execute('select state from hooks where name=?',(name,)).fetchone()['state']=='waiting':time.sleep(.02)
+    def own(s,c):
+        j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
+        if j['epoch']!=s.epoch:raise Lost('another worker has the job')
+        return j
+    def set(s,state,why='',**k):
+        with Tx(s.c) as c:
+            j=s.own(c)
+            if j['state']=='cancelled':raise Lost('cancelled')
+            c.execute('update jobs set state=?,why=?'+''.join(f',{x}=?' for x in k)+' where id=?',(state,why,*k.values(),s.id))
+    def step(s,name,state,note=''):
+        with Tx(s.c) as c:s.own(c);c.execute('insert into steps values(?,?,?,?,?) on conflict(job,name) do update set state=excluded.state,note=excluded.note',(s.id,name,state,note,time.time()))
+    def got(s,name):
+        if s.weak:return None # the control: it forgets what was sent
+        r=s.c.execute('select state from steps where job=? and name=?',(s.id,name)).fetchone();return r and r['state']
+    def admit(s,item,doc):
+        """The last word before Archive. Everything it depends on is read, and the sending written down, in one go."""
+        with Tx(s.c) as c:
+            j=s.own(c);y=c.execute('select * from yes where job=? and generation=?',(s.id,j['generation'])).fetchone()
+            if s.weak:c.execute("insert or replace into steps values(?,'archive','sent','',?)",(s.id,time.time()));return
+            if j['state']!='ready':return f"the job is {j['state']}"
+            if not y or y['state']!='given':return 'the yes was '+(y['state'] if y else 'never given')
+            if time.time()>=y['until']:return 'the yes came too long ago'
+            if y['content']!=digest(j,item,doc):return 'the yes was for something else'
+            if c.execute("select 1 from steps where job=? and name='archive'",(s.id,)).fetchone():return 'it has already gone out'
+            c.execute("update yes set state='used' where job=? and generation=?",(s.id,j['generation']));c.execute("insert into steps values(?,'archive','sent','',?)",(s.id,time.time()))
+    def run(s):
+        with Tx(s.c) as c:
+            j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
+            if j['state'] not in('working','ready') or j['pid']!=os.getpid() and alive(j['pid']):return
+            c.execute('update jobs set pid=?,epoch=epoch+1 where id=?',(os.getpid(),s.id));s.epoch=j['epoch']+1
+        from adapters import Document,Site
+        g=json.loads(j['goal']);site=Site(g['site']);doc=Document(g['document'])
+        try:
+            if j['state']=='working':
+                x=site.find(g['report']);s.hook('found')
+                if not x:s.set('stopped','no such report');return
+                # Never pick between two for the person. One is still confirmed, because Archive cannot be undone.
+                s.set('choose' if len(x)>1 else 'confirm',choices=json.dumps(x),pick=None if len(x)>1 else 0);say(s.c,s.id,f'I found {len(x)}. Which one?' if len(x)>1 else f"Archive {x[0]['name']}, {x[0]['by']}?");return
+            item=json.loads(j['choices'])[j['pick']];say(s.c,s.id,'Working on it.')
+            if s.got('archive')!='proven':
+                if not s.got('archive'):
+                    site.open(item);s.hook('before_archive');no=s.admit(item,g['document'])
+                    if no:s.set('stopped',f'Archive was not sent: {no}');return
+                    s.hook('sending_archive');how,why=site.archive(item,lambda:s.hook('pressing'));s.hook('after_archive')
+                    if how=='not delivered':
+                        # Certain that nothing left. It is still not sent again by itself: the page is no longer what the yes was about.
+                        s.step('archive','not sent',why);s.set('stopped',f'Archive was held back: {why}');return
+                # Sent, by this worker or by one that is gone. Only the application can say whether it arrived.
+                if not site.archived(item):s.step('archive','unknown','sent, and the site does not show it');s.set('stopped','Archive was sent, but nothing shows that it arrived. It is not sent again');return
+                s.step('archive','proven','the site shows it as archived')
+            s.hook('before_save')
+            with Tx(s.c) as c:
+                if s.own(c)['state']!='ready':raise Lost('cancelled')
+            why=doc.add(item['ref']);s.hook('after_save')
+            if why:s.step('save','not done',why);s.set('stopped',f'Archived, but the reference was not saved: {why}');return
+            s.step('save','proven','the reference is in the document');s.set('done');say(s.c,s.id,'Done.')
+        except Lost as e:print('left',s.id,e,file=sys.stderr)
+        finally:site.close()
+def serve(db,port):
+    sv=Service(db);record(db).close()
+    class R(BaseHTTPRequestHandler):
+        def log_message(*a):pass
+        def do_POST(h):
+            try:a=sv.call(json.loads(h.rfile.read(int(h.headers['Content-Length']))))
+            except Exception as e:a=dict(ok=False,why=f'bad call: {type(e).__name__} {e}')
+            b=json.dumps(a).encode();h.send_response(200);h.send_header('Content-Length',str(len(b)));h.end_headers();h.wfile.write(b)
+    ThreadingHTTPServer(('127.0.0.1',int(port)),R).serve_forever()
+if __name__=='__main__':serve(*sys.argv[2:]) if sys.argv[1]=='serve' else Worker(*sys.argv[2:]).run()

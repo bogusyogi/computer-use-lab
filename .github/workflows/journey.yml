@@ -1,0 +1,26 @@
+name: journey
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [journey/**, .github/workflows/journey.yml]
+permissions:
+  contents: read
+jobs:
+  journey:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
+          pip install -q playwright==1.63.0; mkdir -p out; export CU_CHROMIUM=/opt/c/chrome-linux64/chrome; set -o pipefail
+          python3 -B journey/journey.py out/script.json script 2 2>&1 | tee out/script.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-${{ matrix.shard }}
+          path: out
