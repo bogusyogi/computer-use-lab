@@ -6,7 +6,7 @@ Three things decide whether anything is sent, and they are read and written in o
   the worker still owns the job (epoch), the job still means the same (generation, not cancelled), and the yes is for exactly this, unused, in time.
 A step that adds something is sent once. Marked as sent and not proven is 'unknown': it is never sent again, and the job says so and stops there.
 """
-import hashlib,json,os,signal,sqlite3,subprocess,sys,time
+import hashlib,hmac,json,os,secrets,signal,sqlite3,subprocess,sys,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 H=Path(__file__).parent
@@ -177,11 +177,19 @@ class Worker:
             s.step('save','proven','the reference is in the document');say(s.c,s.id,'Done.');s.set('done')
         except Lost as e:print('left',s.id,e,file=sys.stderr)
         finally:s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch));site.close()
+def key_of(db):
+    """The key is a file beside the record that only this user can read. Whoever can read it may call. It stays the same when the service restarts."""
+    try:
+        with os.fdopen(os.open(db+'.key',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as f:f.write(secrets.token_urlsafe(32))
+    except FileExistsError:pass
+    return Path(db+'.key').read_text()
 def serve(db,port):
-    sv=Service(db);record(db).close()
+    os.umask(0o077);sv=Service(db);record(db).close();want='Bearer '+key_of(db)
     class R(BaseHTTPRequestHandler):
         def log_message(*a):pass
         def do_POST(h):
+            # A web page can reach this address too. It cannot send the key without asking first, and a browser always says where a page is from.
+            if not hmac.compare_digest((h.headers.get('Authorization') or '').encode(),want.encode()) or h.headers.get('Origin') or h.headers.get('Host')!=f'127.0.0.1:{port}':h.send_error(403);return
             try:a=sv.call(json.loads(h.rfile.read(int(h.headers['Content-Length']))))
             except Exception as e:a=dict(ok=False,why=f'bad call: {type(e).__name__} {e}')
             b=json.dumps(a).encode();h.send_response(200);h.send_header('Content-Length',str(len(b)));h.end_headers();h.wfile.write(b)

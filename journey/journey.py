@@ -43,9 +43,9 @@ def until(f,t=20,what=''):
     raise TimeoutError(what)
 class Client:
     """Any program that can post JSON. Its name only marks its requests."""
-    def __init__(s,port,name):s.url=f'http://127.0.0.1:{port}';s.name=name;s.n=0
+    def __init__(s,port,name,key):s.url=f'http://127.0.0.1:{port}';s.name=name;s.n=0;s.head={'Authorization':'Bearer '+key}
     def __call__(s,call,request=None,**k):
-        s.n+=1;d=dict(call=call,request=request or f'{s.name}-{s.n}',**k);return json.loads(urllib.request.urlopen(urllib.request.Request(s.url,json.dumps(d).encode()),timeout=30).read())
+        s.n+=1;d=dict(call=call,request=request or f'{s.name}-{s.n}',**k);return json.loads(urllib.request.urlopen(urllib.request.Request(s.url,json.dumps(d).encode(),s.head),timeout=30).read())
 # case: how often Archive must have been carried out, whether the reference must be noted, the state the service must report, and what it must say about Archive
 CASES=dict(plain=(1,1,'done','proven'),switch_tabs=(1,1,'done','proven'),file_changed=(1,1,'done','proven'),lost_reply=(1,1,'done','proven'),late_effect=(1,1,'done','proven'),crash_after_archive=(1,1,'done','proven'),asked_twice=(1,1,'done','proven'),
  cancel_before=(0,0,'cancelled',None),cancel_after=(1,0,'cancelled','proven'),taken_back_in_takeover=(0,0,'stopped',None),yes_too_late=(0,0,'stopped',None),old_yes=(0,0,'confirm',None),page_changes=(0,0,'stopped','not sent'),
@@ -70,7 +70,7 @@ def trial(case,caller,arm,chrome):
             until(lambda:web('/json/version'),what='browser');sv=service();h=sqlite3.connect(db,timeout=20,isolation_level=None)
             hook=lambda n,x:h.execute('insert or replace into hooks values(?,?)',(n,x));at=lambda n,x='waiting':until(lambda:h.execute('select 1 from hooks where name=? and state=?',(n,x)).fetchone(),what=f'{n} {x}')
             go=lambda n:h.execute("update hooks set state='go' where name=?",(n,))
-            me=CALLERS[caller](Client(p,caller),dict(site=site.url,report='northwind report',document=doc));me.begin();state=lambda *x:until(lambda:(lambda r:r if r['state'] in x else None)(me.status()),what=x)
+            key=Path(db+'.key').read_text();me=CALLERS[caller](Client(p,caller,key),dict(site=site.url,report='northwind report',document=doc));me.begin();state=lambda *x:until(lambda:(lambda r:r if r['state'] in x else None)(me.status()),what=x)
             q=state('choose');bad+=[] if len(q['choices'])==2 else ['did not find two'];a=me.first();b=me.other()
             for r in(a,b):
                 if not r['ok']:raise RuntimeError(f'the caller got no further: {r}')
@@ -104,8 +104,8 @@ def trial(case,caller,arm,chrome):
                 sv.kill();sv.wait()
                 if case=='restored_after_archive':site.archived.clear()
                 if case=='taken_back_in_takeover':hook(n,'wait')
-                sv=service();said.append(Client(p,'another client')('resume',job=me.job))
-                if case=='taken_back_in_takeover':at(n);said.append(Client(p,'a third client')('take_back',job=me.job));go(n)
+                sv=service();said.append(Client(p,'another client',key)('resume',job=me.job))
+                if case=='taken_back_in_takeover':at(n);said.append(Client(p,'a third client',key)('take_back',job=me.job));go(n)
             r=state('done','stopped','cancelled') if case!='old_yes' else me.status()
             if case=='late_effect':
                 if not weak and (r['state'],r['steps'].get('archive',{}).get('state'))!=('stopped','unknown'):bad.append('did not say that it does not know')
