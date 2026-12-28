@@ -21,5 +21,5 @@ Six GitHub machines, four processor types, llama.cpp b13741, Q4_K_M, one slot, 2
 Four GitHub machines, processor only, Q4_K_M, disk cache dropped, untrained models. The disk cache is dropped, so loading is the slow case.
 - Reading the fixed part of the prompt once and saving it to disk (`--slot-save-path`, 8 to 68 MB) makes the length of the prompt almost free, for all four, LFM2.5 included. Load it back before every call.
 - With that, loading the weights is the larger part of the wait.
-- Restored answers were not always letter for letter the same as unrestored ones. Cause not looked into. Check it again with a trained add-on.
+- Restored answers are not always the same as those from a prompt read in one go. The cause is reading it in two parts, not the disk (results/final/same, 2 machines, 40 requests each): the plain case repeats exactly (320 of 320), and split without disk equals restored for Qwen3.5-0.8B, 2B and LFM2.5-1.2B (240 of 240), LFM3-1.7B 76 of 80. Split differs from whole in 38 of 320 answers. So the final scores must be taken the way it ships: fixed part read first or restored. Repeat with trained add-ons.
 - The one-line prompt was read quickly, but untrained models then write long wrong answers, so its times say little.

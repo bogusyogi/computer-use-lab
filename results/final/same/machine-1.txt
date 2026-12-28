@@ -1,0 +1,6 @@
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+avx512_vnni: yes
+{"model": "lfm3-q4", "n": 40, "whole_again": 40, "whole_split": 37, "whole_restore": 36, "split_restore": 37, "tokens_read": {"whole": 406, "again": 406, "split": 15, "restore": 15}}
+{"model": "lfm25-q4", "n": 40, "whole_again": 40, "whole_split": 38, "whole_restore": 38, "split_restore": 40, "tokens_read": {"whole": 427, "again": 427, "split": 13, "restore": 13}}
+{"model": "qwen08-q4", "n": 40, "whole_again": 40, "whole_split": 36, "whole_restore": 36, "split_restore": 40, "tokens_read": {"whole": 427, "again": 427, "split": 17, "restore": 17}}
+{"model": "qwen2-q4", "n": 40, "whole_again": 40, "whole_split": 36, "whole_restore": 36, "split_restore": 40, "tokens_read": {"whole": 427, "again": 427, "split": 17, "restore": 17}}
