@@ -41,4 +41,4 @@ def main(name,model,server,out):
             stop(p);first[v]=C;later=sorted(x['ms']+x['restore_ms'] for x in C[1:])[len(C)//2]
             row=dict(model=name,repack=not extra,prompt=v,load_ms=round(load),first_ms=C[0]['ms']+C[0]['restore_ms'],total_first_ms=round(load)+C[0]['ms']+C[0]['restore_ms'],later_ms=later,tokens_read_first=C[0]['read'],tokens_read_later=[x['read'] for x in C[1:]],restore_ms=C[0]['restore_ms'],file_mb=round(saved['n_written']/1e6) if v=='restore' else None,same_as_long=sum(a['text']==b['text'] for a,b in zip(C,first['long'])))
             print(json.dumps(row),flush=True);open(out,'a').write(json.dumps(row)+'\n')
-main(*sys.argv[1:])
+if __name__=="__main__":main(*sys.argv[1:])
