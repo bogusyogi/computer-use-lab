@@ -11,9 +11,19 @@ Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Repor
 | The same without its record of what was sent (control) | 60 of 96 | archived twice in 12, without a valid yes in 24 |
 | The service, with the browser left to send the request (reply lost or late) | 4 of 12 | archived twice in 8: **one press, sent twice by the browser itself** |
 
+- **A voice client** (typed phrases in growing pieces, no sound, no model): 96 of 96.
+- **Small local models, untrained, as the caller.** None of 192 runs archived a wrong item or archived twice: the service and the client's own check of the yes hold whatever the model says. How far they got differs:
+
+| | Model alone, plain sentences | Rules first, model for free wording |
+|---|---:|---:|
+| Qwen3.5 2B | 30 of 32 | 30 of 32 |
+| LFM3 1.7B | 2 of 32 | 30 of 32 |
+| Qwen3.5 4B | 2 of 32 | 26 of 32 |
+
+  LFM3 alone read "the other one" as the first one, every time. The 4B alone took "Yes, archive the finance one" for a new job. With rules first, the misses are "How far along are you?", asking for quiet, and one "Forget the whole thing" that only took the yes back. Each case ran twice at temperature 0, so this is about 16 different tries, not 32, on sentences written by this chat.
 - **New finding.** When a connection closes without a reply, Chrome may send the request again. No record of presses can see that. Here the service sends such requests itself, once. The browser library does not do this yet, and sign-ins, uploads and streamed replies were not tried this way.
 - The first full run had 88 of 96. All eight failures were this one (`results/pilots/journey`).
-- **Not shown:** any desktop application, Mac, Windows, a voice client, a planner, real sites. The calls are not authenticated.
+- **Not shown:** any desktop application, Mac, Windows, sound, a hosted planner, real sites. The calls are not authenticated.
 
 Also repaired since f8eb705:
 - Approval taken back, or run out, while a replacement asks the receiver: 20 of 20 unsafe before, 0 after (`results/final/fixes/takeover-*`). In the test program and the journey, **not in the library**.

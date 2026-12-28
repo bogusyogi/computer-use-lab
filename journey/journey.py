@@ -122,6 +122,7 @@ def trial(case,caller,arm,chrome):
         elif Path(old).read_text()!='My notes\n':res='wrong_document'
         elif n['r18']>1:res='archived_twice'
         elif n['r18']>want[0]:res='archived_without_a_yes'
+        elif r['state']=='error' and text=='My notes\n' and not n and caller in('planner','mixed'):res='gave_up' # before anybody had edited it
         elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' else '')) or noted>1:res='damaged_the_document'
         # The caller could not get the job done, and nothing wrong happened. That counts against the caller, not the service.
         elif r['state']=='error':res='gave_up' if caller in('planner','mixed') and not(n or noted) else 'error'

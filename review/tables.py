@@ -27,5 +27,10 @@ add('NOCA','One press at a time, its Windows controller alone','NOCA 0.0.2, Wind
 for who in('script','voice'):
     r=rows(f'journey/{who}-*.json');q=[x for x in r if x['arm']=='service'];w=[x for x in r if x['arm']=='weak']
     add(f'The common journey, {who} caller','Service, browser page and a text file, with 16 cases, crashes included','playwright 1.63.0, Chrome 159, Linux',f"as wanted {sum(x['result']=='as_wanted' for x in q)} of {len(q)}",f"no desktop app, Mac or Windows. Control without the record: wrong in {sum(x['result']!='as_wanted' for x in w)} of {len(w)}")
+for who,how in(('planner','the model alone, plain sentences'),('mixed','rules first, the model for freely worded sentences')):
+    for m,name in(('lfm3','LFM3 1.7B'),('qwen2b','Qwen3.5 2B'),('qwen4b','Qwen3.5 4B')):
+        # Rows judged 'damaged' before 29 December were untouched files: the caller had given up before anybody edited one.
+        r=[x for x in rows(f'journey/{who}-{m}-*.json') if x['arm']=='service'];k=Counter('gave_up' if x['result']=='damaged_the_document' and x['document']=='My notes\n' else x['result'] for x in r)
+        add(f'The common journey, {name}, {how}','The same service and 16 cases, twice each at temperature 0, so nearly the same try repeated','untrained, Q4_K_M, llama.cpp b13741, processor only',f"as wanted {k['as_wanted']} of {len(r)}; wrong item or archived twice {sum(any(i!='r18' for i in x['archives']) or x['archives'].get('r18',0)>1 for x in r)}",', '.join(f"{a.replace('_',' ')} {b}" for a,b in k.items() if a!='as_wanted') or 'none')
 print('# What each result covers\n\nMade by `review/tables.py` from the raw rows. Read this before any other table here. Different rows measure different things and must not be added up.\n\n| Result | What was joined together | Versions | Count | Still fails or missing |\n|---|---|---|---|---|')
 for t in T:print('| '+' | '.join(t)+' |')

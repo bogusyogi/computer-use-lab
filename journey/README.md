@@ -22,7 +22,7 @@ Any program that can post JSON to `http://127.0.0.1:PORT` can use it. Every call
 ## What this does not show yet
 - Linux only: a browser page and a text file. No desktop application, no Mac, no Windows.
 - The service sends a request that changes something itself, once, because the browser may repeat one whose reply is lost. Sign-ins, uploads and streamed replies were not tried this way.
-- One caller, a fixed script. No voice client and no planner. The voice is a line in the record, not sound.
+- Callers so far (`callers.py`): a script, a voice client on typed phrases, and small local models. No sound, and no hosted planner.
 - The calls are not authenticated. Any program on the same computer could make them.
 - A site whose program changes with nothing visible still gets the press.
 - The service sees two seconds after a press. A later effect stays `unknown` until someone calls `resume`.
