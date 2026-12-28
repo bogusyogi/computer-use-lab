@@ -1,0 +1,27 @@
+name: fixes
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [fixes/**, .github/workflows/fixes.yml]
+permissions:
+  contents: read
+jobs:
+  fixes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; pip install -q playwright==1.63.0; mkdir -p out; export CU_CHROMIUM=/opt/c/chrome-linux64/chrome
+          # The reviewer's three checks, unchanged except for where the browser is.
+          for f in recount browser_probe approval_probe; do sed "s#/usr/bin/chromium#$CU_CHROMIUM#" review/audit/$f.py > /tmp/$f.py; python3 -B /tmp/$f.py > out/reviewer-$f.txt 2>&1 || echo "$f failed"; done; cat out/reviewer-browser_probe.txt out/reviewer-approval_probe.txt; diff out/reviewer-recount.txt review/audit/recount.txt && echo "recount identical"
+          python3 -B fixes/guard.py out/guard.json first 20 | tee out/guard.txt; python3 -B fixes/claim.py out/claim.json first 10 | tee out/claim.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixes
+          path: out

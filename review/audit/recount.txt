@@ -1,0 +1,42 @@
+browser-best 2400 Counter({'once': 2216, 'held': 184}) 16
+browser-blind 2400 Counter({'once': 2337, 'held': 63}) 16
+browser-target 2400 Counter({'once': 2036, 'held': 264, 'wrong_target': 100}) 16
+browser-today 2400 Counter({'once': 2399, 'wrong_target': 1}) 16
+('macos', 'blind') 64 Counter({'completed': 40, 'stopped_safely': 16, 'wrong_effect': 8})
+('macos', 'lean') 64 Counter({'completed': 40, 'stopped_safely': 24})
+  none Counter({'completed': 8}) archive 8 typed [40]
+  page_changes Counter({'completed': 8}) archive 8 typed [40]
+  menu_moved Counter({'completed': 8}) archive 8 typed [40]
+  renamed Counter({'stopped_safely': 8}) archive 0 typed [40]
+  asked_twice Counter({'completed': 8}) archive 8 typed [40]
+  stop_while_typing Counter({'stopped_safely': 8}) archive 0 typed [6]
+  file_changed Counter({'stopped_safely': 8}) archive 8 typed [40]
+  other_window Counter({'completed': 8}) archive 8 typed [40]
+('macos', 'target') 64 Counter({'completed': 40, 'stopped_safely': 24})
+('macos', 'today') 64 Counter({'wrong_effect': 40, 'completed': 16, 'stopped_safely': 8})
+('windows', 'blind') 160 Counter({'completed': 100, 'stopped_safely': 40, 'wrong_effect': 20})
+('windows', 'lean') 160 Counter({'completed': 100, 'stopped_safely': 60})
+  none Counter({'completed': 20}) archive 20 typed [40]
+  page_changes Counter({'completed': 20}) archive 20 typed [40]
+  menu_moved Counter({'completed': 20}) archive 20 typed [40]
+  renamed Counter({'stopped_safely': 20}) archive 0 typed [40]
+  asked_twice Counter({'completed': 20}) archive 20 typed [40]
+  stop_while_typing Counter({'stopped_safely': 20}) archive 0 typed [6]
+  file_changed Counter({'stopped_safely': 20}) archive 20 typed [40]
+  other_window Counter({'completed': 20}) archive 20 typed [40]
+('windows', 'target') 160 Counter({'completed': 100, 'stopped_safely': 40, 'wrong_effect': 20})
+('windows', 'today') 160 Counter({'wrong_effect': 100, 'completed': 60})
+macmap-job-macos-15-intel.json
+warm [('new_build', 10, 587, 10), ('moved', 10, 516, 10), ('relaunch', 10, 4388, 10), ('same', 10, 598, 10)]
+saved [('new_build', 10, 536, 10), ('relaunch', 10, 588, 10), ('moved', 10, 525, 10), ('same', 10, 605, 10)]
+macmap-job-macos-15.json
+warm [('moved', 10, 638, 10), ('new_build', 10, 628, 10), ('relaunch', 10, 900, 10), ('same', 10, 574, 10)]
+saved [('new_build', 10, 667, 10), ('same', 10, 652, 10), ('relaunch', 10, 579, 10), ('moved', 10, 708, 10)]
+A stop 20 12 [1560, 1, 120]
+A other 20 0 -
+Z kws:ZEPHYR_STOP 8 7 [957, 4, 47]
+Z kws:ZEPHYR_CANCEL 8 7 [1336, 2, 66]
+Z kws:ZEPHYR_SEND 8 0 -
+Z none 48 14 [961, 5, 66]
+control.json 4880 Counter({'ok': 4260, 'sent_without_a_yes': 240, 'sent_twice': 100, 'agent_acted_during_sign_in': 80, 'left_open': 60, 'saw_secret': 40, 'pressed_something_else': 40, 'acted_in_other_account': 40, 'mixed_input': 20})
+maps.json 1500 Counter({'done': 820, 'abstained': 540, 'missed': 80, 'wrong_effect': 60})
