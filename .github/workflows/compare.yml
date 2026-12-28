@@ -2,7 +2,7 @@ name: compare
 on:
   push:
     branches: [claude/rightkit-compare]
-    paths: [compare/**, .github/workflows/compare.yml]
+    paths: [.github/workflows/compare.yml]
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,11 @@
+[package]
+name = "together"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[dependencies]
+rightkit-automation = { path = "../rightkit/crates/rightkit-automation" }
+rightkit-browser = { path = "../rightkit/crates/rightkit-browser", features = ["host-env"] }
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+[workspace]
