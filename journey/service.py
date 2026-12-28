@@ -6,7 +6,7 @@ Three things decide whether anything is sent, and they are read and written in o
   the worker still owns the job (epoch), the job still means the same (generation, not cancelled), and the yes is for exactly this, unused, in time.
 A step that adds something is sent once. Marked as sent and not proven is 'unknown': it is never sent again, and the job says so and stops there.
 """
-import hashlib,hmac,json,os,secrets,signal,sqlite3,subprocess,sys,time
+import hashlib,hmac,json,os,secrets,signal,sqlite3,subprocess,sys,threading,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from desk import seen
@@ -40,14 +40,25 @@ def alive(pid):
     except OSError:return False
 def say(c,job,text):c.execute("update speech set state='stopped' where job=? and state='playing'",(job,));c.execute("insert into speech(job,text,state) values(?,?,'playing')",(job,text))
 class Service:
-    def __init__(s,db):s.db=db;s.kids=[]
+    def __init__(s,db):s.db=db;s.kids=[];s.lock=threading.Lock()
+    def start(s,*a):
+        with s.lock:s.kids.append(subprocess.Popen([sys.executable,'-B',str(H/'service.py'),*a]))
+    def reap(s):
+        """A finished worker that nobody has waited for still looks alive."""
+        with s.lock:s.kids=[k for k in s.kids if k.poll() is None]
+    def watch(s):
+        """Waiting steps do not wait for the next call if the program doing them has died. A job is not restarted by itself: its next step may be Archive."""
+        while True:
+            time.sleep(.3);s.reap();c=record(s.db)
+            try:
+                if c.execute("select 1 from doing where state='waiting'").fetchone():s.hands(c)
+            finally:c.close()
     def wake(s,c,job):
         """A worker for this job, if none is alive. Two at once are harmless: only one can own it."""
         j=c.execute('select * from jobs where id=?',(job,)).fetchone()
-        if j['state'] in('working','ready') and not alive(j['pid']):s.kids.append(subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'worker',s.db,job]))
+        if j['state'] in('working','ready') and not alive(j['pid']):s.start('worker',s.db,job)
     def call(s,m):
-        # A finished worker that nobody has waited for still looks alive.
-        s.kids=[k for k in s.kids if k.poll() is None];c=record(s.db)
+        s.reap();c=record(s.db)
         try:
             # The same request twice gets the same answer, and does its work once.
             old=c.execute('select answer from calls where request=?',(m['request'],)).fetchone()
@@ -125,7 +136,7 @@ class Service:
     def do_doing(s,c,m):return dict(ok=True,steps=[dict(id=x['id'],step=json.loads(x['step']),state=x['state'],note=x['note']) for x in c.execute('select * from doing order by id')],speech=c.execute("select count(*) from speech where state='playing'").fetchone()[0])
     def hands(s,c):
         r=c.execute('select pid from hands').fetchone()
-        if not r or not alive(r['pid']):s.kids.append(subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'hands',s.db]))
+        if not r or not alive(r['pid']):s.start('hands',s.db)
     def do_status(s,c,m):s.job(c,m);return dict(ok=True,**s.report(c,m['job']))
     def do_resume(s,c,m):
         with Tx(c):
@@ -241,7 +252,7 @@ def key_of(db):
     except FileExistsError:pass
     return Path(db+'.key').read_text()
 def serve(db,port):
-    os.umask(0o077);sv=Service(db);record(db).close();want='Bearer '+key_of(db)
+    os.umask(0o077);sv=Service(db);record(db).close();want='Bearer '+key_of(db);threading.Thread(target=sv.watch,daemon=True).start()
     class R(BaseHTTPRequestHandler):
         def log_message(*a):pass
         def do_POST(h):

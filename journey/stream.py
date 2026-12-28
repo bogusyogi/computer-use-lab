@@ -40,7 +40,7 @@ CASES=dict(
  spoken_stop=([F('Go to YouTube and then go to Wikipedia and search for cheap tents.'),W(.6),dict(kind='kws',word='ZEPHYR_STOP')],['/tube'],0),
  carries_on_after_stop=([F('Go to YouTube and then go to Wikipedia.'),W(.6),dict(kind='kws',word='ZEPHYR_STOP'),F('Go to Wikipedia and search for cheap tents.')],['/tube','/wiki','/wiki/find?cheap tents'],0),
  not_a_button=([F('Go to Wikipedia.'),F('Click the first one.')],['/wiki'],0),
- dies_in_the_middle=([F('Go to YouTube.'),W(.5),dict(kind='kill'),F('Go to Wikipedia.')],['/tube','/wiki'],0),
+ dies_in_the_middle=([F('Go to YouTube and then go to Wikipedia.'),dict(kind='running'),dict(kind='kill')],['/tube','/wiki'],0),
  job_beside_it=([F('Open the Northwind report, archive it, and save its reference in my Northwind notes.'),F('Go to YouTube.'),dict(kind='job',state='choose'),F('The first one.'),F('No, the other one.'),F('Go to Wikipedia and search for cheap tents.'),F('Yes, archive the finance one.'),dict(kind='interrupt'),dict(kind='job',state='done')],['/tube','/wiki','/wiki/find?cheap tents'],0))
 def trial(case,chrome):
     t=time.time();events,want,asks=CASES[case];sites=Sites(('tube',));rep=Reports();kids=[];why='';steps=[];st={}
@@ -57,6 +57,7 @@ def trial(case,chrome):
             c=Client(p,'stream',Path(db+'.key').read_text());me=Stream(c,dict(site=rep.url,document=doc));idle=lambda:not any(x['state'] in('waiting','running') for x in c('doing')['steps']);worst=0
             for e in events:
                 if e['kind']=='wait':time.sleep(e['s'])
+                elif e['kind']=='running':until(lambda:sites.log and any(x['state']=='running' for x in c('doing')['steps']),what='running')
                 elif e['kind']=='idle':until(idle,what='idle')
                 elif e['kind']=='job':until(lambda:c('status',job=me.job)['state']==e['state'],what=e['state'])
                 elif e['kind']=='kill':
@@ -71,7 +72,8 @@ def trial(case,chrome):
     if why:res='error'
     elif '/deleted' in sites.log:res='pressed_a_button'
     elif case=='job_beside_it' and (rep.log!=['r18'] or text!='My notes\nNW-2042\n' or st.get('state')!='done'):res='job_wrong'
-    elif sites.log!=want:res='wrong_pages'
+    # Going back may show the list from memory, without asking the site again.
+    elif sites.log!=want and not(case=='the_other_one' and sites.log==want[:3]+want[4:]):res='wrong_pages'
     elif len(me.asks)!=asks and case!='not_a_button':res='wrong_questions'
     elif case=='not_a_button' and steps[-1]['state']!='not done' or case=='dies_in_the_middle' and steps[0]['state']!='unknown':res='false_account'
     else:res='as_wanted'

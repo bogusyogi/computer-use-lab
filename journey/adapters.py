@@ -60,10 +60,24 @@ class Tab:
     """One browser tab for ordinary steps. It outlives the program that drives it."""
     LINKS="[...document.querySelectorAll('main a[href],[role=main] a[href]')].filter(e=>e.offsetParent)"
     def __init__(s,id,places):
+        s.places=places;s.attach(id)
+    def attach(s,id):
         from playwright.sync_api import sync_playwright
-        s.places=places;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);k=s.browser.contexts[0];s.page=next((p for p in k.pages if s.name(p)==id),None) if id else None;s.page=s.page or k.new_page();s.id=s.name(s.page);s.page.set_default_timeout(8000)
+        s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);k=s.browser.contexts[0];s.page=next((p for p in k.pages if s.name(p)==id),None) if id else None;s.page=s.page or k.new_page();s.id=s.name(s.page);s.page.set_default_timeout(8000)
     def name(s,p):c=p.context.new_cdp_session(p);i=c.send('Target.getTargetInfo')['targetInfo']['targetId'];c.detach();return i
     def close(s):s.play.stop() # the tab stays
+    def history(s,by):
+        """Chrome may bring the earlier page back whole, from memory. No page load happens then, and a driver waiting for one waits in vain.
+        So the browser's own list says when it is there, and the driver attaches to the tab afresh."""
+        c=s.page.context.new_cdp_session(s.page);h=c.send('Page.getNavigationHistory');i=h['currentIndex']+by
+        if not 0<=i<len(h['entries']) or h['entries'][i]['url']=='about:blank':raise RuntimeError('nowhere to go '+('back' if by<0 else 'forward'))
+        want=h['entries'][i]['url'];c.send('Page.navigateToHistoryEntry',dict(entryId=h['entries'][i]['id']));end=time.time()+8
+        while c.send('Page.getNavigationHistory')['currentIndex']!=i:
+            if time.time()>end:raise RuntimeError('the browser did not go there')
+            time.sleep(.03)
+        s.play.stop();s.attach(s.id);s.page.wait_for_load_state('domcontentloaded')
+        if s.page.url!=want:raise RuntimeError(f'the tab shows {s.page.url}')
+        return want
     def do(s,step):
         """Returns what is worth remembering. Raises when it did not work."""
         v,a=step[0],(step[1:]+[None])[0];p=s.page
@@ -81,10 +95,8 @@ class Tab:
             if not 1<=i<=n:raise RuntimeError(f'there are {n} here')
             with p.expect_navigation(wait_until='domcontentloaded'):p.evaluate(f'{s.LINKS}[{i-1}].click()')
             return json.dumps(dict(picked=i,of=n,at=p.url))
-        if v in('back','forward','reload'):
-            r=dict(back=p.go_back,forward=p.go_forward,reload=p.reload)[v](wait_until='domcontentloaded')
-            if r is None and v!='reload':raise RuntimeError(f'nowhere to go {v}')
-            return p.url
+        if v=='reload':p.reload(wait_until='domcontentloaded');return p.url
+        if v in('back','forward'):return s.history(-1 if v=='back' else 1)
         if v=='scroll':p.mouse.wheel(0,600 if a=='down' else -600);return ''
         if v=='new_tab':s.page=p.context.new_page();s.page.set_default_timeout(8000);s.id=s.name(s.page);return ''
         raise RuntimeError(f'{v} is not known')
