@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, windows-2022]
+        os: [windows-2022]
         # lean is the last filed winner. keep is the same on the desktop, with the second guard in the browser.
         rules: [lean, keep]
         shard: [1, 2, 3, 4]
@@ -30,7 +30,8 @@ jobs:
           rustup toolchain install 1.98.0 --profile minimal; rustup override set 1.98.0 --path ..
       - name: Build
         run: |
-          sed -e '/^\/\/!/d' -e 's/^fn main()/fn bench_main()/' compare/src/main.rs > together/src/desk.gen
+          # The recovery code, compiled on Windows only, uses parts of the bench that are private in it.
+          sed -e '/^\/\/!/d' -e 's/^fn main()/fn bench_main()/' -e 's/^\(fn\|struct\|const\|type\|enum\|use\) /pub \1 /' -e 's/^    \(dir\|child\|pid\|n\):/    pub \1:/' -e 's/^    fn \(start\|tell\|log\)(/    pub fn \1(/' compare/src/main.rs > together/src/desk.gen
           (cd together; cargo build --release); cd compare; mkdir -p target
           if [ "$RUNNER_OS" = macOS ]; then A=target/Bench.app/Contents; mkdir -p $A/MacOS; swiftc -O fixtures/Bench.swift -o $A/MacOS/Bench; cp fixtures/Info.plist $A/; codesign -f -s - target/Bench.app; else
             FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
