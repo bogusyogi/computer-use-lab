@@ -14,7 +14,7 @@ HOLD=re.search('const HOLD: &str = r#"(.*?)"#;',patch,re.S)[1].replace('\n+','\n
 CASES=('plain','colour_changes','replaced','renamed','link_changes','row_changes','earlier_listener','acts_on_press','covered','invisible',
  'far_text','row_field','hidden_value','formaction','heading','since_the_look','outside_changes','acts_then_changes','leaves_on_press','leaves_on_click')
 PAGE='''<h2 id=head>Account 1</h2><p id=clock>10:00</p><form onsubmit="return false"><input type=hidden name=order value=1 id=order><ul><li><span id=who>Anna</span><input id=qty value=1><span id=far></span> <button id=btn hidden formaction="/a">Send</button><a id=target href="#a" style="display:inline-block;width:180px;height:50px">Open</a></li></ul></form><script>
-const kase='%s';let t=document.getElementById('target');window.got=[];let id='A';if(kase==='far_text')far.textContent='x '.repeat(300)+'to Anna';if(kase==='formaction'){btn.hidden=false;t.id='was';t.hidden=true;t.style.display='none';btn.id='target';btn.style.cssText='width:180px;height:50px'}
+const kase='%s';let t=document.getElementById('target');window.got=[];let id='A';if(kase==='far_text')far.textContent='x '.repeat(300)+'to Anna';if(kase==='formaction'){const b=btn;b.hidden=false;t.id='was';t.style.display='none';b.id='target';b.style.cssText='width:180px;height:50px'}
 const told=m=>fetch('/told?'+m,{keepalive:true});
 if(kase==='formaction')t=document.getElementById('target');
 const now=()=>kase==='formaction'?t.getAttribute('formaction'):['far_text','row_field','hidden_value','heading'].includes(kase)?[far.textContent.slice(-4),qty.value,order.value,head.textContent].join('/'):[t.textContent,who.textContent,t.getAttribute('href'),id].join('/');
