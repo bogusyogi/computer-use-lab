@@ -14,3 +14,5 @@ Six GitHub machines, four processor types, llama.cpp b13741, Q4_K_M, one slot, 2
 - Peak MB, default (AMX in brackets) / no-repack: Qwen3.5-0.8B 935 (1,275) / 774. LFM2.5-1.2B 1,304 (1,529) / 831. LFM3-1.7B 1,900 (2,276) / 1,227. Qwen3.5-2B 1,976 (2,711) / 1,486.
 - LFM2.5-1.2B rereads the whole prompt on every call (1.4 to 6.2 s); the others only on the first call. Cause not found.
 - Reading about 2,000 words takes 7 to 37 s on these processors before anything is written.
+- Caution: the untrained scores in results/final/requests, point, point2, point3 and pilots/translate mix file sizes. Qwen3.5-0.8B and LFM3-1.7B ran at Q8_0, Qwen3.5-2B and 4B at Q4_K_M, so they do not rank the models. The final test of trained models uses Q4_K_M for all.
+- These timings are processor only. HeardRight timed Qwen3.5-0.8B Q4 on an RTX 4070: 307 ms median, 1,802 ms at the 95th percentile, 905 MB, 30 real requests, llama.cpp b10068 (its brief of 19 July; reported by the Legion chat, not checked here).
