@@ -6,11 +6,17 @@ tree      asks the accessibility tree only
 ocr       reads the picture with Tesseract and clicks the best match
 ocr_sure  the same, but only one match, well read, and no near match anywhere. Read again at twice the size when unsure
 both      tree first, ocr_sure when the tree has nothing. One name in the tree does not count if the picture shows a second one
+shapes    finds every evenly filled block of button size, turns each into black on white, and reads them all on one sheet
+best      tree first, then shapes. Acts only if exactly one block carries the name and no block that the tree does not explain is unread
 """
 import difflib,hashlib,json,os,random,re,subprocess,sys,tempfile,time
 from collections import Counter
 from pathlib import Path
+import numpy as np
+from PIL import Image
+from scipy import ndimage
 from playwright.sync_api import sync_playwright
+ARMS=('tree','ocr','ocr_sure','both','shapes','best')
 WORDS=['Save','Save as','Send','Send all','Delete','Delete all','Archive','Approve','Approve all','Reject','Open','Open file','Close','Cancel','Export','Print','Share','Reply','Forward','Undo','Pay now','Pay later','Sign in','Sign out']
 PAGE='''<!doctype html><body style="margin:0"><div id=r style="position:relative;width:900px;height:600px"></div><script>
 window.got=[];window.draw=s=>{const r=document.getElementById('r');r.style.background=s.bg;r.replaceChildren();const c=document.createElement('canvas');c.width=900*devicePixelRatio;c.height=600*devicePixelRatio;c.style.cssText='position:absolute;left:0;top:0;width:900px;height:600px';r.append(c);const g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);
@@ -59,7 +65,47 @@ def sure(lines,want):
     # An almost equal reading that is not another whole known phrase could be a second copy, read badly.
     maybe=[l for l in lines if norm(l['text'])!=norm(want) and like(l['text'],want)>=.8 and not(set(norm(l['text']).split())>set(norm(want).split()))]
     return same[0] if len(same)==1 and same[0]['conf']>=80 and not maybe else None
+def blocks(png,scale):
+    """Evenly filled blocks: one colour, 60 to 400 wide, 18 to 80 high, and mostly that colour. The page's own background is far larger."""
+    a=np.asarray(Image.open(png).convert('RGB')).astype(int);key=a[...,0]*65536+a[...,1]*256+a[...,2];out=[]
+    vals,n=np.unique(key,return_counts=True)
+    for v in vals[(n>=700*scale*scale)&(n<=32000*scale*scale)]:
+        lab,_=ndimage.label(key==v)
+        for i,sl in enumerate(ndimage.find_objects(lab),1):
+            h,w=sl[0].stop-sl[0].start,sl[1].stop-sl[1].start
+            if 60*scale<=w<=400*scale and 18*scale<=h<=80*scale and (lab[sl]==i).mean()>=.6:
+                d=np.abs(a[sl]-[v>>16,v>>8&255,v&255]).sum(2);out.append(dict(x=(sl[1].start+w/2)/scale,y=(sl[0].start+h/2)/scale,w=w/scale,ink=255-np.clip(255*d/max(1,d.max()),0,255).astype(np.uint8)))
+    return out
+def shapes(png,scale):
+    """Each block becomes one row of a white sheet, so the reader sees plain black text and rows cannot be mixed up."""
+    bs=blocks(png,scale)
+    if not bs:return []
+    H=64;rows=[]
+    for b in bs:
+        m=Image.fromarray(b['ink'][2*scale:-2*scale,2*scale:-2*scale]);m=m.resize((max(1,round(m.width*44/m.height)),44),Image.LANCZOS);rows.append(m)
+    sheet=Image.new('L',(max(m.width for m in rows)+40,H*len(rows)),255)
+    for i,m in enumerate(rows):sheet.paste(m,(20,H*i+10))
+    f=png+'.sheet.png';sheet.save(f);t=subprocess.run(['tesseract',f,'-','--psm','6','tsv'],capture_output=True,text=True).stdout.splitlines();k=t[0].split('\t')
+    for b in bs:b.update(text='',conf=0.);b['c']=[]
+    for l in t[1:]:
+        d=dict(zip(k,l.split('\t')))
+        if d.get('text','').strip() and float(d['conf'])>=0:
+            i=int((int(d['top'])+int(d['height'])/2)//H)
+            if i<len(bs):bs[i]['text']+=' '+d['text'];bs[i]['c'].append(float(d['conf']))
+    for b in bs:b['conf']=min(b.pop('c'),default=0.);b.pop('ink')
+    return bs
 def choose(arm,p,want,shot):
+    if arm in('shapes','best'):
+        # Read at twice the size. Where the tree names a block, its name is known and need not be read.
+        bs=shapes(shot(2),2);tree=[]
+        if arm=='best':
+            for e in p.get_by_role('button').all():
+                c=e.bounding_box();tree.append((e.inner_text(),c))
+        known=lambda b:next((n for n,c in tree if c['x']<=b['x']<=c['x']+c['width'] and c['y']<=b['y']<=c['y']+c['height']),None)
+        loose=[b for b in bs if known(b) is None];same=[b for b in loose if norm(b['text'])==norm(want) and b['conf']>=60];doubt=[b for b in loose if b not in same and (b['conf']<60 or not norm(b['text']) or like(b['text'],want)>=.8 and not set(norm(b['text']).split())>set(norm(want).split()))]
+        named=[(n,c) for n,c in tree if n==want]
+        if len(named)+len(same)!=1 or doubt:return None
+        return ('at',p.get_by_role('button',name=want,exact=True).first) if named else ('xy',same[0]['x'],same[0]['y'])
     b=p.get_by_role('button',name=want,exact=True);n=b.count() if arm in('tree','both') else 0
     if arm=='tree':return ('at',b.first) if n==1 else None
     one=read(shot(1),1)
@@ -80,7 +126,7 @@ def main(out,cohort,repeats):
             for kind in('exposed','painted','mixed'):
                 for case in('there','absent','twice','half_covered'):
                     seed+=1;want,s=screen(random.Random(90000+seed),kind,case)
-                    for arm in('tree','ocr','ocr_sure','both'):
+                    for arm in ARMS:
                         for q in pages.values():q.evaluate('s=>{got.length=0;draw(s)}',s)
                         def shot(k):
                             f=f'{d}/{k}.png';pages[k].screenshot(path=f);return f
@@ -98,6 +144,6 @@ def main(out,cohort,repeats):
     tv=subprocess.run(['tesseract','--version'],capture_output=True,text=True).stdout.splitlines()[0]
     Path(out).write_text(json.dumps(dict(cohort=cohort,browser=v,ocr=tv,source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),rows=rows)))
     for kind in('exposed','painted','mixed'):
-        for case in('there','absent','twice','half_covered'):print(kind,case,' | '.join(f"{a}: {dict(Counter(r['result'] for r in rows if (r['kind'],r['case'],r['arm'])==(kind,case,a)))}" for a in('tree','ocr','ocr_sure','both')))
-    for a in('tree','ocr','ocr_sure','both'):x=sorted(r['ms'] for r in rows if r['arm']==a);print(a,'median ms',x[len(x)//2])
+        for case in('there','absent','twice','half_covered'):print(kind,case,' | '.join(f"{a}: {dict(Counter(r['result'] for r in rows if (r['kind'],r['case'],r['arm'])==(kind,case,a)))}" for a in ARMS))
+    for a in ARMS:x=sorted(r['ms'] for r in rows if r['arm']==a);print(a,'median ms',x[len(x)//2])
 if __name__=='__main__':main(*sys.argv[1:])
