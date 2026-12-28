@@ -44,3 +44,5 @@ jobs:
         with:
           name: front-${{ matrix.rules }}-${{ matrix.os }}-${{ matrix.part.name }}
           path: out
+
+# With the right to bring an application forward.
