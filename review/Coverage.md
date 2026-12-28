@@ -130,7 +130,7 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | Finding | State |
 |---|---|
 | Two callers use one yes at the same moment | Reproduced. Repaired in a test and in the journey, not in the library: ten cases, 10 of 10 each, separate processes, two of them with a real kill |
-| The held button changes its meaning | Reproduced. Repaired for everything the page shows: 20 of 20 on each of eight changes. Now inside the browser library: 220 of 220 bad presses held back. Good ones: 40 of 40, and 2,400 of 2,400 timing tries. It could say "held" after an effect began; repaired since, compiled rerun not finished |
+| The held button changes its meaning | Reproduced. Repaired for everything the page shows: 20 of 20 on each of eight changes. Now inside the browser library: 220 of 220 bad presses held back. Good ones: 40 of 40, and 2,400 of 2,400 timing tries. It could say "held" after an effect began; repaired, right in all 21 cases in the library, and used in the full job on Windows |
 | Wrong tab in TextEdit | Repaired on an Intel Mac: 60 of 60 right with either file-based way, 10 of 10 wrong with a window check when the tab changes late. Same on an Apple M6 with macOS 27: 40 of 40 right, window check 10 of 10 wrong. The full job does not use it yet |
 | Checks between keys, and a slow last look | Open |
 | Full job that survives a crash after Archive | Repaired on Windows: 195 jobs, never archived twice; 165 finished, 15 stopped before Archive and 15 after it, and said where. Without a record 120 of 195 archived twice or more. The browser step is not in it |
