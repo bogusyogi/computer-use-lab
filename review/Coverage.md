@@ -22,10 +22,10 @@
 | 11 | A/B/C on a real Mac app | Done | TextEdit, 320 trials on Intel and Apple chips. The saved map wins after a restart |
 | 12 | 10 to 15 everyday apps: can targets be found? | Done | 12 apps read, 27 of 36 targets found exactly once |
 | 13 | Relaunch, new version, moved command | Done | Part of 11, no mistakes |
-| 14 | Finding a closed app that can do the job | Missing | |
-| 15 | Electron apps: default against the accessibility switch | Missing | |
-| 16 | Map on, replay off | Missing | Shows whether the map or the replay helps |
-| 17 | Idle cost: processor, memory, stored size | Missing | |
+| 14 | Finding a closed app that can do the job | Done | From system information alone: Windows 50 of 70 named rightly, 20 wrong; Mac 30 of 70, 40 refused. [Map.md](Map.md) |
+| 15 | Electron apps: default against the accessibility switch | Done | Mac: nothing readable without the switch, 10 of 10 with it. Windows: both work. [Map.md](Map.md) |
+| 16 | Map on, replay off | Done | Map, recipe, both and neither. No general map; remember the way to slow commands. [Map.md](Map.md) |
+| 17 | Idle cost: processor, memory, stored size | Done | One application per system: no measurable load, under 1 MB. [Map.md](Map.md) |
 | 18 | Other drivers on the same faults | Done on Windows | Cua Driver 0.87.0 and agent-desktop 1.4.1. On Mac, Cua Driver needs a person to grant access |
 | 19 | Small Mac with 8 GB | Partly possible | GitHub's free Apple Macs have 7 GB, but are virtual |
 | | **Browser** | | |
@@ -136,5 +136,5 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | Checks between keys, and a slow last look | Open |
 | Full job that survives a crash after Archive | Repaired on Windows: 195 jobs, never archived twice; 165 finished, 15 stopped before Archive and 15 after it, and said where. Without a record 120 of 195 archived twice or more. The browser step is not in it |
 | Partial work shown in the tables | Corrected |
-| Map tested with replay off, closed apps, unseen apps | Open |
+| Map tested with replay off, closed apps, unseen apps | Done, [Map.md](Map.md). Three Mac tasks failed for every arm and are open |
 | Pointer never checked | Open |

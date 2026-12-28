@@ -1,0 +1,75 @@
+name: mapstudy-mac
+on:
+  push:
+    branches: [claude/cua-map]
+    paths: [mapstudy/mac.swift, mapstudy/reps-mac, mapstudy/electron/**]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc -O mapstudy/mac.swift -o ms
+      - uses: actions/upload-artifact@v4
+        with: { name: ms-mac, path: ms }
+  run:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        box: [scripteditor replace empty, activity mine often, diskutility alldevices volumes, colormeter astext asimage, fixture archive export]
+        condition: [open, restart, stale]
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ms-mac }
+      - name: Trials
+        env: { BOX: "${{ matrix.box }}", CONDITION: "${{ matrix.condition }}" }
+        run: |
+          chmod +x ms; mkdir -p out; defaults write -g NSQuitAlwaysKeepsWindows -bool false
+          read -r APP TASKS <<< "$BOX"
+          if [ "$APP" = fixture ]; then
+            (mkdir -p "$RUNNER_TEMP/el" && cd "$RUNNER_TEMP/el" && npm i --no-audit --no-fund electron@37.2.0 >/dev/null)
+            export ELECTRON="$RUNNER_TEMP/el/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron" ELECTRON_APP="$PWD/mapstudy/electron"
+          fi
+          echo "NAME=$APP-$CONDITION" >> "$GITHUB_ENV"
+          set -o pipefail
+          for TASK in $TASKS; do
+            ./ms task "out/mac-$APP-$TASK-$CONDITION.json" mapstudy/targets.json "$APP" "$TASK" "$CONDITION" "$(cat mapstudy/reps-mac)" 2>&1 | tee "out/mac-$APP-$TASK-$CONDITION.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "mac-${{ env.NAME }}", path: out }
+  extra:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [closed, exposure, idle]
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ms-mac }
+      - name: ${{ matrix.part }}
+        env: { PART: "${{ matrix.part }}" }
+        run: |
+          chmod +x ms; mkdir -p out; R="$(cat mapstudy/reps-mac)"; T=mapstudy/targets.json
+          if [ "$PART" = exposure ]; then
+            (mkdir -p "$RUNNER_TEMP/el" && cd "$RUNNER_TEMP/el" && npm i --no-audit --no-fund electron@37.2.0 >/dev/null)
+            export ELECTRON="$RUNNER_TEMP/el/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron" ELECTRON_APP="$PWD/mapstudy/electron"
+          fi
+          set -o pipefail
+          case $PART in
+            closed) ./ms closed out/mac-closed.json $T $R ;;
+            exposure) ./ms exposure out/mac-exposure.json $T $R ;;
+            idle) ./ms idle out/mac-idle.json $T activity ;;
+          esac 2>&1 | tee "out/mac-$PART.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "mac-${{ matrix.part }}", path: out }
