@@ -1,0 +1,27 @@
+# One service, any caller
+
+Any program that can post JSON to `http://127.0.0.1:PORT` can use it. Every call carries `call` and a unique `request`. The same request sent again gets the first answer and does nothing new.
+
+| Call | With | Does |
+|---|---|---|
+| `begin` | `goal`: `site`, `report`, `document` | Starts a job and returns its id |
+| `choose` | `job`, `which`: a number, or `"other"` | Picks an item. Every pick is a new generation, and voids any earlier yes |
+| `allow` | `job`, `generation`, `item`, `seconds` | The yes, for that item, document and generation. Once, and for a limited time |
+| `take_back` | `job` | Withdraws a yes that has not been used. If Archive already went out, it says so |
+| `cancel` | `job` | Ends the job, and returns what had already happened |
+| `status` | `job` | What is known, and how. Changes nothing |
+| `hush` | `job` | Stops the voice only |
+| `resume` | `job` | Carries on after a crash, from any client. Never sends an uncertain step again |
+
+- `final: false` marks an unfinished turn. Only `hush` accepts one.
+- `generation` on any call ties it to the question it answers. An old one is refused.
+- A step is `sent`, `proven`, `not sent`, `not done` or `unknown`. `unknown` means it went out and the application does not show it.
+
+`adapters.py` states what a place to act in must offer. An adapter reads, acts and checks. It decides nothing and holds no yes.
+
+## What this does not show yet
+- Linux only: a browser page and a text file. No desktop application, no Mac, no Windows.
+- One caller, a fixed script. No voice client and no planner. The voice is a line in the record, not sound.
+- The calls are not authenticated. Any program on the same computer could make them.
+- A site whose program changes with nothing visible still gets the press.
+- The service sees two seconds after a press. A later effect stays `unknown` until someone calls `resume`.

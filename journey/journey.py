@@ -137,9 +137,13 @@ def trial(case,caller,weak,chrome):
         elif bad:res='wrong_answer'
         elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
         else:res='as_wanted'
+        print(f"{case} {'weak' if weak else 'service'} {res} {time.time()-t:.1f}s",flush=True)
         return dict(case=case,caller=caller,arm='weak' if weak else 'service',result=res,archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
 def main(out,caller,n):
-    chrome=os.environ['CU_CHROMIUM'];todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in(False,True)]
+    # One ordinary journey first. If that fails, the rest would only take long to say the same.
+    chrome=os.environ['CU_CHROMIUM'];r=trial('plain',caller,False,chrome)
+    if r['result']!='as_wanted':Path(out).write_text(json.dumps(r));print(json.dumps(r)[:3000]);return True
+    todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in(False,True)]
     with ThreadPoolExecutor(3) as p:rows=list(p.map(lambda x:trial(*x),todo))
     Path(out).write_text(json.dumps(dict(caller=caller,system=sys.platform,rows=rows)))
     for c in CASES:print(f'{c:24}',' | '.join(f"{a}: {dict(Counter(r['result'] for r in rows if r['case']==c and r['arm']==a))}" for a in('service','weak')))

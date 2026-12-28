@@ -33,11 +33,11 @@ class Service:
     def __init__(s,db):s.db=db;s.kids=[]
     def wake(s,c,job):
         """A worker for this job, if none is alive. Two at once are harmless: only one can own it."""
-        s.kids=[k for k in s.kids if k.poll() is None]
         j=c.execute('select * from jobs where id=?',(job,)).fetchone()
         if j['state'] in('working','ready') and not alive(j['pid']):s.kids.append(subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'worker',s.db,job]))
     def call(s,m):
-        c=record(s.db)
+        # A finished worker that nobody has waited for still looks alive.
+        s.kids=[k for k in s.kids if k.poll() is None];c=record(s.db)
         try:
             # The same request twice gets the same answer, and does its work once.
             old=c.execute('select answer from calls where request=?',(m['request'],)).fetchone()
