@@ -19,11 +19,12 @@ jobs:
           mkdir -p out n; cd n; B=https://github.com/NVIDIA/NOCA/releases/download/v0.0.2; F=noca-controllers-linux-x86_64-v0.0.2.tar.gz
           for f in $F controller-checksums.txt checksums.txt noca-cli.tar.gz install.sh agent-image.json; do curl -fsSLO $B/$f; done
           grep -E "$F\$" controller-checksums.txt | sha256sum -c - | tee ../out/sum.txt; mkdir c; tar xzf $F -C c; mkdir cli; tar xzf noca-cli.tar.gz -C cli || true
-          { echo "== files"; find c cli -maxdepth 4 | head -80; echo "== machine"; ls -la /dev/kvm; nproc; free -g | head -2; df -h / | tail -1; docker --version; echo "== image"; cat agent-image.json; } > ../out/look.txt 2>&1
-          for f in $(find c -maxdepth 4 -type f -perm -u+x | grep -vE '\.(so|py|js)' | head -8); do echo "== $f --help"; timeout 20 $f --help 2>&1 | head -40; done > ../out/help.txt || true
+          O=$GITHUB_WORKSPACE/out
+          { echo "== files"; find c cli -not -path '*/third_party/*' | head -120; echo "== machine"; ls -la /dev/kvm; nproc; free -g | head -2; df -h / | tail -1; docker --version; echo "== image"; cat agent-image.json; } > $O/look.txt 2>&1 || true
+          for f in $(find c -not -path '*/third_party/*' -type f -perm -u+x | grep -vE '\.(so|py|js)|\.so\.' | head -8); do echo "== $f --help"; timeout 20 $f --help 2>&1 | head -40; done > $O/help.txt || true
           git clone -q --depth 1 -b v0.0.2 https://github.com/NVIDIA/NOCA src || git clone -q --depth 1 https://github.com/NVIDIA/NOCA src
-          { cd src; git log -1 --format='%H %cd'; ls; ls controllers controllers/*/ 2>/dev/null | head -60; ls agent agent/docs/guides; } > ../../out/src.txt 2>&1
-          cp src/agent/docs/guides/lite.md ../out/ 2>/dev/null || cp agent/docs/guides/lite.md ../../out/ || true
+          (cd src; git log -1 --format='%H %cd'; ls; find controllers -maxdepth 3 | head -80; ls agent agent/docs/guides) > $O/src.txt 2>&1 || true
+          cp src/agent/docs/guides/lite.md $O/ || true; find src/controllers -maxdepth 3 -name 'README*' | head -6 | while read f; do echo "=== $f"; head -c 5000 "$f"; done > $O/readmes.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
