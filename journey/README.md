@@ -19,6 +19,12 @@ Any program that can post JSON to `http://127.0.0.1:PORT` can use it. Every call
 
 `adapters.py` states what a place to act in must offer. An adapter reads, acts and checks. It decides nothing and holds no yes.
 
+## With the document open in an application
+`CUA_DESK=1`, `desk.py`. The person's unsaved text is saved along with the added line, because it is the same document.
+- **Notepad:** the line goes into the one process that has this path open, by messages. If another program changed the file since the job began, nothing is written.
+- **TextEdit:** it is asked to save its own text, by a coordinated read of the path. Then the line is added by a coordinated write. The window and the file must agree before and after, or the job says why it stopped.
+- Typed text was saved on request 12 of 12, with either document in front (`results/final/textedit-why`). Text that another program had just put in through Accessibility was not, 4 of 4, until something else happened in TextEdit. Then the job stops and says so.
+
 ## What this does not show yet
 - Linux only: a browser page and a text file. No desktop application, no Mac, no Windows.
 - The service sends a request that changes something itself, once, because the browser may repeat one whose reply is lost. Sign-ins, uploads and streamed replies were not tried this way.

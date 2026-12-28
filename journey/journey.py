@@ -66,7 +66,7 @@ class Desk:
             for f,t in((doc,MINE),(old,THEIRS)):desk.append(s.w[f],t)
         else:
             subprocess.run(['killall','-9','TextEdit'],capture_output=True);time.sleep(.4);subprocess.run(['open','-a','TextEdit',doc,old],check=True)
-            for f,t in((doc,MINE),(old,THEIRS)):until(lambda:s.tool('shows',f).stdout not in('','no window'),30,'TextEdit');assert s.tool('draft',f,t).returncode==0,'no draft'
+            for f,t in((doc,MINE),(old,THEIRS)):until(lambda:s.tool('shows',f).stdout not in('','no window'),30,'TextEdit');assert s.tool('type',f,t).returncode==0,'no draft' # typed as a person types. Text set through Accessibility is no edit to TextEdit until something else happens in it, and is not saved on request
         for f,t in((doc,MINE),(old,THEIRS)):until(lambda:t in s.shows(f),10,'draft')
     def tool(s,*a):return subprocess.run([str(H/'doc'),*a],capture_output=True,text=True,timeout=30)
     def shows(s,f):return (s.d.shows(s.w[f]) or '') if WIN else s.tool('shows',f).stdout
