@@ -2,6 +2,25 @@
 
 Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Report.md), [Coverage.md](Coverage.md). Report.md and Coverage.md do not yet include the small-model work below.
 
+## Newest: one journey through one service (29 December)
+`journey/`, contract in [journey/README.md](../journey/README.md), rows in `results/final/journey`. A script with no model opens a report, chooses between two similar ones, corrects the choice, archives it and notes its reference. 16 cases, 6 tries each, judged by the site's and the document's own records.
+
+| | As wanted | What went wrong |
+|---|---:|---|
+| The service | 96 of 96 | |
+| The same without its record of what was sent (control) | see the rows | archived twice, or without a valid yes |
+| The service, with the browser left to send the request (reply lost or late) | 4 of 12 | archived twice in 8: **one press, sent twice by the browser itself** |
+
+- **New finding.** When a connection closes without a reply, Chrome may send the request again. No record of presses can see that. Here the service sends such requests itself, once. The browser library does not do this yet, and sign-ins, uploads and streamed replies were not tried this way.
+- The first full run had 88 of 96. All eight failures were this one (`results/pilots/journey`).
+- **Not shown:** any desktop application, Mac, Windows, a voice client, a planner, real sites. The calls are not authenticated.
+
+Also repaired since f8eb705:
+- Approval taken back, or run out, while a replacement asks the receiver: 20 of 20 unsafe before, 0 after (`results/final/fixes/takeover-*`). In the test program and the journey, **not in the library**.
+- The browser guard now says delivered, partly delivered, not delivered or unknown, and compares the whole row, form destination, hidden values and headings from the look on. 20 of 20 in each case in `results/final/fixes/guard.txt`. A change that shows nowhere still gets through. The compiled library run and the full job with this guard are not finished.
+- A check that the whole sentence was used (`requests/whole.py`): the rules were sure and wrong in 14 of 61 answers on rows it was not tuned on, now 5, keeping 44 of 47 right ones. No caller uses it yet.
+- A second, stricter mark for the small models, declared before any was scored (`requests/SEALED.md`).
+
 ## Goal
 The best design for an agent that operates desktop apps and browsers from speech, with the microphone staying on. The ZIP design is one opponent, not the target. Research stays open on every tool, model and approach.
 

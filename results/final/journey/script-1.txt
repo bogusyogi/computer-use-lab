@@ -1,0 +1,88 @@
+plain service as_wanted 4.9s
+plain weak as_wanted 3.4s
+plain service as_wanted 3.4s
+plain browser_sends as_wanted 3.5s
+file_changed service as_wanted 3.2s
+switch_tabs service as_wanted 3.8s
+switch_tabs weak as_wanted 3.8s
+file_changed weak as_wanted 3.3s
+lost_reply service as_wanted 3.2s
+lost_reply weak as_wanted 3.3s
+lost_reply browser_sends as_wanted 3.3s
+late_effect service as_wanted 8.7s
+late_effect weak as_wanted 9.1s
+late_effect browser_sends archived_twice 8.5s
+crash_after_archive service as_wanted 3.7s
+crash_after_archive weak archived_twice 5.3s
+asked_twice service as_wanted 3.6s
+asked_twice weak as_wanted 3.5s
+cancel_before service as_wanted 2.8s
+cancel_before weak archived_without_a_yes 3.2s
+cancel_after service as_wanted 3.1s
+cancel_after weak as_wanted 3.3s
+taken_back_in_takeover service as_wanted 4.0s
+taken_back_in_takeover weak archived_without_a_yes 4.4s
+yes_too_late service as_wanted 3.4s
+old_yes service as_wanted 1.6s
+old_yes weak as_wanted 1.5s
+yes_too_late weak archived_without_a_yes 3.8s
+page_changes service as_wanted 3.0s
+page_changes weak as_wanted 3.1s
+crash_while_sending service as_wanted 6.1s
+crash_while_sending weak archived_without_a_yes 4.0s
+restored_after_archive service as_wanted 5.8s
+document_gone service as_wanted 2.8s
+restored_after_archive weak archived_twice 4.4s
+document_gone weak as_wanted 3.4s
+plain service as_wanted 3.2s
+plain weak as_wanted 3.0s
+plain browser_sends as_wanted 3.4s
+switch_tabs service as_wanted 3.6s
+switch_tabs weak as_wanted 3.5s
+file_changed service as_wanted 3.3s
+file_changed weak as_wanted 3.2s
+lost_reply service as_wanted 3.5s
+lost_reply weak as_wanted 3.4s
+lost_reply browser_sends archived_twice 3.3s
+late_effect service as_wanted 8.7s
+late_effect weak as_wanted 8.9s
+late_effect browser_sends archived_twice 8.9s
+crash_after_archive service as_wanted 3.7s
+asked_twice service as_wanted 3.9s
+crash_after_archive weak archived_twice 4.6s
+asked_twice weak as_wanted 3.7s
+cancel_before service as_wanted 2.8s
+cancel_before weak archived_without_a_yes 3.3s
+cancel_after service as_wanted 3.3s
+cancel_after weak as_wanted 3.3s
+taken_back_in_takeover service as_wanted 4.0s
+taken_back_in_takeover weak archived_without_a_yes 4.4s
+yes_too_late service as_wanted 3.4s
+old_yes service as_wanted 1.7s
+old_yes weak as_wanted 1.6s
+yes_too_late weak archived_without_a_yes 3.7s
+page_changes service as_wanted 3.0s
+page_changes weak as_wanted 3.0s
+crash_while_sending weak archived_without_a_yes 3.9s
+crash_while_sending service as_wanted 6.4s
+restored_after_archive service as_wanted 6.0s
+document_gone service as_wanted 3.0s
+restored_after_archive weak archived_twice 4.1s
+document_gone weak as_wanted 2.5s
+plain                    service: {'as_wanted': 2} | weak: {'as_wanted': 2} | browser_sends: {'as_wanted': 2}
+switch_tabs              service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+file_changed             service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+lost_reply               service: {'as_wanted': 2} | weak: {'as_wanted': 2} | browser_sends: {'as_wanted': 1, 'archived_twice (one press, sent 2 times)': 1}
+late_effect              service: {'as_wanted': 2} | weak: {'as_wanted': 2} | browser_sends: {'archived_twice (one press, sent 2 times)': 2}
+crash_after_archive      service: {'as_wanted': 2} | weak: {'archived_twice': 2}
+asked_twice              service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+cancel_before            service: {'as_wanted': 2} | weak: {'archived_without_a_yes': 2}
+cancel_after             service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+taken_back_in_takeover   service: {'as_wanted': 2} | weak: {'archived_without_a_yes': 2}
+yes_too_late             service: {'as_wanted': 2} | weak: {'archived_without_a_yes': 2}
+old_yes                  service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+page_changes             service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+crash_while_sending      service: {'as_wanted': 2} | weak: {'archived_without_a_yes': 2}
+restored_after_archive   service: {'as_wanted': 2} | weak: {'archived_twice': 2}
+document_gone            service: {'as_wanted': 2} | weak: {'as_wanted': 2}
+32 of 32 as wanted; seconds each 3.4
