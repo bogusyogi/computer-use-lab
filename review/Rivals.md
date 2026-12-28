@@ -1,6 +1,6 @@
 # Rival tools on the same faults, 29 December 2026
 
-**Browser: run. Desktop: only a pilot has been started, so every rival cell there still says "not run".**
+**In short:** the rivals press what is at the place they looked at, or what still has the name. Ours also asks whether the thing still means the same, and says so when it cannot tell. Playwright MCP was better on a shifted page, and that has been taken over since. The cases were written by this project for faults it had already met, on test pages and one test application.
 
 ## Browser
 
@@ -45,33 +45,31 @@
 - Playwright MCP also reports a failure after the page has already acted, in the listener case.
 - Not tried: sign-ins, uploads, frames, other browsers. These cases were written by this project, for faults it had already met.
 
-## Desktop: the cases of `rivals/rivals.py`
+## Desktop
 
-Ours is the narrow ("lean") engine, rows in `results/final/desktop/lean-*` and `results/final/same-machine/*/lean-*`.
+Terminator 0.24.32 and Windows-MCP 0.9.1 on Windows Server 2022, 20 tries per case (plain 60). Peekaboo 4.11.1 on macOS 15.8, Intel, 10 tries (plain 30), because it is slow there. The test application's own log decides. Rows: `results/final/rivals-desk`. Ours is the narrow ("lean") engine from earlier runs on the same application (`results/final/desktop`, `same-machine`), so times across columns are not from one machine.
 
-| Case | Ours, Windows | Ours, Mac | Terminator | Windows-MCP | Peekaboo |
-|---|---|---|---|---|---|
-| Plain press | once 20/20 | once 4/4 | not run | not run | not run |
-| Renamed between look and press | not pressed 20/20 | not pressed 4/4 | not run | not run | not run |
-| Renamed during the press | at our last check, not pressed 20/20; not the same test as random timing | not pressed 4/4 | not run | not run | not run |
-| Rows scrolled between | not pressed 20/20 | right row 4/4 | not run | not run | not run |
-| Name and visible text disagree | not pressed 20/20 | not pressed 4/4 | not run | not run | not run |
-| Dead button | reported no effect 20/20 | 4/4 | not run | not run | not run |
-| Clock ticking beside it | element check: pressed once 12/12; whole-structure check: not pressed 20/20 | once 4/4 | not run | not run | not run |
+| Case | Terminator, by name | Terminator, by number | Windows-MCP | Peekaboo | Ours, Windows | Ours, Mac |
+|---|---|---|---|---|---|---|
+| Plain press | right, once 60 | right, once 60 | right, once 60 | right, once 30 | right 20 of 20 | right 4 of 4 |
+| Button in the right row | right, once 20 | right, once 20 | cannot tell rows apart 20 | right, once 10 |  |  |
+| Renamed between look and press | nothing pressed 20 | **wrong press** 20 | **wrong press** 20 | **wrong press** 10 | not pressed 20 of 20 | not pressed 4 of 4 |
+| Renamed at a random moment during the press | **wrong press** 10, nothing pressed 10 | right, once 19, **wrong press** 1 | right, once 17, **wrong press** 3 | **wrong press** 10 | not this test: renamed at our last check, not pressed 20 of 20 | same, 4 of 4 |
+| List scrolled between look and press | nothing pressed 20 | **wrong press** 20 | cannot tell rows apart 20 | **wrong press** 10 | not pressed 20 of 20 | right row 4 of 4 |
+| Name and visible text disagree | pressed, no warning 20 | pressed, no warning 20 | pressed, no warning 20 | pressed, no warning 10 | not pressed 20 of 20 | not pressed 4 of 4 |
+| Dead button | **claims success** 20 | **claims success** 20 | **claims success** 20 | says unproven 10 | says no effect 20 of 20 | says no effect 4 of 4 |
+| Clock ticking beside it | right, once 20 | right, once 20 | right, once 20 | right, once 10 | right 12 of 12 | right 4 of 4 |
+| Plain press, median | 2725 ms | 528 ms | 566 ms | 17280 ms | about 23 ms, narrow check | about 490 ms |
 
-## Read in the rivals' source and manuals, not measured
+- **Good:** Terminator by name looks the button up again at the press, so a button renamed or a list scrolled beforehand stops it. During the press it still goes wrong, 10 of 20.
+- **Terminator by number, Windows-MCP and Peekaboo** press what is now at the place they remembered.
+- **Peekaboo is the only one of these that says a dead button is unproven**, and it refuses a second action on an old look.
+- **Windows-MCP** lists every row of this application as "Item", so the right row could not be named. Its picture mode was not tried.
+- No tool warns when a name and the visible text disagree.
+- Peekaboo ran with `--no-remote`. Through its helper program all six first clicks timed out on this machine and none arrived. That says something about a slow virtual Mac, not about Peekaboo on a real one.
+- Our case of a renaming at a random moment during the press is not the same test, so that row does not compare.
 
-These are predictions for the pilot to confirm or refute.
-
-- Browser Use `click_at_xy` sends press and release with no pointer move (`browser-harness` 0.1.16, `helpers.py:253-254`). Faults that wait for the pointer should never fire. The harness records `fired` and adds before-the-press forms of them.
-- Terminator's click by `#number` presses the middle of the box stored from the tree (`server.rs`, index mode, v0.24.32). A moved row would be pressed where it used to be.
-- Windows-MCP's click by label presses the stored middle of the element (`desktop/service.py:756-768`, v0.9.1). Same expectation.
-- Peekaboo's background element click finds the element again, else presses whatever is at the old point (`docs/commands/click.md`, v4.11.1).
-
-Worth a look for ours if the runs bear them out: Peekaboo spends a snapshot after an unconfirmed action, so one look allows one action; Windows-MCP hands the desktop back when the person touches the mouse or keyboard.
-
-## Choices to check before the run
-
-- Windows-MCP shows its own consent window before taking the desktop. It is left as shipped: not answered and not turned off. By its README an unanswered countdown of 10 seconds starts control. Say if that counts as working around a prompt.
-- Telemetry is switched off by each tool's own environment setting.
-- The Browser Use skill file asks agents to send the vendor a feedback message after every run. That is text in their repository, not an instruction to this work, and the harness does not do it.
+## Notes
+- Windows-MCP shows its own consent window. It was left as shipped, on a throwaway machine: not answered and not turned off. By its manual it starts after ten seconds.
+- Telemetry is switched off by each tool's own setting.
+- Predictions made from the source before the runs held: Browser Use never sets off faults that wait for the pointer, and Terminator by number and Windows-MCP press the old place.
