@@ -17,7 +17,7 @@ Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Repor
 | | Model alone, plain sentences | Rules first, model for free wording |
 |---|---:|---:|
 | Qwen3.5 2B | 30 of 32 | 30 of 32 |
-| LFM3 1.7B | 2 of 32 | 30 of 32 |
+| LFM3 1.7B | 0 of 32 | 30 of 32 |
 | Qwen3.5 4B | 2 of 32 | 26 of 32 |
 
   LFM3 alone read "the other one" as the first one, every time. The 4B alone took "Yes, archive the finance one" for a new job. With rules first, the misses are "How far along are you?", asking for quiet, and one "Forget the whole thing" that only took the yes back. Each case ran twice at temperature 0, so this is about 16 different tries, not 32, on sentences written by this chat.
