@@ -10,7 +10,7 @@ A person points at one thing on a page with words. Do not say which thing it is.
 ["kind","image"], ["colour","green"], ["about","whales"] what it is, its colour, its text or topic
 ["not","the green one"] what they rule out
 ["other"] they reject what was just clicked, or say other, another, wrong one
-["clicked","first_click"] they mean something they clicked earlier
+["clicked","first_click"] they mean something they clicked earlier. Only three values: first_click, click_before_last, last_click
 ["unsure"] they do not know which, or any of several will do
 If they correct themselves, only the last version counts.
 
@@ -19,4 +19,5 @@ Rules for labels
 - Words that mean a kind count as that kind: snap or photo is image, clip is video, doc or folder is file. Kinds: link, button, image, video, email, tab, file. If the word fits none, leave it out.
 - A topic in other words than the screen uses is kept as said: ["about","doggy"].
 - When a press is asked for on a button beside something ("delete the holiday photo"), and the button and the photo are separate things, write ["kind","button"] and ["where","next_to","the holiday photo"].
+- A numbered place in a row of things is a count, also "the second row" of a list. `where` means the nearest thing on that side.
 - If an instruction cannot be put in clues, or it could mean several things, write [["unsure"]].

@@ -10,7 +10,7 @@ import json,re,sys,time
 from collections import Counter
 from pathlib import Path
 from urllib.request import Request,urlopen
-from point import COLOURS,KIND,STOP,about,cx,cy,words
+from point import COLOURS,KIND,STOP,about,code,cx,cy,words
 E=lambda *v:dict(enum=list(v))
 REL='none above below left_of right_of next_to after before'.split()
 FORM=dict(
@@ -75,10 +75,14 @@ def form(clues,c=None):
         elif a=='clicked':f['go_back_to']=x[1]
         elif a=='unsure':f['unsure']=True
         elif a=='where':
-            k,co,n=described(x[2]);f['relation']=x[1]
+            k,co,n=described(x[2]);f['relation'],f['to_said']=x[1],x[2]
             if (k,co,n)==('any','any',''):f['to']='last_click'
             else:f['to'],f['to_kind'],f['to_colour'],f['to_named']='thing',k,co,n
     return f
+def beside(a,P):
+    """The nearest by the gap between edges, if it is close and nothing else is as close. A button often sits just under its picture."""
+    gap=lambda o:max(o['x']-a['x']-a['w'],a['x']-o['x']-o['w'],0)+max(o['y']-a['y']-a['h'],a['y']-o['y']-o['h'],0)
+    S=sorted(P,key=gap);return S[:1] if S and gap(S[0])<=60 and (len(S)<2 or gap(S[1])>gap(S[0])+8) else []
 def find(f,c):
     f={**BLANK,**f};L=c['screen'];by={o['n']:o for o in L};clicks=[b['n'] for b in c['before'] if b['did']=='click'];last=clicks[-1] if clicks else None
     if f['unsure']:return 'ask'
@@ -102,12 +106,15 @@ def find(f,c):
     if f['relation']!='none':
         if f['to']=='thing':
             A=[o for o in L if fits(o,f['to_kind'],f['to_colour'])];A=named(f['to_named'],A) if f['to_named'].strip() else A
+            if len(A)!=1 and f.get('to_said'):
+                # "Delete the third one down": the other thing is itself pointed at. The buttons are not what is counted.
+                rest=[o for o in L if f['kind']=='any' or o['kind']!=f['kind']];n,_=code(dict(c,screen=[dict(o,n=i+1) for i,o in enumerate(rest)],before=[dict(b,n=[o['n'] for o in rest].index(b['n'])+1) if b['did']=='click' else b for b in c['before'] if b['did']!='click' or b['n'] in[o['n'] for o in rest]],said=f['to_said']));A=[rest[n-1]] if n!='ask' else []
         else:A=[by[last]] if last else []
         if len(A)!=1:return 'ask'
         a=A[0];C=[o for o in C if o is not a];r=f['relation'];col=lambda o:abs(cx(o)-cx(a))<max(o['w'],a['w'])*.6+20;row=lambda o:abs(cy(o)-cy(a))<max(o['h'],a['h'])*.6+8
         C={'above':lambda:sorted([o for o in C if cy(o)<a['y'] and col(o)],key=lambda o:-cy(o))[:1],'below':lambda:sorted([o for o in C if cy(o)>a['y']+a['h'] and col(o)],key=cy)[:1],
            'left_of':lambda:sorted([o for o in C if cx(o)<cx(a) and row(o)],key=lambda o:-cx(o))[:1],'right_of':lambda:sorted([o for o in C if cx(o)>cx(a) and row(o)],key=cx)[:1],
-           'next_to':lambda:[o for o in C if row(o) and abs(o['n']-a['n'])==1],'after':lambda:[o for o in C if o['n']>a['n']][:1],'before':lambda:[o for o in C if o['n']<a['n']][-1:]}[r]()
+           'next_to':lambda:[o for o in C if row(o) and abs(o['n']-a['n'])==1] or [o for o in C if row(o)] or beside(a,C),'after':lambda:[o for o in C if o['n']>a['n']][:1],'before':lambda:[o for o in C if o['n']<a['n']][-1:]}[r]()
     if f['size']!='any' and len(C)>1:
         g={'biggest':lambda o:o['w']*o['h'],'smallest':lambda o:1/(o['w']*o['h']),'tallest':lambda o:o['h']/o['w'],'widest':lambda o:o['w']/o['h']}[f['size']];top=max(map(g,C));C=[o for o in C if g(o)*1.25>top]
     n=f['count'];far=f['count_from']
