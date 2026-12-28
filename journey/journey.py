@@ -67,7 +67,7 @@ def trial(case,caller,weak,chrome):
         doc,old,db=f'{d}/Northwind notes.txt',f'{d}/Northwind notes (old).txt',f'{d}/record.db'
         for f in(doc,old):Path(f).write_text('My notes\n')
         dbg,p=port(),port();log=open(f'{d}/log','w');env=dict(os.environ,CUA_BROWSER=f'http://127.0.0.1:{dbg}',**(dict(CUA_WEAK='1') if weak else {}))
-        kids.append(subprocess.Popen([chrome,'--headless=new','--no-sandbox','--disable-gpu',f'--remote-debugging-port={dbg}',f'--user-data-dir={d}/chrome','about:blank'],stdout=log,stderr=log))
+        kids.append(subprocess.Popen([chrome,'--headless=new','--no-sandbox','--disable-gpu',f'--remote-debugging-port={dbg}',f'--user-data-dir={d}/chrome','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
         def service():
             k=subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'serve',db,str(p)],stdout=log,stderr=log,env=env);kids.append(k)
             def up():

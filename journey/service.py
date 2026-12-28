@@ -123,10 +123,11 @@ class Worker:
         if j['epoch']!=s.epoch:raise Lost('another worker has the job')
         return j
     def set(s,state,why='',**k):
+        """The end of this worker's part. It lets go of the job in the same moment, so an answer that comes at once finds nobody in the way."""
         with Tx(s.c) as c:
             j=s.own(c)
             if j['state']=='cancelled':raise Lost('cancelled')
-            c.execute('update jobs set state=?,why=?'+''.join(f',{x}=?' for x in k)+' where id=?',(state,why,*k.values(),s.id))
+            c.execute('update jobs set pid=0,state=?,why=?'+''.join(f',{x}=?' for x in k)+' where id=?',(state,why,*k.values(),s.id))
     def step(s,name,state,note=''):
         with Tx(s.c) as c:s.own(c);c.execute('insert into steps values(?,?,?,?,?) on conflict(job,name) do update set state=excluded.state,note=excluded.note',(s.id,name,state,note,time.time()))
     def got(s,name):
@@ -155,7 +156,7 @@ class Worker:
                 x=site.find(g['report']);s.hook('found')
                 if not x:s.set('stopped','no such report');return
                 # Never pick between two for the person. One is still confirmed, because Archive cannot be undone.
-                s.set('choose' if len(x)>1 else 'confirm',choices=json.dumps(x),pick=None if len(x)>1 else 0);say(s.c,s.id,f'I found {len(x)}. Which one?' if len(x)>1 else f"Archive {x[0]['name']}, {x[0]['by']}?");return
+                say(s.c,s.id,f'I found {len(x)}. Which one?' if len(x)>1 else f"Archive {x[0]['name']}, {x[0]['by']}?");s.set('choose' if len(x)>1 else 'confirm',choices=json.dumps(x),pick=None if len(x)>1 else 0);return
             item=json.loads(j['choices'])[j['pick']];say(s.c,s.id,'Working on it.')
             if s.got('archive')!='proven':
                 if not s.got('archive'):
@@ -173,9 +174,9 @@ class Worker:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
             why=doc.add(item['ref']);s.hook('after_save')
             if why:s.step('save','not done',why);s.set('stopped',f'Archived, but the reference was not saved: {why}');return
-            s.step('save','proven','the reference is in the document');s.set('done');say(s.c,s.id,'Done.')
+            s.step('save','proven','the reference is in the document');say(s.c,s.id,'Done.');s.set('done')
         except Lost as e:print('left',s.id,e,file=sys.stderr)
-        finally:site.close()
+        finally:s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch));site.close()
 def serve(db,port):
     sv=Service(db);record(db).close()
     class R(BaseHTTPRequestHandler):
