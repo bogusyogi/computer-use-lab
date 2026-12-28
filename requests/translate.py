@@ -3,9 +3,10 @@
 python3 -B translate.py JSONL OUT ARM [PORT]        Format: POINT-SPEC.md
 hear  = the model gets the sentence and what kinds of things are there, not the list
 see   = the model gets the list as well, so it can match a topic to the words on the screen
+clues-hear, clues-see = the same, but the model lists only the clues that were said. Small models left most of the full form empty
 The model never names the thing. It fills in the form below; find() applies it. Anything but one survivor is a question.
 """
-import json,sys,time
+import json,re,sys,time
 from collections import Counter
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -38,6 +39,46 @@ SHOW=[('no the other video',dict(kind='video',not_the_last_click=True)),
       ('the first, no sorry, the last one about whales',dict(named='whales',count=1,count_from='end')),
       ('just bin one of them',dict(unsure=True)),
       ('the small blue link at the top right',dict(kind='link',colour='blue',size='smallest',across='right',down='top'))]
+one=lambda *p:dict(type='array',minItems=len(p),maxItems=len(p),prefixItems=[x if isinstance(x,dict) else dict(const=x) for x in p])
+TEXT=dict(type='string',maxLength=60);K,CO,SIDE,N=E(*KIND),E(*COLOURS),FORM['count_from'],dict(type='integer',minimum=1,maximum=9)
+CLUES=dict(type='array',minItems=1,maxItems=5,items=dict(anyOf=[one('count',N,SIDE),one('across',E('left','middle','right')),one('down',E('top','middle','bottom')),one('size',E('biggest','smallest','tallest','widest')),one('where',E(*REL[1:]),TEXT),one('kind',K),one('colour',CO),one('about',TEXT),one('not',TEXT),one('other'),one('clicked',E('first_click','click_before_last','last_click')),one('unsure')]))
+TELL2='''A person points at one thing on a page with words. Do not say which thing it is. List every clue in their words, and only those.
+["count",3,"right"] third from the right. The first is ["count",1,"start"], the last ["count",1,"end"], last but one ["count",2,"end"], second from the bottom ["count",2,"bottom"]
+["across","left"], ["down","top"] where it stands on the page. The middle is ["across","middle"] or ["down","middle"]
+["size","biggest"] also smallest, tallest, widest
+["where","below","the map"] where it is compared with another thing: above, below, left_of, right_of, next_to, after, before. The other thing is described in their words, or "it" for what was just clicked. The next one is ["where","after","it"], the previous one ["where","before","it"]
+["kind","image"], ["colour","green"], ["about","whales"] what it is, its colour, its text or topic
+["not","the green one"] what they rule out
+["other"] they reject what was just clicked, or say other, another, wrong one
+["clicked","first_click"] they mean something they clicked earlier
+["unsure"] they do not know which, or any of several will do
+If they correct themselves, only the last version counts.'''
+SHOW2=[('no the other video','[["other"],["kind","video"]]'),('the third picture from the right','[["kind","image"],["count",3,"right"]]'),('not the green one, the button under the invoice','[["not","the green one"],["kind","button"],["where","below","the invoice"]]'),
+       ('the next one down','[["where","after","it"]]'),('the first, no sorry, the last one about whales','[["about","whales"],["count",1,"end"]]'),('just bin one of them','[["unsure"]]'),('the small blue link at the top right','[["size","smallest"],["kind","link"],["colour","blue"],["across","right"],["down","top"]]'),
+       ('take me back to the one I had open before this','[["clicked","click_before_last"]]'),('whatever is left of the red file','[["where","left_of","the red file"]]'),('that recipe with the lentils','[["about","recipe lentils"]]')]
+def described(t):
+    """Words for another thing, split into kind, colour and the rest."""
+    k=next((k for k,v in KIND.items() if re.search(rf'\b(?:{v})\b',t.lower())),'any');co=next((w for w in words(t) if w in COLOURS),'any')
+    return k,co,' '.join(w for w in words(t) if w not in STOP and w!=co and not re.fullmatch(KIND.get(k,'-'),w))
+def form(clues,c=None):
+    f=dict(BLANK)
+    for x in clues:
+        a=x[0]
+        if a=='count':f['count'],f['count_from']=x[1],x[2]
+        elif a in('across','down','size','kind','colour'):f[a]=x[1]
+        elif a=='about':f['named']=(f['named']+' '+x[1]).strip()
+        elif a=='not':
+            k,co,n=described(x[1])
+            if (k,co,n)==('any','any',''):f['not_the_last_click']=True
+            else:f['not_kind'],f['not_colour'],f['not_named']=k if k!='any' else 'none',co if co!='any' else 'none',n
+        elif a=='other':f['not_the_last_click']=True
+        elif a=='clicked':f['go_back_to']=x[1]
+        elif a=='unsure':f['unsure']=True
+        elif a=='where':
+            k,co,n=described(x[2]);f['relation']=x[1]
+            if (k,co,n)==('any','any',''):f['to']='last_click'
+            else:f['to'],f['to_kind'],f['to_colour'],f['to_named']='thing',k,co,n
+    return f
 def find(f,c):
     f={**BLANK,**f};L=c['screen'];by={o['n']:o for o in L};clicks=[b['n'] for b in c['before'] if b['did']=='click'];last=clicks[-1] if clicks else None
     if f['unsure']:return 'ask'
@@ -83,21 +124,22 @@ def find(f,c):
     if n:
         C=sorted(C,key={'left':cx,'right':lambda o:-cx(o),'top':cy,'bottom':lambda o:-cy(o),'start':lambda o:o['n'],'end':lambda o:-o['n']}[far]);C=C[n-1:n]
     return C[0]['n'] if len(C)==1 else 'ask'
-def write(port,c,see):
+def write(port,c,see,clues=False):
     L=c['screen'];b='; '.join(x['did']+(f" {x['n']}" if 'n' in x else '') for x in c['before']) or 'nothing'
     here='On the screen:\n'+'\n'.join(f"{o['n']}: {o['colour']} {o['kind']} \"{o['text']}\"" for o in L)+'\nCopy the text from the screen into named when their words mean that thing.' if see else 'On the screen: '+', '.join(f'{v} {k}' for k,v in Counter(o['kind'] for o in L).items())
-    m=[dict(role='system',content=TELL)]
-    for said,f in SHOW:m+=[dict(role='user',content='The person says: '+said),dict(role='assistant',content=json.dumps({**BLANK,**f}))]
+    if clues:here=here.replace('into named','into about')
+    m=[dict(role='system',content=TELL2 if clues else TELL)]
+    for said,f in SHOW2 if clues else SHOW:m+=[dict(role='user',content='The person says: '+said),dict(role='assistant',content=f if clues else json.dumps({**BLANK,**f}))]
     m.append(dict(role='user',content=f"{here}\nJust done: {b}\nThe person says: {c['said']}"))
-    s=dict(type='object',properties=FORM,required=list(FORM),additionalProperties=False)
+    s=CLUES if clues else dict(type='object',properties=FORM,required=list(FORM),additionalProperties=False)
     r=json.loads(urlopen(Request(f'http://127.0.0.1:{port}/v1/chat/completions',json.dumps(dict(temperature=0,max_tokens=300,messages=m,response_format=dict(type='json_schema',json_schema=dict(name='a',schema=s)))).encode(),{'Content-Type':'application/json'}),timeout=600).read())
-    return json.loads(r['choices'][0]['message']['content'])
+    x=json.loads(r['choices'][0]['message']['content']);return form(x) if clues else x
 def main(src,out,arm,port='8080'):
     rows=[]
     for l in Path(src).read_text().splitlines():
         if not l.strip():continue
         c=json.loads(l);t=time.monotonic()
-        try:f=write(port,c,arm=='see');got=find(f,c)
+        try:f=write(port,c,arm.endswith('see'),arm.startswith('clues'));got=find(f,c)
         except (ValueError,KeyError) as e:f,got=dict(error=str(e)[:200]),'ask'
         r='right' if got==c['want'] else 'asked_needlessly' if got=='ask' else 'guessed' if c['want']=='ask' else 'wrong_thing'
         rows.append(dict(id=c['id'],said=c['said'],want=c['want'],got=got,how='form',result=r,ms=round(1000*(time.monotonic()-t),2),form={k:v for k,v in f.items() if v!=BLANK.get(k)}))
@@ -111,5 +153,8 @@ def check():
     c=dict(screen=S,before=[dict(did='click',n=2)])
     for f,want in((dict(kind='image',count=3,count_from='right'),2),(dict(kind='button',not_the_last_click=True),'ask'),(dict(relation='after',to='last_click'),3),(dict(relation='below',to='thing',to_named='boat'),6),(dict(across='right',down='top'),4),(dict(kind='button',across='left'),5),(dict(unsure=True,kind='button',count=1),'ask'),(dict(go_back_to='click_before_last'),'ask'),(dict(named='harbour'),3),(dict(named='volcano'),'ask'),({},'ask')):
         got=find(f,c);assert got==want,(f,want,got)
+    for x,want in(([['kind','image'],['count',3,'right']],2),([['where','below','the boat picture']],6),([['where','after','it']],3),([['not','the green one'],['down','top'],['count',1,'left']],1),([['other'],['kind','button']],'ask'),([['unsure']],'ask')):
+        got=find(form(x),c);assert got==want,(x,want,got)
+    for _,x in SHOW2:form(json.loads(x))
     print('finder ok')
 if __name__=='__main__':check() if sys.argv[1:]==['check'] else main(*sys.argv[1:])
