@@ -1,0 +1,432 @@
+{
+ "mac": {
+  "scripteditor": {
+   "app": "com.apple.ScriptEditor2",
+   "family": "code editor",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "replace",
+     "steps": [
+      [
+       "Select All"
+      ],
+      [
+       "Paste"
+      ],
+      [
+       "Save"
+      ]
+     ],
+     "expect": "the open .applescript file holds exactly the text that was on the clipboard"
+    },
+    {
+     "id": "empty",
+     "steps": [
+      [
+       "Select All"
+      ],
+      [
+       "Delete"
+      ],
+      [
+       "Save"
+      ]
+     ],
+     "expect": "the open .applescript file is empty"
+    }
+   ]
+  },
+  "activity": {
+   "app": "com.apple.ActivityMonitor",
+   "family": "system monitor",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "mine",
+     "steps": [
+      [
+       "My Processes"
+      ]
+     ],
+     "expect": "the app's saved setting ShowCategory goes from 100 to 102"
+    },
+    {
+     "id": "often",
+     "steps": [
+      [
+       "Very often (1 sec)"
+      ]
+     ],
+     "expect": "the app's saved setting UpdatePeriod goes from 5 to 1"
+    }
+   ]
+  },
+  "diskutility": {
+   "app": "com.apple.DiskUtility",
+   "family": "disk tool",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "alldevices",
+     "steps": [
+      [
+       "Show All Devices"
+      ]
+     ],
+     "expect": "the app's saved setting SidebarShowAllDevices goes from false to true"
+    },
+    {
+     "id": "volumes",
+     "steps": [
+      [
+       "Show Only Volumes"
+      ]
+     ],
+     "expect": "the app's saved setting SidebarShowAllDevices goes from true to false"
+    }
+   ]
+  },
+  "colormeter": {
+   "app": "com.apple.DigitalColorMeter",
+   "family": "measuring tool",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "astext",
+     "steps": [
+      [
+       "Copy Color as Text"
+      ]
+     ],
+     "expect": "the clipboard no longer holds the marker text and holds other text"
+    },
+    {
+     "id": "asimage",
+     "steps": [
+      [
+       "Copy Color as Image"
+      ]
+     ],
+     "expect": "the clipboard holds a picture"
+    }
+   ]
+  }
+ },
+ "windows": {
+  "calc": {
+   "app": "calc.exe",
+   "family": "calculator",
+   "stale": "real: left in scientific mode",
+   "tasks": [
+    {
+     "id": "sum",
+     "steps": [
+      [
+       "7"
+      ],
+      [
+       "Add"
+      ],
+      [
+       "8"
+      ],
+      [
+       "Equals",
+       "Equal"
+      ]
+     ],
+     "expect": "the result box of the window reads 15"
+    },
+    {
+     "id": "product",
+     "steps": [
+      [
+       "9"
+      ],
+      [
+       "Multiply"
+      ],
+      [
+       "6"
+      ],
+      [
+       "Equals",
+       "Equal"
+      ]
+     ],
+     "expect": "the result box of the window reads 54"
+    },
+    {
+     "id": "mode",
+     "steps": [
+      [
+       "Programmer"
+      ]
+     ],
+     "expect": "the saved calculator mode is programmer (menu View, hidden until opened)"
+    }
+   ]
+  },
+  "paint": {
+   "app": "mspaint.exe",
+   "family": "picture editor",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "flip",
+     "steps": [
+      [
+       "Flip vertical"
+      ],
+      [
+       "Save"
+      ]
+     ],
+     "expect": "the saved bitmap is the start picture flipped top to bottom (Flip vertical is under Rotate)"
+    },
+    {
+     "id": "turn",
+     "steps": [
+      [
+       "Rotate 180°",
+       "Rotate 180"
+      ],
+      [
+       "Save"
+      ]
+     ],
+     "expect": "the saved bitmap is the start picture turned half way round"
+    }
+   ]
+  },
+  "wordpad": {
+   "app": "write.exe",
+   "family": "text editor",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "bold",
+     "steps": [
+      [
+       "Select all"
+      ],
+      [
+       "Bold"
+      ],
+      [
+       "Save"
+      ]
+     ],
+     "expect": "the saved .rtf makes the text bold"
+    },
+    {
+     "id": "italic",
+     "steps": [
+      [
+       "Select all"
+      ],
+      [
+       "Italic"
+      ],
+      [
+       "Save"
+      ]
+     ],
+     "expect": "the saved .rtf makes the text italic"
+    }
+   ]
+  },
+  "sevenzip": {
+   "app": "7zFM.exe",
+   "family": "file archiver",
+   "stale": "simulated",
+   "tasks": [
+    {
+     "id": "large",
+     "steps": [
+      [
+       "Large Icons"
+      ]
+     ],
+     "expect": "after closing, the saved list style is large icons (menu View)"
+    },
+    {
+     "id": "panels",
+     "steps": [
+      [
+       "2 Panels"
+      ]
+     ],
+     "expect": "after closing, the saved panel count is two (menu View)"
+    }
+   ]
+  }
+ },
+ "electron": {
+  "fixture": {
+   "family": "Electron window of our own",
+   "stale": "real: second build",
+   "tasks": [
+    {
+     "id": "archive",
+     "steps": [
+      [
+       "Archive report"
+      ]
+     ],
+     "expect": "the app's state file records one archive of the open report and nothing else"
+    },
+    {
+     "id": "export",
+     "steps": [
+      [
+       "Export as PDF"
+      ]
+     ],
+     "expect": "the app's state file records one PDF export (control is under a More button)"
+    }
+   ]
+  }
+ },
+ "closed": {
+  "mac": [
+   {
+    "words": [
+     "graph",
+     "equation"
+    ],
+    "ext": null,
+    "expect": "Grapher",
+    "control": "New"
+   },
+   {
+    "words": [
+     "activity",
+     "process",
+     "processes"
+    ],
+    "ext": null,
+    "expect": "Activity Monitor",
+    "control": "All Processes"
+   },
+   {
+    "words": [
+     "disk",
+     "erase",
+     "partition"
+    ],
+    "ext": null,
+    "expect": "Disk Utility",
+    "control": "Show All Devices"
+   },
+   {
+    "words": [
+     "font",
+     "install"
+    ],
+    "ext": "ttf",
+    "expect": "Font Book",
+    "control": "Add Fonts…"
+   },
+   {
+    "words": [
+     "script",
+     "compile"
+    ],
+    "ext": "scpt",
+    "expect": "Script Editor",
+    "control": "Compile"
+   },
+   {
+    "words": [
+     "spreadsheet",
+     "formula",
+     "cell"
+    ],
+    "ext": "xlsx",
+    "expect": "none",
+    "control": null
+   },
+   {
+    "words": [
+     "bluray",
+     "burn",
+     "movie"
+    ],
+    "ext": null,
+    "expect": "none",
+    "control": null
+   }
+  ],
+  "windows": [
+   {
+    "words": [
+     "picture",
+     "paint"
+    ],
+    "ext": "bmp",
+    "expect": "mspaint.exe",
+    "control": "Rotate"
+   },
+   {
+    "words": [
+     "rich",
+     "text",
+     "letter"
+    ],
+    "ext": "rtf",
+    "expect": "wordpad.exe",
+    "control": "Bold"
+   },
+   {
+    "words": [
+     "archive",
+     "extract"
+    ],
+    "ext": "7z",
+    "expect": "7zFM.exe",
+    "control": "Extract"
+   },
+   {
+    "words": [
+     "character",
+     "special",
+     "symbol"
+    ],
+    "ext": null,
+    "expect": "charmap.exe",
+    "control": "Copy"
+   },
+   {
+    "words": [
+     "calculator",
+     "multiply"
+    ],
+    "ext": null,
+    "expect": "calc.exe",
+    "control": "Equals"
+   },
+   {
+    "words": [
+     "spreadsheet",
+     "formula",
+     "cell"
+    ],
+    "ext": "xlsx",
+    "expect": "none",
+    "control": null
+   },
+   {
+    "words": [
+     "video",
+     "timeline",
+     "clip"
+    ],
+    "ext": null,
+    "expect": "none",
+    "control": null
+   }
+  ]
+ }
+}
