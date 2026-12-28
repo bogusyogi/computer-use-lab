@@ -365,3 +365,23 @@ index 62216f0..1cfcee5 100644
              if let Some(ch) = ch {
                  post_msg(target, WM_CHAR, usize::from(ch), key_lparam(vk, false))?;
              }
+diff --git a/crates/rightkit-automation/src/win/uia.rs b/crates/rightkit-automation/src/win/uia.rs
+--- a/crates/rightkit-automation/src/win/uia.rs
++++ b/crates/rightkit-automation/src/win/uia.rs
+@@ -90,6 +90,16 @@
+             )
+         })
+         .ok()
++        .inspect(|auto| {
++            // UI Automation gives a control the focus before it acts on it, and that brings its application to the front.
++            // It can be told not to. Nothing here needs the focus: keys and clicks have routes of their own.
++            use windows::core::Interface as _;
++            if crate::experiment::rules() == crate::experiment::Rules::Lean {
++                if let Ok(auto2) = auto.cast::<windows::Win32::UI::Accessibility::IUIAutomation2>() {
++                    let _ = auto2.SetAutoSetFocus(false);
++                }
++            }
++        })
+     }
+ }
+ 

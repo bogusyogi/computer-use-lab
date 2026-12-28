@@ -21,7 +21,7 @@ jobs:
       - run: |
           cd compare; mkdir -p target ../out; FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
           "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'
-          cd ..; python -m pip install -q comtypes; python winfocus/focus.py out/focus.json first 5 "$(cygpath -w "$PWD/compare/target/fixture.exe")" 2>&1 | tee out/log.txt
+          cd ..; python -m pip install -q comtypes; python winfocus/focus.py out/focus.json final 20 "$(cygpath -w "$PWD/compare/target/fixture.exe")" 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

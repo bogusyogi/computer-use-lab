@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15-intel, windows-2022]
-        rules: [lean]
+        rules: [today, lean]
         part:
           - {name: front, only: 'front'}
     runs-on: ${{ matrix.os }}
@@ -38,7 +38,7 @@ jobs:
         timeout-minutes: 60
         run: |
           mkdir -p out; cd compare; F=target/Bench.app/Contents/MacOS/Bench; [ "$RUNNER_OS" = Windows ] && F=target/fixture.exe
-          ONLY=${{ matrix.part.only }} REPEATS=${{ runner.os == 'Windows' && 5 || 2 }} NARROW=1 RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json front-final ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
+          ONLY=${{ matrix.part.only }} REPEATS=${{ runner.os == 'Windows' && 5 || 2 }} NARROW=1 RK_RULES=${{ matrix.rules }} ./target/release/bench ../out/${{ matrix.rules }}.json front-no-autofocus ${{ matrix.rules }} "$F" 2>&1 | tee ../out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
