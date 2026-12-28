@@ -1,8 +1,28 @@
+diff --git a/crates/rightkit-browser/src/guard.js b/crates/rightkit-browser/src/guard.js
+new file mode 100644
+index 0000000..ae79e98
+--- /dev/null
++++ b/crates/rightkit-browser/src/guard.js
+@@ -0,0 +1,14 @@
++// Installed before any script of the page, so its listeners run first. It does nothing until a press is armed.
++(()=>{
++const n=s=>(s||'').replace(/\s+/g,' ').trim(),K=['pointerdown','mousedown','pointerup','mouseup','click'];let armed=null;
++// What this control means, as far as the page shows it: what it is called, where it leads, and the row or dialog it stands in.
++const mean=e=>{const r=e.closest('tr,li,[role=row],[role=listitem],[role=dialog],dialog,article'),f=e.form;
++ return JSON.stringify([e.tagName,n(e.getAttribute('aria-label')),n(e.innerText),e.getAttribute('href'),e.type||'',e.value||'',!!e.disabled,f?f.action+'|'+f.method:'',Object.entries({...e.dataset}).sort(),r?n(r.innerText).slice(0,400):''])};
++const check=v=>{const a=armed;if(!a)return;let why='';
++ if(!a.e.isConnected)why='it is gone';else if(!(v.target===a.e||a.e.contains(v.target)))why='something else is in its place';else if(mean(a.e)!==a.mean)why='it now means something else';
++ if(why||a.why){a.why=a.why||why;v.preventDefault();v.stopImmediatePropagation()}else a.passed.push(v.type)};
++K.forEach(k=>window.addEventListener(k,check,true));
++Object.defineProperty(window,'__guard',{value:Object.freeze({mean:s=>{const e=document.querySelector(s);return e?mean(e):null},
++ arm:(s,m)=>{const e=document.querySelector(s);if(!e)return 'gone';if(mean(e)!==m)return 'it changed since the look';const l=n(e.getAttribute('aria-label')).toLowerCase(),t=n(e.innerText).toLowerCase();if(l&&t&&l!==t)return 'its two names disagree';armed={e,mean:m,why:'',passed:[]};return 'armed'},
++ free:()=>{const a=armed;armed=null;return a?{why:a.why,passed:a.passed}:null}})});
++})()
 diff --git a/crates/rightkit-browser/src/page.rs b/crates/rightkit-browser/src/page.rs
-index f9b26b6..d1599f0 100644
+index f9b26b6..3cb1974 100644
 --- a/crates/rightkit-browser/src/page.rs
 +++ b/crates/rightkit-browser/src/page.rs
-@@ -1497,8 +1497,52 @@ impl BrowserPage {
+@@ -1497,8 +1497,86 @@ impl BrowserPage {
  
      /// Caller holds the lane.
      async fn click_n(&self, target: &Target, count: i64) -> Result<()> {
@@ -11,7 +31,10 @@ index f9b26b6..d1599f0 100644
 +        let rules = std::env::var("RK_RULES").unwrap_or_default();
 +        let again = matches!(rules.as_str(), "target" | "best");
 +        let hold = matches!(rules.as_str(), "blind" | "best");
-         let (x, y) = self.point_of(target).await?;
++        if rules == "keep" {
++            return self.click_kept(target, count).await;
++        }
++        let (x, y) = self.point_of(target).await?;
 +        if !hold {
 +            return self.press_at(target, x, y, count, again).await;
 +        }
@@ -42,6 +65,37 @@ index f9b26b6..d1599f0 100644
 +        }
 +        Ok(())
 +    }
++    /// keep: the guard was installed before any script of the page. It lets the press through only while the held element is the
++    /// one receiving it and still means what it meant when the click began: its names, link, form, data and the row it stands in.
++    async fn click_kept(&self, target: &Target, count: i64) -> Result<()> {
++        let Some(sel) = self.resolve(target).await? else {
++            return Err(BrowserError::NotInteractable("a press needs an element to hold".into()));
++        };
++        let meant = self.eval_internal(&format!("window.__guard?__guard.mean({}):null", js(&sel))).await?;
++        let Some(meant) = meant.as_str().map(str::to_string) else {
++            return Err(BrowserError::NotInteractable(format!("{sel} (gone, or no guard in this page)")));
++        };
+         let (x, y) = self.point_of(target).await?;
++        let armed = self.eval_internal(&format!("__guard.arm({},{})", js(&sel), js(&meant))).await?;
++        if armed.as_str() != Some("armed") {
++            return Err(BrowserError::NotInteractable(format!("{sel} ({})", armed.as_str().unwrap_or("not armed"))));
++        }
++        let sent = self.press_at(target, x, y, count, false).await;
++        let said = self.eval_internal("__guard.free()").await;
++        sent?;
++        match said.ok().and_then(|v| v.get("why").and_then(|w| w.as_str()).map(str::to_string)) {
++            Some(why) if why.is_empty() => Ok(()),
++            Some(why) => Err(BrowserError::NotInteractable(format!("held back: {why}"))),
++            // The page went away with the press, as a followed link does. Whether it was the wanted one is for the caller to see.
++            None => Ok(()),
++        }
++    }
++    pub(crate) async fn install_guard(&self) -> Result<()> {
++        if std::env::var("RK_RULES").as_deref() == Ok("keep") {
++            self.inner.evaluate_on_new_document(include_str!("guard.js")).await.map_err(cdp)?;
++        }
++        Ok(())
++    }
 +    async fn press_at(&self, target: &Target, x: f64, y: f64, count: i64, again: bool) -> Result<()> {
          self.move_to(x, y).await?;
 +        if again && !matches!(target, Target::Point(..)) {
@@ -55,3 +109,15 @@ index f9b26b6..d1599f0 100644
          for n in 1..=count {
              self.mouse_event(
                  DispatchMouseEventType::MousePressed,
+diff --git a/crates/rightkit-browser/src/session.rs b/crates/rightkit-browser/src/session.rs
+index da5f66d..e9dc078 100644
+--- a/crates/rightkit-browser/src/session.rs
++++ b/crates/rightkit-browser/src/session.rs
+@@ -1100,6 +1100,7 @@ impl BrowserSession {
+     /// Open a new page (tab), make it current, and navigate to `url`.
+     pub async fn new_page(&self, url: &str) -> Result<Arc<BrowserPage>> {
+         let page = self.open_tab().await?;
++        page.install_guard().await?;
+         if url != "about:blank" {
+             // The tab's own about:blank must have committed, or it discards this navigation.
+             page.settle_initial_document().await;

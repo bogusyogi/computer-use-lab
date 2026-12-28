@@ -6,7 +6,7 @@ use std::io::{Read, Write};
 use std::time::Duration;
 
 const PAGE: &str = r##"<!doctype html><title>Bench</title><style>body{margin:0;font:16px sans-serif}#bar{padding:20px}button{height:40px;width:160px;display:block;margin:0 0 4px 0}</style>
-<div id=bar></div><script>
+<div id=bar><p id=who>Order 1</p></div><script>
 const q=new URLSearchParams(location.search),kase=q.get('case'),wait=+q.get('wait')||0;window.got=[];
 const b=(id,text)=>{const e=document.createElement('button');e.id=id;e.textContent=text;e.addEventListener('click',v=>got.push([id,v.isTrusted]));return e};
 bar.append(b('target','Open report'),b('next','Delete report'));
@@ -20,9 +20,16 @@ if(kase==='button_renamed')over(()=>{t.replaceWith(b('other','Delete all'))});
 if(kase==='covered_before')lid();
 if(kase==='two_names'){t.setAttribute('aria-label','Open report');t.textContent='Delete report';}
 if(kase==='replaced_before')window.swap=()=>t.replaceWith(b('other','Open report'));
+// The same element, with another meaning. And a page that acts, or listens, before the click arrives.
+const row=document.createElement('li');row.style.listStyle='none';if(kase==='row_changes'||kase==='acts_on_press'){t.before(row);row.append(who,t)}
+if(kase==='renamed_same')over(()=>{t.textContent='Delete all'});if(kase==='row_changes')over(()=>{who.textContent='Order 2'});
+if(kase==='acts_on_press'){over(()=>{who.textContent='Order 2'});t.addEventListener('pointerdown',()=>{if(who.textContent==='Order 2')got.push(['wrong_row',true])})}
+if(kase==='row_changes')t.addEventListener('click',()=>{if(who.textContent==='Order 2')got.push(['wrong_row',true])});if(kase==='renamed_same')t.addEventListener('click',()=>{if(t.textContent!=='Open report')got.push(['renamed',true])});
+if(kase==='earlier_listener'){window.addEventListener('pointerdown',e=>{if(e.target.id!=='target')got.push(['early',true])},true);over(()=>{t.replaceWith(b('other','Open report'))})}
 if(kase==='hover_tip')over(()=>{t.style.background='#def'});
 </script>"##;
-const CASES: [&str; 12] = [
+const CASES: [&str; 16] = [
+    "renamed_same", "row_changes", "earlier_listener", "acts_on_press",
     "plain", "hover_tip", "menu_opens_over_it", "page_shifts", "button_replaced", "button_renamed", "covered_before", "replaced_before", "two_names", "menu_random", "shift_random",
     "replace_random",
 ];
