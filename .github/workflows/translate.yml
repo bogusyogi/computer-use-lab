@@ -1,0 +1,46 @@
+name: translate
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [requests/translate.py, requests/translate-sets.json, .github/workflows/translate.yml]
+permissions:
+  contents: read
+jobs:
+  sets:
+    runs-on: ubuntu-24.04
+    outputs:
+      sets: ${{ steps.s.outputs.sets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: python3 -B requests/translate.py check && echo "sets=$(cat requests/translate-sets.json)" >> "$GITHUB_OUTPUT"
+  form:
+    needs: sets
+    strategy:
+      fail-fast: false
+      matrix:
+        set: ${{ fromJSON(needs.sets.outputs.sets) }}
+        arm: [hear, see]
+        model:
+          - {name: lfm3, repo: LiquidAI/LFM3-1.7B-GGUF, file: LFM3-1.7B-Q8_0.gguf}
+          - {name: qwen2b, repo: unsloth/Qwen3.5-2B-GGUF, file: Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: qwen4b, repo: unsloth/Qwen3.5-4B-GGUF, file: Qwen3.5-4B-Q4_K_M.gguf}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13741/llama-b13741-bin-ubuntu-x64.tar.gz | tar xz
+          curl -fsSLo m.gguf https://huggingface.co/${{ matrix.model.repo }}/resolve/main/${{ matrix.model.file }}; sha256sum m.gguf | tee out/model.txt
+          $(find . -name llama-server -type f | head -1) -m m.gguf --reasoning off -c 8192 --parallel 1 --port 8080 > out/server.log 2>&1 &
+          P=$!; for i in $(seq 90); do curl -fs http://127.0.0.1:8080/health && break; sleep 2; done
+          python3 -B requests/translate.py requests/${{ matrix.set }}.jsonl out/${{ matrix.arm }}.json ${{ matrix.arm }} 2>&1 | tee out/${{ matrix.arm }}.txt
+          grep VmHWM /proc/$P/status | tee out/memory.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.set }}-${{ matrix.model.name }}-${{ matrix.arm }}
+          path: out
