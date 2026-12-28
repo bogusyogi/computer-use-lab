@@ -122,16 +122,18 @@ mod desk {
         let s = a.snapshot(target, LIMITS).map_err(|e| e.to_string())?;
         let t0 = Instant::now();
         ears.stdin.take().unwrap().write_all(b"go\n").map_err(|e| e.to_string())?;
+        // STOP_ON picks which events stop the engine: the word itself, the interruption, or both.
+        let on = std::env::var("STOP_ON").unwrap_or("stop".into());
         let heard = std::thread::spawn(move || {
             let (mut at, mut kinds) = (None, vec![]);
             for l in lines.map_while(|l| l.ok()) {
                 let v: serde_json::Value = serde_json::from_str(&l).unwrap_or_default();
                 let k = v["kind"].as_str().unwrap_or("?").to_string();
-                if k == "stop" && at.is_none() {
+                if on.split(',').any(|x| x == k) && at.is_none() {
                     experiment::stop();
                     at = Some(t0.elapsed().as_millis() as u64);
                 }
-                kinds.push(k);
+                kinds.push(format!("{k}@{}", t0.elapsed().as_millis()));
             }
             (at, kinds)
         });
