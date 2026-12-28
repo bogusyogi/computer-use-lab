@@ -96,6 +96,65 @@ mod desk {
         done |= did.log.iter().any(|l| l == "archive");
         Ok(done)
     }
+    pub struct Spoken {
+        pub event_ms: Option<u64>,
+        pub kinds: Vec<String>,
+        /// When each key reached the application, counted from the moment the audio began.
+        pub keys: Vec<u64>,
+        pub said: String,
+    }
+    /// A person speaks while the engine is typing. Events come from a separate live program, and a stop event becomes the engine's Stop.
+    pub fn spoken(cmd: &[String], front: &[String], wav: &str, total: usize, tag: &str) -> Res<Spoken> {
+        use std::io::{BufRead, BufReader, Write};
+        let mut f = Fixture::start(cmd, tag)?;
+        let a = engine(f.pid)?;
+        let target = Target::window(f.pid, window(&a, f.pid, "Bench main")?);
+        let mut ears = Command::new(&front[0]).args(&front[1..]).arg(wav).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().map_err(|e| e.to_string())?;
+        let mut lines = BufReader::new(ears.stdout.take().unwrap()).lines();
+        loop {
+            match lines.next() {
+                Some(Ok(l)) if l.contains("\"ready\"") => break,
+                Some(Ok(_)) => {}
+                _ => return Err("the front end did not start".into()),
+            }
+        }
+        f.tell("focus");
+        let s = a.snapshot(target, LIMITS).map_err(|e| e.to_string())?;
+        let t0 = Instant::now();
+        ears.stdin.take().unwrap().write_all(b"go\n").map_err(|e| e.to_string())?;
+        let heard = std::thread::spawn(move || {
+            let (mut at, mut kinds) = (None, vec![]);
+            for l in lines.map_while(|l| l.ok()) {
+                let v: serde_json::Value = serde_json::from_str(&l).unwrap_or_default();
+                let k = v["kind"].as_str().unwrap_or("?").to_string();
+                if k == "stop" && at.is_none() {
+                    experiment::stop();
+                    at = Some(t0.elapsed().as_millis() as u64);
+                }
+                kinds.push(k);
+            }
+            (at, kinds)
+        });
+        let (log, over) = (f.dir.join("log"), Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let o2 = over.clone();
+        let watch = std::thread::spawn(move || {
+            let mut at: Vec<u64> = vec![];
+            while !o2.load(std::sync::atomic::Ordering::SeqCst) {
+                let n = fs::read_to_string(&log).unwrap_or_default().lines().count();
+                at.resize(n.max(at.len()), t0.elapsed().as_millis() as u64);
+                ms(4);
+            }
+            at
+        });
+        let o = ActOptions { guard: Guard::Element, settle_ms: 0, min_tier: Tier::Foreground, max_tier: Tier::Foreground, ..Default::default() };
+        wish("type", None);
+        let r = a.act(&s.id, None, Action::Keys(vec!["x"; total].join(" ")), &o);
+        let _ = ears.wait();
+        let (event_ms, kinds) = heard.join().map_err(|_| "reader failed")?;
+        ms(700);
+        over.store(true, std::sync::atomic::Ordering::SeqCst);
+        Ok(Spoken { event_ms, kinds, keys: watch.join().map_err(|_| "watcher failed")?, said: answer(&r) })
+    }
     /// The document half: write the code into one of two documents with the same name, and save it.
     pub fn file(code: &str, fault: &str, tag: &str, did: &mut Did) -> Res<()> {
         let dir = std::env::temp_dir().join(format!("tog-{}-{tag}", std::process::id()));
@@ -220,6 +279,30 @@ fn main() {
     let _ = rightkit_automation::experiment::rules();
     if arm == "lean" {
         std::env::set_var("RK_RULES", "blind");
+    }
+    // CLIPS and FRONT: only the spoken part. FRONT is the front end's command, split on spaces.
+    if let (Ok(clips), Ok(front)) = (std::env::var("CLIPS"), std::env::var("FRONT")) {
+        let front: Vec<String> = front.split(' ').map(str::to_string).collect();
+        let total: usize = std::env::var("KEYS").ok().and_then(|k| k.parse().ok()).unwrap_or(600);
+        let mut rows = vec![];
+        for line in std::fs::read_to_string(format!("{clips}/clips.txt")).unwrap().lines() {
+            let p: Vec<&str> = line.split(' ').collect();
+            let onset: u64 = p[2].parse().unwrap();
+            rightkit_automation::experiment::reset();
+            let row = match desk::spoken(cmd, &front, &format!("{clips}/{}.wav", p[0]), total, p[0]) {
+                Ok(s) => {
+                    let after = s.keys.iter().filter(|k| **k > onset).count();
+                    json!({"id": p[0], "kind": p[1], "onset": onset, "event": s.event_ms, "kinds": s.kinds, "keys": s.keys.len(), "wanted": total, "keys_after_onset": after,
+                        "first_key": s.keys.first(), "last_key": s.keys.last(), "said": s.said})
+                }
+                Err(e) => json!({"id": p[0], "kind": p[1], "onset": onset, "error": e}),
+            };
+            rightkit_automation::experiment::reset();
+            println!("{row}");
+            rows.push(row);
+            std::fs::write(out, json!({"arm": arm, "front": front, "os": std::env::consts::OS, "rows": rows}).to_string()).unwrap();
+        }
+        return;
     }
     let rt = tokio::runtime::Runtime::new().unwrap();
     let web = rt.block_on(web::Web::start());

@@ -1,0 +1,50 @@
+name: voice
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [.github/workflows/voice.yml]
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022]
+        rules: [today, lean]
+        front: [loud]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: The engine as published, at one fixed commit
+        run: |
+          git init -q rightkit; cd rightkit; git remote add origin https://github.com/bogusyogi/rightkit
+          git config core.longpaths true; git config core.autocrlf false
+          git fetch -q --depth 1 origin 73e65420874358927ca69615bdbc1f333cf5140a; git checkout -q FETCH_HEAD; git log -1 --format=%H
+          git apply ../compare/rules.patch; git apply ../browser/rules.patch
+          rustup toolchain install 1.98.0 --profile minimal; rustup override set 1.98.0 --path ..
+      - name: Build
+        run: |
+          sed -e '/^\/\/!/d' -e 's/^fn main()/fn bench_main()/' compare/src/main.rs > together/src/desk.gen
+          (cd together; cargo build --release); cd compare; mkdir -p target
+          if [ "$RUNNER_OS" = macOS ]; then A=target/Bench.app/Contents; mkdir -p $A/MacOS; swiftc -O fixtures/Bench.swift -o $A/MacOS/Bench; cp fixtures/Info.plist $A/; codesign -f -s - target/Bench.app; else
+            FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
+            "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'; fi
+      - name: Clips
+        run: |
+          curl -fsSLo sc.tar.gz http://download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz; mkdir sc; tar -xzf sc.tar.gz -C sc
+          python -m pip install -q numpy; python voice/clips.py sc clips 20
+      - name: Spoken
+        timeout-minutes: 60
+        run: |
+          mkdir -p out; cp clips/clips.json out/clips-list.json
+          CLIPS=clips FRONT="python voice/${{ matrix.front }}.py" RK_RULES=${{ matrix.rules }} ./together/target/release/together out/${{ matrix.rules }}.json ${{ matrix.rules }} 1 compare/target/fixture.exe 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-${{ matrix.front }}-${{ matrix.rules }}-${{ matrix.os }}
+          path: out
