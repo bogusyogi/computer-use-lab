@@ -44,8 +44,30 @@ if WIN:
         e=U.FindWindowExW(h,None,'Edit',None);n=send(e,0xE);send(e,0xB1,n,n);b=ctypes.create_unicode_buffer(text);return send(e,0xC2,1,ctypes.cast(b,ctypes.c_void_p)) is not None
 class AppDocument:
     def __init__(s,path,base):s.path=path;s.base=base
+    def mac(s,ref):
+        """The window and the file must say the same before the line is added, and again after. Otherwise the next save loses one of them."""
+        def tool(*a):r=subprocess.run([str(H/'doc'),*a],capture_output=True,text=True,timeout=30);return r.stdout if r.returncode==0 else 'the helper failed: '+r.stderr.strip()[:150]
+        disk=lambda:Path(s.path).read_text(encoding='utf-8')
+        def agree(t):
+            """None: no window has it open. The window is asked for up to t seconds."""
+            end=time.time()+t
+            while True:
+                w=tool('shows',s.path)
+                if w=='no window':return None
+                if w.rstrip('\n')==disk().rstrip('\n'):return True
+                if time.time()>end:return False
+                time.sleep(.1)
+        try:
+            if ref not in disk().splitlines():
+                # Changed on disk since the job began, and the application did not write that: it would be overwritten by its own save.
+                if seen(s.path)!=s.base and agree(0) is False:return 'another program changed the file'
+                if why:=tool('settle',s.path):return why
+                if agree(3) is False:return 'TextEdit holds text it did not save'
+                if why:=tool('add',s.path,ref):return why
+        except FileNotFoundError:return 'the document is gone'
+        return 'the file has the line, but TextEdit still shows the older text' if agree(5) is False else ''
     def add(s,ref):
-        if not WIN:r=subprocess.run([str(H/'doc'),'add',s.path,ref],capture_output=True,text=True,timeout=30);return r.stdout.strip() or (r.stderr.strip()[:200] if r.returncode else '')
+        if not WIN:return s.mac(ref)
         held=lambda:ref in Path(s.path).read_text(encoding='utf-8').splitlines()
         if not os.path.exists(s.path):return 'the document is gone'
         if held():return ''

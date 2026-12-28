@@ -1,8 +1,10 @@
-// Adds one line to a file that TextEdit may have open, with unsaved text in it.   doc add PATH LINE | draft PATH TEXT | shows PATH | front PATH
+// Adds one line to a file that TextEdit may have open, with unsaved text in it.   doc settle PATH | add PATH LINE | shows PATH | draft PATH TEXT | front PATH
 //
-// add     asks the system for a coordinated write of that one path, for merging. An application that has the file open is told to save its own
-//         text first and to read the file again afterwards. No window, tab or focus is involved. Prints nothing when the line is in the file, else why not
-// The other three are for the test only, through Accessibility: type an unsaved draft, read what the window shows, bring a document forward
+// settle  asks the system for a coordinated read of that one path. An application that has the file open with unsaved text saves it first
+// add     a coordinated write. By itself it did not make TextEdit save its draft: the file got the line and the window kept the older text
+// shows   the text in the window that has this very path open, through Accessibility. "no window" when there is none
+// No window, tab or focus is touched by these three. settle and add print nothing when it worked, else why not
+// draft and front are for the test only: type unsaved text, bring a document forward
 import AppKit
 import ApplicationServices
 let a = CommandLine.arguments, u = URL(fileURLWithPath: a[2]), text = a.count > 3 ? a[3] : ""
@@ -17,6 +19,11 @@ func window() -> (NSRunningApplication, AXUIElement)? {
     return nil
 }
 switch a[1] {
+case "settle":
+    var e: NSError?, seen = false
+    let c = NSFileCoordinator(filePresenter: nil); DispatchQueue.global().asyncAfter(deadline: .now() + 10) { c.cancel() }
+    c.coordinate(readingItemAt: u, options: [], error: &e) { x in seen = (try? Data(contentsOf: x)) != nil }
+    print(seen ? "" : "the application holding the document did not let go of it", terminator: "")
 case "add":
     guard FileManager.default.fileExists(atPath: u.path) else { print("the document is gone"); exit(0) }
     var said = "the system did not give access to it", e: NSError?
