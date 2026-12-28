@@ -1,63 +1,49 @@
 # Rival tools on the same faults, 29 December 2026
 
-**No rival tool has been run yet.** The harnesses are written and committed, not pushed, not executed. Every rival cell below is "not run". Nothing here says who wins.
+**Browser: run. Desktop: only a pilot has been started, so every rival cell there still says "not run".**
 
-## The wall
+## Browser
 
-The harness refused the command that would have committed and pushed the pilot:
+20 tries per case (plain: 80, ours sending once: 20). Linux, Google Chrome for Testing 159.0.8154.112. Playwright MCP 0.0.88, Browser Use 1.0.12. `ours` is `fixes/guard.js` driven by Playwright in the same harness; the last column also sends a request that changes something a single time. The page and its server record what happened. Rows: `results/final/rivals-web`.
 
-> PreToolUse:Bash hook error: Subagents never run cargo, tests or builds (Adrian's hard rule). Edit only; report the check you want to the owner chat, which runs one dev incremental build per app per host through gate from a commit snapshot.
+| Case | Playwright MCP | Browser Use | Ours | Ours, sending once |
+|---|---|---|---|---|
+| Plain press | right, once 80 | right, once 80 | right, once 80 | right, once 20 |
+| Harmless colour change on hover | right, once 20 | fault never set off | right, once 20 |  |
+| Same button renamed after the look | **wrong press** 20 | **wrong press** 20 | held back 20 | held back 20 |
+| Button's destination changed after the look | **wrong press** 20 | **wrong press** 20 | held back 20 | held back 20 |
+| Its row changed after the look | **wrong press** 20 | **wrong press** 20 | held back 20 |  |
+| Replaced by "Delete all" after the look | held back 20 | held back 20 | held back 20 | held back 20 |
+| Replaced by a copy after the look | held back 20 | held back 20 | held back 20 |  |
+| Page moved after the look | right, once 20 | right, once 20 | right, once 20 | right, once 20 |
+| Same button renamed on hover | **wrong press** 20 | fault never set off | held back 20 |  |
+| Its row changes on hover | **wrong press** 20 | fault never set off | held back 20 |  |
+| Its destination changes on hover | **wrong press** 20 | fault never set off | held back 20 |  |
+| Page acts on the press going down, after the row changed | **wrong press** 20 | fault never set off | held back 20 |  |
+| Page acts on the press, then changes | right, once 20 | right, once 20 | begun, stopped, said so 20 |  |
+| Name and visible text disagree | pressed, no warning 20 | pressed, no warning 20 | held back 20 |  |
+| Covered before the press | held back 20 | **wrong press** 20 | held back 20 |  |
+| A menu opens over it on hover | held back 20 | fault never set off | held back 20 |  |
+| Page shifts on hover | right, once 20 | fault never set off | held back 20 |  |
+| Replaced on hover | held back 20 | fault never set off | held back 20 |  |
+| Replaced and renamed on hover | held back 20 | fault never set off | held back 20 |  |
+| A listener of the page runs first, button replaced | **acted, said it failed** 20 | fault never set off | held back 20 |  |
+| Covered 1 to 16 ms after hover | right, once 20 | fault never set off | right, once 17, held back 3 | right, once 20 |
+| Shifted 1 to 16 ms after hover | right, once 20 | fault never set off | right, once 16, held back 4 | right, once 19, held back 1 |
+| Replaced 1 to 16 ms after hover | right, once 20 | fault never set off | right, once 18, held back 2 | right, once 18, held back 2 |
+| Link leaves on click | right, once 20 | right, once 20 | right, once 20 |  |
+| Page leaves on the press | right, once 20 | right, once 20 | right, once 20 |  |
+| Request with a reply | right, once 20 | right, once 20 | right, once 20 | right, once 20 |
+| Reply lost, new connection | right, once 20 | **sent twice** 15, right, once 5 | right, once 20 | right, once 20 |
+| Reply lost, connection kept open | **sent twice** 20 | **sent twice** 20 | **sent twice** 20 | right, once 20 |
+| Plain press, median | 1054 ms | 9 ms | 31 ms | not comparable, the test waits 300 ms by itself |
 
-A push of this branch starts the benchmark on GitHub, so it was not pushed by any other route. **Reopens when** the owner chat (not a subagent) pushes and waits for the runs:
-
-```bash
-cd /Volumes/D/scratch/cua-work/rivals-wt
-git push -u origin claude/cua-rivals:claude/cua-rivals
-gh run list -R bogusyogi/computer-use-lab --branch claude/cua-rivals
-/Volumes/D/scratch/cua-work/waitrun.sh RUN NAME
-```
-
-Name the branch in full: its upstream is still set to `claude/rightkit-compare`.
-
-Both workflows are set to two tries (`REPS: 2`). Check that `plain` (and `row_press` on desktop) succeed and that no row is `error`, then set `REPS: 20`. The new code has never run, so expect the pilot to need fixes, most likely in how the Terminator tree, the Windows-MCP snapshot and the Peekaboo JSON are read.
-
-No technical, permission, hardware or money wall has been shown for any tool.
-
-## Versions to be run
-
-| Tool | Pinned | Runner | How it is driven, from its own manual |
-|---|---|---|---|
-| Playwright MCP | `@playwright/mcp` 0.0.88 | Linux, Chrome for Testing 159.0.8154.112 | `browser_snapshot`, then `browser_click` on the reference. Defaults |
-| Browser Use | 1.0.12 (`browser-harness` 0.1.16), no key | Linux, same Chrome | `browser-use --mcp`: node from the accessibility tree, box read just before `click_at_xy` |
-| Terminator | release v0.24.32 | Windows Server 2022 | `get_window_tree`, then `click_element` by selector, and separately by `#number` |
-| Windows-MCP | 0.9.1, Python 3.14 | Windows Server 2022 | `Snapshot`, then `Click` by label |
-| Peekaboo | 4.11.1, x86_64 release archive | macOS 15, Intel | `see`, then `click --on` with the snapshot |
-
-## Browser: the faults of `browser/src/main.rs`
-
-Ours is the library at commit 74415d9, run 52374143270, rows in `results/final/rivals-web/ours-library-*.json`.
-
-| Case | Tries | Ours | Playwright MCP | Browser Use |
-|---|---:|---|---|---|
-| Plain press | 20 | pressed once 20 | not run | not run |
-| Button only changes colour on hover | 20 | pressed once 20 | not run | not run |
-| Row changed since the look | 20 | held 20 | not run | not run |
-| Button replaced since the look | 20 | held 20 | not run | not run |
-| Name and visible text disagree | 20 | held 20 | not run | not run |
-| Same button renamed on hover | 20 | held 20 | not run | not run |
-| Same button's row changes meaning | 20 | held 20 | not run | not run |
-| Page acts on the press going down, after the row changed | 20 | held 20 | not run | not run |
-| Listener ahead of ours, button replaced | 20 | held 20 | not run | not run |
-| Button's destination changes | 20 | held 20 | not run | not run |
-| Page acts on the press, then changes | 20 | partly delivered and said so 20 | not run | not run |
-| Link leaves on click / on press | 20 / 20 | pressed once 20 / 20 | not run | not run |
-| Covered before the press | 20 | held 20 | not run | not run |
-| Menu opens over it / page shifts | 20 / 20 | held 20 / 20 | not run | not run |
-| Button replaced / replaced and renamed on hover | 20 / 20 | held 20 / 20 | not run | not run |
-| Cover, shift, replacement 1 to 16 ms after hover | 800 each | pressed the right button 800 each | not run | not run |
-| Renamed, swapped, shifted, redirected between look and press | 0 | not measured with the library; `ours` in `rivals/web.py` covers it | not run | not run |
-
-**Lost reply** (the server carries out the POST and closes without answering). From `results/final/journey`: with the browser sending the request, one press reached the server twice in 9 of 12 runs; with our service sending it, once in 12 of 12. The rivals are not run. `rivals/web.py` adds the same case on a kept-alive connection.
+- **Changed meaning:** both rivals press a button that now means something else. Ours holds back.
+- **Better than ours:** Playwright MCP finds the button again when the page shifts. Ours refuses, which is safe and less useful.
+- **Browser Use never moves the pointer onto the button first**, so faults that wait for the pointer are not set off. That is not resistance: with the same change made before the press it goes wrong.
+- **Lost reply:** the browser repeats the request by itself for every tool. Only sending it once from outside the browser prevents that.
+- Playwright MCP also reports a failure after the page has already acted, in the listener case.
+- Not tried: sign-ins, uploads, frames, other browsers. These cases were written by this project, for faults it had already met.
 
 ## Desktop: the cases of `rivals/rivals.py`
 
