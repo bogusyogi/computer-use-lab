@@ -1,0 +1,26 @@
+name: control
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [control/**, .github/workflows/control.yml]
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; pip install -q playwright==1.63.0
+          mkdir -p out; export CU_CHROMIUM=/opt/c/chrome-linux64/chrome
+          set -o pipefail; python3 -B control/control.py out/control.json pilot 2 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: control
+          path: out
