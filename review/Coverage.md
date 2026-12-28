@@ -1,7 +1,7 @@
 # Computer use: every item asked for, and whether it has been benchmarked
 
 28 December 2026. Sources: the ZIP (chapters 02, 06, 10, 14, 18, browser audit 07, Skydive v1.5), your first message (Edition 12) and GPT's review.
-**Done** = final numbers. **Running** = started, no result yet. **Missing** = not started. **Blocked** = needs something only the owner can give.
+**Done** = final numbers exist. It does not mean it passed. **Running** = started, no result yet. **Missing** = not started. **Blocked** = needs something only the owner can give.
 
 | # | Item | State | Note |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | 3 | Names disagree, file changed by another program | Done | Windows; on Mac no version overwrote |
 | 4 | Whole job with all winners | Done | Windows 0 wrong of 160, Mac 0 wrong of 64 |
 | 5 | Two similar windows, one covered | Done | Save tests |
-| 6 | No focus or pointer change, even for a moment | Done | Kept on Mac. **Windows pulls the app to the front.** Pointer not checked |
+| 6 | No focus or pointer change, even for a moment | Done, failed on Windows | Kept on Mac. Windows loses the front for about 12 ms even with the repair. Pointer never checked |
 | 7 | Person starts using the mouse or keyboard mid-action | Done | Works, but off by default. Input was simulated |
 | 8 | Permission taken away mid-task | Missing | |
 | 9 | Cut-off or incomplete window reading | Done | The caller must treat one match as unproven |
@@ -27,12 +27,12 @@
 | 18 | Other drivers on the same faults | Done on Windows | Cua Driver 0.87.0 and agent-desktop 1.4.1. On Mac, Cua Driver needs a person to grant access |
 | 19 | Small Mac with 8 GB | Partly possible | GitHub's free Apple Macs have 7 GB, but are virtual |
 | | **Browser** | | |
-| 20 | Exact button while the page changes | Done | 2,580 trials per version |
+| 20 | Exact button while the page changes | Done, one gap | The same button changing its meaning gets through. Repair being tested |
 | 21 | Person takes over: input stops, agent cannot look | Done | ZIP won, 0 failures |
 | 22 | Waiting time runs out, wrong account, old "Done", old picture | Done | ZIP won, 0 failures |
 | 23 | Browser on Windows | Done in the whole job | Not in the random-moment test |
 | | **Approvals** | | |
-| 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | Done | ZIP won, 0 failures; each rule also removed in turn |
+| 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | Done, one gap | Two callers at the same moment can both send. Repair being tested |
 | 25 | Saved logins: wrong site, cancel leaves nothing, secret never in logs | Done | ZIP needed two more rules |
 | | **Recovery** | | |
 | 26 | Lost answer, late arrival, process killed before or after | Done | Same-label resend was best |

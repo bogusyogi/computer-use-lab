@@ -4,6 +4,17 @@
 
 **Columns.** *Today* is Prana's published code, for reference only. *ZIP* is your design's written rules, built into that same code. *Blind* is my separate work, built the same way. *Lean* is the smallest mix that kept the wins. *All together* is every ZIP and blind rule at once. Each version faced identical tests, and the test apps recorded what really happened.
 
+## Corrected after an outside audit
+
+An independent review recounted the rows and ran its own checks ([review/audit](audit/AUDIT.md)). It agrees with the counts and shows that some conclusions went too far. Until the repairs in `fixes/` are proven, read the rest with these in mind:
+
+- **"Hold the exact element" is not enough.** If the same button changes its meaning during the press, the guard lets it through.
+- **"One yes is used once" was tested one after another only.** Two callers at the same moment can both send.
+- **"No wrong actions" is not "finished".** Of the winners' 160 Windows jobs, 100 finished and 60 stopped partway. In 20 of those 60, Archive had already happened.
+- **TextEdit with two tabs in one window is still unsafe.** The full job never tested it.
+- **These compare my builds of the designs.** Several things differ at once between versions, so a win belongs to the build, not to one rule.
+- **The browser figure of 0.13% does not carry over to real sites.** It comes from three page changes at 16 fixed delays.
+
 ## The answer
 
 | Subsystem | Winner | Best shape |
@@ -97,7 +108,7 @@ This is the click path Prana's own agent uses. Linux, Chrome 159.
 | Name and visible text disagree, pressed anyway | 20/20 | 20/20 | 0/20 | 0/20 |
 | Normal clicks that worked | 40/40 | 40/40 | 40/40 | 40/40 |
 
-Looking a second time takes a moment, and the page can change during it. Holding the button closes that gap. With 0 wrong in 2,400, the true rate is probably below about 0.13%. It adds roughly 10 thousandths of a second. *Refused* counts clicks held back, some of them rightly.
+Looking a second time takes a moment, and the page can change during it. Holding the button closes that gap. It adds roughly 10 thousandths of a second. *Refused* counts clicks held back, some of them rightly.
 
 ## 3. Desktop map (Skydive)
 
@@ -109,7 +120,7 @@ Your own rule: keep the saved map only if it is at least 25% faster than the liv
 | Command hidden in a menu | 726 ms | 474 ms | **207 ms** | 466 ms |
 | Button already visible | 122 ms | 104 ms | 104 ms | 103 ms |
 
-**C passed: 49% faster, every task completed.** Setup took 0.7 seconds and pays back after about 3 uses. Across 300 trials, with updated apps, moved menus and unnoticed document changes, it made no mistakes. A version that trusted the map without checking got 60 trials wrong and missed 80.
+**C passed: 49% faster.** It finished all 180 trials that could be finished and stopped in the 120 where the document had changed, the same as B. Setup took 0.7 seconds and pays back after about 3 uses. Across 300 trials, with updated apps, moved menus and unnoticed document changes, it made no mistakes. A version that trusted the map without checking got 60 trials wrong and missed 80.
 
 **On a real Mac app.** TextEdit: select all, make upper case, save. Only the saved file counted. 10 trials per box, typical times in ms, including 360 ms of fixed waits:
 
@@ -150,7 +161,7 @@ One job from end to end: find a command on a web page through the saved map, rea
 | Another program changed the file | **Overwrote it 20** | **Overwrote it 20** | Stopped safely 20 | Stopped safely 20 |
 | **Trials with a wrong action** | **100 of 160** | **20 of 160** | **20 of 160** | **0 of 160** |
 
-**Only the winners together had no wrong actions,** and they finished every job that could be finished. All four versions used the same saved map with live checks, so this does not compare maps. The faults were placed on purpose, so these counts show which faults each version survives, not how often they happen in real life.
+**Only the winners together had no wrong actions,** and they finished every job in which nothing had to stop them (100 of 160). The other 60 stopped partway: 20 after typing 6 letters, 20 after typing all 40, and 20 after typing and Archive, with Save still open. A job that starts over from the beginning could repeat those steps. All four versions used the same saved map with live checks, so this does not compare maps. The faults were placed on purpose, so these counts show which faults each version survives, not how often they happen in real life.
 
 **Mac, 8 trials per case, 64 per version:** wrong actions in 40 (today), 0 (ZIP), 8 (blind) and **0 (winners together)**. The ZIP version did better here than on Windows because TextEdit never overwrote the outside change, in any version.
 
@@ -233,8 +244,9 @@ Renamed at a random moment during the press on Mac: agent-desktop pressed the wr
 | "Zephyr cancel" | 7 of 8 | 1.34 s | 64 |
 | Bare "stop", through live transcription | 12 of 20 | 1.56 s | 75 |
 | "Stop", "the bus stop", "cancel that", "Zephyr" alone, "Zephyr send" | 0 of 40, as wanted | | |
+| Two made-up near misses, "Zephyr's top is blue" and "The zephyr stopped blowing" | 14 of 16, by mistake | | |
 
-After the signal, typing ended within 5 ms. Those times include saying the phrase. Both misses were one very robotic voice. "Zephyr stop" stays as HeardRight ships it.
+These are recorded events replayed into real typing, not live listening. After the signal, the last letter was seen within 5 ms, read from the app's log every 4 ms. Those times include saying the phrase. Both misses were one very robotic voice. "Zephyr stop" stays as HeardRight ships it.
 
 **LFM3-Audio** wrote nothing for 10 one-word clips and ran about 8 times slower than live on a small virtual Mac. That is too little to judge it.
 
