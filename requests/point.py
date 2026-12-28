@@ -16,9 +16,11 @@ def stem(w):
     for e in('ations','ation','ings','ing','ese','ish','ian','ean','ies','ied','ers','er','ed','es','al','ch','s','n','y','e'):
         if w.endswith(e) and len(w)-len(e)>=4:return w[:-len(e)]
     return w
+LANDS=[set(x.split()) for x in('france french','germany german','spain spanish','italy italian','greece greek','britain british uk','england english','scotland scottish','ireland irish','wales welsh','netherlands dutch holland','denmark danish','sweden swedish','norway norwegian','finland finnish','poland polish','turkey turkish','portugal portuguese','switzerland swiss','china chinese','japan japanese','thailand thai','america american usa us','iceland icelandic')]
 words=lambda t:re.findall(r"[a-z0-9][a-z0-9'-]*",t.lower())
 def about(name,t):
-    a,b=stem(name),[stem(x) for x in words(t)];return any(a==x or len(a)>=4 and len(x)>=4 and (a.startswith(x) or x.startswith(a)) for x in b)
+    if any(name in g and g&set(words(t)) for g in LANDS):return True
+    a,b=stem(name),[stem(x) for x in words(t)];return any(len(a)>=6 and len(x)>=6 and a[:6]==x[:6] or a==x or len(a)>=4 and len(x)>=4 and (a.startswith(x) or x.startswith(a)) for x in b)
 cx=lambda o:o['x']+o['w']/2
 cy=lambda o:o['y']+o['h']/2
 def number(t):
@@ -33,14 +35,34 @@ def code(c):
     # What is said after a correction is what counts, unless nothing is left there.
     p=re.split(r"\b(?:no wait|scratch that|i mean|i meant|sorry|actually|rather)\b,?",t);t2=p[-1].strip(' ,.') if len(p)>1 and len(words(p[-1]))>=2 else t
     not_that=bool(re.search(r"\b(?:not|no)\b.{0,12}\b(?:that|this|it|the)\b|^no\b|\bwrong\b|\bother\b|\belse\b|\binstead\b",t));t=t2;clue=False;C=list(L)
-    kinds=[k for k,v in KIND.items() if re.search(rf'\b(?:{v})\b',t) and any(o['kind']==k for o in L)]
+    kinds_in=lambda x:[k for k,v in KIND.items() if re.search(rf'\b(?:{v})\b',x) and any(o['kind']==k for o in L)]
+    colours_in=lambda x:[SAY.get(w,w) for w in words(x) if SAY.get(w,w) in COLOURS]
+    # The person says they are not sure themselves.
+    if re.search(r"\b(?:can't|cannot|don't|can not|do not) (?:quite )?(?:remember|recall|know|tell)\b|\bnot sure\b|\bno idea\b",t):return 'ask','several'
+    # What was clicked before, as opposed to where it stands.
+    if clicks:
+        OPENED=r'(?: that)? i(?: just|\'d| had| have|\'ve)? (?:click|open|tri|pick|chose|press|look|visit|select|did|had)'
+        earlier=[n for n in clicks if n!=last]
+        if re.search(r'\bfirst(?: \w+)?'+OPENED,t):return clicks[0],'one'
+        if earlier and re.search(r'\b(?:back|return)\b.*\b(?:previous|one before)\b|\b(?:previous|one before)(?: \w+)?'+OPENED+r'|'+OPENED+r'\w* before\b',t):return earlier[-1],'one'
+        if len(clicks)>1 and clicks[0]!=1 and re.search(r'\b(?:back|return)\b.*\bfirst\b',t):return 'ask','several'
+        if re.search(r'\bnot the (?:next|following)\b.*\b(?:after|next)\b',t):return (last+2,'one') if last+2<=len(L) else ('ask','none')
+    # "Not the green one, the other button": what is ruled out goes, and only the rest is read.
+    x=re.match(r'^(?:no,? |um,? |er,? )*not the ([^,.;]+?)(?:[,.;]| but\b)\s*(.+)$',t)
+    if x:
+        k,co=kinds_in(x[1]),colours_in(x[1]);nm=[w for w in words(x[1]) if w not in STOP and w not in COLOURS and SAY.get(w,w) not in COLOURS and not any(re.fullmatch(v,w) for v in KIND.values())]
+        if k or co or nm:C=[o for o in C if not((not k or o['kind'] in k) and (not co or o['colour'] in co) and (not nm or any(about(q,o['text']) for q in nm)))];t=x[2]
+    # In "the button under the green picture", what follows "under" describes the picture.
+    rel_at=re.search(r'\b(?:above|over|below|beneath|under|underneath|next to|beside|left of|right of|after|before|between)\b',t);head=t[:rel_at.start()] if rel_at else t
+    kinds=kinds_in(head)
+    if not kinds and last and re.search(r'\bother\b',t) and any(o['kind']==by[last]['kind'] and o['n']!=last for o in C):C=[o for o in C if o['kind']==by[last]['kind']]
     if kinds:
         C=[o for o in C if o['kind'] in kinds]
-    col=[SAY.get(w,w) for w in words(t) if SAY.get(w,w) in COLOURS]
+    col=colours_in(head)
     if col:clue=True;C=[o for o in C if o['colour'] in col]
     # Named things: words that are neither grammar nor a clue of another sort.
     anchor=None;m=re.search(r'\b(above|over|below|beneath|under|underneath|next to|beside|left of|right of|after|before|between)\b (?:the |that |this )?(.+)$',t)
-    def names(x):return [w for w in words(x) if w not in STOP and w not in COLOURS and SAY.get(w,w) not in COLOURS and w not in NUM and not re.search(r'^\d',w) and not any(re.fullmatch(v,w) for v in KIND.values()) and w not in('left','right','top','bottom','middle','centre','center','corner','big','bigger','biggest','large','larger','largest','small','smaller','smallest','tiny','huge','little','wide','widest','tall','tallest','above','below','under','underneath','beneath','between','beside','after','before','upper','lower','end','start','back','list','page','screen','row','column','line','penultimate','final','number','option','item','result')]
+    def names(x):return [w for w in words(x) if w not in STOP and w not in COLOURS and SAY.get(w,w) not in COLOURS and w not in NUM and not re.search(r'^\d',w) and not any(re.fullmatch(v,w) for v in KIND.values()) and w not in('left','right','top','bottom','middle','centre','center','corner','tall','skinny','narrow','thin','slim','headline','heading','title','big','bigger','biggest','large','larger','largest','small','smaller','smallest','tiny','huge','little','wide','widest','tall','tallest','above','below','under','underneath','beneath','between','beside','after','before','upper','lower','end','start','back','list','page','screen','row','column','line','penultimate','final','number','option','item','result')]
     def best(x,P):
         w=names(x)
         if not w:return None
@@ -51,6 +73,8 @@ def code(c):
             two=[best(q,L) for q in re.split(r'\band\b',rest)]
             if len(two)==2 and all(q and len(q)==1 for q in two):
                 a,b=two[0][0]['n'],two[1][0]['n'];clue=True;C=[o for o in C if min(a,b)<o['n']<max(a,b)];A=None;m=None
+        if m and A is None and (kinds_in(rest) or colours_in(rest)):k,co=kinds_in(rest),colours_in(rest);A=[o for o in L if (not k or o['kind'] in k) and (not co or o['colour'] in co)]
+        if m and not A and re.search(r'\b(?:headline|heading|title)\b',rest):A=L[:1]
         if m and not A and (re.search(r'\b(?:that|this|it)\b',t[m.start():]) or not names(rest)) and last:A=[by[last]]
         if m and A and len(A)==1:
             anchor=A[0];clue=True;o0=anchor;same_col=lambda o:abs(cx(o)-cx(o0))<max(o['w'],o0['w'])*.6+20;same_row=lambda o:abs(cy(o)-cy(o0))<max(o['h'],o0['h'])*.6+8
@@ -83,8 +107,15 @@ def code(c):
     if len(C)>1:
         area=lambda o:o['w']*o['h'];z=1 if re.search(r'\b(?:big|bigger|biggest|large|larger|largest|huge|giant|main)\b',t) else -1 if re.search(r'\b(?:small|smaller|smallest|tiny|little|tiniest)\b',t) else 0
         if z:
-            clue=True;S=sorted(C,key=lambda o:-z*area(o));C=S[:1] if (area(S[0])>=1.25*area(S[1]) if z>0 else area(S[1])>=1.25*area(S[0])) else C
-    n=number(t)
+            clue=True;S=sorted(C,key=lambda o:-z*area(o));C=[o for o in S if max(area(o),area(S[0]))<1.25*min(area(o),area(S[0]))];C.sort(key=lambda o:o['n'])
+        y=1 if re.search(r'\b(?:tall|tallest|skinny|narrow|thin|slim)\b',t) else -1 if re.search(r'\b(?:wide|widest)\b',t) else 0
+        if y and len(C)>1:
+            clue=True;f=lambda o:(o['h']/o['w'])**y;S=sorted(C,key=lambda o:-f(o));C=sorted([o for o in S if f(o)*1.25>f(S[0])],key=lambda o:o['n'])
+    n=number(t);fr=re.search(r'\bfrom (?:the )?(right|left|bottom|top|end)\b',t)
+    if n is not None and fr and not anchor:
+        # Counted from one side. The side is not a place then.
+        if fr[1] in('right','left'):C=sorted(C,key=cx)
+        n=-abs(n) if fr[1] in('right','bottom','end') else n;t=t[:fr.start()]+t[fr.end():]
     if not anchor and len(C)>1:
         X,Y=[cx(o) for o in C],[cy(o) for o in C];tol=lambda v:.12*(max(v)-min(v))+6
         def side(f,v,far):return [o for o in C if abs(f(o)-(max(v) if far else min(v)))<=tol(v)]
