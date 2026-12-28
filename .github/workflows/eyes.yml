@@ -18,7 +18,9 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; pip install -q playwright==1.63.0 numpy scipy pillow
           CU_CHROMIUM=/opt/c/chrome-linux64/chrome python3 -B sight/eyes.py make screens 5
       - uses: actions/upload-artifact@v4
-        with: {name: screens, path: screens}
+        with:
+          name: screens
+          path: screens
   read:
     needs: make
     strategy:
@@ -36,7 +38,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {name: screens, path: screens}
+        with:
+          name: screens
+          path: screens
       - run: |
           mkdir -p out; R=${{ matrix.reader }}
           [ $R = apple ] || { python3 -m pip install -q numpy scipy pillow playwright==1.63.0 || python -m pip install -q numpy scipy pillow playwright==1.63.0; }
@@ -53,7 +57,9 @@ jobs:
           P=python3; [ $R = windows ] && P=python; $P -B sight/eyes.py read $R screens out/$R.json
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: read-${{ matrix.reader }}, path: out}
+        with:
+          name: read-${{ matrix.reader }}
+          path: out
   score:
     needs: read
     if: always()
@@ -61,7 +67,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {path: all}
+        with:
+          path: all
       - run: pip install -q numpy scipy pillow playwright==1.63.0; cp all/read-*/*.json all/screens/; mkdir out; python3 -B sight/eyes.py score out/eyes.json $(ls all/screens/*.json | grep -v screens.json) | tee out/log.txt
       - uses: actions/upload-artifact@v4
-        with: {name: eyes, path: out}
+        with:
+          name: eyes
+          path: out
