@@ -7,3 +7,10 @@ NOCA on Windows: results/final/noca. Rounds 2 and 3 under pilots chose the wrong
 3. Checks between keys, and a slow last look. The approval claim inside the library.
 4. The experiments in research/. Peekaboo, Terminator, Playwright MCP, Browser Use on the same faults.
 5. The map with replay off, closed apps, unseen apps, Electron. The pointer.
+
+## Small models: memory and speed (results/final/memory, 28 December)
+Six GitHub machines, five processors, llama.cpp b13741, Q4_K_M, one slot, 2,048 context, stock weights.
+- At Q4 llama.cpp keeps a rearranged second copy on every processor tried, more on Intel AMX. `--no-repack` removes it. At Q8 only AMX does so.
+- Peak MB, default (AMX in brackets) / no-repack: Qwen3.5-0.8B 935 (1,275) / 774. LFM2.5-1.2B 1,304 (1,529) / 831. LFM3-1.7B 1,900 (2,276) / 1,227. Qwen3.5-2B 1,976 (2,711) / 1,486.
+- LFM2.5-1.2B rereads the whole prompt on every call (1.4 to 6.2 s); the others only on the first call. Cause not found.
+- Reading about 2,000 words takes 7 to 37 s on these processors before anything is written.

@@ -1,0 +1,17 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+avx512_vnni: yes
+lfm3-q8 normal load_ms=843 VmHWM:1938 RssAnon:164 RssFile:1773 MB | 12 answers, median ms 784 slowest 6425
+lfm3-q8 no-repack load_ms=623 VmHWM:1938 RssAnon:164 RssFile:1773 MB | 12 answers, median ms 768 slowest 6661
+lfm3-q8 long load_ms=676 VmHWM:1979 RssAnon:206 RssFile:1773 MB | 1 answers, median ms 21642 slowest 21642
+lfm3-q4 normal load_ms=1018 VmHWM:1901 RssAnon:848 RssFile:1052 MB | 12 answers, median ms 527 slowest 3747
+lfm3-q4 no-repack load_ms=586 VmHWM:1227 RssAnon:165 RssFile:1061 MB | 12 answers, median ms 603 slowest 2543
+lfm3-q4 long load_ms=1140 VmHWM:1941 RssAnon:889 RssFile:1052 MB | 1 answers, median ms 12673 slowest 12673
+lfm25-q4 normal load_ms=648 VmHWM:1304 RssAnon:598 RssFile:706 MB | 12 answers, median ms 2103 slowest 2520
+lfm25-q4 no-repack load_ms=269 VmHWM:831 RssAnon:115 RssFile:715 MB | 12 answers, median ms 1435 slowest 1558
+lfm25-q4 long load_ms=649 VmHWM:1329 RssAnon:622 RssFile:706 MB | 1 answers, median ms 9386 slowest 9386
+qwen08-q4 normal load_ms=644 VmHWM:935 RssAnon:417 RssFile:518 MB | 12 answers, median ms 270 slowest 1582
+qwen08-q4 no-repack load_ms=540 VmHWM:774 RssAnon:256 RssFile:518 MB | 12 answers, median ms 289 slowest 1354
+qwen08-q4 long load_ms=646 VmHWM:966 RssAnon:448 RssFile:518 MB | 1 answers, median ms 6730 slowest 6730
+qwen2-q4 normal load_ms=1086 VmHWM:1976 RssAnon:744 RssFile:1232 MB | 12 answers, median ms 498 slowest 3333
+qwen2-q4 no-repack load_ms=756 VmHWM:1486 RssAnon:254 RssFile:1232 MB | 12 answers, median ms 540 slowest 2521
+qwen2-q4 long load_ms=1014 VmHWM:2024 RssAnon:791 RssFile:1232 MB | 1 answers, median ms 12687 slowest 12687

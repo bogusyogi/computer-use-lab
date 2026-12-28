@@ -1,0 +1,17 @@
+Model name:                              Intel(R) Xeon(R) 6975P-C
+amx: yes
+lfm3-q8 normal load_ms=1025 VmHWM:3878 RssAnon:2121 RssFile:1756 MB | 12 answers, median ms 840 slowest 4081
+lfm3-q8 no-repack load_ms=780 VmHWM:1938 RssAnon:164 RssFile:1773 MB | 12 answers, median ms 1552 slowest 10791
+lfm3-q8 long load_ms=1011 VmHWM:3920 RssAnon:2163 RssFile:1756 MB | 1 answers, median ms 13332 slowest 13332
+lfm3-q4 normal load_ms=868 VmHWM:2276 RssAnon:1223 RssFile:1053 MB | 12 answers, median ms 877 slowest 4414
+lfm3-q4 no-repack load_ms=754 VmHWM:1227 RssAnon:165 RssFile:1061 MB | 12 answers, median ms 1306 slowest 4943
+lfm3-q4 long load_ms=873 VmHWM:2317 RssAnon:1265 RssFile:1052 MB | 1 answers, median ms 13738 slowest 13738
+lfm25-q4 normal load_ms=552 VmHWM:1529 RssAnon:822 RssFile:706 MB | 12 answers, median ms 2496 slowest 2732
+lfm25-q4 no-repack load_ms=433 VmHWM:831 RssAnon:115 RssFile:715 MB | 12 answers, median ms 2847 slowest 3199
+lfm25-q4 long load_ms=440 VmHWM:1553 RssAnon:847 RssFile:706 MB | 1 answers, median ms 11637 slowest 11637
+qwen08-q4 normal load_ms=758 VmHWM:1275 RssAnon:757 RssFile:518 MB | 12 answers, median ms 455 slowest 2233
+qwen08-q4 no-repack load_ms=749 VmHWM:774 RssAnon:256 RssFile:518 MB | 12 answers, median ms 560 slowest 2428
+qwen08-q4 long load_ms=760 VmHWM:1307 RssAnon:788 RssFile:518 MB | 1 answers, median ms 10210 slowest 10210
+qwen2-q4 normal load_ms=1082 VmHWM:2711 RssAnon:1479 RssFile:1232 MB | 12 answers, median ms 895 slowest 4268
+qwen2-q4 no-repack load_ms=856 VmHWM:1486 RssAnon:254 RssFile:1231 MB | 12 answers, median ms 1226 slowest 4706
+qwen2-q4 long load_ms=1086 VmHWM:2759 RssAnon:1526 RssFile:1232 MB | 1 answers, median ms 16437 slowest 16437

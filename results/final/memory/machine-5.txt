@@ -1,0 +1,17 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+neither
+lfm3-q8 normal load_ms=997 VmHWM:1938 RssAnon:164 RssFile:1773 MB | 12 answers, median ms 1279 slowest 13886
+lfm3-q8 no-repack load_ms=1023 VmHWM:1937 RssAnon:164 RssFile:1773 MB | 12 answers, median ms 1380 slowest 13870
+lfm3-q8 long load_ms=1026 VmHWM:1979 RssAnon:206 RssFile:1773 MB | 1 answers, median ms 47453 slowest 47453
+lfm3-q4 normal load_ms=1703 VmHWM:1900 RssAnon:848 RssFile:1052 MB | 12 answers, median ms 1049 slowest 10999
+lfm3-q4 no-repack load_ms=828 VmHWM:1227 RssAnon:165 RssFile:1061 MB | 12 answers, median ms 1126 slowest 10102
+lfm3-q4 long load_ms=1756 VmHWM:1941 RssAnon:889 RssFile:1052 MB | 1 answers, median ms 36934 slowest 36934
+lfm25-q4 normal load_ms=1007 VmHWM:1304 RssAnon:598 RssFile:706 MB | 12 answers, median ms 6248 slowest 7356
+lfm25-q4 no-repack load_ms=475 VmHWM:830 RssAnon:115 RssFile:715 MB | 12 answers, median ms 5434 slowest 6554
+lfm25-q4 long load_ms=1008 VmHWM:1329 RssAnon:622 RssFile:706 MB | 1 answers, median ms 27992 slowest 27992
+qwen08-q4 normal load_ms=1095 VmHWM:935 RssAnon:417 RssFile:518 MB | 12 answers, median ms 524 slowest 4523
+qwen08-q4 no-repack load_ms=878 VmHWM:774 RssAnon:256 RssFile:518 MB | 12 answers, median ms 547 slowest 4345
+qwen08-q4 long load_ms=1096 VmHWM:966 RssAnon:448 RssFile:517 MB | 1 answers, median ms 17706 slowest 17706
+qwen2-q4 normal load_ms=1756 VmHWM:1976 RssAnon:744 RssFile:1231 MB | 12 answers, median ms 967 slowest 10252
+qwen2-q4 no-repack load_ms=1099 VmHWM:1486 RssAnon:254 RssFile:1231 MB | 12 answers, median ms 1139 slowest 9695
+qwen2-q4 long load_ms=1761 VmHWM:2023 RssAnon:791 RssFile:1231 MB | 1 answers, median ms 37514 slowest 37514
