@@ -2,7 +2,7 @@ name: control
 on:
   push:
     branches: [claude/rightkit-compare]
-    paths: [control/**, .github/workflows/control.yml]
+    paths: [control/control.py, .github/workflows/control.yml]
 permissions:
   contents: read
 jobs:

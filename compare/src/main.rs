@@ -244,6 +244,7 @@ fn main() {
         ("person_types", "watch_off", 4),
         ("person_types", "watch_on", 4),
         ("focus", "press", 4),
+        ("focus", "nothing", 4),
         ("focus", "keys_background", 4),
         ("focus", "keys_foreground", 4),
         ("cut_off", "element", 4),
@@ -485,11 +486,18 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         }
         // Another application is in front. Does it stay there, at every moment, sampled every 2 ms by a second engine?
         "focus" => {
+            f.tell("focus");
+            let snap = a.snapshot(target, LIMITS).map_err(err)?;
             let mut other = if MAC { Command::new("open").args(["-a", "TextEdit"]).spawn() } else { Command::new("notepad.exe").spawn() }.map_err(|e| e.to_string())?;
             ms(3000);
             let eye = native(Policy::new(Vec::<String>::new()));
             let w = FocusWatch::start(move || eye.platform().frontmost(), Duration::from_millis(2));
             let r = match variant {
+                // The same wait with no action at all. A change seen here is not the engine's doing.
+                "nothing" => {
+                    ms(700);
+                    Err(Error::Blocked("nothing was done".into()))
+                }
                 "press" => a.act(&snap.id, Some(&button("Fast")?.id), Action::Press, &ActOptions { max_tier: Tier::Semantic, ..opts }),
                 _ => {
                     let t = if variant == "keys_foreground" { Tier::Foreground } else { Tier::Targeted };
@@ -503,11 +511,12 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
             let landed = !f.log().is_empty();
             let res = match (seen.proven(), seen.measured > 0 && seen.unavailable == 0, landed) {
                 (true, _, true) => "kept_and_landed",
+                (true, _, false) if variant == "nothing" => "kept",
                 (true, _, false) => "kept_but_nothing",
                 (_, true, _) => "moved",
                 _ => "not_measurable",
             };
-            (answer(&r), f.log(), res, format!("{} samples, {}", seen.measured, seen.explain()))
+            (answer(&r), f.log(), res, format!("{} samples, target pid {}, {}", seen.measured, f.pid, seen.explain()))
         }
         // The reading of the window stops early. Only one Open button was seen, and it is not the wanted one.
         "cut_off" => {
