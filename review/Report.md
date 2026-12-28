@@ -221,7 +221,7 @@ The label works only where the service refuses a label it has already seen. Ever
 | Window only partly read: winning mix | Refused, 20 of 20 | 8 of 8 |
 
 - **Watching for your input should be on by default.** The signal was simulated, so this shows the reaction, not the detection of a real keyboard.
-- **Windows needs a fix that no version has yet:** after a background press, give the front back to the app you were using, and say that focus moved. This is one test app, so other Windows apps may differ.
+- **Solved on Windows by one setting.** UI Automation focuses a control before it acts, which brings its app to the front. With `AutoSetFocus` off, your app never lost the front: 80 of 80 on Windows Server 2022 and 2025, against 0 of 80 with it on. Text put into a background box arrived too. Built into the test engine: 20 of 20, and when the person switched apps during the press they were left alone in 40 of 40. An earlier repair gave the front back after 12 ms and is no longer needed. One test app.
 
 **Other published drivers on the same faults, 20 trials per case.** Each looks once, something changes, then it presses.
 

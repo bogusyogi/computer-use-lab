@@ -13,7 +13,7 @@
 | 3 | Names disagree, file changed by another program | Done | Windows; on Mac no version overwrote |
 | 4 | Whole job with all winners | Done | Windows 0 wrong of 160, Mac 0 wrong of 64 |
 | 5 | Two similar windows, one covered | Done | Save tests |
-| 6 | No focus or pointer change, even for a moment | Done, failed on Windows | Kept on Mac. Windows loses the front for about 12 ms even with the repair. Pointer never checked |
+| 6 | No focus or pointer change, even for a moment | Done | Kept on Mac, and on Windows with one setting off. Pointer never checked |
 | 7 | Person starts using the mouse or keyboard mid-action | Done | Works, but off by default. Input was simulated |
 | 8 | Permission taken away mid-task | Missing | |
 | 9 | Cut-off or incomplete window reading | Done | The caller must treat one match as unproven |
@@ -106,7 +106,7 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | Terminator, Windows-MCP | **No** | Same, on Windows |
 | Playwright MCP, Browser Use 1.x | **No** | Same page faults as the browser winner |
 | Screenpipe: reading limits, slowing down for heavy apps | **No** | Use its ideas in the idle-cost test, not its code (licence) |
-| NOCA: checks in stages, recovery rules | Read only | Compare with my recovery results |
+| NOCA: checks in stages, recovery rules | Running | Its Windows service on the same faults; machine restore next |
 | MacWork, GUIrilla, OpenSky, Freefall: saved maps and replay | Read only | Compare in the map-without-replay test |
 | Guide Mode: show the person where to click | **No** | Add when the agent is unsure and stops |
 | Apple's built-in text reader ("native local OCR first") | Yes, late | Best of six readers. You were right |
@@ -121,7 +121,7 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | Cua Driver on Mac | Permission | It answers "permissions_pending" for Accessibility or Screen Recording, 140 of 140 calls | A person granting it on a Mac |
 | TextEdit through scripting | Permission | macOS asked a person to allow Automation in Edition 15; being tried again on GitHub | A person granting it |
 | LFM3-Audio at live speed | Hardware | 38 to 59 s for 6 s of sound on GitHub's 7 GB virtual Mac | A real Apple computer or a paid graphics card |
-| Blocking the focus change on Windows | Technical, one method | Windows accepted the lock and still changed the front, 4 of 4 | Another method; still being looked for |
+| Blocking the focus change on Windows | Opened | The lock did nothing, 4 of 4. A UI Automation setting solved it, 80 of 80 | Done |
 | A button whose program changes with nothing visible | Technical | Got through both guards, 20 of 20 | Proof from the app or site itself |
 | iPhone, real accounts, signed release | Your sign-in and devices | Not tried | You |
 
