@@ -11,15 +11,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15, macos-15-intel]
+        part: [job, survey]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p out; swiftc -O macmap/main.swift -o mm; defaults write com.apple.TextEdit NSQuitAlwaysKeepsWindows -bool false
-          set -o pipefail; ./mm out/macmap.json pilot 2 2>&1 | tee out/log.txt
+          set -o pipefail; ./mm out/macmap.json final 10 ${{ matrix.part == 'survey' && 'survey' || '' }} 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: macmap-${{ matrix.os }}
+          name: macmap-${{ matrix.part }}-${{ matrix.os }}
           path: out
