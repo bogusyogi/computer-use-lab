@@ -4,7 +4,7 @@
 // add     a coordinated write. By itself it did not make TextEdit save its draft: the file got the line and the window kept the older text
 // shows   the text in the window that has this very path open, through Accessibility. "no window" when there is none
 // No window, tab or focus is touched by these three. settle and add print nothing when it worked, else why not
-// draft and front are for the test only: type unsaved text, bring a document forward
+// draft, type and front are for the test only: insert unsaved text at once, type it with real key events, bring a document forward
 import AppKit
 import ApplicationServices
 let a = CommandLine.arguments, u = URL(fileURLWithPath: a[2]), text = a.count > 3 ? a[3] : ""
@@ -41,5 +41,12 @@ case "draft":
     guard let (_, w) = window(), let t = area(w), let v = get(t, kAXValueAttribute) as? String else { print("no window"); exit(1) }
     exit(AXUIElementSetAttributeValue(t, kAXValueAttribute as CFString, (v + text) as CFString) == .success ? 0 : 1)
 case "shows": print(window().flatMap { area($0.1) }.flatMap { get($0, kAXValueAttribute) as? String } ?? "no window", terminator: "")
+case "type":
+    // As a person does: the document in front, the caret at the end, real key events.
+    guard let (r, w) = window(), let t = area(w), let v = get(t, kAXValueAttribute) as? String else { print("no window"); exit(1) }
+    AXUIElementPerformAction(w, kAXRaiseAction as CFString); r.activate(); usleep(500_000)
+    var end = CFRange(location: (v as NSString).length, length: 0); AXUIElementSetAttributeValue(t, kAXSelectedTextRangeAttribute as CFString, AXValueCreate(.cfRange, &end)!)
+    for c in text { for down in [true, false] { let e = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: down)!; var u = Array(String(c).utf16); e.keyboardSetUnicodeString(stringLength: u.count, unicodeString: &u); e.post(tap: .cghidEventTap); usleep(8_000) } }
+    usleep(300_000)
 default: if let (r, w) = window() { AXUIElementPerformAction(w, kAXRaiseAction as CFString); r.activate() } else { exit(1) }
 }

@@ -1,0 +1,21 @@
+name: textedit-why
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [journey/textedit_why.py, .github/workflows/textedit-why.yml]
+permissions:
+  contents: read
+jobs:
+  why:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; swiftc -O journey/doc.swift -o journey/doc; defaults write com.apple.TextEdit RichText -bool false; defaults write com.apple.TextEdit NSQuitAlwaysKeepsWindows -bool false
+          python3 -B journey/textedit_why.py out/why.json 2 2>&1 | tee out/why.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: why
+          path: out
