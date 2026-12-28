@@ -1,0 +1,202 @@
+== stop-01 stop 2000
+Loaded LFM3-Audio-2B (coreml) in 139.4 s
+
+6.00 s audio in 52.10 s (RTFx 0.1)
+      213.69 real        71.21 user        43.21 sys
+          4371628032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              390113  page reclaims
+             1908723  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  94  messages sent
+                  94  messages received
+                   0  signals received
+               10863  voluntary context switches
+              924587  involuntary context switches
+          1073681472  peak memory footprint
+== stop-02 stop 2500
+Loaded LFM3-Audio-2B (coreml) in 2.9 s
+
+6.00 s audio in 52.44 s (RTFx 0.1)
+       56.14 real        20.13 user        12.13 sys
+          4328456192  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              195823  page reclaims
+              755650  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 462  voluntary context switches
+              625181  involuntary context switches
+           173052160  peak memory footprint
+== stop-03 stop 2140
+Loaded LFM3-Audio-2B (coreml) in 3.2 s
+
+6.00 s audio in 53.50 s (RTFx 0.1)
+       57.48 real        19.40 user        12.07 sys
+          4315611136  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              194058  page reclaims
+              732849  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 499  voluntary context switches
+              622548  involuntary context switches
+           171233536  peak memory footprint
+== stop-04 stop 2340
+Loaded LFM3-Audio-2B (coreml) in 3.2 s
+
+6.00 s audio in 47.19 s (RTFx 0.1)
+       51.08 real        18.19 user        10.18 sys
+          4248551424  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              195603  page reclaims
+              719883  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 297  voluntary context switches
+              601127  involuntary context switches
+           178721024  peak memory footprint
+== stop-05 stop 2100
+Loaded LFM3-Audio-2B (coreml) in 3.6 s
+
+6.00 s audio in 42.30 s (RTFx 0.1)
+       46.66 real        17.59 user         9.32 sys
+          4232921088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              198024  page reclaims
+              758318  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 539  voluntary context switches
+              596625  involuntary context switches
+           171168000  peak memory footprint
+== go-01 other 2000
+Loaded LFM3-Audio-2B (coreml) in 3.0 s
+
+6.00 s audio in 38.50 s (RTFx 0.2)
+       42.29 real        15.36 user         8.65 sys
+          4262952960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              198214  page reclaims
+              751825  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 453  voluntary context switches
+              581645  involuntary context switches
+           170660096  peak memory footprint
+== yes-01 other 2300
+Loaded LFM3-Audio-2B (coreml) in 2.8 s
+
+6.00 s audio in 46.93 s (RTFx 0.1)
+       50.44 real        20.12 user        10.42 sys
+          4231004160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              225196  page reclaims
+              829796  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 564  voluntary context switches
+              685721  involuntary context switches
+           173297920  peak memory footprint
+== no-01 other 2500
+Loaded LFM3-Audio-2B (coreml) in 3.1 s
+
+6.00 s audio in 45.78 s (RTFx 0.1)
+       49.77 real        14.87 user        10.50 sys
+          4315119616  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              195749  page reclaims
+              756006  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 606  voluntary context switches
+              583064  involuntary context switches
+           171888896  peak memory footprint
+== right-01 other 2180
+Loaded LFM3-Audio-2B (coreml) in 3.9 s
+[  5.92 s] 
+
+
+6.00 s audio in 59.24 s (RTFx 0.1)
+       63.95 real        20.26 user        13.09 sys
+          4288397312  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              201912  page reclaims
+              777107  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 484  voluntary context switches
+              635586  involuntary context switches
+           171577600  peak memory footprint
+== up-01 other 2380
+Loaded LFM3-Audio-2B (coreml) in 2.8 s
+
+6.00 s audio in 41.59 s (RTFx 0.1)
+       45.14 real        15.64 user         9.82 sys
+          4284907520  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              219431  page reclaims
+              724271  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 408  voluntary context switches
+              570889  involuntary context switches
+           172200128  peak memory footprint

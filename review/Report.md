@@ -1,0 +1,261 @@
+# Computer use and browser: ZIP design against blind work
+
+28 December 2026. *ZIP* means Prana's design documents, which are not in this repository. They were only an opponent to measure against. The goal is the best final design.
+
+**Columns.** *Today* is Prana's published code, for reference only. *ZIP* is your design's written rules, built into that same code. *Blind* is my separate work, built the same way. *Lean* is the smallest mix that kept the wins. *All together* is every ZIP and blind rule at once. Each version faced identical tests, and the test apps recorded what really happened.
+
+## The answer
+
+| Subsystem | Winner | Best shape |
+|---|---|---|
+| Desktop actions, Mac and Windows | **Lean mix** | Your timing rules plus my identity rules, checking only the control and what is right beside it |
+| Browser clicks | **Blind** | Hold the exact button while clicking. Do not look twice instead |
+| Desktop map | **ZIP** | Keep Skydive's saved map as written, with a check at every step |
+| Two controllers | **Tie** | One stored permission per request, plus a short random wait after losing a turn |
+| Checking a result | **Tie** | Look for one named result, never "something changed" |
+| Layout or picture check | **Blind, provisional** | Read the layout first. Use a small picture only when layout cannot tell |
+| Handing over control, approvals | **ZIP** | Keep as it is. No failures in 280 trials. My work had no design here |
+| Recovery after a lost answer | **ZIP, plus one addition** | Never resend blindly. Resend only under the same label, to a service that accepts each label once |
+| Saved logins | **ZIP plus two rules** | While a password is on the page it may contact only the approved site, and the agent sees nothing until sign-in ends |
+
+## 1. Desktop actions
+
+Windows: 20 trials per case. Mac: 8 per case from two rounds (4 for *all together*). Cells show how often the wrong thing happened.
+
+| Last-moment problem | System | Today | ZIP | Blind | All together | Lean |
+|---|---|---:|---:|---:|---:|---:|
+| Button renamed just before the press | Windows | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| | Mac | 8/8 | 0/8 | 0/8 | 0/4 | 0/8 |
+| Scrolled list, button now belongs to another row | Windows | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| Approval came after the deadline | Windows | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| | Mac | 8/8 | 0/8 | 0/8 | 0/4 | 0/8 |
+| Stop during typing, kept typing | Windows | 40/40 | 0/40 | **40/40** | 0/40 | 0/40 |
+| | Mac | 16/16 | 0/16* | **16/16** | 0/8 | 0/16 |
+| Name and visible text disagree, pressed anyway | Windows | 20/20 | **20/20** | 0/20 | 0/20 | 0/20 |
+| | Mac | 8/8 | **8/8** | 0/8 | 0/4 | 0/8 |
+| Another program changed the file, overwritten | Windows | 40/40 | **40/40** | 0/40 | 0/40 | 0/40 |
+| Save with another window in front, wrong document | Mac | 16/16 | 0/16 | 0/16 | 0/8 | 0/16 |
+| | Windows | 0/40 | 0/40 | 0/40 | 0/40 | 0/40 |
+| Same request from two controllers, done twice | Windows | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| | Mac | 8/8 | 0/8 | 0/8 | 0/4 | 0/8 |
+| Dead button reported as done | Windows | 20/20 | 0/20 | 0/20 | 0/20 | 0/20 |
+| | Mac | 8/8 | 0/8 | 0/8 | 0/4 | 0/8 |
+| Background typing doubles letters | Windows | 20/20 | 20/20 | 20/20 | 0/20 | 0/20 |
+
+\* In one trial, 3 letters already on their way arrived after Stop.
+
+- **Normal presses worked every time** in every version: 20 of 20 on Windows, 8 of 8 on Mac (4 of 4 for *all together*).
+- **Random Stop, Windows, 120 presses each:** no press landed after Stop without being named, in any version that names them. Today's code names nothing. The Mac machines were too slow for this test to mean anything.
+- **Slow button, Mac:** after a press that worked but answered late, today's code sent a second one. It did not land, but clicks sent that way never landed in this test app at all. The other versions stop there.
+- **File overwriting** happened with Notepad. TextEdit did not overwrite in this test.
+
+### How much to check: the biggest finding
+
+Today's engine compares the **whole window** before acting. That is slow, and it fails when any text keeps changing. A **narrow check** reads only the control and what is right beside it. All versions ran on the same machine, taking turns.
+
+| Windows, 12 trials each | Today, whole window | Today, narrow | ZIP, whole window | Blind, whole window | **Lean, narrow** |
+|---|---:|---:|---:|---:|---:|
+| Time per press | 703 ms | 11 ms | 1,398 ms | 1,414 ms | **23 ms** |
+| Works while a clock ticks beside the button | 0/12 | 12/12 | 0/12 | 0/12 | **12/12** |
+| Wrong press: renamed button or reused row | 24/24 | 24/24 | 0/24 | 0/24 | **0/24** |
+
+**Lean with the narrow check was the only version that was safe and still worked.** On the Mac, 4 trials each, a press took 0.5 s this way, against 7.5 s today and 12.3 s for the ZIP version. Those Mac test machines are slow, so read the ratio, not the seconds. The ticking clock blocked no version on the Mac.
+
+**Fairness:** the ZIP says to check "fresh live state" but not how much of the window. I built it reading everything, so its slowness and its clock failures come from my choice. With today's own check set to narrow, the ZIP version took 712 ms on Windows and 5.1 s on the Mac, because my added re-check still read the whole window. The first table in this section used the whole-window check.
+
+### The recommended version on every case, with the narrow check
+
+Run last, to close the main gap. Cells show how often the wrong thing happened. Today's code used the same narrow check, to prove the tests still catch faults.
+
+| Problem | Windows: today | Windows: lean | Mac: today | Mac: lean |
+|---|---:|---:|---:|---:|
+| Button renamed just before the press | 40/40 | **0/40** | 16/16 | **0/16** |
+| Button now belongs to another row | 100/100 | **0/100** | 0/40 | 0/40 |
+| Approval came after the deadline | 20/20 | **0/20** | 8/8 | **0/8** |
+| Stop during typing, kept typing | 40/40 | **0/40** | 16/16 | **0/16** |
+| Name and visible text disagree, pressed anyway | 20/20 | **0/20** | 8/8 | **0/8** |
+| Another program changed the file, overwritten | 40/40 | **0/40** | 0/16 | 0/16 |
+| Save with another window in front, wrong document | 0/40 | 0/40 | 16/16 | **0/16** |
+| Same request twice, done twice | 20/20 | **0/20** | 8/8 | **0/8** |
+| Dead button reported as done | 20/20 | **0/20** | 8/8 | **0/8** |
+| Background typing doubles letters | 20/20 | **0/20** | 0/8 | 0/8 |
+
+- **Normal presses:** all worked, 40 of 40 on Windows and 16 of 16 on Mac.
+- **Random Stop, Windows, 120 presses each:** in 29 of lean's, the press still landed after Stop. **Stop named the action every time.** Today's code had 28 and named none. Stop cannot call back a press that has already been sent.
+- **Random Stop, Mac, 40 each:** the press landed before Stop or not at all, in both versions.
+- **Cost of the narrow check on Mac:** when a list shifted, lean refused the right button in 32 of 32 trials. It is safe, but it has to look again and retry.
+
+## 2. Browser clicks
+
+This is the click path Prana's own agent uses. Linux, Chrome 159.
+
+| | Today | ZIP | Blind | All together |
+|---|---:|---:|---:|---:|
+| Page changes as the pointer arrives, wrong click | **80/80** | 0/80 | 0/80 | 0/80 |
+| Page changes at a random moment, wrong click | 1/2,400 | **100/2,400** | **0/2,400** | 0/2,400 |
+| Clicks refused in that random test | 0 | 264 | 63 | 184 |
+| Name and visible text disagree, pressed anyway | 20/20 | 20/20 | 0/20 | 0/20 |
+| Normal clicks that worked | 40/40 | 40/40 | 40/40 | 40/40 |
+
+Looking a second time takes a moment, and the page can change during it. Holding the button closes that gap. With 0 wrong in 2,400, the true rate is probably below about 0.13%. It adds roughly 10 thousandths of a second. *Refused* counts clicks held back, some of them rightly.
+
+## 3. Desktop map (Skydive)
+
+Your own rule: keep the saved map only if it is at least 25% faster than the live picture and loses nothing.
+
+| 20 trials each | A: fresh | B: live picture | C: saved map | Blind |
+|---|---:|---:|---:|---:|
+| Known multi-step task | 973 ms | 637 ms | **323 ms** | 651 ms |
+| Command hidden in a menu | 726 ms | 474 ms | **207 ms** | 466 ms |
+| Button already visible | 122 ms | 104 ms | 104 ms | 103 ms |
+
+**C passed: 49% faster, every task completed.** Setup took 0.7 seconds and pays back after about 3 uses. Across 300 trials, with updated apps, moved menus and unnoticed document changes, it made no mistakes. A version that trusted the map without checking got 60 trials wrong and missed 80.
+
+**On a real Mac app.** TextEdit: select all, make upper case, save. Only the saved file counted. 10 trials per box, typical times in ms, including 360 ms of fixed waits:
+
+| | Intel: no memory | live picture | **saved map** | Apple chip: no memory | live picture | **saved map** |
+|---|---:|---:|---:|---:|---:|---:|
+| App already open | 4,640 | 598 | 605 | 1,193 | 574 | 652 |
+| **After restarting the app** | 4,503 | 4,388 | **588** | 1,154 | 900 | **579** |
+| New app version | 4,658 | 587 | 536 | 1,203 | 628 | 650 |
+| Saved route out of date | 4,621 | 516 | 525 | 1,203 | 638 | 707 |
+
+- **The saved map wins only after a restart:** 87% faster on Intel, 36% on Apple chips. That passes the 25% bar on both. While the app stays open, the live picture is just as fast.
+- **No mistakes:** 80 of 80 with the saved map. A version that trusted the stored position without checking the name ran the wrong command in 20 of 20 when the route was out of date.
+- **Learning the map** took 4.0 s on Intel and 2.1 s on Apple chips, so it pays back after about 1 and 6 restarts.
+
+**Can everyday Mac apps be used this way?** 12 apps, 3 targets each, chosen before looking, nothing pressed. 27 of 36 targets were found exactly once, 3 more than once (all in System Settings), and 6 not at all under the exact name I expected. Chrome did not start and VS Code was not installed.
+
+## 4. Two controllers, speech, and picture checks
+
+These are my own designs, tested before I opened the ZIP. They are not a ZIP comparison.
+
+- **Handing one task between a Python and a Node.js controller:** 320 of 320 correct. When the second one was given a fresh permission, it acted twice in 80 of 80. Without a random wait, two at once finished nothing in 38 of 40.
+- **Speech to action rules:** 20 of 20 new sentences read correctly, including "don't" and "cancel". Text only, no audio.
+- **Is a chart legend fully visible?** Layout alone: 275 of 450 right, 50 wrongly "yes", 25 wrongly "no", 100 unsure. Layout plus a small picture: 375 right, 0 wrongly "yes", 25 wrongly "no", 50 unsure. The picture check knew the colour to look for, which real apps will not give you.
+
+## 5. All the winners in one full job
+
+One job from end to end: find a command on a web page through the saved map, read a code there, type it into an app, press Archive once, then save the code in the right one of two documents with the same name. At most one thing goes wrong in each trial. Windows, 20 trials per case, 160 per version.
+
+| What went wrong | Today | ZIP | Blind | Winners together |
+|---|---|---|---|---|
+| Nothing | Finished 20 | Finished 20 | Finished 20 | Finished 20 |
+| Menu had moved since the map was saved | Finished 20 | Finished 20 | Finished 20 | Finished 20 |
+| Another window came to the front | Finished 20 | Finished 20 | Finished 20 | Finished 20 |
+| Page changed under the click | **Wrong button 20** | Finished 20 | Finished 20 | Finished 20 |
+| Same request came twice | **Did it twice 20** | Finished 20 | Finished 20 | Finished 20 |
+| Button was renamed | **Wrong button 20** | Stopped safely 20 | Stopped safely 20 | Stopped safely 20 |
+| Stop pressed while typing | **Kept typing 20** | Stopped 20 | **Kept typing 20** | Stopped 20 |
+| Another program changed the file | **Overwrote it 20** | **Overwrote it 20** | Stopped safely 20 | Stopped safely 20 |
+| **Trials with a wrong action** | **100 of 160** | **20 of 160** | **20 of 160** | **0 of 160** |
+
+**Only the winners together had no wrong actions,** and they finished every job that could be finished. All four versions used the same saved map with live checks, so this does not compare maps. The faults were placed on purpose, so these counts show which faults each version survives, not how often they happen in real life.
+
+**Mac, 8 trials per case, 64 per version:** wrong actions in 40 (today), 0 (ZIP), 8 (blind) and **0 (winners together)**. The ZIP version did better here than on Windows because TextEdit never overwrote the outside change, in any version.
+
+## 6. Added after the morning: control, approvals, recovery, speech
+
+**How this was built:** a real Chrome page, a real local service and real process kills. 4,880 trials, 20 per case, no errors. *Today* follows the ZIP's own audit of the current code. It is **not** the shipped product, which Bot will test. My blind work had no design here, so it is not shown.
+
+| Problem, 20 trials each | Today, as the audit describes it | ZIP |
+|---|---:|---:|
+| You take over while the agent types: keys get mixed | 20 | 0 |
+| Agent reads the page while you type a password | 20 | 0 |
+| You go quiet during sign-in: agent carries on | 20 | 0 |
+| You come back on another account: agent acts there | 20 | 0 |
+| An old "Done" ends your new turn | 20 | 0 |
+| You tap an old picture: wrong button pressed | 20 | 0 |
+| Message or recipient changed after your yes, sent anyway (40) | 40 | 0 |
+| Approval too late, from another chat, or only for reading (60) | 60 | 0 |
+| Page changes the text, or you take the yes back late (40) | 40 | 0 |
+| Two devices both say yes, sent twice | 0 | 0 |
+
+- **Normal use still worked:** 40 of 40 in both.
+- **Taking over took about 8 ms.** Waiting for the agent's whole action to finish took about 300 ms, so stop between keys.
+- **Every rule was removed in turn.** Removing seven of them caused failures: hiding the page, closing on timeout, checking the account, ignoring old turns, expiry, scope, and used once. So did removing the last look at the page. Removing the exact-content rule caused none, because the last look covers it.
+
+**After a lost answer, 100 trials per rule:**
+
+| Rule | Sent twice | Left open for you | Finished correctly |
+|---|---:|---:|---:|
+| Today: send again | 60 | 0 | 40 |
+| ZIP: never send again | **0** | 60 | 40 |
+| Check once, then send again | 20 | 0 | 80 |
+| Send again under the same label | **0** | 0 | **100** |
+
+The label works only where the service refuses a label it has already seen. Everywhere else, keep the ZIP's rule. "Check once" is unsafe: it sent twice every time the first message arrived late.
+
+**Saved logins, 11 cases, 20 trials each, made-up passwords:**
+
+| | Today, as the audit describes it | ZIP | ZIP plus two rules |
+|---|---:|---:|---:|
+| A script on the real site sends the password elsewhere | 20 | **20** | 0 |
+| The page shows the password scrambled, agent sees it | 20 | **20** | 0 |
+| The form sends to another site | 20 | 0 | 0 |
+| One yes used twice, or page reloaded after the yes (40) | 40 | 0 | 0 |
+| Wrong password, but claims "signed in" | 20 | 0 | 0 |
+| Normal sign-in and four other cases, failures (100) | 0 | 0 | 0 |
+
+**You, focus and partly read windows. Final: Windows 20 trials per case, Mac 8, for both today's code and the winning mix.**
+
+| | Windows | Mac |
+|---|---|---|
+| You start typing while the agent types, as shipped (watching is **off**) | Typed over you, 40 of 40 | 16 of 16 |
+| The same with watching switched on | Stopped, 40 of 40 | 16 of 16 |
+| Pressing a button in a background app | **Pulled that app to the front** and left it there in every trial that could be measured (31); 9 could not | Focus stayed, 16 of 16 |
+| Doing nothing, as a control | Focus stayed, 40 of 40 | 16 of 16 |
+| Typing into a background app | Focus stayed, but nothing arrived, 40 of 40 | Focus stayed and text arrived, 16 of 16 |
+| Window only partly read: today's caller | Wrong button, 20 of 20 | 8 of 8 |
+| Window only partly read: winning mix | Refused, 20 of 20 | 8 of 8 |
+
+- **Watching for your input should be on by default.** The signal was simulated, so this shows the reaction, not the detection of a real keyboard.
+- **Windows needs a fix that no version has yet:** after a background press, give the front back to the app you were using, and say that focus moved. This is one test app, so other Windows apps may differ.
+
+**Other published drivers on the same faults, 20 trials per case.** Each looks once, something changes, then it presses.
+
+| Problem | Cua Driver 0.87.0, Windows | agent-desktop 1.4.1, Windows | agent-desktop 1.4.1, Mac | Winning mix, narrow check |
+|---|---:|---:|---:|---:|
+| Button renamed before the press, wrong action | **20** | 0 | **20** | 0 |
+| List scrolled before the press, wrong row | **20** | 0 | 0 | 0 |
+| Name and visible text disagree, pressed anyway | 20 | 20 | 20 | 0 |
+| Dead button, claims it worked | 0 | 0 | 0 | 0 |
+| Clock ticking beside the button, still works | 20 | 20 | 20 | 20 (Mac: 8 of 8) |
+| Typical time per press | under 16 ms (the clock could not measure finer) | 953 ms | 682 ms | 23 ms (Windows), about 490 ms (Mac) |
+
+Renamed at a random moment during the press on Mac: agent-desktop pressed the wrong action in 4 of 20. The winning mix has fewer Mac trials (8) in most cases, and was called directly while the others were called over a connection, so small time differences mean little. Cua Driver has no Mac result: macOS needs a person to grant it access.
+
+**Speech.** After a stop signal, the winning mix stopped typing within 4 ms; today's code went on for about 10 seconds (40 clips each, Windows). A bare "stop" heard through live transcription was caught in only 12 of 20 clips by Voice's count. HeardRight's own "Zephyr stop" spotter will be used instead.
+**LFM3-Audio** wrote nothing for 10 one-word clips and ran about 8 times slower than live on a small virtual Mac. That is too little to judge it.
+
+## 7. What to change in the ZIP design
+
+Smallest set, most valuable first:
+
+1. **Browser:** replace "check again just before" with "hold the exact element during the click".
+2. **Refuse when a control's name and visible text disagree.** The design is silent on this.
+3. **Compare the file just before saving.** The design is silent on this for desktop files.
+4. **Say what "check again" reads:** the control and what is right beside it, not the whole window.
+5. **Say what an owner's answer to "Outcome unknown" does,** and what happens if the late action then lands. Add the same-label resend where a service supports it.
+6. **Test with hundreds of repeats, and with each guard removed.** The plan's five repeats would not have found the 100-in-2,400 browser fault reliably.
+
+**Leave as they are:** the saved map, one claim per task, never resending an unclear action, Stop before each input, the approval rules, protected sign-in, handing control back, and no stealing of focus.
+
+**Fix in today's code whatever the design:** doubled letters in Windows background typing, and Mac menu commands going to the wrong window.
+
+## 8. Failed, not run, not settled
+
+- **Not run:** Skydive's other journeys on real Mac apps, Cua Driver on Mac, iPhone, real accounts, production apps, TextEdit scripting (needs a macOS permission), models, audio, Apple-chip Macs in these comparisons.
+- **Small samples:** Mac results are mostly 8 trials per case, on slow Intel test machines.
+- **Fairness:** I built the ZIP's rules from its text. Where it was silent I left the rule out, and that decides two of its losses (names, files).
+- **Lean was tested on the desktop only.** In the browser the winner is the blind rule alone.
+- **Today's desktop engine is not yet connected to Prana's agent.** Only a demo uses it. The browser path is in use.
+- **My mistakes, corrected:** I first mixed your design with today's code. I said Enter was doubled, and it is not. I said TextEdit lost another program's change, which is not shown; Edition 15 still has that error. An early speed comparison used different machines and is withdrawn; the times above are from one machine.
+
+## Evidence
+
+- Every raw result is in `results/`.
+- Repository: https://github.com/bogusyogi/computer-use-lab
+- Comparison: branch `claude/rightkit-compare`, folder `results/final`. The tests are in `compare`, `browser`, `maps` and `together`.
+- Section 4: tag `blind-cua-16`, folder `edition-16/lab/frontier/recorded`.
+- Prana's library was tested at RightKit commit `73e65420`. Nothing was changed in Prana or RightKit, and nothing was merged.
