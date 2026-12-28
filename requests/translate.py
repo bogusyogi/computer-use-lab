@@ -133,13 +133,16 @@ def find(f,c):
     if n:
         C=sorted(C,key={'left':cx,'right':lambda o:-cx(o),'top':cy,'bottom':lambda o:-cy(o),'start':lambda o:o['n'],'end':lambda o:-o['n']}[far]);C=C[n-1:n]
     return C[0]['n'] if len(C)==1 else 'ask'
-def write(port,c,see,clues=False):
+def prompt(c,see,clues=False):
     L=c['screen'];b='; '.join(x['did']+(f" {x['n']}" if 'n' in x else '') for x in c['before']) or 'nothing'
     here='On the screen:\n'+'\n'.join(f"{o['n']}: {o['colour']} {o['kind']} \"{o['text']}\"" for o in L)+'\nCopy the text from the screen into named when their words mean that thing.' if see else 'On the screen: '+', '.join(f'{v} {k}' for k,v in Counter(o['kind'] for o in L).items())
     if clues:here=here.replace('into named','into about')
     m=[dict(role='system',content=TELL2 if clues else TELL)]
     for said,f in SHOW2 if clues else SHOW:m+=[dict(role='user',content='The person says: '+said),dict(role='assistant',content=f if clues else json.dumps({**BLANK,**f}))]
     m.append(dict(role='user',content=f"{here}\nJust done: {b}\nThe person says: {c['said']}"))
+    return m
+def write(port,c,see,clues=False):
+    m=prompt(c,see,clues)
     s=CLUES if clues else dict(type='object',properties=FORM,required=list(FORM),additionalProperties=False)
     r=json.loads(urlopen(Request(f'http://127.0.0.1:{port}/v1/chat/completions',json.dumps(dict(temperature=0,max_tokens=300,messages=m,response_format=dict(type='json_schema',json_schema=dict(name='a',schema=s)))).encode(),{'Content-Type':'application/json'}),timeout=600).read())
     x=json.loads(r['choices'][0]['message']['content']);return form(x) if clues else x
