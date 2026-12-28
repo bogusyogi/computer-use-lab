@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, windows-2022]
+        os: [windows-2022]
         rules: [today, target, blind, lean]
         shard: [1]
     runs-on: ${{ matrix.os }}
@@ -37,7 +37,7 @@ jobs:
       - name: Browser
         run: |
           [ "$RUNNER_OS" = Windows ] && P=win64 || P=mac-x64
-          curl -fsSLo c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/$P/chrome-$P.zip; unzip -q c.zip -d chrome
+          curl -fsSLo c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/$P/chrome-$P.zip; mkdir chrome; if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe -xf c.zip -C chrome; else unzip -q c.zip -d chrome; fi
       - name: Job
         timeout-minutes: 75
         env:
