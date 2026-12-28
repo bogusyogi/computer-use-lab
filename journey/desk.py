@@ -21,12 +21,21 @@ if WIN:
     def window(path):
         """The Notepad whose own command line names this very path, and whose title still names this file."""
         o=subprocess.run(['powershell','-NoProfile','-Command',"Get-CimInstance Win32_Process -Filter \"name='notepad.exe'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json"],capture_output=True,text=True).stdout.strip()
-        p=json.loads(o) if o else [];p=p if isinstance(p,list) else [p];ids={x['ProcessId'] for x in p if (x['CommandLine'] or '').rstrip('" ').lower().endswith(str(path).lower())};out=[]
+        p=json.loads(o) if o else [];p=p if isinstance(p,list) else [p];ids={x['ProcessId'] for x in p if (x['CommandLine'] or '').rstrip('" ').lower().endswith(os.path.normpath(path).lower())};out=[]
         def each(h,_):
             i=T.DWORD();U.GetWindowThreadProcessId(T.HWND(h),ctypes.byref(i));b=ctypes.create_unicode_buffer(40);U.GetClassNameW(T.HWND(h),b,40)
-            if i.value in ids and b.value=='Notepad' and title(h).lstrip('*').startswith(Path(path).name+' '):out.append(h)
+            if i.value in ids and b.value=='Notepad' and title(h).lstrip('*').startswith((Path(path).name+' - ',Path(path).stem+' - ')): # Windows hides the ending by default
+                out.append(h)
             return True
         U.EnumWindows(ctypes.WINFUNCTYPE(ctypes.c_bool,ctypes.c_size_t,ctypes.c_size_t)(each),0);return out[0] if len(out)==1 else None
+    def windows():
+        """For the test's error message."""
+        out=[]
+        def each(h,_):
+            b=ctypes.create_unicode_buffer(40);U.GetClassNameW(T.HWND(h),b,40)
+            if 'otepad' in b.value+title(h):out.append((b.value,title(h)))
+            return True
+        U.EnumWindows(ctypes.WINFUNCTYPE(ctypes.c_bool,ctypes.c_size_t,ctypes.c_size_t)(each),0);return str(out)
     def shows(h):
         e=U.FindWindowExW(h,None,'Edit',None);n=send(e,0xE)
         if n is None:return None

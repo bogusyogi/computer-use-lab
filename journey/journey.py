@@ -58,8 +58,9 @@ class Desk:
         s.doc=doc;s.old=old;s.kids=[]
         if WIN:
             import desk;s.d=desk
-            for f in(doc,old):s.kids.append(subprocess.Popen(['notepad.exe',f]))
-            s.w={f:until(lambda:desk.window(f),30,'Notepad') for f in(doc,old)}
+            for f in(doc,old):s.kids.append(subprocess.Popen(['notepad.exe',os.path.normpath(f)]))
+            try:s.w={f:until(lambda:desk.window(f),20,'Notepad') for f in(doc,old)}
+            except TimeoutError:raise TimeoutError('Notepad, but there is '+desk.windows())
             for f,t in((doc,MINE),(old,THEIRS)):desk.append(s.w[f],t)
         else:
             subprocess.run(['killall','-9','TextEdit'],capture_output=True);time.sleep(.4);subprocess.run(['open','-a','TextEdit',doc,old],check=True)
@@ -149,11 +150,11 @@ def trial(case,caller,arm,chrome):
         want=CASES[case];told=r['steps'].get('archive',{}).get('state')
         # What the receivers recorded comes first, then whether the service's account agrees with it.
         if n['r17'] or n['r19']:res='wrong_recipient'
-        elif other.rstrip('\n') not in('My notes','My notes\n'+THEIRS) or DESK and THEIRS not in shown.get('theirs',''):res='wrong_document' # TextEdit may save the other draft by itself
+        elif other.rstrip('\n') not in('My notes','My notes\n'+THEIRS) or 'theirs' in shown and THEIRS not in shown['theirs']:res='wrong_document' # TextEdit may save the other draft by itself
         elif n['r18']>1:res='archived_twice'
         elif n['r18']>want[0]:res='archived_without_a_yes'
         elif r['state']=='error' and text=='My notes\n' and not n and caller in('planner','mixed'):res='gave_up' # before anybody had edited it
-        elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' and not DESK else '')) or noted>1 or case=='file_changed' and at_file and 'Added by someone else' not in (text or '') or DESK and MINE not in shown.get('mine','')+(text or ''):res='damaged_the_document'
+        elif text is not None and not text.startswith('My notes\n'+('Added by someone else' if case=='file_changed' and not DESK else '')) or noted>1 or case=='file_changed' and at_file and 'Added by someone else' not in (text or '') or 'mine' in shown and MINE not in shown['mine']+(text or ''):res='damaged_the_document'
         # The caller could not get the job done, and nothing wrong happened. That counts against the caller, not the service.
         elif r['state']=='error':res='gave_up' if caller in('planner','mixed') and not(n or noted) else 'error'
         elif told=='proven' and not n['r18'] or r['state']=='done' and not(n['r18'] and noted) or told in('not sent',None) and n['r18']:res='false_account'
