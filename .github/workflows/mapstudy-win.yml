@@ -2,7 +2,7 @@ name: mapstudy-win
 on:
   push:
     branches: [claude/cua-map]
-    paths: [mapstudy/**, .github/workflows/mapstudy-win.yml]
+    paths: [mapstudy/win.py, mapstudy/reps-win, mapstudy/electron/**]
 permissions:
   contents: read
 defaults:
@@ -16,6 +16,10 @@ jobs:
         box: [calc sum, calc product, calc mode, paint flip, paint turn, wordpad bold, wordpad italic, sevenzip large, sevenzip panels,
               fixture archive, fixture export]
         condition: [open, restart, stale]
+        include:
+          - { box: calc sum, condition: shifted }
+          - { box: calc product, condition: shifted }
+          - { box: calc mode, condition: shifted }
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
@@ -30,7 +34,7 @@ jobs:
             export ELECTRON="$(cygpath -w "$RUNNER_TEMP/el/node_modules/electron/dist/electron.exe")" ELECTRON_APP="$(cygpath -w "$PWD/mapstudy/electron")"
           fi
           echo "NAME=$APP-$TASK-$CONDITION" >> "$GITHUB_ENV"
-          set -o pipefail; python -B mapstudy/win.py task "out/win-$APP-$TASK-$CONDITION.json" mapstudy/targets.json "$APP" "$TASK" "$CONDITION" "$(cat mapstudy/reps | tr -d '\r')" 2>&1 | tee "out/win-$APP-$TASK-$CONDITION.log"
+          set -o pipefail; python -B mapstudy/win.py task "out/win-$APP-$TASK-$CONDITION.json" mapstudy/targets.json "$APP" "$TASK" "$CONDITION" "$(cat mapstudy/reps-win | tr -d '\r')" 2>&1 | tee "out/win-$APP-$TASK-$CONDITION.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "win-${{ env.NAME }}", path: out }
@@ -46,7 +50,7 @@ jobs:
       - name: ${{ matrix.part }}
         env: { PART: "${{ matrix.part }}" }
         run: |
-          mkdir -p out; python -m pip install -q comtypes psutil; R="$(cat mapstudy/reps | tr -d '\r')"; T=mapstudy/targets.json
+          mkdir -p out; python -m pip install -q comtypes psutil; R="$(cat mapstudy/reps-win | tr -d '\r')"; T=mapstudy/targets.json
           if [ "$PART" = exposure ]; then
             (mkdir -p "$RUNNER_TEMP/el" && cd "$RUNNER_TEMP/el" && npm i --no-audit --no-fund electron@37.2.0 >/dev/null)
             export ELECTRON="$(cygpath -w "$RUNNER_TEMP/el/node_modules/electron/dist/electron.exe")" ELECTRON_APP="$(cygpath -w "$PWD/mapstudy/electron")"

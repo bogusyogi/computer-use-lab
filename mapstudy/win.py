@@ -272,9 +272,8 @@ class Looker:
             if not s.open(e):continue
             meta=dict(name=o['name'],type=o['type'],root=o['root'],path=o['path'])
             for h in s.t.windows():
-                if h!=s.t.hwnd:
-                    w=s.ua.window(h)
-                    if w is not None:take('popup:'+class_of(h),w,meta)
+                w=s.ua.window(h)
+                if w is not None:take('main' if h==s.t.hwnd else 'popup:'+class_of(h),w,meta)
             take('under',e,meta)
             expand(e,False);nap(120)
         return entries
@@ -435,8 +434,13 @@ def task_mode(spec,key,task_id,condition,reps):
             try:
                 t.kill();t.reset(task_id,rep);real=t.stale.startswith('real')
                 if not t.start(version=2 if t.web and condition=='stale' else 1):raise RuntimeError('did not start')
-                if condition=='stale' and t.key=='calc' and not t.menu_command('Scientific'):raise RuntimeError('layout could not be changed')
-                a=Arm(kind,ua,t,outdated(saved,task) if condition=='stale' and not real else saved)
+                if condition=='stale' and t.key=='calc':
+                    shape=lambda:sorted((class_of(c),text_of(c)) for c in children(t.hwnd) if u.IsWindowVisible(c))
+                    was=shape()
+                    if not t.menu_command('Scientific'):raise RuntimeError('layout could not be changed')
+                    row['layout_changed']=shape()!=was
+                simulated=condition=='shifted' or(condition=='stale' and not real)
+                a=Arm(kind,ua,t,outdated(saved,task) if simulated else saved)
                 if condition=='open':a.look()
                 pad=person_in_front()
                 if front()!=pad:row['note']='the person could not be put in front'
