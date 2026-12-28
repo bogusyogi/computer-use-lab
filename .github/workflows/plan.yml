@@ -1,0 +1,34 @@
+name: plan
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [requests/heldout.tsv, .github/workflows/plan.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: lfm3, repo: LiquidAI/LFM3-1.7B-GGUF, file: LFM3-1.7B-Q4_K_M.gguf}
+          - {name: qwen, repo: unsloth/Qwen3.5-0.8B-GGUF, file: Qwen3.5-0.8B-Q8_0.gguf}
+          - {name: d1, repo: LiquidAI/d1-2B-GGUF, file: d1-2B-Q4_K_M.gguf}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13741/llama-b13741-bin-ubuntu-x64.tar.gz | tar xz
+          curl -fsSLo m.gguf https://huggingface.co/${{ matrix.repo }}/resolve/main/${{ matrix.file }}; sha256sum m.gguf | tee out/model.txt
+          $(find . -name llama-server -type f | head -1) -m m.gguf --reasoning off -c 8192 --port 8080 > out/server.log 2>&1 &
+          for i in $(seq 90); do curl -fs http://127.0.0.1:8080/health && break; sleep 2; done
+          for set in dev heldout; do for arm in rules model both; do python3 -B requests/plan.py requests/$set.tsv out/$set-$arm.json $arm 2>&1 | tee out/$set-$arm.txt; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plan-${{ matrix.name }}
+          path: out
