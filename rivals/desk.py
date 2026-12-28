@@ -45,7 +45,7 @@ class TerminatorSelector:
     name='terminator-selector'
     def __init__(s,app):s.m=server('terminator',os.environ['TERMINATOR']);s.app=app
     def look(s):
-        ok,o,_,_=s.m.call('get_window_tree',process='fixture')
+        ok,o,_,_=s.m.call('get_window_tree',process='fixture',include_tree_after_action=True) # without that flag it returns no controls at all
         if not ok:raise RuntimeError('tree: '+o[:700])
         s.raw=o;s.lines=o.replace('\\n','\n').split('\n')
     def numbered(s,line,name):
@@ -75,6 +75,9 @@ class WindowsMcp:
     def look(s):
         ok,o,_,_=s.m.call('Snapshot')
         if not ok:raise RuntimeError('snapshot: '+o[:700])
+        # The text arrives as a JSON list of strings.
+        try:o='\n'.join(x for x in json.loads(o) if isinstance(x,str))
+        except ValueError:pass
         s.raw=o;s.lines=o.split('\n')
     def ref(s,line,name):
         if not re.search(r'\bbutton "'+re.escape(name)+'"',line):return None
@@ -92,11 +95,12 @@ class WindowsMcp:
     def unproven(s,o):return bool(re.search(r'not (been )?verified|unverified|no effect',o,re.I))
 
 class Peekaboo:
-    """Its manual: see, then click --on the element with that snapshot. Background delivery, its default."""
+    """Its manual: see, then click --on the element with that snapshot. Background delivery, its default. --no-remote, a documented way
+    to run without its helper program: through the helper every click timed out on this slow machine and none arrived (pilot, 6 of 6)."""
     name='peekaboo'
     def __init__(s,app):s.app=app
     def run(s,*a):
-        t=time.monotonic();p=subprocess.run([os.environ['PEEKABOO'],*a,'--json'],capture_output=True,text=True,timeout=90);ms=1000*(time.monotonic()-t);o=p.stdout+p.stderr
+        t=time.monotonic();p=subprocess.run([os.environ['PEEKABOO'],*a,'--no-remote','--json'],capture_output=True,text=True,timeout=90);ms=1000*(time.monotonic()-t);o=p.stdout+p.stderr
         try:d=json.loads(p.stdout)
         except ValueError:d={}
         return p.returncode==0 and d.get('success',True) is not False,o,ms,d
