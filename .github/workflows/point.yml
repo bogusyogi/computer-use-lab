@@ -2,7 +2,7 @@ name: point
 on:
   push:
     branches: [claude/rightkit-compare]
-    paths: [requests/pointing.jsonl, .github/workflows/point.yml]
+    paths: [requests/pointing2.jsonl, .github/workflows/point.yml]
 permissions:
   contents: read
 jobs:
@@ -27,7 +27,7 @@ jobs:
           curl -fsSLo m.gguf https://huggingface.co/${{ matrix.repo }}/resolve/main/${{ matrix.file }}; sha256sum m.gguf | tee out/model.txt
           $(find . -name llama-server -type f | head -1) -m m.gguf --reasoning off -c 8192 --port 8080 > out/server.log 2>&1 &
           for i in $(seq 90); do curl -fs http://127.0.0.1:8080/health && break; sleep 2; done
-          for arm in code model both; do python3 -B requests/point.py requests/pointing.jsonl out/$arm.json $arm 2>&1 | tee out/$arm.txt; done
+          for arm in code model both; do python3 -B requests/point.py requests/pointing2.jsonl out/$arm.json $arm 2>&1 | tee out/$arm.txt; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
