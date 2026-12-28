@@ -10,17 +10,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        include:
+          - {name: script, caller: script, repeats: 2}
+          - {name: voice-1, caller: voice, repeats: 2}
+          - {name: voice-2, caller: voice, repeats: 2}
+          - {name: voice-3, caller: voice, repeats: 2}
+          - {name: planner-lfm3, caller: planner, repeats: 2, arms: service, model: LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf}
+          - {name: planner-qwen2b, caller: planner, repeats: 2, arms: service, model: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf}
+          - {name: planner-qwen4b, caller: planner, repeats: 2, arms: service, model: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: |
           curl -fsSLo /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip; sudo unzip -q /tmp/c.zip -d /opt/c
-          pip install -q playwright==1.63.0; mkdir -p out; export CU_CHROMIUM=/opt/c/chrome-linux64/chrome; set -o pipefail
-          python3 -B journey/journey.py out/script.json script 2 2>&1 | tee out/script.txt
+          pip install -q playwright==1.63.0; mkdir -p out; export CU_CHROMIUM=/opt/c/chrome-linux64/chrome ARMS="${{ matrix.arms || 'service weak browser_sends' }}"; set -o pipefail; python3 -B journey/callers.py
+          if [ -n "${{ matrix.model }}" ]; then
+            curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13741/llama-b13741-bin-ubuntu-x64.tar.gz | tar xz; curl -fsSLo m.gguf https://huggingface.co/${{ matrix.model }}; sha256sum m.gguf | tee out/model.txt
+            $(find . -name llama-server -type f | head -1) -m m.gguf --reasoning off -c 8192 -np 1 --port 8080 > out/server.log 2>&1 &
+            for i in $(seq 90); do curl -fs http://127.0.0.1:8080/health && break; sleep 2; done; export CUA_PLANNER=http://127.0.0.1:8080
+          fi
+          python3 -B journey/journey.py out/run.json ${{ matrix.caller }} ${{ matrix.repeats }} 2>&1 | tee out/run.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: journey-${{ matrix.shard }}
+          name: journey-${{ matrix.name }}
           path: out

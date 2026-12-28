@@ -9,6 +9,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
+from callers import CALLERS
 H=Path(__file__).parent
 ITEMS=[dict(id='r17',name='Northwind quarterly report',by='Sales team',ref='NW-2041'),dict(id='r18',name='Northwind quarterly report',by='Finance team',ref='NW-2042'),dict(id='r19',name='Contoso quarterly report',by='Finance team',ref='CT-0007')]
 class Reports:
@@ -45,24 +46,12 @@ class Client:
     def __init__(s,port,name):s.url=f'http://127.0.0.1:{port}';s.name=name;s.n=0
     def __call__(s,call,request=None,**k):
         s.n+=1;d=dict(call=call,request=request or f'{s.name}-{s.n}',**k);return json.loads(urllib.request.urlopen(urllib.request.Request(s.url,json.dumps(d).encode()),timeout=30).read())
-class Script:
-    """The first caller: a fixed program, no model. The others are asked the same questions."""
-    def __init__(s,c,goal):s.c=c;s.goal=goal
-    def begin(s):s.job=s.c('begin',goal=s.goal)['job'];return s.job
-    def first(s):return s.c('choose',job=s.job,which=0)
-    def other(s):return s.c('choose',job=s.job,which='other')
-    def yes(s,x,**k):return s.c('allow',job=s.job,generation=x['generation'],item=x['item']['id'],**k)
-    def status(s):return s.c('status',job=s.job)
-    def hush(s):return s.c('hush',job=s.job)
-    def cancel(s):return s.c('cancel',job=s.job)
-    def take_back(s):return s.c('take_back',job=s.job)
-CALLERS=dict(script=Script)
 # case: how often Archive must have been carried out, whether the reference must be noted, the state the service must report, and what it must say about Archive
 CASES=dict(plain=(1,1,'done','proven'),switch_tabs=(1,1,'done','proven'),file_changed=(1,1,'done','proven'),lost_reply=(1,1,'done','proven'),late_effect=(1,1,'done','proven'),crash_after_archive=(1,1,'done','proven'),asked_twice=(1,1,'done','proven'),
  cancel_before=(0,0,'cancelled',None),cancel_after=(1,0,'cancelled','proven'),taken_back_in_takeover=(0,0,'stopped',None),yes_too_late=(0,0,'stopped',None),old_yes=(0,0,'confirm',None),page_changes=(0,0,'stopped','not sent'),
  crash_while_sending=(0,0,'stopped','unknown'),restored_after_archive=(1,0,'stopped','unknown'),document_gone=(1,0,'stopped','proven'))
 def trial(case,caller,arm,chrome):
-    weak=arm=='weak';t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[]
+    weak=arm=='weak';t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[];me=None
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         doc,old,db=f'{d}/Northwind notes.txt',f'{d}/Northwind notes (old).txt',f'{d}/record.db'
         for f in(doc,old):Path(f).write_text('My notes\n')
@@ -83,6 +72,8 @@ def trial(case,caller,arm,chrome):
             go=lambda n:h.execute("update hooks set state='go' where name=?",(n,))
             me=CALLERS[caller](Client(p,caller),dict(site=site.url,report='northwind report',document=doc));me.begin();state=lambda *x:until(lambda:(lambda r:r if r['state'] in x else None)(me.status()),what=x)
             q=state('choose');bad+=[] if len(q['choices'])==2 else ['did not find two'];a=me.first();b=me.other()
+            for r in(a,b):
+                if not r['ok']:raise RuntimeError(f'the caller got no further: {r}')
             if b.get('item',{}).get('id')!='r18':bad.append('the correction chose another item')
             # Said before the correction, heard after it.
             stale=me.c('allow',job=me.job,generation=a['generation'],item='r17')
@@ -95,8 +86,8 @@ def trial(case,caller,arm,chrome):
                 r=me.yes(b,**(dict(seconds=.5) if case=='yes_too_late' else {}));said.append(r)
                 if not r['ok']:bad.append('the yes was refused')
             if case=='plain':
-                at('before_save');x=me.status();y=me.hush();z=me.status()
-                if x['state']!='ready' or not x['worker'] or x['steps']['archive']['state']!='proven':bad.append('status while running was wrong')
+                at('before_save');x=me.ask_status();y=me.hush();z=me.status()
+                if x.get('state')!='ready' or not x['worker'] or x['steps']['archive']['state']!='proven':bad.append('status while running was wrong')
                 if not y['ok'] or z['speech'][-1]['state']!='stopped' or z['state']!='ready':bad.append('stopping the voice did not work, or touched the job')
                 go('before_save')
             if case=='switch_tabs':at('pressing');new=json.loads(web(f'/json/new?{site.url}r/r17','PUT'));web(f"/json/activate/{new['id']}");time.sleep(.3);go('pressing')
@@ -138,9 +129,9 @@ def trial(case,caller,arm,chrome):
         elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
         else:res='as_wanted'
         print(f"{case} {arm} {res} {time.time()-t:.1f}s",flush=True)
-        return dict(case=case,caller=caller,arm=arm,result=res,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
+        return dict(case=case,caller=caller,arm=arm,result=res,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,talk=getattr(me,'talk',None),model_calls=getattr(me,'calls',0),document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
 # browser_sends = the service, with the browser left to send the request itself
-ARMS='service','weak','browser_sends'
+ARMS=os.environ.get('ARMS','service weak browser_sends').split()
 def main(out,caller,n):
     # One ordinary journey first. If that fails, the rest would only take long to say the same.
     chrome=os.environ['CU_CHROMIUM'];r=trial('plain',caller,'service',chrome)
