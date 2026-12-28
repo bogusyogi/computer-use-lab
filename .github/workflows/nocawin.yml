@@ -7,8 +7,14 @@ permissions:
   contents: read
 jobs:
   noca:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
     runs-on: windows-2022
-    timeout-minutes: 100
+    timeout-minutes: 40
+    env:
+      SEED: ${{ matrix.shard }}
     defaults:
       run:
         shell: bash
@@ -23,10 +29,10 @@ jobs:
           MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:3072 -noenc -sha256 -days 2 -keyout key.pem -out cert.pem -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' -addext 'basicConstraints=critical,CA:FALSE' -addext 'extendedKeyUsage=serverAuth' 2>/dev/null
           python -c "import secrets;open('token','w').write(secrets.token_urlsafe(32)+'\n')"; for f in key.pem token cert.pem; do icacls "$(cygpath -w "$PWD/$f")" /inheritance:r /grant:r "$USERNAME:F" > /dev/null; done
           export NOCA_SERVICE_TLS_CERT_FILE="$(cygpath -w "$PWD/cert.pem")" NOCA_SERVICE_TLS_KEY_FILE="$(cygpath -w "$PWD/key.pem")" NOCA_SERVICE_TLS_CA_FILE="$(cygpath -w "$PWD/cert.pem")" NOCA_SERVICE_AUTH_TOKEN_FILE="$(cygpath -w "$PWD/token")" NOCA="$(cygpath -w "$X")" ONLY=noca PYTHONIOENCODING=utf-8
-          cd ..; python -B rivals/rivals.py out/noca.json final 15 "$(cygpath -w "$PWD/compare/target/fixture.exe")" 2>&1 | tee out/log.txt; tail -c 3000 noca-out.txt > out/service.txt || true
+          cd ..; python -B rivals/rivals.py out/noca.json final 3 "$(cygpath -w "$PWD/compare/target/fixture.exe")" 2>&1 | tee out/log.txt; tail -c 3000 noca-out.txt > out/service.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nocawin
+          name: nocawin-${{ matrix.shard }}
           path: out
-# Round 3: the windows are listed again on every try.
+# Round 4: the window is chosen by its title. Five machines, three tries each.
