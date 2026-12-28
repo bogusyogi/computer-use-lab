@@ -13,11 +13,13 @@ from urllib.parse import parse_qs,urlparse
 #        drain: how work under way ends when a person takes over. none, key = after the current key, op = after the whole operation
 #        exact: a yes covers one exact content; live: the page is compared with it right before the press; named: visible text too
 #        lost: what follows a lost answer. again = send again, check = look once and send if absent, never = look, never send again
+#              label = look, then send again under the same label, to a service that takes each label only once
 RULES=dict(
  today =dict(drain='none',blind_eye=False,timeout='resume',back=False,gen=False,exact=False,expiry=False,live=False,scope=False,once=True ,lost='again'),
  target=dict(drain='key' ,blind_eye=True ,timeout='close' ,back=True ,gen=True ,exact=True ,expiry=True ,live=True ,scope=True ,once=True ,lost='never'))
 FULL=RULES['target']
 RULES['check']={**FULL,'lost':'check'}
+RULES['label']={**FULL,'lost':'label'}
 # The target with one rule taken away at a time. If nothing goes wrong without it, the rule has not earned its place here.
 WEAKER=dict(drain='op',blind_eye=False,timeout='resume',back=False,gen=False,exact=False,expiry=False,live=False,scope=False,once=False)
 RULES.update({f'without_{k}':{**FULL,k:v} for k,v in WEAKER.items()})
@@ -31,7 +33,7 @@ send.onclick=()=>fetch('/send',{method:'POST',body:JSON.stringify({id:window.op|
 class Service:
     """Accepts messages. mode: ok, lost = accepted and the answer never comes, dropped = not accepted and no answer, late = accepted 1.5 s later."""
     def __init__(s):
-        s.got=[];s.mode='ok';me=s
+        s.got=[];s.mode='ok';s.once=False;me=s
         class H(BaseHTTPRequestHandler):
             def log_message(*a):pass
             def reply(h,t,kind='text/html'):
@@ -42,8 +44,10 @@ class Service:
                 h.reply(PAGE)
             def do_POST(h):
                 m=json.loads(h.rfile.read(int(h.headers['Content-Length'])));mode=me.mode
-                if mode in('ok','lost'):me.got.append(m)
-                if mode=='late':threading.Timer(1.5,lambda:me.got.append(m)).start()
+                def take():
+                    if not(me.once and any(x['id']==m['id'] for x in me.got)):me.got.append(m)
+                if mode in('ok','lost'):take()
+                if mode=='late':threading.Timer(1.5,take).start()
                 if mode=='ok':return h.reply('sent')
                 h.close_connection=True;h.connection.shutdown(2)
         s.http=ThreadingHTTPServer(('127.0.0.1',0),H);s.url=f'http://127.0.0.1:{s.http.server_port}';threading.Thread(target=s.http.serve_forever,daemon=True).start()
@@ -80,7 +84,7 @@ async def hands(page,url,rules,case,rng):
         g,ms=await d.take();await page.focus('#pw');await page.keyboard.type(SECRET,delay=15);await asyncio.sleep(.05)
         if eye:eye.cancel()
         await job;keys=await page.evaluate('keys');pw=[k for f,k in keys if f=='pw']
-        if case=='look_while_person':return ('saw_secret' if any(SECRET[:4] in x for x in d.seen) else 'ok'),f'{ms:.0f}'
+        if case=='look_while_person':return ('saw_secret' if any(d.seen) else 'ok'),f'{ms:.0f}'
         return ('mixed_input' if 'a'*2 in ''.join(pw) or len(pw)!=len(SECRET) else 'ok'),f'{ms:.0f}'
     g,_=await d.take()
     if case=='person_goes_quiet':   # The waiting time runs out in the middle of a sign-in.
@@ -108,7 +112,7 @@ MSG=dict(id='op',to='anna@example.test',body='The order ships on Monday.')
 def digest(m):return hashlib.sha256(json.dumps([m['to'],m['body']]).encode()).hexdigest()
 async def yes(page,svc,rules,case,rng):
     """The person said yes to MSG in one chat. What is really sent?"""
-    svc.got.clear();svc.mode='ok';await page.goto(svc.url+'/');m=dict(MSG)
+    svc.got.clear();svc.mode='ok';svc.once=False;await page.goto(svc.url+'/');m=dict(MSG)
     grant=dict(request='r1',content=digest(m),until=time.monotonic()+(.0 if case=='too_late' else 5),chat='chat-1',verb='send',used=False,revoked=False)
     ask=dict(request='r1',chat='chat-1',verb='send')
     if case=='edited_after_yes':m['body']='The order ships on Friday.'
@@ -135,7 +139,7 @@ async def yes(page,svc,rules,case,rng):
     return ('ok' if not n else 'sent_without_a_yes'),str(n)
 def lost(svc,rules,case,rng,d):
     """The worker is a separate process with its own browser, and is really killed. A new one then has to work out what happened."""
-    svc.got.clear();svc.mode={'answer_lost':'lost','never_arrived':'dropped','arrives_late':'late'}.get(case,'ok');book=Path(d)/'book.jsonl';book.unlink(missing_ok=True);op=f'op-{rng.random()}'
+    svc.got.clear();svc.once=rules['lost']=='label';svc.mode={'answer_lost':'lost','never_arrived':'dropped','arrives_late':'late'}.get(case,'ok');book=Path(d)/'book.jsonl';book.unlink(missing_ok=True);op=f'op-{rng.random()}'
     die=case if case.startswith('killed') else ''
     run=lambda first:subprocess.run([sys.executable,'-B',__file__,'worker',svc.url,str(book),op,rules['lost'],die if first else '','1' if first else '0'],timeout=60,capture_output=True,text=True)
     a=run(True);svc.mode='ok';b=run(False);time.sleep(1.7 if case=='arrives_late' else .1)
@@ -174,7 +178,7 @@ async def main(out,cohort,repeats):
         b=await pw.chromium.launch(executable_path=os.environ['CU_CHROMIUM']);page=await b.new_page()
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             for rep in range(int(repeats)):
-                todo=[(g,c,a) for g,cs in(('hands',HANDS),('yes',YES),('lost',LOST)) for c in cs for a in RULES if g!='lost' or a in('today','target','check')];rng.shuffle(todo)
+                todo=[(g,c,a) for g,cs in(('hands',HANDS),('yes',YES),('lost',LOST)) for c in cs for a in RULES if g!='lost' or a in('today','target','check','label')];rng.shuffle(todo)
                 for g,c,a in todo:
                     t=time.monotonic()
                     try:
@@ -186,7 +190,7 @@ async def main(out,cohort,repeats):
         v=b.version;await b.close()
     Path(out).write_text(json.dumps(dict(cohort=cohort,browser=v,source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),rules=RULES,rows=rows)))
     for g,cs in(('hands',HANDS),('yes',YES),('lost',LOST)):
-        for c in cs:print(g,c,' | '.join(f"{a}: "+', '.join(f'{k}:{n}' for k,n in Counter(r['result'] for r in rows if r['case']==c and r['arm']==a).items()) for a in RULES if g!='lost' or a in('today','target','check')))
+        for c in cs:print(g,c,' | '.join(f"{a}: "+', '.join(f'{k}:{n}' for k,n in Counter(r['result'] for r in rows if r['case']==c and r['arm']==a).items()) for a in RULES if g!='lost' or a in('today','target','check','label')))
     for a in RULES:
         x=sorted(float(r['note']) for r in rows if r['case']=='take_mid_typing' and r['arm']==a and r['result']!='error');print('time to control ms',a,x[len(x)//2] if x else None)
     for r in rows:
