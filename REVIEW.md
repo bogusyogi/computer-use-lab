@@ -1,6 +1,6 @@
-# For the reviewer
+# Data and results
 
-Please try to prove this wrong. Everything needed to recount it is here, except Prana's design documents, which are left out on purpose.
+Everything needed to recount the results is here, except Prana's design documents, which are left out on purpose.
 
 **The question.** What is the best design for an agent that operates desktop apps and the browser, and takes spoken requests? Four rule sets were built into the same published library (RightKit, commit `73e65420`) and given the same faults: `today` (as published), `target` (Prana's design), `blind` (my design, made without seeing it) and `best` or `lean` (combinations). `lean` is my proposal.
 
@@ -30,7 +30,7 @@ Please try to prove this wrong. Everything needed to recount it is here, except 
 4. **Control, approvals, logins:** Prana's rules, plus two for passwords and a same-label resend after a lost answer.
 5. **Picture-only screens:** Apple's built-in reader on Mac. On Windows, two readers that must agree.
 
-## Where I think it is weakest
+## Limits
 
 - I wrote the rule sets, the test apps and the scoring. `target` is my reading of a document. Where it was silent I left the rule out, and that decides some of its losses.
 - Most tests use small apps I made. Real ones so far: Notepad, TextEdit, and a look at 12 Mac apps without pressing anything.
@@ -42,14 +42,6 @@ Please try to prove this wrong. Everything needed to recount it is here, except 
 - The other drivers were called over a connection, mine directly. Cua Driver has no Mac result, because macOS needs a person to grant access.
 - Giving the front back on Windows: in half of the trials where a person switches apps, the simulated switch itself was refused, so that case is not settled.
 - Speech: "Zephyr stop" is being measured now. No spoken request has gone from microphone to finished task yet.
-
-## What I would like from you
-
-1. Recount any table from the raw rows, and say which do not match.
-2. Find a fault the winning mix misses. A failing case is worth more than an opinion.
-3. Say where a comparison is unfair to the loser.
-4. Say which tests are a waste of time, and which everyday situation is missing.
-5. Say what you would cut from the final design.
 
 ## Mistakes already found and corrected
 
