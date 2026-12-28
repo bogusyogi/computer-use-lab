@@ -1,0 +1,34 @@
+name: lfm
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [.github/workflows/lfm.yml]
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clips
+        run: |
+          curl -fsSLo sc.tar.gz http://download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz; mkdir sc; tar -xzf sc.tar.gz -C sc
+          python3 -m venv v; v/bin/pip install -q numpy; v/bin/python voice/clips.py sc clips 5
+      - name: Build
+        run: |
+          sysctl -n machdep.cpu.brand_string hw.memsize; df -h / | tail -1
+          git init -q fa; cd fa; git remote add origin https://github.com/FluidInference/FluidAudio
+          git fetch -q --depth 1 origin 7e73ea3099706a21cf06e478c4440d1e9cdd0830; git checkout -q FETCH_HEAD
+          swift build -c release --product fluidaudiocli 2>&1 | tail -5
+      - name: Listen
+        timeout-minutes: 50
+        run: |
+          mkdir -p out; cp clips/clips.json out/
+          while read id kind onset; do echo "== $id $kind $onset"; /usr/bin/time -l fa/.build/release/fluidaudiocli lfm3-audio live clips/$id.wav --chunk-ms 160 2>&1; done < clips/clips.txt | tee out/live.txt
+          df -h / | tail -1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lfm
+          path: out
