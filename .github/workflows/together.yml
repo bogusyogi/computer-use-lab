@@ -10,9 +10,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel]
-        rules: [today, target, blind, lean]
-        shard: [1, 2]
+        os: [macos-15-intel, windows-2022]
+        # lean is the last filed winner. keep is the same on the desktop, with the second guard in the browser.
+        rules: [lean, keep]
+        shard: [1, 2, 3, 4]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     defaults:
@@ -41,12 +42,12 @@ jobs:
       - name: Job
         timeout-minutes: 75
         env:
-          REPS: 4
+          REPS: ${{ matrix.os == 'windows-2022' && 5 || 2 }}
         run: |
           mkdir -p out; F=compare/target/Bench.app/Contents/MacOS/Bench; C="$PWD/chrome/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
           [ "$RUNNER_OS" = Windows ] && F=compare/target/fixture.exe && C="$(cygpath -w "$PWD/chrome/chrome-win64/chrome.exe")"
           export RIGHTKIT_CHROME_FOR_TESTING="$C"
-          RK_RULES=${{ matrix.rules }} ./together/target/release/together out/${{ matrix.rules }}.json ${{ matrix.rules }} $REPS "$F" 2>&1 | tee out/log.txt
+          RK_RULES=lean ./together/target/release/together out/${{ matrix.rules }}.json ${{ matrix.rules }} $REPS "$F" 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
