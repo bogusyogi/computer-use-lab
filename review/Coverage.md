@@ -106,7 +106,7 @@ The ZIP names about 80 projects and models, and Edition 12 dozens more. I read m
 | Terminator, Windows-MCP | **No** | Same, on Windows |
 | Playwright MCP, Browser Use 1.x | **No** | Same page faults as the browser winner |
 | Screenpipe: reading limits, slowing down for heavy apps | **No** | Use its ideas in the idle-cost test, not its code (licence) |
-| NOCA: checks in stages, recovery rules | Running | Its Windows service on the same faults; machine restore next |
+| NOCA: checks in stages, recovery rules | Windows service done | 165 tries. Good at not repeating, does not notice a changed meaning. Machine restore next |
 | MacWork, GUIrilla, OpenSky, Freefall: saved maps and replay | Read only | Compare in the map-without-replay test |
 | Guide Mode: show the person where to click | **No** | Add when the agent is unsure and stops |
 | Apple's built-in text reader ("native local OCR first") | Yes, late | Best of six readers. You were right |
