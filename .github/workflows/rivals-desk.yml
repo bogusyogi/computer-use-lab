@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  REPS: 2
+  REPS: 20
 jobs:
   windows:
     strategy:
@@ -15,7 +15,7 @@ jobs:
         arm: [terminator-selector, terminator-number, windows-mcp]
         part: ['1', '2', '3']
     runs-on: windows-2022
-    timeout-minutes: 25
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -53,7 +53,7 @@ jobs:
       matrix:
         part: ['1', '2', '3']
     runs-on: macos-15-intel
-    timeout-minutes: 25
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -74,7 +74,7 @@ jobs:
           # What the system has granted, as the tool itself reports it. Nothing here asks for or changes a permission.
           "$PEEKABOO" --version > out/version.txt 2>&1 || true; sw_vers >> out/version.txt
           "$PEEKABOO" permissions status --all-sources --json > out/permissions.json 2>&1 || true; cat out/version.txt out/permissions.json
-          set -o pipefail; python3 -B rivals/desk.py out/peekaboo-${{ matrix.part }}.json peekaboo $REPS ${{ matrix.part }} "$PWD/compare/target/Bench.app/Contents/MacOS/Bench" 2>&1 | tee out/log.txt
+          set -o pipefail; python3 -B rivals/desk.py out/peekaboo-${{ matrix.part }}.json peekaboo 10 ${{ matrix.part }} "$PWD/compare/target/Bench.app/Contents/MacOS/Bench" 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
