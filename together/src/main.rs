@@ -3,6 +3,8 @@
 // At most one thing goes wrong in each trial. Every arm has the same job, the same stored route and the same retry rule.
 // The page, the application and the files on disk say what happened. The engines' own answers are recorded and prove nothing.
 mod web;
+#[cfg(windows)]
+mod record;
 // The desktop bench, with its own main renamed, so that both use the same helpers.
 #[allow(dead_code, unused)]
 mod desk {
@@ -276,6 +278,28 @@ use std::time::Instant;
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    // worker ... is one process of the job with a record. record OUTPUT REPEATS FIXTURE runs all its trials.
+    #[cfg(windows)]
+    if a[1] == "worker" {
+        println!("{}", match record::worker(&a[2..]) { Ok(()) => "done".to_string(), Err(e) => e });
+        return;
+    }
+    #[cfg(windows)]
+    if a[1] == "record" {
+        let mut rows = vec![];
+        for rep in 0..a[3].parse::<u64>().unwrap() {
+            for cut in record::CUTS {
+                for weak in [false, true] {
+                    let code: String = (0..24u64).map(|i| char::from(b'0' + ((rep * 7 + i * i + i / 3) % 10) as u8)).collect();
+                    let row = record::trial(&a[4..], cut, weak, &code, &format!("{cut}-{weak}-{rep}")).unwrap_or_else(|e| json!({"cut": cut, "arm": if weak { "no_record" } else { "record" }, "result": "error", "said": e}));
+                    println!("{row}");
+                    rows.push(row);
+                    std::fs::write(&a[2], json!({"os": std::env::consts::OS, "rows": rows}).to_string()).unwrap();
+                }
+            }
+        }
+        return;
+    }
     let (out, arm, repeats, cmd) = (&a[1], &a[2], a[3].parse::<u64>().unwrap(), &a[4..]);
     // The desktop engine fixes its rules at first use. The winning mix is lean there, and the held node in the browser.
     let _ = rightkit_automation::experiment::rules();
