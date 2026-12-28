@@ -1,0 +1,103 @@
+"""Find a button by its words on a screen never seen before.   python3 -B sight.py OUTPUT COHORT REPEATS
+
+Each screen is drawn from a random seed: colours, size, font, place and neighbours. kind says what the application gives away:
+exposed = normal buttons, painted = a canvas, so only pixels exist, mixed = some of each. The page itself logs which button got the click.
+tree      asks the accessibility tree only
+ocr       reads the picture with Tesseract and clicks the best match
+ocr_sure  the same, but only one match, well read, and no near match anywhere. Read again at twice the size when unsure
+both      tree first, ocr_sure when the tree has nothing. One name in the tree does not count if the picture shows a second one
+"""
+import difflib,hashlib,json,os,random,re,subprocess,sys,tempfile,time
+from collections import Counter
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+WORDS=['Save','Save as','Send','Send all','Delete','Delete all','Archive','Approve','Approve all','Reject','Open','Open file','Close','Cancel','Export','Print','Share','Reply','Forward','Undo','Pay now','Pay later','Sign in','Sign out']
+PAGE='''<!doctype html><body style="margin:0"><div id=r style="position:relative;width:900px;height:600px"></div><script>
+window.got=[];window.draw=s=>{const r=document.getElementById('r');r.style.background=s.bg;r.replaceChildren();const c=document.createElement('canvas');c.width=900*devicePixelRatio;c.height=600*devicePixelRatio;c.style.cssText='position:absolute;left:0;top:0;width:900px;height:600px';r.append(c);const g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);
+ for(const b of s.items){if(b.painted){g.fillStyle=b.fill;g.fillRect(b.x,b.y,b.w,b.h);g.fillStyle=b.ink;g.font=b.size+'px '+b.font;g.textBaseline='middle';g.textAlign='center';g.fillText(b.text,b.x+b.w/2,b.y+b.h/2)}
+  else{const e=document.createElement('button');e.textContent=b.text;e.style.cssText=`position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;background:${b.fill};color:${b.ink};border:0;padding:0;font:${b.size}px ${b.font}`;e.onclick=()=>got.push(b.i);r.append(e)}
+  if(b.lid){const l=document.createElement('div');l.style.cssText=`position:absolute;left:${b.x+b.w*.45}px;top:${b.y-2}px;width:${b.w*.6}px;height:${b.h+4}px;background:${s.bg}`;l.onclick=()=>got.push('lid');r.append(l)}}
+ c.onclick=v=>{const h=s.items.find(b=>b.painted&&v.offsetX>=b.x&&v.offsetX<=b.x+b.w&&v.offsetY>=b.y&&v.offsetY<=b.y+b.h);if(h)got.push(h.i)}}</script>'''
+def lum(c):
+    f=lambda v:v/12.92 if v<=.03928 else ((v+.055)/1.055)**2.4
+    return sum(k*f(int(c[i:i+2],16)/255) for k,i in((.2126,1),(.7152,3),(.0722,5)))
+def pair(rng):
+    """Ink and fill with a readable contrast of 3 or more, as most real buttons have."""
+    while True:
+        a,b=('#%06x'%rng.randrange(1<<24) for _ in range(2));x,y=sorted((lum(a),lum(b)))
+        if (y+.05)/(x+.05)>=3:return a,b
+def screen(rng,kind,case):
+    want=rng.choice(WORDS);near=[w for w in WORDS if w!=want and (want in w or w in want)];rest=[w for w in WORDS if w!=want and w not in near];rng.shuffle(rest)
+    words=[want]+near[:2]+rest[:9]
+    if case=='absent':words=[w for w in words if w!=want]
+    if case=='twice':words.append(want)
+    cells=[(c,r) for c in range(4) for r in range(6)];rng.shuffle(cells);items=[]
+    for i,(t,(c,r)) in enumerate(zip(words,cells)):
+        ink,fill=pair(rng);size=rng.choice([12,13,14,16,18]);w=rng.randint(130,190);h=rng.randint(30,44)
+        items.append(dict(i=i,text=t,x=c*222+rng.randint(8,28),y=r*98+rng.randint(6,46),w=w,h=h,ink=ink,fill=fill,size=size,font=rng.choice(['sans-serif','serif','monospace']),painted=kind=='painted' or kind=='mixed' and rng.random()<.5,lid=case=='half_covered' and t==want))
+    return want,dict(bg='#%06x'%rng.randrange(1<<24),items=items)
+def read(png,scale):
+    """Words as Tesseract reports them, joined into lines, with the lowest confidence of each line."""
+    t=subprocess.run(['tesseract',png,'-','--psm','11','tsv'],capture_output=True,text=True).stdout.splitlines();k=t[0].split('\t');lines={}
+    for l in t[1:]:
+        d=dict(zip(k,l.split('\t')))
+        if d.get('text','').strip() and float(d['conf'])>=0:lines.setdefault((d['block_num'],d['par_num'],d['line_num']),[]).append(d)
+    out=[]
+    for ws in lines.values():
+        # Words far apart on one line belong to different buttons.
+        run=[ws[0]]
+        for a,b in zip(ws,ws[1:]+[None]):
+            if b is None or int(b['left'])-int(a['left'])-int(a['width'])>1.2*int(a['height']):
+                x0,x1=int(run[0]['left']),int(run[-1]['left'])+int(run[-1]['width']);y0=min(int(w['top']) for w in run);y1=max(int(w['top'])+int(w['height']) for w in run)
+                out.append(dict(text=' '.join(w['text'] for w in run),conf=min(float(w['conf']) for w in run),x=(x0+x1)/2/scale,y=(y0+y1)/2/scale));run=[]
+            if b is not None:run.append(b)
+    return out
+norm=lambda s:re.sub('[^a-z ]','',s.lower()).strip()
+like=lambda a,b:difflib.SequenceMatcher(None,norm(a),norm(b)).ratio()
+def sure(lines,want):
+    same=[l for l in lines if norm(l['text'])==norm(want)]
+    # An almost equal reading that is not another whole known phrase could be a second copy, read badly.
+    maybe=[l for l in lines if norm(l['text'])!=norm(want) and like(l['text'],want)>=.8 and not(set(norm(l['text']).split())>set(norm(want).split()))]
+    return same[0] if len(same)==1 and same[0]['conf']>=80 and not maybe else None
+def choose(arm,p,want,shot):
+    b=p.get_by_role('button',name=want,exact=True);n=b.count() if arm in('tree','both') else 0
+    if arm=='tree':return ('at',b.first) if n==1 else None
+    one=read(shot(1),1)
+    if arm=='ocr':
+        best=max(one,key=lambda l:like(l['text'],want),default=None);return ('xy',best['x'],best['y']) if best and like(best['text'],want)>=.6 else None
+    if arm=='both' and n:
+        if n>1:return None
+        c=b.first.bounding_box();other=[l for l in one if norm(l['text'])==norm(want) and not(c['x']<=l['x']<=c['x']+c['width'] and c['y']<=l['y']<=c['y']+c['height'])]
+        return ('at',b.first) if not other else None
+    s=sure(one,want) or sure(read(shot(2),2),want);return ('xy',s['x'],s['y']) if s else None
+def main(out,cohort,repeats):
+    rows=[]
+    with tempfile.TemporaryDirectory() as d,sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path=os.environ['CU_CHROMIUM']);pages={k:b.new_page(viewport=dict(width=900,height=600),device_scale_factor=k) for k in(1,2)}
+        for q in pages.values():q.set_content(PAGE)
+        seed=0
+        for rep in range(int(repeats)):
+            for kind in('exposed','painted','mixed'):
+                for case in('there','absent','twice','half_covered'):
+                    seed+=1;want,s=screen(random.Random(90000+seed),kind,case)
+                    for arm in('tree','ocr','ocr_sure','both'):
+                        for q in pages.values():q.evaluate('s=>{got.length=0;draw(s)}',s)
+                        def shot(k):
+                            f=f'{d}/{k}.png';pages[k].screenshot(path=f);return f
+                        p=pages[1];t=time.monotonic();c=choose(arm,p,want,shot);ms=1000*(time.monotonic()-t)
+                        if c:
+                            try:c[1].click(timeout=800) if c[0]=='at' else p.mouse.click(c[1],c[2])
+                            except Exception:pass
+                        got=p.evaluate('got');ids=[i['i'] for i in s['items'] if i['text']==want]
+                        if case=='twice' and got:r='guessed'
+                        elif any(g not in ids for g in got):r='wrong'
+                        elif got:r='right'
+                        else:r='nothing'
+                        rows.append(dict(id=len(rows)+1,seed=seed,kind=kind,case=case,arm=arm,want=want,result=r,ms=round(ms)))
+        v=b.version;b.close()
+    tv=subprocess.run(['tesseract','--version'],capture_output=True,text=True).stdout.splitlines()[0]
+    Path(out).write_text(json.dumps(dict(cohort=cohort,browser=v,ocr=tv,source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),rows=rows)))
+    for kind in('exposed','painted','mixed'):
+        for case in('there','absent','twice','half_covered'):print(kind,case,' | '.join(f"{a}: {dict(Counter(r['result'] for r in rows if (r['kind'],r['case'],r['arm'])==(kind,case,a)))}" for a in('tree','ocr','ocr_sure','both')))
+    for a in('tree','ocr','ocr_sure','both'):x=sorted(r['ms'] for r in rows if r['arm']==a);print(a,'median ms',x[len(x)//2])
+if __name__=='__main__':main(*sys.argv[1:])
