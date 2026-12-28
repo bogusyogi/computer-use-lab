@@ -8,7 +8,7 @@ Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Repor
 | | As wanted | What went wrong |
 |---|---:|---|
 | The service | 96 of 96 | |
-| The same without its record of what was sent (control) | see the rows | archived twice, or without a valid yes |
+| The same without its record of what was sent (control) | 60 of 96 | archived twice in 12, without a valid yes in 24 |
 | The service, with the browser left to send the request (reply lost or late) | 4 of 12 | archived twice in 8: **one press, sent twice by the browser itself** |
 
 - **New finding.** When a connection closes without a reply, Chrome may send the request again. No record of presses can see that. Here the service sends such requests itself, once. The browser library does not do this yet, and sign-ins, uploads and streamed replies were not tried this way.
