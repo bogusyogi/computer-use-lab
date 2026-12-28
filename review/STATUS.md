@@ -13,7 +13,7 @@ Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Repor
 
 - **A voice client** (typed phrases in growing pieces, no sound, no model): 96 of 96.
 - **The microphone stays on** (`journey/stream.py`, typed words, no sound, no model): 90 of 90, 15 cases. "Open the browser and go to Wikipedia", more commands while earlier ones run, "no, the other one", corrections, talk that is not for it, the spoken stop, a crash in the middle, and the report job beside it. Steps that only look or move need no yes. It follows links and never presses a page's button this way.
-- **With the document open in Notepad**, unsaved text in it and in a second one: 17 of 17, in four separate runs. **In TextEdit**: 11 of 11 cases that got a Mac; the person's typed text is saved together with the line, and window and file agree afterwards. One try each (`results/pilots/journey`); five tries per case are running.
+- **With both documents open in a real application**, unsaved typed text in each, 17 cases, five tries each: **Notepad 85 of 85, TextEdit 84 of 85**. The missing one never started, because the test could not type its own text. Without the record of what was sent: wrong in 30 of 85 on each. Rows: `results/final/journey/notepad-*`, `textedit-*`.
 - **Small local models, untrained, as the caller.** None of 192 runs archived a wrong item or archived twice: the service and the client's own check of the yes hold whatever the model says. How far they got differs:
 
 | | Model alone, plain sentences | Rules first, model for free wording |
@@ -26,7 +26,7 @@ Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Repor
 - **Rival tools** ([Rivals.md](Rivals.md)): Playwright MCP, Browser Use, Terminator, Windows-MCP and Peekaboo on the same faults. Most press a button whose meaning changed since the look; ours holds back. Terminator, finding by name, also stops when the change came before the press.
 - **New finding.** When a connection closes without a reply, Chrome may send the request again. No record of presses can see that. Here the service sends such requests itself, once. The browser library does not do this yet, and sign-ins, uploads and streamed replies were not tried this way.
 - The first full run had 88 of 96. All eight failures were this one (`results/pilots/journey`).
-- **Not shown:** any desktop application, Mac, Windows, sound, a hosted planner, real sites. Callers share one key; programs of the same user are not told apart (`journey/keys.py`).
+- **Not shown:** more than one desktop application per system, a desktop run with the voice client or a planner, sound, a hosted planner, real sites. Callers share one key; programs of the same user are not told apart (`journey/keys.py`).
 
 Also repaired since f8eb705:
 - Approval taken back, or run out, while a replacement asks the receiver: 20 of 20 unsafe before, 0 after (`results/final/fixes/takeover-*`). In the test program and the journey, **not in the library**.

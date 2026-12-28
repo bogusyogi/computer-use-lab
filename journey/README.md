@@ -26,7 +26,7 @@ Any program that can post JSON to `http://127.0.0.1:PORT` can use it. Every call
 - Typed text was saved on request 12 of 12, with either document in front (`results/final/textedit-why`). Text that another program had just put in through Accessibility was not, 4 of 4, until something else happened in TextEdit. Then the job stops and says so.
 
 ## What this does not show yet
-- Linux only: a browser page and a text file. No desktop application, no Mac, no Windows.
+- Desktop: one application per system, Notepad and TextEdit, with the script caller. Voice and planners ran on Linux only.
 - The service sends a request that changes something itself, once, because the browser may repeat one whose reply is lost. Sign-ins, uploads and streamed replies were not tried this way.
 - Callers so far (`callers.py`): a script, a voice client on typed phrases, and small local models. No sound, and no hosted planner.
 - One key for all callers, in a file only this user can read (`RECORD.key`, sent as `Authorization: Bearer`). Web pages and other users are refused. Any program of the **same** user can read the key, and callers are not told apart.
