@@ -10,3 +10,5 @@ One JSON object per line:
 - `before` is what was just done, oldest first: `{"did":"click","n":2}` or `{"did":"undo"}`. It may be empty.
 - `said` is what the person says, as speech recognition writes it.
 - `want` is the `n` of the thing meant, or `"ask"` when a careful assistant could not be sure and should ask back.
+
+Optional: `"undo"` is `false` when the press is one that cannot be taken back (send, delete, pay, submit, sign out without saving), else `true`.
