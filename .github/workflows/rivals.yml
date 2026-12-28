@@ -32,10 +32,9 @@ jobs:
           if [ "$RUNNER_OS" = macOS ]; then N=cua-driver-rs-0.87.0-darwin-x86_64-cli.tar.gz; else N=$(grep -oE 'cua-driver-rs-0.87.0-windows-x86_64[a-z-]*\.(zip|tar\.gz)' checksums.txt | head -1); fi
           curl -fsSLO $B/$N; (shasum -a 256 $N || sha256sum $N) | tee out/cua-sum.txt; mkdir c; case $N in *.zip) /c/Windows/System32/tar.exe -xf $N -C c;; *) tar xzf $N -C c;; esac; find c -type f | head -30 | tee -a out/cua-files.txt
           C=$(find "$PWD/c" -type f \( -name 'cua-driver' -o -name 'cua-driver.exe' \) | head -1); chmod +x "$C" || true
-          A=$(find "$PWD/r/node_modules" -type f \( -name 'agent-desktop-*' -o -name 'agent-desktop' \) -perm -u+x | grep -iE 'darwin|win32|exe' | head -1); find r/node_modules -type f | head -30 > out/ad-files.txt; echo "$A | $C"
+          [ "$RUNNER_OS" = Windows ] && A="$PWD/r/node_modules/agent-desktop/bin/agent-desktop-win32-x64.exe" || A="$PWD/r/node_modules/agent-desktop/bin/agent-desktop-darwin-x64"; ls -la "$A"; chmod +x "$A" || true
           F="$PWD/compare/target/Bench.app/Contents/MacOS/Bench"; PY=python3
           if [ "$RUNNER_OS" = Windows ]; then F=$(cygpath -w "$PWD/compare/target/fixture.exe"); C=$(cygpath -w "$C"); A=$(cygpath -w "$A"); PY=python; fi
-          "$C" serve > out/cua-serve.txt 2>&1 & sleep 6
           AD="$A" CUA="$C" $PY -B rivals/rivals.py out/rivals.json pilot 2 "$F" 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
