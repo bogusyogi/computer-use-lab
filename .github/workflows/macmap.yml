@@ -1,0 +1,25 @@
+name: macmap
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [macmap/**, .github/workflows/macmap.yml]
+permissions:
+  contents: read
+jobs:
+  macmap:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; swiftc -O macmap/main.swift -o mm; defaults write com.apple.TextEdit NSQuitAlwaysKeepsWindows -bool false
+          set -o pipefail; ./mm out/macmap.json pilot 2 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macmap-${{ matrix.os }}
+          path: out
