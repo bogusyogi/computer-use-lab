@@ -35,7 +35,8 @@ jobs:
           [ "$RUNNER_OS" = Windows ] && A="$PWD/r/node_modules/agent-desktop/bin/agent-desktop-win32-x64.exe" || A="$PWD/r/node_modules/agent-desktop/bin/agent-desktop-darwin-x64"; ls -la "$A"; chmod +x "$A" || true
           F="$PWD/compare/target/Bench.app/Contents/MacOS/Bench"; PY=python3
           if [ "$RUNNER_OS" = Windows ]; then F=$(cygpath -w "$PWD/compare/target/fixture.exe"); C=$(cygpath -w "$C"); A=$(cygpath -w "$A"); PY=python; fi
-          AD="$A" CUA="$C" $PY -B rivals/rivals.py out/rivals.json pilot 2 "$F" 2>&1 | tee out/log.txt
+          if [ "$RUNNER_OS" = macOS ]; then "$C" serve > out/cua-serve.txt 2>&1 & sleep 8; "$C" permissions status --json > out/cua-permission.txt 2>&1 || true; fi
+          export PYTHONIOENCODING=utf-8 ERR=out/stderr.txt; AD="$A" CUA="$C" $PY -B rivals/rivals.py out/rivals.json pilot 2 "$F" 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

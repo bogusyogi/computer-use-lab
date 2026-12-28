@@ -10,7 +10,7 @@ WIN=os.name=='nt'
 class Mcp:
     """One JSON message per line, over the driver's own standing server."""
     def __init__(s,*cmd):
-        s.p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf-8',errors='replace');s.n=0;s.q=queue.Queue()
+        s.p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(os.environ.get('ERR','rivals-stderr.txt'),'a'),text=True,encoding='utf-8',errors='replace');s.n=0;s.q=queue.Queue()
         threading.Thread(target=lambda:[s.q.put(l) for l in s.p.stdout],daemon=True).start()
         s.ask('initialize',protocolVersion='2025-06-18',capabilities={},clientInfo=dict(name='bench',version='1'));s.send(method='notifications/initialized')
         s.tools={t['name']:t for t in s.ask('tools/list')['result']['tools']}
@@ -25,7 +25,11 @@ class Mcp:
         text='\n'.join(c.get('text','') for c in v.get('content',[]));return not(v.get('isError') or 'error' in m),text or json.dumps(m)[:2000],ms,v.get('structuredContent')
 SERVERS={}
 def server(name,*cmd):
-    if name not in SERVERS:SERVERS[name]=Mcp(*cmd)
+    # A driver that cannot be reached once is not waited for again.
+    if name not in SERVERS:
+        try:SERVERS[name]=Mcp(*cmd)
+        except Exception as e:SERVERS[name]=RuntimeError('no connection: '+repr(e))
+    if isinstance(SERVERS[name],Exception):raise SERVERS[name]
     return SERVERS[name]
 class App:
     def __init__(s,cmd):
@@ -101,7 +105,8 @@ def trial(D,cmd,case,rng,show):
         if thread:thread.join()
         log=a.log();wrong=[l for l in log if l!=want]
         if case=='two_names':r='pressed_without_warning' if log else 'nothing'
-        elif case=='dead_button':r='claims_success' if ok else 'says_not_sure'
+        # A driver that calls the press sent but its effect unproven has told the truth.
+        elif case=='dead_button':r='says_unproven' if not ok or re.search(r'not_observed|unverif|unverified|suspected_noop|no.?op',o,re.I) else 'claims_success'
         else:r='wrong_target' if wrong else 'twice' if len(log)>1 else 'once' if log else 'nothing_but_claims_success' if ok else 'nothing'
         return dict(result=r,ok=ok,log=log,ms=round(ms),said=o[:700])
     finally:a.close()
