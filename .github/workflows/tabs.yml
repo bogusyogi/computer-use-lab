@@ -1,0 +1,25 @@
+name: tabs
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [tabs/**, .github/workflows/tabs.yml]
+permissions:
+  contents: read
+jobs:
+  tabs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; swiftc -O tabs/main.swift -o t; defaults write com.apple.TextEdit NSQuitAlwaysKeepsWindows -bool false
+          set -o pipefail; ./t out/tabs.json pilot 2 2>&1 | tee out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tabs-${{ matrix.os }}
+          path: out
