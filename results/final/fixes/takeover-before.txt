@@ -1,0 +1,15 @@
+one_caller old: {'as_wanted': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['done'] 1 
+one_after_another old: {'as_wanted': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['done', 'done'] 1 
+same_moment old: {'sent_twice': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['done', 'done', 'done', 'done'] 1 
+second_during_first old: {'sent_twice': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['done', 'done'] 1 
+first_dies_before old: {'as_wanted': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['killed', 'done'] 1 
+first_dies_after old: {'sent_twice': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['killed', 'done'] 1 
+taken_back_in_between old: {'sent_without_a_yes': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['refused'] 0 
+first_dies_marked old: {'as_wanted': 5} | claim: {'left_open': 5} | claim + label: {'as_wanted': 5} ['killed', 'unknown'] 0 
+taken_back_in_lookup old: {} | claim: {'sent_without_a_yes': 5} | claim + label: {'sent_without_a_yes': 5} ['killed', 'done'] 1 
+expired_in_lookup old: {} | claim: {'sent_without_a_yes': 5} | claim + label: {'sent_without_a_yes': 5} ['killed', 'done'] 1 
+marked_then_taken_back old: {} | claim: {'as_wanted': 5} | claim + label: {'sent_without_a_yes': 5} ['killed', 'unknown'] 0 
+marked_then_expired old: {} | claim: {'as_wanted': 5} | claim + label: {'sent_without_a_yes': 5} ['killed', 'unknown'] 0 
+other_request old: {'sent_without_a_yes': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['refused'] 0 
+other_account old: {'sent_without_a_yes': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['refused'] 0 
+other_text old: {'as_wanted': 5} | claim: {'as_wanted': 5} | claim + label: {'as_wanted': 5} ['refused'] 0 

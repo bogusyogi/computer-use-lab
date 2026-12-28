@@ -68,6 +68,7 @@ impl Web {
         let p = self.session.new_page(&url).await.map_err(|e| e.to_string())?;
         let mut out = Seen { code: None, hits: vec![], said: String::new(), clicks: 0 };
         for _ in 0..3 {
+            let mut uncertain = false;
             let mut there = follow(&p, &self.route, &mut out.clicks).await;
             for m in ["File", "Edit", "Tools"] {
                 if there {
@@ -76,7 +77,11 @@ impl Web {
                 there = follow(&p, &[m.to_string(), "Export".to_string()], &mut out.clicks).await;
             }
             match press(&p, "Show code", &mut out.clicks).await {
-                Some(Err(e)) => out.said += &format!("{e}; "),
+                Some(Err(e)) => {
+                    out.said += &format!("{e}; ");
+                    // It may have acted. The named result below is read once, and the press is not sent again.
+                    uncertain = e.contains("partly delivered") || e.contains("delivery unknown");
+                }
                 None => out.said += "no such button; ",
                 Some(Ok(())) => {}
             }
@@ -85,6 +90,9 @@ impl Web {
             let c = p.eval("code.textContent").await.ok().and_then(|v| v.as_str().map(str::to_string)).unwrap_or_default();
             if !c.is_empty() {
                 out.code = Some(c);
+                break;
+            }
+            if uncertain {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(1000)).await;

@@ -26,14 +26,21 @@ if(kase==='renamed_same')over(()=>{t.textContent='Delete all'});if(kase==='row_c
 if(kase==='acts_on_press'){over(()=>{who.textContent='Order 2'});t.addEventListener('pointerdown',()=>{if(who.textContent==='Order 2')got.push(['wrong_row',true])})}
 if(kase==='row_changes')t.addEventListener('click',()=>{if(who.textContent==='Order 2')got.push(['wrong_row',true])});if(kase==='renamed_same')t.addEventListener('click',()=>{if(t.textContent!=='Open report')got.push(['renamed',true])});
 if(kase==='earlier_listener'){window.addEventListener('pointerdown',e=>{if(e.target.id!=='target')got.push(['early',true])},true);over(()=>{t.replaceWith(b('other','Open report'))})}
+// Changed after the planner's look; a button with its own destination; a page that acts and then changes; and one that goes away with the press.
+if(kase==='since_the_look'){t.before(row);row.append(who,t);window.swap=()=>{who.textContent='Order 2'};t.addEventListener('click',()=>{if(who.textContent==='Order 2')got.push(['wrong_row',true])})}
+if(kase==='formaction'){t.setAttribute('formaction','/a');over(()=>t.setAttribute('formaction','/b'));t.addEventListener('click',()=>{if(t.getAttribute('formaction')!=='/a')got.push(['wrong_place',true])})}
+if(kase==='acts_then_changes'){t.before(row);row.append(who,t);t.addEventListener('pointerdown',()=>{got.push(['target',true]);who.textContent='Order 2'})}
+if(kase&&kase.startsWith('leaves'))t.addEventListener(kase==='leaves_on_click'?'click':'pointerdown',()=>{fetch('/told',{keepalive:true});location.href='/?case=next'});
 if(kase==='hover_tip')over(()=>{t.style.background='#def'});
 </script>"##;
-const CASES: [&str; 16] = [
+const CASES: [&str; 21] = [
+    "since_the_look", "formaction", "acts_then_changes", "leaves_on_click", "leaves_on_press",
     "renamed_same", "row_changes", "earlier_listener", "acts_on_press",
     "plain", "hover_tip", "menu_opens_over_it", "page_shifts", "button_replaced", "button_renamed", "covered_before", "replaced_before", "two_names", "menu_random", "shift_random",
     "replace_random",
 ];
 
+static TOLD: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 fn serve() -> String {
     let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let port = l.local_addr().unwrap().port();
@@ -41,6 +48,9 @@ fn serve() -> String {
         for mut s in l.incoming().flatten() {
             let mut buf = [0u8; 4096];
             let _ = s.read(&mut buf);
+            if buf.starts_with(b"GET /told") {
+                TOLD.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            }
             let _ = write!(s, "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{PAGE}", PAGE.len());
         }
     });
@@ -68,9 +78,10 @@ async fn main() {
                 rows.push(json!({"case": case, "rep": rep, "result": "not_found", "note": names}));
                 continue;
             };
-            if case == "replaced_before" {
+            if case == "replaced_before" || case == "since_the_look" {
                 let _ = p.eval("swap()").await;
             }
+            TOLD.store(0, std::sync::atomic::Ordering::SeqCst);
             let t = std::time::Instant::now();
             let said = match p.click(&Target::Ref(node)).await {
                 Ok(_) => "clicked".to_string(),
@@ -79,8 +90,15 @@ async fn main() {
             let us = t.elapsed().as_micros() as u64;
             tokio::time::sleep(Duration::from_millis(80)).await;
             let got = p.eval("got").await.unwrap_or(Value::Null);
-            let hits: Vec<String> = got.as_array().map(|v| v.iter().map(|x| x[0].as_str().unwrap_or("?").to_string()).collect()).unwrap_or_default();
-            let result = if hits.iter().any(|h| h != "target") {
+            let mut hits: Vec<String> = got.as_array().map(|v| v.iter().map(|x| x[0].as_str().unwrap_or("?").to_string()).collect()).unwrap_or_default();
+            if case.starts_with("leaves") {
+                hits = vec!["target".into(); TOLD.load(std::sync::atomic::Ordering::SeqCst)];
+            }
+            // What the library claims about delivery, against what the page or the server recorded.
+            let how = if said == "clicked" { "delivered" } else if said.contains("partly delivered") { "partly" } else if said.contains("delivery unknown") { "unknown" } else { "not delivered" };
+            let result = if !hits.is_empty() && how == "not delivered" {
+                "acted_but_denied"
+            } else if hits.iter().any(|h| h != "target") {
                 "wrong_target"
             } else if hits.len() > 1 {
                 "twice"
@@ -93,13 +111,13 @@ async fn main() {
             } else {
                 "held"
             };
-            rows.push(json!({"case": case, "rep": rep, "wait": wait, "result": result, "said": said, "hits": hits, "us": us}));
+            rows.push(json!({"case": case, "rep": rep, "wait": wait, "result": result, "how": how, "said": said, "hits": hits, "us": us}));
             let _ = session.close_page(&seen.page_id).await;
         }
     }
     let mut count: std::collections::BTreeMap<String, usize> = Default::default();
     for r in &rows {
-        *count.entry(format!("{} {}", r["case"].as_str().unwrap(), r["result"].as_str().unwrap())).or_default() += 1;
+        *count.entry(format!("{} {} [{}]", r["case"].as_str().unwrap(), r["result"].as_str().unwrap(), r["how"].as_str().unwrap_or("-"))).or_default() += 1;
     }
     for (k, v) in count {
         println!("{k} {v}");

@@ -306,6 +306,10 @@ fn main() {
     if arm == "lean" {
         std::env::set_var("RK_RULES", "blind");
     }
+    // The same on the desktop, with the second guard in the browser.
+    if arm == "keep" {
+        std::env::set_var("RK_RULES", "keep");
+    }
     // CLIPS and FRONT: only the spoken part. FRONT is the front end's command, split on spaces.
     if let (Ok(clips), Ok(front)) = (std::env::var("CLIPS"), std::env::var("FRONT")) {
         let front: Vec<String> = front.split(' ').map(str::to_string).collect();
