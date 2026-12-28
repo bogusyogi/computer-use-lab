@@ -1,0 +1,36 @@
+name: same
+on:
+  push:
+    branches: [claude/rightkit-compare]
+    paths: [requests/same.py, .github/workflows/same.yml]
+permissions:
+  contents: read
+jobs:
+  same:
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [1, 2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; lscpu | grep -E 'Model name|Flags' | sed -E 's/Flags:.*(amx_int8).*/amx: yes/; s/Flags:.*(avx512_vnni).*/avx512_vnni: yes/; s/Flags:.*/neither/' | tee out/result.txt
+          curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13741/llama-b13741-bin-ubuntu-x64.tar.gz | tar xz
+          while read -r n repo file; do
+            curl -fsSLo m.gguf "https://huggingface.co/$repo/resolve/main/$file" && python3 -B requests/same.py "$n" m.gguf "$(find . -name llama-server -type f | head -1)" out/rows.jsonl < /dev/null 2>&1 | tee -a out/result.txt; rm -f m.gguf
+          done <<'M'
+          lfm3-q4 LiquidAI/LFM3-1.7B-GGUF LFM3-1.7B-Q4_K_M.gguf
+          lfm25-q4 LiquidAI/LFM2.5-1.2B-Instruct-GGUF LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+          qwen08-q4 unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q4_K_M.gguf
+          qwen2-q4 unsloth/Qwen3.5-2B-GGUF Qwen3.5-2B-Q4_K_M.gguf
+          M
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: same-${{ matrix.copy }}
+          path: out
