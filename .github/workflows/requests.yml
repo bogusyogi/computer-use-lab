@@ -2,7 +2,7 @@ name: requests
 on:
   push:
     branches: [claude/rightkit-compare]
-    paths: [requests/**, .github/workflows/requests.yml]
+    paths: [requests/src/**, requests/requests.txt, .github/workflows/requests.yml]
 permissions:
   contents: read
 jobs:
