@@ -77,7 +77,10 @@ class Cua:
         ok,o,ms,d=s.m.call(tool,**a);return ok,o+'\n'+json.dumps(d or {}),ms
     def look(s):
         c,o,_=s.call('list_windows',pid=s.app.pid);ids=re.findall(r'window_id\W+(\d+)',o);s.raw=o
-        c,o,_=s.call('get_window_state',pid=s.app.pid,window_id=int(ids[0]),include_screenshot=False);s.raw+='\n'+o;s.snap=re.search(r's[0-9a-f]{8}',o)[0];s.lines=o.replace('\\n','\n').replace('\\"','"').split('\n')
+        if not ids:raise RuntimeError('no window: '+o[:300])
+        c,o,_=s.call('get_window_state',pid=s.app.pid,window_id=int(ids[0]),include_screenshot=False);s.raw+='\n'+o;s.snap=re.search(r's[0-9a-f]{8}',o)[0];v=o.replace('\\n','\n').replace('\\"','"').split('\n')
+        # The same reading arrives as text and as data. Each numbered line is taken once.
+        seen=set();s.lines=[l for l in v if not((m:=re.search(r'\[(\d+)\] \w',l)) and (m[1] in seen or seen.add(m[1])))]
     def token(s,l):
         m=re.search(r'\[(\d+)\]',l);return f'{s.snap}:{m[1]}' if m else None
     def button(s,name):

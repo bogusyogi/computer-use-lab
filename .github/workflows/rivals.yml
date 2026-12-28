@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [macos-15-intel, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -36,7 +36,7 @@ jobs:
           F="$PWD/compare/target/Bench.app/Contents/MacOS/Bench"; PY=python3
           if [ "$RUNNER_OS" = Windows ]; then F=$(cygpath -w "$PWD/compare/target/fixture.exe"); C=$(cygpath -w "$C"); A=$(cygpath -w "$A"); PY=python; fi
           if [ "$RUNNER_OS" = macOS ]; then "$C" serve > out/cua-serve.txt 2>&1 & sleep 8; "$C" permissions status --json > out/cua-permission.txt 2>&1 || true; fi
-          export PYTHONIOENCODING=utf-8 ERR=out/stderr.txt; AD="$A" CUA="$C" $PY -B rivals/rivals.py out/rivals.json pilot 2 "$F" 2>&1 | tee out/log.txt
+          export PYTHONIOENCODING=utf-8 ERR=out/stderr.txt; AD="$A" CUA="$C" $PY -B rivals/rivals.py out/rivals.json final 20 "$F" 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
