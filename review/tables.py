@@ -27,6 +27,7 @@ add('NOCA','One press at a time, its Windows controller alone','NOCA 0.0.2, Wind
 for who in('script','voice'):
     r=rows(f'journey/{who}-*.json');q=[x for x in r if x['arm']=='service'];w=[x for x in r if x['arm']=='weak']
     add(f'The common journey, {who} caller','Service, browser page and a text file, with 16 cases, crashes included','playwright 1.63.0, Chrome 159, Linux',f"as wanted {sum(x['result']=='as_wanted' for x in q)} of {len(q)}",f"no desktop app, Mac or Windows. Control without the record: wrong in {sum(x['result']!='as_wanted' for x in w)} of {len(w)}")
+r=rows('journey/stream-*.json');add('The microphone stays on: one stream of commands','Service, ordinary browser steps in one tab, and the report job beside them. Fixed rules, no model','playwright 1.63.0, Chrome 159, Linux; typed words, no sound',f"as wanted {sum(x['result']=='as_wanted' for x in r)} of {len(r)}, {len({x['case'] for x in r})} cases, slowest answer to an event {max(x['slowest_answer_ms'] for x in r)} ms",'recorded speech, real sites, Mac and Windows not tried')
 for who,how in(('planner','the model alone, plain sentences'),('mixed','rules first, the model for freely worded sentences')):
     for m,name in(('lfm3','LFM3 1.7B'),('qwen2b','Qwen3.5 2B'),('qwen4b','Qwen3.5 4B')):
         # Rows judged 'damaged' before 29 December were untouched files: the caller had given up before anybody edited one.
