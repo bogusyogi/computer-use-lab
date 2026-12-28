@@ -1,0 +1,8 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2200, "wall_ms": 2191}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2731}
+{"kind": "heard_draft", "text": "The", "audio_ms": 2910, "wall_ms": 3234}
+{"kind": "heard_draft", "text": "The never stop", "audio_ms": 3470, "wall_ms": 3730}
+{"kind": "heard_stop", "text": "The never stop", "audio_ms": 3470, "wall_ms": 3730}
+{"kind": "heard_draft", "text": "The never stop blowing", "audio_ms": 4030, "wall_ms": 4297}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 5440, "wall_ms": 5763}
+{"kind": "heard_final", "text": "The never stop blowing", "audio_ms": 5440, "wall_ms": 5763}

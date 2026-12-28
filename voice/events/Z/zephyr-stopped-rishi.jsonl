@@ -1,0 +1,8 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2170, "wall_ms": 2161}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2769}
+{"kind": "halt", "text": "ZEPHYR_STOP", "audio_ms": 2900, "wall_ms": 2965}
+{"kind": "heard_draft", "text": "Does", "audio_ms": 2910, "wall_ms": 3258}
+{"kind": "heard_draft", "text": "Does Effer stopped", "audio_ms": 3470, "wall_ms": 3744}
+{"kind": "heard_draft", "text": "Does Effer stopped glowing", "audio_ms": 4030, "wall_ms": 4306}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 5250, "wall_ms": 5727}
+{"kind": "heard_final", "text": "Does Effer stopped glowing", "audio_ms": 5250, "wall_ms": 5727}

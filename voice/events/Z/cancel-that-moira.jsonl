@@ -1,0 +1,5 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2200, "wall_ms": 2191}
+{"kind": "heard_draft", "text": "Cancelled", "audio_ms": 2910, "wall_ms": 3172}
+{"kind": "heard_draft", "text": "Cancelled out", "audio_ms": 4030, "wall_ms": 4316}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 4710, "wall_ms": 5131}
+{"kind": "heard_final", "text": "Cancelled out", "audio_ms": 4710, "wall_ms": 5131}

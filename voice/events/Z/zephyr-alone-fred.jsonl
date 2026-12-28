@@ -1,0 +1,4 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2200, "wall_ms": 2191}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2753}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 4390, "wall_ms": 4839}
+{"kind": "heard_final", "text": "Lefter", "audio_ms": 4390, "wall_ms": 4839}

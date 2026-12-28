@@ -1,0 +1,5 @@
+{"kind": "speech_start", "text": "", "audio_ms": 2400, "wall_ms": 2608}
+{"kind": "draft", "text": "Stop", "audio_ms": 2910, "wall_ms": 3170}
+{"kind": "stop", "text": "Stop", "audio_ms": 2910, "wall_ms": 3170}
+{"kind": "turn_end", "text": "", "audio_ms": 4320, "wall_ms": 4611}
+{"kind": "final", "text": "Stop", "audio_ms": 4320, "wall_ms": 4612}

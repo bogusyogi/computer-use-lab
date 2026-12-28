@@ -1,0 +1,7 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2170, "wall_ms": 2161}
+{"kind": "heard_draft", "text": "The", "audio_ms": 2350, "wall_ms": 2607}
+{"kind": "heard_draft", "text": "The bus stop", "audio_ms": 2910, "wall_ms": 3168}
+{"kind": "heard_stop", "text": "The bus stop", "audio_ms": 2910, "wall_ms": 3168}
+{"kind": "heard_draft", "text": "The bus stop is on the left", "audio_ms": 3470, "wall_ms": 3743}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 5440, "wall_ms": 5765}
+{"kind": "heard_final", "text": "The bus stop is on the left", "audio_ms": 5440, "wall_ms": 5765}

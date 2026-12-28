@@ -1,0 +1,3 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2240, "wall_ms": 2238}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 4350, "wall_ms": 4644}
+{"kind": "heard_final", "text": "Stop", "audio_ms": 4350, "wall_ms": 4644}

@@ -1,0 +1,8 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2270, "wall_ms": 2292}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2752}
+{"kind": "heard_draft", "text": "Zephy", "audio_ms": 2910, "wall_ms": 3291}
+{"kind": "halt", "text": "ZEPHYR_STOP", "audio_ms": 3100, "wall_ms": 3369}
+{"kind": "heard_draft", "text": "Zephyr's top", "audio_ms": 3470, "wall_ms": 3746}
+{"kind": "heard_draft", "text": "Zephyr's top is blue", "audio_ms": 4030, "wall_ms": 4287}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 5190, "wall_ms": 5667}
+{"kind": "heard_final", "text": "Zephyr's top is blue", "audio_ms": 5190, "wall_ms": 5667}

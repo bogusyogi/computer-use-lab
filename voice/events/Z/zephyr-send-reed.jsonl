@@ -1,0 +1,8 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2240, "wall_ms": 2239}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2847}
+{"kind": "heard_kws", "text": "ZEPHYR_SEND", "audio_ms": 2900, "wall_ms": 3042}
+{"kind": "heard_draft", "text": "Zep", "audio_ms": 2910, "wall_ms": 3370}
+{"kind": "heard_draft", "text": "Zephyr", "audio_ms": 3470, "wall_ms": 3736}
+{"kind": "heard_draft", "text": "Zephyr Send", "audio_ms": 4030, "wall_ms": 4284}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 4800, "wall_ms": 5180}
+{"kind": "heard_final", "text": "Zephyr Send", "audio_ms": 4800, "wall_ms": 5180}

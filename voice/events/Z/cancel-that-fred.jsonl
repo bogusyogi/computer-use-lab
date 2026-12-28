@@ -1,0 +1,5 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2240, "wall_ms": 2237}
+{"kind": "heard_draft", "text": "Cancel that", "audio_ms": 2910, "wall_ms": 3180}
+{"kind": "heard_stop", "text": "Cancel that", "audio_ms": 2910, "wall_ms": 3180}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 4670, "wall_ms": 5200}
+{"kind": "heard_final", "text": "Cancel that", "audio_ms": 4670, "wall_ms": 5200}

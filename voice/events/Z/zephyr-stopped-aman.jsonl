@@ -1,0 +1,7 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2170, "wall_ms": 2161}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2729}
+{"kind": "halt", "text": "ZEPHYR_STOP", "audio_ms": 2900, "wall_ms": 2960}
+{"kind": "heard_draft", "text": "The Zephyr", "audio_ms": 2910, "wall_ms": 3243}
+{"kind": "heard_draft", "text": "The Zephyr stopped blowing", "audio_ms": 3470, "wall_ms": 3723}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 5060, "wall_ms": 5600}
+{"kind": "heard_final", "text": "The Zephyr stopped blowing", "audio_ms": 5060, "wall_ms": 5600}

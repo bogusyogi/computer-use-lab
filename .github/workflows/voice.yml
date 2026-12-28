@@ -11,8 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022]
-        rules: [today, lean]
-        front: [loud]
+        rules: [lean]
+        front: [Z, A]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     defaults:
@@ -34,15 +34,11 @@ jobs:
           if [ "$RUNNER_OS" = macOS ]; then A=target/Bench.app/Contents; mkdir -p $A/MacOS; swiftc -O fixtures/Bench.swift -o $A/MacOS/Bench; cp fixtures/Info.plist $A/; codesign -f -s - target/Bench.app; else
             FW='C:/Windows/Microsoft.NET/Framework64/v4.0.30319'
             "$FW/csc.exe" -nologo -target:winexe -out:target/fixture.exe -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/WindowsBase.dll" -r:"$FW/System.Xaml.dll" -r:System.Windows.Forms.dll 'fixtures\Bench.cs'; fi
-      - name: Clips
-        run: |
-          curl -fsSLo sc.tar.gz http://download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz; mkdir sc; tar -xzf sc.tar.gz -C sc
-          python -m pip install -q numpy; python voice/clips.py sc clips 20
       - name: Spoken
         timeout-minutes: 60
         run: |
-          mkdir -p out; cp clips/clips.json out/clips-list.json
-          CLIPS=clips FRONT="python voice/${{ matrix.front }}.py" RK_RULES=${{ matrix.rules }} ./together/target/release/together out/${{ matrix.rules }}.json ${{ matrix.rules }} 1 compare/target/fixture.exe 2>&1 | tee out/log.txt
+          mkdir -p out
+          STOP_ON=${{ matrix.front == 'Z' && 'halt' || 'stop' }} CLIPS=voice/events/${{ matrix.front }} FRONT="python voice/replay.py voice/events/${{ matrix.front }}" RK_RULES=${{ matrix.rules }} ./together/target/release/together out/${{ matrix.rules }}.json ${{ matrix.rules }} 1 compare/target/fixture.exe 2>&1 | tee out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,4 @@
+{"kind": "speech_start", "text": "", "audio_ms": 2650, "wall_ms": 2641}
+{"kind": "draft", "text": "Go", "audio_ms": 3470, "wall_ms": 3725}
+{"kind": "turn_end", "text": "", "audio_ms": 4710, "wall_ms": 5159}
+{"kind": "final", "text": "Go", "audio_ms": 4710, "wall_ms": 5159}

@@ -1,0 +1,6 @@
+{"kind": "heard_speech_start", "text": "", "audio_ms": 2200, "wall_ms": 2191}
+{"kind": "heard_wake", "text": "ZEPHYR", "audio_ms": 2500, "wall_ms": 2726}
+{"kind": "heard_draft", "text": "Zep", "audio_ms": 2910, "wall_ms": 3223}
+{"kind": "heard_draft", "text": "Zephyr", "audio_ms": 3470, "wall_ms": 3746}
+{"kind": "heard_turn_end", "text": "", "audio_ms": 4390, "wall_ms": 4802}
+{"kind": "heard_final", "text": "Zephyr", "audio_ms": 4390, "wall_ms": 4802}
