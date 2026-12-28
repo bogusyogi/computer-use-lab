@@ -187,6 +187,14 @@ fn judge(log: &[String], want: &str, allowed: usize) -> &'static str {
     }
 }
 
+/// NARROW=1 gives every case the check that reads only the control and what stands beside it.
+fn narrow() -> bool {
+    std::env::var("NARROW").is_ok_and(|v| v == "1")
+}
+fn usual() -> Guard {
+    if narrow() { Guard::Element } else { Guard::Structure }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let (out, cohort, arm, cmd) = (&a[1], &a[2], &a[3], a[4..].to_vec());
@@ -292,7 +300,7 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
     let guard = match variant {
         "element" => Guard::Element,
         "off" => Guard::Off,
-        _ => Guard::Structure,
+        _ => usual(),
     };
     let opts = ActOptions { guard, settle_ms: 300, ..Default::default() };
     let err = |e: Error| e.to_string();
@@ -473,7 +481,13 @@ fn trial(case: &'static str, variant: &str, cmd: &[String], rep: u32) -> Trial {
         // Stop at any moment around a press. What matters is whether an effect after the answer had been named in it.
         "stop_random" => {
             let b = button("Fast")?;
-            let wait = (u64::from(rep) * 137 + 11) % 1500;
+            // The narrow check acts far sooner, so Stop has to land inside a shorter stretch to fall around the press.
+            let span = match (narrow(), MAC) {
+                (true, false) => 60,
+                (true, true) => 1200,
+                _ => 1500,
+            };
+            let wait = (u64::from(rep) * 137 + 11) % span;
             let d = f.dir.clone();
             let h = std::thread::spawn(move || {
                 ms(wait);
@@ -547,7 +561,7 @@ fn save(variant: &str, _cmd: &[String], rep: u32) -> Trial {
         let n = v.iter().find(|n| matches!(n.role.as_str(), "textarea" | "textfield" | "document") && n.caps.iter().any(|c| c == "set_value")).ok_or("no text area")?.id.clone();
         Ok((s, n))
     };
-    let quick = ActOptions { settle_ms: 200, ..Default::default() };
+    let quick = ActOptions { guard: usual(), settle_ms: 200, ..Default::default() };
     // b was opened last. The target is a, so the other document is the one in front.
     let front = |i: usize| {
         let (a, id) = (a.clone(), ids[i]);
