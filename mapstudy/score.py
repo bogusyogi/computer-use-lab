@@ -34,10 +34,10 @@ if 'exposure' in X:
 if 'idle' in X:print('idle',[(r['what'],r['cpu_ms_in_20s'],round(r['footprint_bytes']/1e6,1)) for r in X['idle']['rows']])
 print('OPEN per box');K=[]
 for (b,c),d in sorted(B.items()):
-    if c!='open':continue
+    if c!='open' or not ms(d,'live') or not ms(d,'map'):continue
     l,m,e=ms(d,'live'),ms(d,'map'),ms(d,'recipe');s=d['setup'];g=l-m;K.append((b,m/l,s['map_build_ms']/g if g>0 else None))
     print(f'  {b:18}',[round(ms(d,a)) for a in A[:4]],round(m/l,2),'repay',round(K[-1][2],1) if K[-1][2] else 'never','| pointer moved',{a:sum(bool(r.get('pointer_moved')) for r in d['rows'] if r['arm']==a) for a in A[:4]},Counter(tuple(r['how']) for r in d['rows'] if r['arm']=='live').most_common(1),Counter(tuple(r['how']) for r in d['rows'] if r['arm']=='map').most_common(1))
-H=('fixture export','paint flip','paint turn','sevenzip large','sevenzip panels','calc mode')
+H={b for (b,c),d in B.items() if any('explored' in r.get('how',[]) for r in d['rows'] if r['arm']=='live')} # live lookup had to open something
 for c in('open','restart'):
     for t,f in(('hidden',lambda b:b in H),('showing',lambda b:b not in H)):
-        q=[ms(d,'map')/ms(d,'live') for (b,k),d in B.items() if k==c and f(b)];r=[ms(d,'recipe')/ms(d,'live') for (b,k),d in B.items() if k==c and f(b)];print(c,t,len(q),'map',round(median(q),2),'recipe',round(median(r),2))
+        G=[d for (b,k),d in B.items() if k==c and f(b) and all(ms(d,a) for a in('live','map','recipe'))];q=[ms(d,'map')/ms(d,'live') for d in G];r=[ms(d,'recipe')/ms(d,'live') for d in G];print(c,t,len(q),'map',round(median(q),2) if q else None,'recipe',round(median(r),2) if r else None)

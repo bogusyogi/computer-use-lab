@@ -38,6 +38,39 @@ Every arm that checks the live name finished all its tries, also with out-of-dat
 
 **Idle:** no measurable processor time in 20 s, and under 1 MB for holding the map or a live picture. Calculator only.
 
+# Verdict on the Mac, 10 tries a box
+**No case for a saved map either, and one thing that must never be built: searching by pressing.**
+
+Run 52385789147, macos-15-intel: Activity Monitor, Digital Colour Meter, Disk Utility, Script Editor and the Electron window. Rows in `results/final/mapstudy/mac`. Seven of ten boxes worked. Three failed for every arm, plain live lookup included, so they say nothing about the map.
+
+**Searching pressed Archive and Delete.** In the Electron window, live lookup opened whatever called itself a closed drop-down, to look inside. On the Mac, Chromium reports ordinary buttons as closed too. So the search, and building the map, pressed Open, Archive and Delete, twice each, in every arm. On Windows opening is an action of its own, and nothing of the kind happened in 110 tries. Rule: a search may open a menu, and never press a control to find out what it is.
+
+| 7 boxes that worked | open | restart | out of date |
+|---|---:|---:|---:|
+| finished, live and every arm that checks the name | 70 of 70 | 70 of 70 | 70 of 70 |
+
+After a restart the map took 0.41 of live lookup's time over those seven, which is under the bar of 0.75. With the application open it was no faster (1.08). But six of the seven boxes save about 10 to 70 ms and need 48 uses or more to repay the setup; the seventh, a command three menus deep in Activity Monitor, went from 3,179 to 58 ms and repays at once. So the bar is met on speed and missed on repaying within 10 uses, in six of seven.
+
+**The prediction written down before this round**
+1. Hidden commands at or below 0.5: **not tested.** On the Mac closed menus can be read without opening them, so only the Electron box had a hidden command, and that box failed.
+2. Controls already showing above 0.75: held with the application open, **wrong after a restart** (0.41).
+3. Recipe within 0.1 of the map for hidden commands: not tested. For the rest after a restart it was 0.51 against 0.41.
+
+**Script Editor, 2 boxes:** Select All, Delete or Paste, Save were pressed and nothing changed, in every arm. The same recipe had worked once while learning. The person's application was in front during the tries and not while learning, so these commands may do nothing in a background application. Not checked.
+
+**Electron:** without the accessibility switch **nothing** was readable, 0 of 10. With it, 10 of 10. On Windows both worked.
+
+**Closed applications:** 30 of 70 requests named rightly, 40 refused, none wrong. Read on request 7.7 s, from a stored list 0.28 s. The control was then found in 10 of 30.
+
+**Focus and pointer:** neither moved in any try. **Idle:** at most 0.2 ms of processor time in 20 s and under 1 MB for the map.
+
+# What to build
+1. Live lookup by name, always checked at the press. No general saved map.
+2. Remember, for a command that took long to find, the names on the way to it. A few dozen bytes, checked by name each time.
+3. Never press anything to find out what it opens. Use a menu's own list, or an open action the system offers for that.
+4. A stored list of installed applications and what they open: 2 ms against 248 ms on Windows, 0.28 s against 7.7 s on the Mac.
+5. Electron applications on the Mac need the accessibility switch.
+
 # The pilot, 2 tries a box, replaced by the above
 
 Fixed before any run: targets, expected results, arms and bar (commit 3272b4a). Pilot code: b50a69e, [run 52376769202](https://github.com/bogusyogi/computer-use-lab/actions/runs/52376769202). windows-2022 (build 20348): Calculator, Paint, WordPad, 7-Zip 26.06 and an Electron 37.2.0 window of our own. Times are compared only inside one job.
