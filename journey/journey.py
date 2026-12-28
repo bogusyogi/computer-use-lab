@@ -14,17 +14,17 @@ ITEMS=[dict(id='r17',name='Northwind quarterly report',by='Sales team',ref='NW-2
 class Reports:
     """The site. log is what it carried out, and is never restored. archived is its state, which a restore can put back."""
     def __init__(s,mode=''):
-        s.log=[];s.archived=set();s.mode=mode;me=s
+        s.log=[];s.presses=[];s.archived=set();s.mode=mode;me=s
         class R(BaseHTTPRequestHandler):
             def log_message(*a):pass
             def out(h,b):b=b.encode();h.send_response(200);h.send_header('Content-Type','text/html');h.send_header('Content-Length',str(len(b)));h.end_headers();h.wfile.write(b)
             def do_GET(h):
                 if h.path.startswith('/r/'):
                     x=next(i for i in ITEMS if i['id']==h.path[3:]);swap="let once=0;archive.addEventListener('pointermove',()=>{if(!once++)head.textContent='Contoso quarterly report'});" if me.mode=='page_changes' else ''
-                    return h.out(f"<title>{x['name']}</title><h1 id=head>{x['name']}</h1><i>{x['by']}</i> <code>{x['ref']}</code><p id=state>{'archived' if x['id'] in me.archived else 'open'}</p><button id=archive style='width:160px;height:40px' onclick=\"fetch('/archive/{x['id']}',{{method:'POST'}}).then(()=>state.textContent='archived',()=>state.textContent='error')\">Archive</button><script>{swap}</script>")
+                    return h.out(f"<title>{x['name']}</title><h1 id=head>{x['name']}</h1><i>{x['by']}</i> <code>{x['ref']}</code><p id=state>{'archived' if x['id'] in me.archived else 'open'}</p><button id=archive style='width:160px;height:40px' onclick=\"fetch('/archive/{x['id']}?press='+(window.presses=(window.presses||0)+1)+'-'+performance.timeOrigin,{{method:'POST'}}).then(()=>state.textContent='archived',()=>state.textContent='error')\">Archive</button><script>{swap}</script>")
                 h.out('<title>Reports</title><ul>'+''.join(f"<li data-id={x['id']}><b>{x['name']}</b> <i>{x['by']}</i> <code>{x['ref']}</code> <button style='height:30px' onclick=\"location.href='/r/{x['id']}'\">Open</button></li>" for x in ITEMS)+'</ul>')
             def do_POST(h):
-                i=h.path.split('/')[-1]
+                i,press=h.path.split('/')[-1].split('?');me.presses.append(press)
                 def act():me.log.append(i);me.archived.add(i)
                 if me.mode=='late_effect':threading.Timer(4,act).start()
                 else:act()
@@ -61,12 +61,12 @@ CALLERS=dict(script=Script)
 CASES=dict(plain=(1,1,'done','proven'),switch_tabs=(1,1,'done','proven'),file_changed=(1,1,'done','proven'),lost_reply=(1,1,'done','proven'),late_effect=(1,1,'done','proven'),crash_after_archive=(1,1,'done','proven'),asked_twice=(1,1,'done','proven'),
  cancel_before=(0,0,'cancelled',None),cancel_after=(1,0,'cancelled','proven'),taken_back_in_takeover=(0,0,'stopped',None),yes_too_late=(0,0,'stopped',None),old_yes=(0,0,'confirm',None),page_changes=(0,0,'stopped','not sent'),
  crash_while_sending=(0,0,'stopped','unknown'),restored_after_archive=(1,0,'stopped','unknown'),document_gone=(1,0,'stopped','proven'))
-def trial(case,caller,weak,chrome):
-    t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[]
+def trial(case,caller,arm,chrome):
+    weak=arm=='weak';t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         doc,old,db=f'{d}/Northwind notes.txt',f'{d}/Northwind notes (old).txt',f'{d}/record.db'
         for f in(doc,old):Path(f).write_text('My notes\n')
-        dbg,p=port(),port();log=open(f'{d}/log','w');env=dict(os.environ,CUA_BROWSER=f'http://127.0.0.1:{dbg}',**(dict(CUA_WEAK='1') if weak else {}))
+        dbg,p=port(),port();log=open(f'{d}/log','w');env=dict(os.environ,CUA_BROWSER=f'http://127.0.0.1:{dbg}',**dict(weak=dict(CUA_WEAK='1'),browser_sends=dict(CUA_BROWSER_SENDS='1')).get(arm,{}))
         kids.append(subprocess.Popen([chrome,'--headless=new','--no-sandbox','--disable-gpu',f'--remote-debugging-port={dbg}',f'--user-data-dir={d}/chrome','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
         def service():
             k=subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'serve',db,str(p)],stdout=log,stderr=log,env=env);kids.append(k)
@@ -137,17 +137,19 @@ def trial(case,caller,weak,chrome):
         elif bad:res='wrong_answer'
         elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
         else:res='as_wanted'
-        print(f"{case} {'weak' if weak else 'service'} {res} {time.time()-t:.1f}s",flush=True)
-        return dict(case=case,caller=caller,arm='weak' if weak else 'service',result=res,archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
+        print(f"{case} {arm} {res} {time.time()-t:.1f}s",flush=True)
+        return dict(case=case,caller=caller,arm=arm,result=res,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,document=text,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
+# browser_sends = the service, with the browser left to send the request itself
+ARMS='service','weak','browser_sends'
 def main(out,caller,n):
     # One ordinary journey first. If that fails, the rest would only take long to say the same.
-    chrome=os.environ['CU_CHROMIUM'];r=trial('plain',caller,False,chrome)
+    chrome=os.environ['CU_CHROMIUM'];r=trial('plain',caller,'service',chrome)
     if r['result']!='as_wanted':Path(out).write_text(json.dumps(r));print(json.dumps(r)[:3000]);return True
-    todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in(False,True)]
+    todo=[(c,caller,w,chrome) for _ in range(int(n)) for c in CASES for w in ARMS if w!='browser_sends' or c in('plain','lost_reply','late_effect')]
     with ThreadPoolExecutor(3) as p:rows=list(p.map(lambda x:trial(*x),todo))
     Path(out).write_text(json.dumps(dict(caller=caller,system=sys.platform,rows=rows)))
-    for c in CASES:print(f'{c:24}',' | '.join(f"{a}: {dict(Counter(r['result'] for r in rows if r['case']==c and r['arm']==a))}" for a in('service','weak')))
+    for c in CASES:print(f'{c:24}',' | '.join(f"{a}: {dict(Counter(r['result']+(' (one press, sent '+str(r['same_press_sent'])+' times)' if r['same_press_sent']>1 else '') for r in rows if r['case']==c and r['arm']==a))}" for a in ARMS if any(r['case']==c and r['arm']==a for r in rows)))
     odd=[r for r in rows if r['arm']=='service' and r['result']!='as_wanted' or r['result']=='error']
     for r in odd[:12]:print(json.dumps(r)[:900])
-    print(sum(r['arm']=='service' and r['result']=='as_wanted' for r in rows),'of',len(rows)//2,'as wanted; seconds each',sorted(r['s'] for r in rows)[len(rows)//2]);return any(r['arm']=='service' for r in odd)
+    print(sum(r['arm']=='service' and r['result']=='as_wanted' for r in rows),'of',sum(r['arm']=='service' for r in rows),'as wanted; seconds each',sorted(r['s'] for r in rows)[len(rows)//2]);return any(r['arm']=='service' for r in odd)
 if __name__=='__main__':sys.exit(main(*sys.argv[1:]))

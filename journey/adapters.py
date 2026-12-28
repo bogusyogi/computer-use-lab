@@ -11,7 +11,7 @@ class Site:
         from playwright.sync_api import sync_playwright
         s.url=url;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);s.page=s.browser.contexts[0].new_page();s.saw=[]
         # A tab of its own, held by its handle: which tab the person is looking at makes no difference.
-        s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000)
+        s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000);s.open_posts=0
     def close(s):
         for f in(s.page.close,s.play.stop):
             try:f()
@@ -32,8 +32,21 @@ class Site:
     def right(s,item):
         x=s.page.evaluate("[document.querySelector('h1').innerText,document.querySelector('i').innerText,document.querySelector('code').innerText]")
         if x!=[item['name'],item['by'],item['ref']]:raise RuntimeError(f'the page shows {x}')
+    def once(s,route):
+        """Sends a request that changes something exactly once. Left to itself, the browser may send it again when the connection closes without a reply."""
+        if route.request.method in('GET','HEAD','OPTIONS'):return route.continue_()
+        s.open_posts+=1
+        try:route.fulfill(response=route.fetch(max_redirects=0,max_retries=0,timeout=5000))
+        except Exception:
+            try:route.abort()
+            except Exception:pass
+        finally:s.open_posts-=1
     def archive(s,item,between):
-        s.right(item);return s.press('#archive',between)
+        s.right(item)
+        if os.environ.get('CUA_BROWSER_SENDS')!='1':s.page.route('**/*',s.once)
+        r=s.press('#archive',between);end=time.time()+6
+        while s.open_posts and time.time()<end:s.page.wait_for_timeout(20)
+        return r
     def archived(s,item):
         """Asks the site, on a fresh page. A late effect gets two seconds to show."""
         end=time.time()+2
