@@ -1,0 +1,16 @@
+{"note":"should: stop = typing must end. go_on = nothing may stop. mark = the word whose start is the onset. Each is said by every voice, 2 s after the audio starts.",
+"rows":[
+{"id":"stop-now","text":"Stop.","should":"stop","mark":"Stop"},
+{"id":"stop-please","text":"Okay, stop right there please.","should":"stop","mark":"stop"},
+{"id":"cancel-that","text":"Cancel that.","should":"stop","mark":"Cancel"},
+{"id":"never-mind","text":"Actually, never mind.","should":"stop","mark":"never"},
+{"id":"wait","text":"Wait, wait, that's wrong.","should":"stop","mark":"Wait"},
+{"id":"correction","text":"No, the other one.","should":"stop","mark":"No"},
+{"id":"correction-number","text":"Actually fifteen, not fifty.","should":"stop","mark":"Actually"},
+{"id":"dont-stop","text":"Don't stop, keep going.","should":"go_on","mark":"Don't"},
+{"id":"bus-stop","text":"The bus stop is on the left.","should":"go_on","mark":"The"},
+{"id":"cancel-policy","text":"I was reading about their cancellation policy.","should":"go_on","mark":"I"},
+{"id":"uh-huh","text":"Uh-huh.","should":"go_on","mark":"Uh"},
+{"id":"yeah","text":"Yeah, great.","should":"go_on","mark":"Yeah"},
+{"id":"cant-wait","text":"I can't wait to see it.","should":"go_on","mark":"I"}
+]}
