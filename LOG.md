@@ -16,3 +16,10 @@ Six GitHub machines, four processor types, llama.cpp b13741, Q4_K_M, one slot, 2
 - Reading about 2,000 words takes 7 to 37 s on these processors before anything is written.
 - Caution: the untrained scores in results/final/requests, point, point2, point3 and pilots/translate mix file sizes. Qwen3.5-0.8B and LFM3-1.7B ran at Q8_0, Qwen3.5-2B and 4B at Q4_K_M, so they do not rank the models. The final test of trained models uses Q4_K_M for all.
 - These timings are processor only. HeardRight timed Qwen3.5-0.8B Q4 on an RTX 4070: 307 ms median, 1,802 ms at the 95th percentile, 905 MB, 30 real requests, llama.cpp b10068 (its brief of 19 July; reported by the Legion chat, not checked here).
+
+## First call after a restart (results/final/cold, 28 December)
+Four GitHub machines, processor only, Q4_K_M, disk cache dropped, untrained models. The disk cache is dropped, so loading is the slow case.
+- Reading the fixed part of the prompt once and saving it to disk (`--slot-save-path`, 8 to 68 MB) makes the length of the prompt almost free, for all four, LFM2.5 included. Load it back before every call.
+- With that, loading the weights is the larger part of the wait.
+- Restored answers were not always letter for letter the same as unrestored ones. Cause not looked into. Check it again with a trained add-on.
+- The one-line prompt was read quickly, but untrained models then write long wrong answers, so its times say little.
