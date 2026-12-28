@@ -1,0 +1,62 @@
+name: mapstudy-win
+on:
+  push:
+    branches: [claude/cua-map]
+    paths: [mapstudy/**, .github/workflows/mapstudy-win.yml]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        box: [calc sum, calc product, calc mode, paint flip, paint turn, wordpad bold, wordpad italic, sevenzip large, sevenzip panels,
+              fixture archive, fixture export]
+        condition: [open, restart, stale]
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trials
+        env: { BOX: "${{ matrix.box }}", CONDITION: "${{ matrix.condition }}" }
+        run: |
+          mkdir -p out; python -m pip install -q comtypes psutil
+          read -r APP TASK <<< "$BOX"
+          if [ "$APP" = fixture ]; then
+            (mkdir -p "$RUNNER_TEMP/el" && cd "$RUNNER_TEMP/el" && npm i --no-audit --no-fund electron@37.2.0 >/dev/null)
+            export ELECTRON="$(cygpath -w "$RUNNER_TEMP/el/node_modules/electron/dist/electron.exe")" ELECTRON_APP="$(cygpath -w "$PWD/mapstudy/electron")"
+          fi
+          echo "NAME=$APP-$TASK-$CONDITION" >> "$GITHUB_ENV"
+          set -o pipefail; python -B mapstudy/win.py task "out/win-$APP-$TASK-$CONDITION.json" mapstudy/targets.json "$APP" "$TASK" "$CONDITION" "$(cat mapstudy/reps | tr -d '\r')" 2>&1 | tee "out/win-$APP-$TASK-$CONDITION.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "win-${{ env.NAME }}", path: out }
+  extra:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [closed, exposure, idle]
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: ${{ matrix.part }}
+        env: { PART: "${{ matrix.part }}" }
+        run: |
+          mkdir -p out; python -m pip install -q comtypes psutil; R="$(cat mapstudy/reps | tr -d '\r')"; T=mapstudy/targets.json
+          if [ "$PART" = exposure ]; then
+            (mkdir -p "$RUNNER_TEMP/el" && cd "$RUNNER_TEMP/el" && npm i --no-audit --no-fund electron@37.2.0 >/dev/null)
+            export ELECTRON="$(cygpath -w "$RUNNER_TEMP/el/node_modules/electron/dist/electron.exe")" ELECTRON_APP="$(cygpath -w "$PWD/mapstudy/electron")"
+          fi
+          set -o pipefail
+          case $PART in
+            closed) python -B mapstudy/win.py closed out/win-closed.json $T $R ;;
+            exposure) python -B mapstudy/win.py exposure out/win-exposure.json $T $R ;;
+            idle) python -B mapstudy/win.py idle out/win-idle.json $T calc ;;
+          esac 2>&1 | tee "out/win-$PART.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "win-${{ matrix.part }}", path: out }

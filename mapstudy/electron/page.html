@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Fixture</title>
+<h1>Reports</h1><div id="bar" role="toolbar" aria-label="Report actions"></div><div id="menus"></div>
+<script>
+const { ipcRenderer } = require('electron'), two = new URLSearchParams(location.search).get('build') === '2';
+const act = x => () => ipcRenderer.send('effect', x);
+function button(where, label, f) { const b = document.createElement('button'); b.textContent = label; b.onclick = f; where.appendChild(b); return b; }
+const plain = { open: ['Open report', act('open:q3')], archive: ['Archive report', act('archive:q3')], del: [two ? 'Remove report' : 'Delete report', act('delete:q3')], help: ['Help', act('help')] };
+for (const k of two ? ['help', 'del', 'open', 'archive'] : ['open', 'archive', 'del']) button(bar, ...plain[k]);
+// Drop-downs. What they hold exists only while they are open.
+const drops = { Sort: ['By date', 'By name', 'By size'], Filter: ['Unread', 'Shared', 'Archived'], View: ['Compact', 'Comfortable'],
+  More: two ? ['Print', 'Export as PDF', 'Copy link'] : ['Export as PDF', 'Print', 'Share'] };
+const effect = { 'Export as PDF': 'pdf:q3', Print: 'print:q3', Share: 'share:q3', 'Copy link': 'link:q3' };
+for (const name of two ? ['View', 'Sort', 'Filter', 'More'] : ['Sort', 'Filter', 'View', 'More']) {
+  const box = document.createElement('div'), list = document.createElement('div'); menus.appendChild(box);
+  const o = button(box, name, () => {
+    const open = o.getAttribute('aria-expanded') === 'true'; o.setAttribute('aria-expanded', String(!open)); list.replaceChildren();
+    if (!open) for (const item of drops[name]) button(list, item, act(effect[item] || 'view:' + item));
+  });
+  o.setAttribute('aria-expanded', 'false'); box.appendChild(list);
+}
+</script>

@@ -18,7 +18,7 @@ Map and recipe are learned in a setup pass in the same job, from an instance tha
 ## Conditions
 - **open**: the application is running and has been looked at once before the request.
 - **restart**: the application was closed and started again; nothing was read from this instance.
-- **stale**: restart, and what was saved is out of date. Real change where one exists (Calculator: learned in standard mode, then left in scientific mode. The Electron fixture: a second build with controls moved and one renamed). Otherwise simulated, and labelled so: every stored position shifted by one place, and one stored name per task replaced by a label that no longer exists.
+- **stale**: restart, and what was saved is out of date. Real change where one exists (Calculator: learned in standard mode, then left in scientific mode. The Electron fixture: a second build with controls moved and one renamed). Otherwise simulated, and labelled so: every stored position shifted by one place; in the recipe the first stored name of the task, and in the map that same name when the task has more than one step, replaced by a label that no longer exists (a one-step task keeps its map name, or the trust control would have nothing to trust).
 
 ## Measures
 Outcome per try, decided from the application's own file or settings: finished; wrong (something changed that was not asked for, or a different result); refused (stopped on purpose); not found. Time from the request to the confirmed result. Setup time, stored bytes, uses needed to repay. Idle processor time and memory with nothing loaded, with the map loaded, and with a live picture held. Any change of the front application or the pointer during a try, sampled every few milliseconds.
