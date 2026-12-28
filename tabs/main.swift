@@ -64,7 +64,7 @@ func trial(_ arm: String, _ when: String, _ rep: Int) -> [String: Any] {
         var gap = 0.0, said = "pressed"; let t = now()
         func late() { if when == "late" { gate.signal(); group.wait() } }
         if when == "random" { gate.signal() }
-        func right() -> Bool { (get(s.app, kAXMainWindowAttribute) as! El?).map { shown($0) == path("a") } ?? false }
+        func right() -> Bool { (get(s.app, kAXMainWindowAttribute) as! El?).map { shown($0).hasSuffix("/tabs/a/same.txt") } ?? false }
         switch arm {
         case "window", "doc":
             let ok = arm == "window" ? get(s.app, kAXMainWindowAttribute) != nil : right()

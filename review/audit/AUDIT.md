@@ -1,6 +1,6 @@
 # CUA lane audit • Prana and the blind computer-use work
 
-**Keep CUA on the project. Change its next assignment.** Claude has earned confidence as an experimentalist. The current comparison supports a set of promising mechanisms. It does not establish a safe combined implementation. The next deliverable should connect the durable device to one real workflow and prove what happens when the workflow stops halfway.
+**Keep CUA on the project. Run the audit fixes and comparative research in parallel.** Claude has earned confidence as an experimentalist. The current comparison supports a set of promising mechanisms. It does not establish a safe combined implementation. The next deliverable should connect the durable device to one real workflow and prove what happens when the workflow stops halfway.
 
 Reviewed the [supplied revision](https://github.com/bogusyogi/computer-use-lab/tree/974efe999cd1e32922fa86dd5cec742ddc037b86) and audited [the newer comparison](https://github.com/bogusyogi/computer-use-lab/tree/5da58495b050c3d80116d30f6f74695893b18918) including its new speech results. [Prior blind baseline](https://github.com/bogusyogi/computer-use-lab/tree/3fe88222369082b334303a860a87a2d4f334e5e8/edition-16). This public report covers the CUA experiments. No other lane, live Prana installation or upstream RightKit checkout was examined.
 
@@ -80,7 +80,7 @@ Before crediting the map, measure matched safety, retained completions, setup co
 
 - In maps.json the saved arm completed 180/300 and correctly abstained on 120 changed-document cases. Warm had the same split. The reported known-route speed improvement is useful. “Every task completed” needs that denominator.
 - I confirmed all 80 saved TextEdit trials reached the expected file bytes. Median post-relaunch time fell from 4,388 to 588 ms on Intel and 900 to 579 ms on Apple silicon. While already warm, saved was slightly slower on both. The timed interval in [macmap/main.swift 93–122](https://github.com/bogusyogi/computer-use-lab/blob/5da58495b050c3d80116d30f6f74695893b18918/macmap/main.swift#L93-L122) begins after startup. The build and menu-change tests alter cached metadata, not the installed build. These prove useful cache behavior on one workflow.
-- Run four matched arms with live discovery, saved metadata only, recipe only and both. Predeclare expected reuse, measure setup and invalidation, include read/egress and focus/pointer counters, and test unseen app families. Use approved OS metadata for closed applications. Avoid launching every installed app to crawl its tree. Defer embeddings until retrieval errors on unseen tasks justify them.
+- Run four matched arms with live discovery, saved metadata only, recipe only and both. Predeclare expected reuse, measure setup and invalidation, include read/egress and focus/pointer counters, and test unseen app families. Use approved OS metadata for closed applications. Avoid launching every installed app to crawl its tree. Compare embeddings with lexical retrieval on unseen tasks, including absent targets.
 
 ### Two corrections to the coverage ledger
 
@@ -89,7 +89,7 @@ Before crediting the map, measure matched safety, retained completions, setup co
 
 ## Recommended priority
 
-Keep the agent and the independent evidence. Shift the next milestone from comparing more tools to establishing one durable, testable implementation of the Prana task boundary. Give highest priority to concurrent approval, same-object meaning, same-window tab safety and recovery after partial completion. No new model training or private repository access is needed for these tests.
+Keep the agent and the independent evidence. Continue all tool and model comparisons, including [NOCA](NOCA-CUA.md), while testing a durable implementation of the Prana task boundary. Give highest priority to concurrent approval, same-object meaning, same-window tab safety and recovery after partial completion. No new model training or private repository access is needed for these tests.
 
 ## Reproduction and limits
 

@@ -80,7 +80,10 @@ def rules(said):
         out+=s
     return (out,'known') if out else (None,'unknown')
 VERBS=['open_app','open_browser','go','search','click','back','forward','reload','new_tab','close_tab','switch_tab','scroll','type','copy','paste','undo','screenshot','new_item','volume','agent','nothing']
-SCHEMA=dict(type='array',minItems=1,maxItems=6,items=dict(type='array',minItems=1,maxItems=2,prefixItems=[dict(enum=VERBS),dict(anyOf=[dict(type='string'),dict(type='integer')])]))
+# Each verb may only have the argument it needs. The first round let a model add one where none belongs, and counted that against it.
+NEED=dict(open_app='string',go='string',search='string',type='string',click='integer',switch_tab='integer',scroll=['up','down'],volume=['up','down','mute'])
+one=lambda v:dict(type='array',minItems=2,maxItems=2,prefixItems=[dict(const=v),dict(enum=NEED[v]) if isinstance(NEED[v],list) else dict(type=NEED[v])]) if v in NEED else dict(type='array',minItems=1,maxItems=1,prefixItems=[dict(const=v)])
+SCHEMA=dict(type='array',minItems=1,maxItems=6,items=dict(anyOf=[one(v) for v in VERBS]))
 SHOTS=[('open the browser and go to Wikipedia','[["open_browser"],["go","wikipedia.org"]]'),('could you search for cheap tents and open the second one','[["search","cheap tents"],["click",2]]'),('open Slack, no wait, open Teams','[["open_app","teams"]]'),('no, the other one','[["agent"]]'),("I'll open the window when I get home",'[["nothing"]]'),("don't close that yet",'[["nothing"]]'),('reply to the last email and say yes','[["agent"]]'),('make a new note and type buy milk','[["new_item"],["type","buy milk"]]')]
 def ask(port,said,before):
     from urllib.request import Request,urlopen
