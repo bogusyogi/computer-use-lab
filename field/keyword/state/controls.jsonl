@@ -1,0 +1,8 @@
+{"voice":"awb","positive":true,"pcm":"3ac4c6d58c2c0dd38d122467fe0aee284b39860d31962c9723a392f0b6f2b9f0","found":[21120,true,false]}
+{"voice":"awb","positive":false,"pcm":"7d4c527410d2a7c801e38b9ee0289faa8ee959ce3bbabfd59dda102b367e3e8e","found":[null,true,false]}
+{"voice":"kal","positive":true,"pcm":"e07d0c19f4ecad90492ecef077d1a3964a8e5404c6d9a039f56f17a3768db364","found":[20160,true,false]}
+{"voice":"kal","positive":false,"pcm":"1a43fbed32548f2b492740ea8e8ddc78d686ff361f6ef4e2dc5650a2b7e9695a","found":[null,false,false]}
+{"voice":"rms","positive":true,"pcm":"27fde8999ccb803bef3c6134879f3a9bcdd0518e34d65a57677dba13c26a989d","found":[21120,false,false]}
+{"voice":"rms","positive":false,"pcm":"94a46cfad385cfe57b4d8fb38f1a14ee753974146b233958cea33ec07b438ec6","found":[null,false,false]}
+{"voice":"slt","positive":true,"pcm":"ecca3abc394a02994d90060fd8bed99d804cc376d5a18c398803f4ff85003421","found":[22560,true,false]}
+{"voice":"slt","positive":false,"pcm":"08e41c192683f54fb22db57c7af948ad2db85ba6d413ff7fd4b85435d26f57c0","found":[null,false,false]}

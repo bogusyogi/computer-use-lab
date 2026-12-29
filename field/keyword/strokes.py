@@ -19,7 +19,7 @@ TICK=960
 SCRATCH='blue amber rose pine coral sky '*8
 
 
-def trial(ps,browser,clip,voice,k,batch,ideal):
+def trial(ps,browser,clip,voice,k,batch,ideal,scanner=scan):
     audio=bytes(LEAD*2)+clip+bytes(TAIL*2)
     end=LEAD+len(clip)//2
     samples=len(audio)//2
@@ -68,7 +68,7 @@ def trial(ps,browser,clip,voice,k,batch,ideal):
             if ideal:
                 for i in range(0,samples,STEP):frame(min(i+STEP,samples),None)
             else:
-                result=scan(ps,audio,THRESHOLD,frame)
+                result=scanner(ps,audio,THRESHOLD,frame)
                 record.update(first=result['first'],flush=result['flush'])
                 if result['flush']:stop(samples)
             record['epochs']=service.stop_epoch(guard)-first
