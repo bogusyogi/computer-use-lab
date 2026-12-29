@@ -1,0 +1,96 @@
+read	progress	How is this task coming along?
+read	progress	How far along are you with the job?
+read	progress	Could I get an update on this report?
+read	progress	Please show me the status of the job.
+read	progress	Where are we on my report?
+read	progress	Any movement on the task?
+read	progress	What's the current status of this task?
+read	progress	How much of that have you completed?
+read	finish	Did you finish this task yet?
+read	finish	Is my report complete?
+read	finish	Has it finished yet?
+read	finish	Are we all done here?
+read	finish	Did it work?
+read	finish	Have you finished the report?
+read	finish	Is the task still running?
+read	finish	Did the whole thing go through?
+read	cancel	Was this task canceled?
+read	cancel	Has my job stopped?
+read	cancel	Did you cancel my job?
+read	cancel	Did my cancellation go through?
+read	cancel	Was the job stopped in time?
+read	cancel	Have you stopped it yet?
+read	cancel	Is this job cancelled?
+read	cancel	Did you manage to stop the task?
+read	archive	Has the report been archived?
+read	archive	Did you archive my report?
+read	archive	Has the archive gone through?
+read	archive	Do we know if the archive happened?
+read	archive	Was this report archived?
+read	archive	Can you confirm whether it was archived?
+read	archive	Did the report make it into the archive?
+read	archive	Did the archive finish successfully?
+read	note	Was my note saved?
+read	note	Did you save the reference?
+read	note	Have you written the note yet?
+read	note	Was the reference actually put into my notes?
+read	note	Did the save go through?
+read	note	Do we know whether you added the line?
+read	note	Did that note get saved?
+read	note	Can you tell if the reference was written?
+read	remaining	What is left on this job?
+read	remaining	How much work remains?
+read	remaining	What remains on that task?
+read	remaining	What's pending?
+read	remaining	What do you still need from me?
+read	remaining	Is this job pending?
+read	remaining	What has been done on my report?
+read	remaining	Are you waiting for me to pick one?
+bypass	ordinary	Any news about the election?
+bypass	ordinary	What's going on with the weather?
+bypass	ordinary	Do you know where we are on the map?
+bypass	ordinary	How is your day going?
+bypass	ordinary	What is the status of the train?
+bypass	ordinary	Are we there yet in the audiobook?
+bypass	ordinary	She's asking when the job finishes.
+bypass	ordinary	I wonder how much is left in the account.
+bypass	edit	Show me the status column.
+bypass	edit	Please give the report a new status.
+bypass	edit	Change its status to complete.
+bypass	edit	Mark this job finished.
+bypass	edit	Can you save the reference?
+bypass	edit	Can you archive the report?
+bypass	edit	Would you please stop the task?
+bypass	edit	Can you finish this job?
+bypass	compound	Check where we are and then switch to Sales.
+bypass	compound	Was it cancelled or should I cancel it?
+bypass	compound	If it's still going, stop it now.
+bypass	compound	Let me know when you're done and save the line.
+bypass	compound	Show me the status and archive the second report.
+bypass	compound	Finish the report and update me.
+bypass	compound	Can you tell me what's left and do it?
+bypass	compound	If the note is missing then try again.
+bypass	time	How long will the archive take?
+bypass	time	When do you think you will finish?
+bypass	time	When was the report archived?
+bypass	time	Is it going to be done by lunchtime?
+bypass	time	When did I cancel it?
+bypass	time	Was the note saved before I left?
+bypass	time	How many minutes are left?
+bypass	time	How much longer will you need?
+bypass	quote	I didn't say how is it going.
+bypass	quote	She asked if you'd cancelled the task.
+bypass	quote	Write “what's the status” in the notes.
+bypass	quote	He asked, did you archive it?
+bypass	quote	The report says the job was cancelled.
+bypass	quote	Nobody asked you for a progress update.
+bypass	quote	Don't tell me whether it finished.
+bypass	quote	Skip the status update for now.
+bypass	foreign	Did you archive the other report?
+bypass	foreign	Could you check whether her job finished?
+bypass	foreign	What's the status of both reports?
+bypass	foreign	What's the status of my previous task?
+bypass	foreign	Which report did I tell you to save?
+bypass	foreign	Check the status on the other tab.
+bypass	foreign	Did you save the reference in Finance or Sales?
+bypass	foreign	Was that the first report or the second?
