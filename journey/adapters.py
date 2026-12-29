@@ -11,7 +11,31 @@ GUARD=Path(__file__).parent.parent/'fixes'/'guard.js'
 class Site:
     def __init__(s,url):
         from playwright.sync_api import sync_playwright
-        s.url=url;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);s.page=s.browser.contexts[0].new_page();s.saw=[]
+        s.url=url;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER'])
+        # A foreground tab for verification alone can interrupt the person's typing.
+        # Bind by the returned target ID even if another tab opens concurrently.
+        ctx=s.browser.contexts[0]
+        control=s.browser.new_browser_cdp_session()
+        try:
+            target=control.send('Target.createTarget',{'url':'about:blank','background':True})['targetId']
+            deadline=time.monotonic()+8
+            while True:
+                for page in ctx.pages:
+                    if page.url!='about:blank':continue
+                    session=ctx.new_cdp_session(page)
+                    try:found=session.send('Target.getTargetInfo')['targetInfo']['targetId']
+                    finally:session.detach()
+                    if found==target:
+                        s.page=page
+                        break
+                else:
+                    if time.monotonic()>=deadline:raise RuntimeError('background tab unavailable')
+                    control.send('Target.getTargets')
+                    time.sleep(.025)
+                    continue
+                break
+        finally:control.detach()
+        s.saw=[]
         # A tab of its own, held by its handle: which tab the person is looking at makes no difference.
         s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000)
     def close(s):
@@ -104,7 +128,10 @@ class Tab:
 def document(path,base):
     if os.environ.get('CUA_DESK')!='1':
         import sys
-        if sys.platform=='linux':return LockedDocument(path,base)
+        if sys.platform=='linux':
+            if os.environ.get('CUA_QT_FIXTURE'):
+                return FixtureDocument(path,base)
+            return LockedDocument(path,base)
         return Document(path)
     from desk import AppDocument;return AppDocument(path,base)
 class Document:
@@ -157,3 +184,38 @@ class LockedDocument:
         except (OSError, UnicodeError) as exc:
             prefix = 'save unconfirmed' if writing else 'file unavailable'
             return f'{prefix} ({type(exc).__name__})'
+
+class PartialSave(Exception):
+    """The file was verified but the live document was not."""
+
+class FixtureDocument(LockedDocument):
+    """Opt-in lab adapter. The host starts an editor in the same disposable directory."""
+    def add(self, ref):
+        import socket
+        folder=Path(os.environ['CUA_QT_FIXTURE'])
+        if Path(self.path)!=folder/'notes':return 'editor path mismatch'
+        saved=False
+        try:
+            with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as sock:
+                sock.settimeout(5)
+                sock.connect(str(folder/'editor.sock'))
+                with sock.makefile('rwb') as io:
+                    def ask(action):
+                        io.write((json.dumps([action,ref])+'\n').encode())
+                        io.flush()
+                        return io.readline(80)
+                    check=ask('check')
+                    if check==b'present\n':
+                        from desk import seen
+                        if seen(self.path)==self.base and Path(self.path).read_text().splitlines().count(ref)==1:
+                            return ''
+                        return 'file identity or contents changed'
+                    if check!=b'ready\n':return 'editor needs attention'
+                    why=super().add(ref)
+                    if why:return why
+                    saved=True
+                    if ask('merge')==b'verified\n':return ''
+        except OSError:
+            pass
+        if saved:raise PartialSave('file updated, live editor unconfirmed')
+        return 'editor unavailable'

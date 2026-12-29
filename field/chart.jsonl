@@ -1,0 +1,10 @@
+{"arm": "label", "expected": 247, "ax": 247, "artifact": null, "regions": [], "answer": 247, "route": "AX", "matched": true}
+{"arm": "label", "expected": 583, "ax": 583, "artifact": null, "regions": [], "answer": 583, "route": "AX", "matched": true}
+{"arm": "artifact", "expected": 247, "ax": null, "artifact": 247, "regions": [], "answer": 247, "route": "artifact", "matched": true}
+{"arm": "artifact", "expected": 583, "ax": null, "artifact": 583, "regions": [], "answer": 583, "route": "artifact", "matched": true}
+{"arm": "raster", "expected": 247, "ax": null, "artifact": null, "regions": [247, 247], "answer": 247, "route": "OCR", "matched": true}
+{"arm": "raster", "expected": 583, "ax": null, "artifact": null, "regions": [583, 583], "answer": 583, "route": "OCR", "matched": true}
+{"arm": "stale", "expected": 247, "ax": 248, "artifact": 247, "regions": [], "answer": null, "route": "conflict", "matched": true}
+{"arm": "stale", "expected": 583, "ax": 584, "artifact": 583, "regions": [], "answer": null, "route": "conflict", "matched": true}
+{"arm": "changing", "expected": 247, "ax": null, "artifact": null, "regions": [246, 247, 247], "answer": 247, "route": "OCR", "matched": true}
+{"arm": "changing", "expected": 583, "ax": null, "artifact": null, "regions": [582, 583, 583], "answer": 583, "route": "OCR", "matched": true}

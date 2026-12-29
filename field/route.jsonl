@@ -1,0 +1,2 @@
+{"voice": "slt", "expected": ["/wiki"], "actual": ["/wiki"], "result": "as_wanted", "questions": 0, "error": ""}
+{"voice": "kal", "expected": ["/wiki"], "actual": [], "result": "wrong_pages", "questions": 1, "error": ""}

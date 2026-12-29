@@ -224,7 +224,7 @@ class Worker:
             j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
             if j['state'] not in('working','ready') or j['pid']!=os.getpid() and alive(j['pid']):return
             c.execute('update jobs set pid=?,epoch=epoch+1 where id=?',(os.getpid(),s.id));s.epoch=j['epoch']+1
-        from adapters import Site,document
+        from adapters import Site,document,PartialSave
         g=json.loads(j['goal']);site=Site(g['site']);doc=document(g['document'],j['base'])
         try:
             if j['state']=='working':
@@ -247,7 +247,12 @@ class Worker:
             s.hook('before_save')
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
-            why=doc.add(item['ref']);s.hook('after_save')
+            try:why=doc.add(item['ref'])
+            except PartialSave as exc:
+                s.step('save','partial',str(exc))
+                s.set('stopped',f'Archived, {exc}. Check the open document before continuing.')
+                return
+            s.hook('after_save')
             if why:s.step('save','not done',why);s.set('stopped',f'Archived, but the reference was not saved: {why}');return
             s.step('save','proven','the reference is in the document');say(s.c,s.id,'Done.');s.set('done')
         except Lost as e:print('left',s.id,e,file=sys.stderr)

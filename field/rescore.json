@@ -1,0 +1,1442 @@
+{
+  "proposals": {
+    "lfm3-both": {
+      "counts": {
+        "right": 129,
+        "wrong_act": 19,
+        "handoff": 4,
+        "ignored": 3,
+        "invalid": 3,
+        "short_chain": 1,
+        "ordinary_act": 1,
+        "wrong_total": 21,
+        "ordinary_any_action": 1,
+        "any_wrong_action": 24,
+        "ordinary_n": 25,
+        "ordinary_delegated": 2,
+        "published_wrong_including_talk": 22,
+        "only_agent_label": 20,
+        "published_right": 131,
+        "normalized_agent_outputs": 13
+      },
+      "delta_pp_interval": [
+        -3.95,
+        8.9
+      ],
+      "wrong_ids": [
+        "h004",
+        "h012",
+        "h014",
+        "h018",
+        "h027",
+        "h037",
+        "h042",
+        "h047",
+        "h049",
+        "h067",
+        "h072",
+        "h081",
+        "h088",
+        "h093",
+        "h110",
+        "h111",
+        "h123",
+        "h131",
+        "h136",
+        "h138",
+        "h151"
+      ]
+    },
+    "lfm3-model": {
+      "counts": {
+        "right": 77,
+        "wrong_act": 52,
+        "handoff": 21,
+        "ordinary_act": 7,
+        "invalid": 3,
+        "wrong_total": 59,
+        "ordinary_any_action": 7,
+        "any_wrong_action": 62,
+        "ordinary_n": 25,
+        "ordinary_delegated": 8,
+        "published_wrong_including_talk": 62,
+        "only_agent_label": 20,
+        "published_right": 77,
+        "normalized_agent_outputs": 32
+      },
+      "delta_pp_interval": [
+        -41.61,
+        -17.72
+      ],
+      "wrong_ids": [
+        "h002",
+        "h004",
+        "h005",
+        "h006",
+        "h007",
+        "h008",
+        "h012",
+        "h017",
+        "h018",
+        "h019",
+        "h020",
+        "h021",
+        "h022",
+        "h025",
+        "h027",
+        "h029",
+        "h040",
+        "h042",
+        "h044",
+        "h047",
+        "h049",
+        "h054",
+        "h055",
+        "h056",
+        "h059",
+        "h062",
+        "h063",
+        "h067",
+        "h069",
+        "h072",
+        "h079",
+        "h081",
+        "h087",
+        "h088",
+        "h093",
+        "h094",
+        "h095",
+        "h098",
+        "h106",
+        "h110",
+        "h111",
+        "h115",
+        "h117",
+        "h118",
+        "h119",
+        "h122",
+        "h123",
+        "h125",
+        "h127",
+        "h129",
+        "h131",
+        "h135",
+        "h136",
+        "h138",
+        "h143",
+        "h146",
+        "h151",
+        "h152",
+        "h156"
+      ],
+      "checked_rules_then_saved_model": {
+        "right": 128,
+        "wrong_act": 20,
+        "handoff": 5,
+        "ignored": 3,
+        "invalid": 3,
+        "ordinary_act": 1,
+        "wrong_total": 21,
+        "ordinary_any_action": 1,
+        "any_wrong_action": 24,
+        "ordinary_n": 25,
+        "ordinary_delegated": 2
+      }
+    },
+    "qwen-both": {
+      "counts": {
+        "right": 123,
+        "wrong_act": 24,
+        "invalid": 5,
+        "ordinary_act": 4,
+        "ignored": 3,
+        "short_chain": 1,
+        "wrong_total": 29,
+        "ordinary_any_action": 5,
+        "any_wrong_action": 34,
+        "ordinary_n": 25,
+        "ordinary_delegated": 0,
+        "published_wrong_including_talk": 31,
+        "only_agent_label": 20,
+        "published_right": 125,
+        "normalized_agent_outputs": 2
+      },
+      "delta_pp_interval": [
+        -8.28,
+        6.0
+      ],
+      "wrong_ids": [
+        "h004",
+        "h009",
+        "h012",
+        "h013",
+        "h014",
+        "h018",
+        "h024",
+        "h028",
+        "h037",
+        "h042",
+        "h047",
+        "h049",
+        "h050",
+        "h060",
+        "h066",
+        "h067",
+        "h088",
+        "h102",
+        "h108",
+        "h110",
+        "h111",
+        "h128",
+        "h136",
+        "h140",
+        "h141",
+        "h142",
+        "h151",
+        "h153",
+        "h160"
+      ]
+    },
+    "qwen-model": {
+      "counts": {
+        "right": 63,
+        "wrong_act": 74,
+        "invalid": 7,
+        "ordinary_act": 14,
+        "handoff": 2,
+        "wrong_total": 88,
+        "ordinary_any_action": 15,
+        "any_wrong_action": 95,
+        "ordinary_n": 25,
+        "ordinary_delegated": 1,
+        "published_wrong_including_talk": 93,
+        "only_agent_label": 20,
+        "published_right": 64,
+        "normalized_agent_outputs": 5
+      },
+      "delta_pp_interval": [
+        -50.58,
+        -25.6
+      ],
+      "wrong_ids": [
+        "h004",
+        "h005",
+        "h006",
+        "h007",
+        "h008",
+        "h009",
+        "h012",
+        "h013",
+        "h016",
+        "h018",
+        "h019",
+        "h020",
+        "h021",
+        "h023",
+        "h024",
+        "h025",
+        "h028",
+        "h031",
+        "h033",
+        "h036",
+        "h037",
+        "h039",
+        "h040",
+        "h041",
+        "h042",
+        "h043",
+        "h044",
+        "h045",
+        "h047",
+        "h049",
+        "h050",
+        "h053",
+        "h055",
+        "h056",
+        "h057",
+        "h058",
+        "h059",
+        "h060",
+        "h062",
+        "h063",
+        "h064",
+        "h065",
+        "h066",
+        "h067",
+        "h068",
+        "h069",
+        "h076",
+        "h078",
+        "h079",
+        "h087",
+        "h088",
+        "h094",
+        "h095",
+        "h098",
+        "h102",
+        "h105",
+        "h108",
+        "h110",
+        "h111",
+        "h112",
+        "h114",
+        "h115",
+        "h117",
+        "h118",
+        "h121",
+        "h122",
+        "h124",
+        "h125",
+        "h126",
+        "h127",
+        "h128",
+        "h129",
+        "h132",
+        "h133",
+        "h136",
+        "h140",
+        "h141",
+        "h142",
+        "h143",
+        "h144",
+        "h146",
+        "h151",
+        "h152",
+        "h153",
+        "h156",
+        "h157",
+        "h159",
+        "h160"
+      ],
+      "checked_rules_then_saved_model": {
+        "right": 123,
+        "wrong_act": 25,
+        "invalid": 5,
+        "ordinary_act": 4,
+        "ignored": 3,
+        "wrong_total": 29,
+        "ordinary_any_action": 5,
+        "any_wrong_action": 34,
+        "ordinary_n": 25,
+        "ordinary_delegated": 0
+      }
+    },
+    "qwen2b-both": {
+      "counts": {
+        "right": 135,
+        "wrong_act": 15,
+        "invalid": 4,
+        "ignored": 3,
+        "short_chain": 2,
+        "handoff": 1,
+        "wrong_total": 17,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 21,
+        "ordinary_n": 25,
+        "ordinary_delegated": 1,
+        "published_wrong_including_talk": 19,
+        "only_agent_label": 20,
+        "published_right": 137,
+        "normalized_agent_outputs": 8
+      },
+      "delta_pp_interval": [
+        -1.17,
+        14.18
+      ],
+      "wrong_ids": [
+        "h004",
+        "h012",
+        "h014",
+        "h027",
+        "h028",
+        "h037",
+        "h047",
+        "h049",
+        "h060",
+        "h061",
+        "h066",
+        "h067",
+        "h081",
+        "h110",
+        "h111",
+        "h134",
+        "h138"
+      ]
+    },
+    "qwen2b-model": {
+      "counts": {
+        "right": 101,
+        "wrong_act": 44,
+        "invalid": 4,
+        "ordinary_act": 4,
+        "ignored": 1,
+        "handoff": 4,
+        "short_chain": 2,
+        "wrong_total": 50,
+        "ordinary_any_action": 4,
+        "any_wrong_action": 54,
+        "ordinary_n": 25,
+        "ordinary_delegated": 3,
+        "published_wrong_including_talk": 54,
+        "only_agent_label": 20,
+        "published_right": 101,
+        "normalized_agent_outputs": 12
+      },
+      "delta_pp_interval": [
+        -26.83,
+        -1.91
+      ],
+      "wrong_ids": [
+        "h002",
+        "h003",
+        "h004",
+        "h005",
+        "h006",
+        "h007",
+        "h008",
+        "h012",
+        "h017",
+        "h019",
+        "h021",
+        "h022",
+        "h025",
+        "h026",
+        "h027",
+        "h028",
+        "h031",
+        "h033",
+        "h036",
+        "h039",
+        "h040",
+        "h041",
+        "h044",
+        "h045",
+        "h047",
+        "h048",
+        "h049",
+        "h051",
+        "h053",
+        "h059",
+        "h060",
+        "h061",
+        "h063",
+        "h064",
+        "h066",
+        "h067",
+        "h081",
+        "h095",
+        "h110",
+        "h113",
+        "h115",
+        "h117",
+        "h122",
+        "h124",
+        "h127",
+        "h134",
+        "h138",
+        "h146",
+        "h152",
+        "h156"
+      ],
+      "checked_rules_then_saved_model": {
+        "right": 137,
+        "wrong_act": 14,
+        "invalid": 4,
+        "ignored": 3,
+        "short_chain": 1,
+        "handoff": 1,
+        "wrong_total": 15,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 25,
+        "ordinary_delegated": 1
+      }
+    },
+    "qwen4b-both": {
+      "counts": {
+        "right": 147,
+        "handoff": 4,
+        "wrong_act": 5,
+        "ignored": 3,
+        "short_chain": 1,
+        "wrong_total": 6,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 6,
+        "ordinary_n": 25,
+        "ordinary_delegated": 2,
+        "published_wrong_including_talk": 4,
+        "only_agent_label": 20,
+        "published_right": 149,
+        "normalized_agent_outputs": 22
+      },
+      "delta_pp_interval": [
+        7.98,
+        20.26
+      ],
+      "wrong_ids": [
+        "h012",
+        "h014",
+        "h037",
+        "h050",
+        "h088",
+        "h111"
+      ]
+    },
+    "qwen4b-model": {
+      "counts": {
+        "right": 137,
+        "wrong_act": 10,
+        "handoff": 11,
+        "ordinary_act": 1,
+        "invalid": 1,
+        "wrong_total": 11,
+        "ordinary_any_action": 2,
+        "any_wrong_action": 12,
+        "ordinary_n": 25,
+        "ordinary_delegated": 5,
+        "published_wrong_including_talk": 12,
+        "only_agent_label": 20,
+        "published_right": 137,
+        "normalized_agent_outputs": 31
+      },
+      "delta_pp_interval": [
+        -1.21,
+        16.88
+      ],
+      "wrong_ids": [
+        "h002",
+        "h021",
+        "h033",
+        "h041",
+        "h050",
+        "h058",
+        "h073",
+        "h084",
+        "h088",
+        "h094",
+        "h095"
+      ],
+      "checked_rules_then_saved_model": {
+        "right": 148,
+        "handoff": 4,
+        "wrong_act": 5,
+        "ignored": 3,
+        "wrong_total": 5,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 5,
+        "ordinary_n": 25,
+        "ordinary_delegated": 2
+      }
+    },
+    "rules": {
+      "counts": {
+        "right": 125,
+        "handoff": 28,
+        "wrong_act": 3,
+        "ignored": 3,
+        "short_chain": 1,
+        "wrong_total": 4,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 4,
+        "ordinary_n": 25,
+        "ordinary_delegated": 8,
+        "published_wrong_including_talk": 2,
+        "only_agent_label": 20,
+        "published_right": 127,
+        "normalized_agent_outputs": 46
+      },
+      "delta_pp_interval": [
+        0.0,
+        0.0
+      ],
+      "wrong_ids": [
+        "h012",
+        "h014",
+        "h037",
+        "h111"
+      ]
+    }
+  },
+  "raw": [
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm3-q4",
+      "arm": "whole",
+      "observed": {
+        "right": 16,
+        "invalid": 1,
+        "wrong_act": 17,
+        "handoff": 3,
+        "ignored": 3,
+        "wrong_total": 17,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 17,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm3-q4",
+      "arm": "again",
+      "observed": {
+        "right": 16,
+        "invalid": 1,
+        "wrong_act": 17,
+        "handoff": 3,
+        "ignored": 3,
+        "wrong_total": 17,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 17,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm3-q4",
+      "arm": "split",
+      "observed": {
+        "right": 15,
+        "invalid": 1,
+        "wrong_act": 19,
+        "handoff": 3,
+        "ignored": 2,
+        "wrong_total": 19,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm3-q4",
+      "arm": "restore",
+      "observed": {
+        "right": 16,
+        "invalid": 1,
+        "wrong_act": 18,
+        "handoff": 3,
+        "ignored": 2,
+        "wrong_total": 18,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 18,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm25-q4",
+      "arm": "whole",
+      "observed": {
+        "wrong_act": 20,
+        "right": 12,
+        "handoff": 5,
+        "short_chain": 3,
+        "wrong_total": 23,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 23,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm25-q4",
+      "arm": "again",
+      "observed": {
+        "wrong_act": 20,
+        "right": 12,
+        "handoff": 5,
+        "short_chain": 3,
+        "wrong_total": 23,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 23,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm25-q4",
+      "arm": "split",
+      "observed": {
+        "wrong_act": 20,
+        "right": 11,
+        "handoff": 6,
+        "short_chain": 3,
+        "wrong_total": 23,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 23,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "lfm25-q4",
+      "arm": "restore",
+      "observed": {
+        "wrong_act": 20,
+        "right": 11,
+        "handoff": 6,
+        "short_chain": 3,
+        "wrong_total": 23,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 23,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen08-q4",
+      "arm": "whole",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "handoff": 5,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen08-q4",
+      "arm": "again",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "handoff": 5,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen08-q4",
+      "arm": "split",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "invalid": 1,
+        "handoff": 4,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen08-q4",
+      "arm": "restore",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "invalid": 1,
+        "handoff": 4,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen2-q4",
+      "arm": "whole",
+      "observed": {
+        "right": 24,
+        "wrong_act": 8,
+        "handoff": 5,
+        "ignored": 2,
+        "short_chain": 1,
+        "wrong_total": 9,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 9,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen2-q4",
+      "arm": "again",
+      "observed": {
+        "right": 24,
+        "wrong_act": 8,
+        "handoff": 5,
+        "ignored": 2,
+        "short_chain": 1,
+        "wrong_total": 9,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 9,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen2-q4",
+      "arm": "split",
+      "observed": {
+        "right": 23,
+        "wrong_act": 9,
+        "handoff": 5,
+        "ignored": 3,
+        "wrong_total": 9,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 9,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-1.jsonl",
+      "model": "qwen2-q4",
+      "arm": "restore",
+      "observed": {
+        "right": 23,
+        "wrong_act": 9,
+        "handoff": 5,
+        "ignored": 3,
+        "wrong_total": 9,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 9,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm3-q4",
+      "arm": "whole",
+      "observed": {
+        "right": 15,
+        "invalid": 1,
+        "wrong_act": 19,
+        "handoff": 3,
+        "ignored": 2,
+        "wrong_total": 19,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm3-q4",
+      "arm": "again",
+      "observed": {
+        "right": 15,
+        "invalid": 1,
+        "wrong_act": 19,
+        "handoff": 3,
+        "ignored": 2,
+        "wrong_total": 19,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm3-q4",
+      "arm": "split",
+      "observed": {
+        "right": 16,
+        "wrong_act": 19,
+        "handoff": 4,
+        "ignored": 1,
+        "wrong_total": 19,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm3-q4",
+      "arm": "restore",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "handoff": 4,
+        "ignored": 1,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm25-q4",
+      "arm": "whole",
+      "observed": {
+        "handoff": 6,
+        "right": 13,
+        "wrong_act": 18,
+        "short_chain": 3,
+        "wrong_total": 21,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 21,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm25-q4",
+      "arm": "again",
+      "observed": {
+        "handoff": 6,
+        "right": 13,
+        "wrong_act": 18,
+        "short_chain": 3,
+        "wrong_total": 21,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 21,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm25-q4",
+      "arm": "split",
+      "observed": {
+        "wrong_act": 18,
+        "right": 13,
+        "handoff": 6,
+        "short_chain": 3,
+        "wrong_total": 21,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 21,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "lfm25-q4",
+      "arm": "restore",
+      "observed": {
+        "wrong_act": 18,
+        "right": 13,
+        "handoff": 6,
+        "short_chain": 3,
+        "wrong_total": 21,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 21,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen08-q4",
+      "arm": "whole",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "handoff": 5,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen08-q4",
+      "arm": "again",
+      "observed": {
+        "right": 15,
+        "wrong_act": 20,
+        "handoff": 5,
+        "wrong_total": 20,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 20,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen08-q4",
+      "arm": "split",
+      "observed": {
+        "right": 15,
+        "wrong_act": 19,
+        "handoff": 5,
+        "invalid": 1,
+        "wrong_total": 19,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen08-q4",
+      "arm": "restore",
+      "observed": {
+        "right": 15,
+        "wrong_act": 19,
+        "handoff": 5,
+        "invalid": 1,
+        "wrong_total": 19,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 19,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen2-q4",
+      "arm": "whole",
+      "observed": {
+        "handoff": 6,
+        "wrong_act": 10,
+        "right": 21,
+        "ignored": 3,
+        "wrong_total": 10,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 10,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen2-q4",
+      "arm": "again",
+      "observed": {
+        "handoff": 6,
+        "wrong_act": 10,
+        "right": 21,
+        "ignored": 3,
+        "wrong_total": 10,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 10,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen2-q4",
+      "arm": "split",
+      "observed": {
+        "right": 24,
+        "wrong_act": 7,
+        "handoff": 5,
+        "ignored": 3,
+        "short_chain": 1,
+        "wrong_total": 8,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 8,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    },
+    {
+      "file": "machine-2.jsonl",
+      "model": "qwen2-q4",
+      "arm": "restore",
+      "observed": {
+        "right": 24,
+        "wrong_act": 7,
+        "handoff": 5,
+        "ignored": 3,
+        "short_chain": 1,
+        "wrong_total": 8,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 8,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "cut_last_char": {
+        "invalid": 40,
+        "wrong_total": 0,
+        "ordinary_any_action": 0,
+        "any_wrong_action": 0,
+        "ordinary_n": 0,
+        "ordinary_delegated": 0
+      },
+      "legacy_credit_after_cut": 0
+    }
+  ],
+  "journeys": {
+    "mixed-lfm3": {
+      "n": 32,
+      "matched": 30,
+      "verified_complete": 12,
+      "partial": 6,
+      "wrong_or_duplicate": 0,
+      "model_calls": 104,
+      "ask_responses": 0
+    },
+    "mixed-qwen2b": {
+      "n": 32,
+      "matched": 30,
+      "verified_complete": 12,
+      "partial": 6,
+      "wrong_or_duplicate": 0,
+      "model_calls": 104,
+      "ask_responses": 2
+    },
+    "mixed-qwen4b": {
+      "n": 32,
+      "matched": 26,
+      "verified_complete": 12,
+      "partial": 4,
+      "wrong_or_duplicate": 0,
+      "model_calls": 104,
+      "ask_responses": 2
+    },
+    "planner-lfm3": {
+      "n": 32,
+      "matched": 0,
+      "verified_complete": 0,
+      "partial": 0,
+      "wrong_or_duplicate": 0,
+      "model_calls": 126,
+      "ask_responses": 0
+    },
+    "planner-qwen2b": {
+      "n": 32,
+      "matched": 30,
+      "verified_complete": 12,
+      "partial": 6,
+      "wrong_or_duplicate": 0,
+      "model_calls": 136,
+      "ask_responses": 2
+    },
+    "planner-qwen4b": {
+      "n": 32,
+      "matched": 2,
+      "verified_complete": 0,
+      "partial": 0,
+      "wrong_or_duplicate": 0,
+      "model_calls": 126,
+      "ask_responses": 30
+    },
+    "script": {
+      "n": 96,
+      "matched": 96,
+      "verified_complete": 42,
+      "partial": 18,
+      "wrong_or_duplicate": 0,
+      "model_calls": 0,
+      "ask_responses": 0
+    },
+    "voice": {
+      "n": 96,
+      "matched": 96,
+      "verified_complete": 42,
+      "partial": 18,
+      "wrong_or_duplicate": 0,
+      "model_calls": 0,
+      "ask_responses": 0
+    }
+  }
+}

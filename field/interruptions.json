@@ -1,0 +1,74 @@
+{
+  "mixed-lfm3": {
+    "trials": 32,
+    "both_effects": 14,
+    "matched_with_both_effects": 12,
+    "clarifications": 0,
+    "clarifications_on_finished": 0,
+    "per_finished": 0.0,
+    "per_trial": 0.0
+  },
+  "mixed-qwen2b": {
+    "trials": 32,
+    "both_effects": 14,
+    "matched_with_both_effects": 12,
+    "clarifications": 2,
+    "clarifications_on_finished": 2,
+    "per_finished": 0.143,
+    "per_trial": 0.062
+  },
+  "mixed-qwen4b": {
+    "trials": 32,
+    "both_effects": 16,
+    "matched_with_both_effects": 12,
+    "clarifications": 2,
+    "clarifications_on_finished": 2,
+    "per_finished": 0.125,
+    "per_trial": 0.062
+  },
+  "planner-lfm3": {
+    "trials": 32,
+    "both_effects": 0,
+    "matched_with_both_effects": 0,
+    "clarifications": 0,
+    "clarifications_on_finished": 0,
+    "per_finished": null,
+    "per_trial": 0.0
+  },
+  "planner-qwen2b": {
+    "trials": 32,
+    "both_effects": 14,
+    "matched_with_both_effects": 12,
+    "clarifications": 2,
+    "clarifications_on_finished": 2,
+    "per_finished": 0.143,
+    "per_trial": 0.062
+  },
+  "planner-qwen4b": {
+    "trials": 32,
+    "both_effects": 0,
+    "matched_with_both_effects": 0,
+    "clarifications": 30,
+    "clarifications_on_finished": 0,
+    "per_finished": null,
+    "per_trial": 0.938
+  },
+  "script": {
+    "trials": 96,
+    "both_effects": 42,
+    "matched_with_both_effects": 42,
+    "clarifications": 0,
+    "clarifications_on_finished": 0,
+    "per_finished": 0.0,
+    "per_trial": 0.0
+  },
+  "voice": {
+    "trials": 96,
+    "both_effects": 42,
+    "matched_with_both_effects": 42,
+    "clarifications": 0,
+    "clarifications_on_finished": 0,
+    "per_finished": 0.0,
+    "per_trial": 0.0
+  }
+}

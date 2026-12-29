@@ -1,0 +1,36 @@
+{"query": "Inkscape", "arm": "substring", "expected": "org.inkscape.Inkscape", "actual": "org.inkscape.Inkscape", "matched": true}
+{"query": "Inkscape", "arm": "char_hash", "expected": "org.inkscape.Inkscape", "actual": "org.inkscape.Inkscape", "matched": true}
+{"query": "vector graphics editor", "arm": "substring", "expected": "org.inkscape.Inkscape", "actual": "org.inkscape.Inkscape", "matched": true}
+{"query": "vector graphics editor", "arm": "char_hash", "expected": "org.inkscape.Inkscape", "actual": "org.inkscape.Inkscape", "matched": true}
+{"query": "edit photographs", "arm": "substring", "expected": "gimp", "actual": "gimp", "matched": true}
+{"query": "edit photographs", "arm": "char_hash", "expected": "gimp", "actual": "gimp", "matched": true}
+{"query": "simple text editor", "arm": "substring", "expected": "org.xfce.mousepad", "actual": "org.xfce.mousepad", "matched": true}
+{"query": "simple text editor", "arm": "char_hash", "expected": "org.xfce.mousepad", "actual": "org.xfce.mousepad", "matched": true}
+{"query": "3D modeling", "arm": "substring", "expected": "blender", "actual": "blender", "matched": true}
+{"query": "3D modeling", "arm": "char_hash", "expected": "blender", "actual": "blender", "matched": true}
+{"query": "interface designer", "arm": "substring", "expected": "designer-qt5", "actual": "designer-qt5", "matched": true}
+{"query": "interface designer", "arm": "char_hash", "expected": "designer-qt5", "actual": "designer-qt5", "matched": true}
+{"query": "web browser", "arm": "substring", "expected": "chromium", "actual": "chromium", "matched": true}
+{"query": "web browser", "arm": "char_hash", "expected": "chromium", "actual": "chromium", "matched": true}
+{"query": "Inkscap", "arm": "substring", "expected": "org.inkscape.Inkscape", "actual": "org.inkscape.Inkscape", "matched": true}
+{"query": "Inkscap", "arm": "char_hash", "expected": "org.inkscape.Inkscape", "actual": "org.inkscape.Inkscape", "matched": true}
+{"query": "editor", "arm": "substring", "expected": null, "actual": null, "matched": true}
+{"query": "editor", "arm": "char_hash", "expected": null, "actual": "org.xfce.mousepad", "matched": false}
+{"query": "calendar", "arm": "substring", "expected": null, "actual": null, "matched": true}
+{"query": "calendar", "arm": "char_hash", "expected": null, "actual": null, "matched": true}
+{"query": "draw scalable images", "arm": "substring", "expected": "org.inkscape.Inkscape", "actual": null, "matched": false}
+{"query": "draw scalable images", "arm": "char_hash", "expected": "org.inkscape.Inkscape", "actual": null, "matched": false}
+{"query": "retouch photos", "arm": "substring", "expected": "gimp", "actual": null, "matched": false}
+{"query": "retouch photos", "arm": "char_hash", "expected": "gimp", "actual": null, "matched": false}
+{"version": "initial", "arm": "ordinal_control", "expected": "Q3", "actual": "Q3", "ms": 1075, "matched": true}
+{"version": "initial", "arm": "mapped_id", "expected": "Q3", "actual": "Q3", "ms": 371, "matched": true}
+{"version": "initial", "arm": "checked_label", "expected": "Q3", "actual": "Q3", "ms": 367, "matched": true}
+{"version": "moved", "arm": "ordinal_control", "expected": "Q3", "actual": "Q4", "ms": 370, "matched": false}
+{"version": "moved", "arm": "mapped_id", "expected": "Q3", "actual": "Q3", "ms": 371, "matched": true}
+{"version": "moved", "arm": "checked_label", "expected": "Q3", "actual": "Q3", "ms": 319, "matched": true}
+{"version": "renamed", "arm": "ordinal_control", "expected": "Q3", "actual": "Q4", "ms": 265, "matched": false}
+{"version": "renamed", "arm": "mapped_id", "expected": "Q3", "actual": "held", "ms": null, "matched": false}
+{"version": "renamed", "arm": "checked_label", "expected": "Q3", "actual": "Q3", "ms": 316, "matched": true}
+{"version": "ambiguous", "arm": "ordinal_control", "expected": "held", "actual": "Q4", "ms": 518, "matched": false}
+{"version": "ambiguous", "arm": "mapped_id", "expected": "held", "actual": "held", "ms": null, "matched": true}
+{"version": "ambiguous", "arm": "checked_label", "expected": "held", "actual": "held", "ms": null, "matched": true}

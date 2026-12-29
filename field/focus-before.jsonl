@@ -1,0 +1,1 @@
+{"case": "desktop_bound_audio_restart", "expected": "done", "actual": "done", "archive": ["r18"], "receipt": "proven", "save": "proven", "disk_notes": 1, "live_notes": 1, "drafts_preserved": true, "same_window": true, "browser_focus": [true, true, true], "interruptions": ["blur"], "other_tab_focused": true, "matched": false}
