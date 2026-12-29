@@ -1,0 +1,171 @@
+{
+ "ended_ms": {
+  "system0": [
+   22.33,
+   108.06
+  ],
+  "system150": [
+   175.58,
+   400.04
+  ],
+  "system1500": [
+   1509.57,
+   1581.93
+  ],
+  "system50": [
+   69.64,
+   298.53
+  ],
+  "system500": [
+   522.64,
+   627.69
+  ],
+  "web0": [
+   11.41,
+   136.91
+  ],
+  "web150": [
+   163.93,
+   443.14
+  ],
+  "web1500": [
+   1509.57,
+   1567.55
+  ],
+  "web50": [
+   62.09,
+   320.9
+  ],
+  "web500": [
+   510.25,
+   635.29
+  ]
+ },
+ "matched": {
+  "0": {
+   "browser_ax": 18,
+   "dom": 18,
+   "n": 18,
+   "no_read": 0,
+   "system": 13
+  },
+  "150": {
+   "browser_ax": 18,
+   "dom": 18,
+   "n": 18,
+   "no_read": 0,
+   "system": 16
+  },
+  "1500": {
+   "browser_ax": 18,
+   "dom": 18,
+   "n": 18,
+   "no_read": 18,
+   "system": 0
+  },
+  "50": {
+   "browser_ax": 18,
+   "dom": 18,
+   "n": 18,
+   "no_read": 0,
+   "system": 16
+  },
+  "500": {
+   "browser_ax": 18,
+   "dom": 18,
+   "n": 18,
+   "no_read": 0,
+   "system": 16
+  },
+  "aria": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 7
+  },
+  "both": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 7
+  },
+  "disabled": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 8
+  },
+  "name": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 7
+  },
+  "overall": {
+   "browser_ax": 90,
+   "dom": 90,
+   "n": 90,
+   "no_read": 18,
+   "system": 61
+  },
+  "remount": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 8
+  },
+  "remove": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 8
+  },
+  "reorder": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 8
+  },
+  "row": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 0
+  },
+  "steady": {
+   "browser_ax": 10,
+   "dom": 10,
+   "n": 10,
+   "no_read": 2,
+   "system": 8
+  }
+ },
+ "reading": {
+  "aria0": "-+++-",
+  "aria1": "++++-",
+  "both0": "-+++-",
+  "both1": "++++-",
+  "disabled0": "++++-",
+  "disabled1": "++++-",
+  "name0": "-+++-",
+  "name1": "++++-",
+  "remount0": "++++-",
+  "remount1": "++++-",
+  "remove0": "++++-",
+  "remove1": "++++-",
+  "reorder0": "++++-",
+  "reorder1": "++++-",
+  "row0": "-----",
+  "row1": "-----",
+  "steady0": "++++-",
+  "steady1": "++++-"
+ }
+}
