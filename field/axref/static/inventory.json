@@ -1,0 +1,537 @@
+[
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 29,
+   "remove_attribute_data-testname": 29,
+   "remove_script": 7
+  },
+  "derived_sha256": "a0ca2b16d1da3d724e87eac7492229d126b6758377f13ca0429b0493baa77a3f",
+  "file": "s00",
+  "inline_script_chars": 42,
+  "n_kept": 29,
+  "n_source": 29,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_embedded_control.html",
+  "source_sha256": "fb4d94a5939628876f94c72d6891b6bef73cc1b6fe02217b152ff6bd4f773c7e"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 8,
+   "remove_attribute_data-testname": 8,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "b52662f18c96356f61b9c784ebce597c65cd4e9102ad5c74d65b76aaf540a3b5",
+  "file": "s01",
+  "inline_script_chars": 48,
+  "n_kept": 8,
+  "n_source": 8,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_hidden_not_referenced.html",
+  "source_sha256": "e0c1532993eec89bb0870bb91211d7c698394696b3a70db48568d19b5ab97c1e"
+ },
+ {
+  "changes": {
+   "excluded_name": 4,
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 84,
+   "remove_attribute_data-testname": 84,
+   "remove_attribute_src": 12,
+   "remove_meta": 1,
+   "remove_protected": 4,
+   "remove_script": 7,
+   "remove_source": 1
+  },
+  "derived_sha256": "aa21a21cdf1a9f1f22c18406e6f4d40e7f19cb7474e80227faf5ca014c069e32",
+  "file": "s02",
+  "inline_script_chars": 42,
+  "n_kept": 84,
+  "n_source": 88,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_host_language_label.html",
+  "source_sha256": "91b7d7f4a9e49f323ab31fc3d89aaa64c1ab0e07f8bd7d2ea33815349e5a7765"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "fragment": 2,
+   "remove_attribute_action": 1,
+   "remove_attribute_data-expectedlabel": 131,
+   "remove_attribute_data-testname": 131,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "57e85c913099ced55a3cd69103b9446963e5c0c6fb34f6061e583be70f8c8a0c",
+  "file": "s03",
+  "inline_script_chars": 42,
+  "n_kept": 131,
+  "n_source": 131,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_label.html",
+  "source_sha256": "d45c07ce8790de5f31309ee1f1d1bf7a36aadfb5bf6fbad6ab89f56b955b93ec"
+ },
+ {
+  "changes": {
+   "remove_attribute_data-expectedlabel": 3,
+   "remove_attribute_data-testname": 3,
+   "remove_script": 7
+  },
+  "derived_sha256": "ee3b4b4f54dc2d136ae5582b554cdc8b9a8ef1c9ba66fe49030c26371108d6fb",
+  "file": "s04",
+  "inline_script_chars": 42,
+  "n_kept": 3,
+  "n_source": 3,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_labeledby_non_standard.html",
+  "source_sha256": "55d52cb601e952e8789173130e3e223d0a03e36813edda99bc79d8800e8dff74"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 10,
+   "remove_attribute_data-testname": 10,
+   "remove_attribute_src": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "6cba87323c0726583c12c6685a2afc9653abd4d1c314f5bd3d9f0cb25845f590",
+  "file": "s05",
+  "inline_script_chars": 42,
+  "n_kept": 10,
+  "n_source": 10,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_labelledby.html",
+  "source_sha256": "a1b1cc748dce3af7664fc002b83e620817e8753cc4036725ab7cc5ef4cc990f4"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 27,
+   "remove_attribute_data-testname": 27,
+   "remove_script": 7
+  },
+  "derived_sha256": "eab095194e7be87b18af3f7de45cfe9f50730be40aa061e923562b3f09186da3",
+  "file": "s06",
+  "inline_script_chars": 42,
+  "n_kept": 27,
+  "n_source": 27,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_labelledby_hidden_nodes.html",
+  "source_sha256": "9a5820313672cde9b1a1d4821b768089237765da41529ffd1bcc74d586dcf381"
+ },
+ {
+  "changes": {
+   "css_url_removed": 1,
+   "fragment": 3,
+   "remove_attribute_data-expectedlabel": 79,
+   "remove_attribute_data-testname": 79,
+   "remove_attribute_src": 11,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "111a3adfc423d98af5be98989182a4a48a2ef40a7c9c0cb93961563af09dde2f",
+  "file": "s07",
+  "inline_script_chars": 42,
+  "n_kept": 79,
+  "n_source": 79,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_name_from_content.html",
+  "source_sha256": "32ea5bb637608d0dced8c58ea266a1db25dfbbec2fedf63cc7831421a4f180e0"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 3,
+   "remove_attribute_data-testname": 3,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "24a759523b64c4b2b88cdbe0951e7662926f41aba683279a482edd891c19f2a0",
+  "file": "s08",
+  "inline_script_chars": 199,
+  "n_kept": 3,
+  "n_source": 3,
+  "potentially_dynamic": true,
+  "source": "accname/name/comp_name_from_content_alt_counter_invalidation.html",
+  "source_sha256": "aec9aa56483923137877dfd4aa1d10c999a5b9641a15a62446f7209e3965b675"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "remove_attribute_data-expectedlabel": 3,
+   "remove_attribute_data-testname": 3,
+   "remove_meta": 1,
+   "remove_script": 8
+  },
+  "derived_sha256": "8ac142da1f7a5ddc47c6d3bebc909215ee840f174968fdc9d42ec85da0eea4ad",
+  "file": "s09",
+  "inline_script_chars": 42,
+  "n_kept": 3,
+  "n_source": 3,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_name_from_content_alt_counter_multi_instance.html",
+  "source_sha256": "4d5539adc5a5b68af691691c89e006c7211bddf413d3b57a9a99d26d931476c7"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "remove_attribute_data-expectedlabel": 13,
+   "remove_attribute_data-testname": 13,
+   "remove_link": 2,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "47ef301b23bda38565d4100f1398779f2d5b0203d79d7398d2a74b69ccda99df",
+  "file": "s10",
+  "inline_script_chars": 42,
+  "n_kept": 13,
+  "n_source": 13,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_name_from_content_display_contents.html",
+  "source_sha256": "3261e0294026a4ff5cdccb532103b19287baef0155dc9305bf366f783c85bb60"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 50,
+   "remove_attribute_data-testname": 50,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "46a71919637071f4f76a05cd54d060783b05576f371aee22b43be85fbf78a705",
+  "file": "s11",
+  "inline_script_chars": 42,
+  "n_kept": 50,
+  "n_source": 50,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_text_node.html",
+  "source_sha256": "c7723f8e3cddd7854b04aa1f0fa6d82f3d2e8fe71f0afc555f952a4c72c19dcc"
+ },
+ {
+  "changes": {
+   "excluded_name": 2,
+   "fragment": 1,
+   "remove_attribute_data-expectedlabel": 20,
+   "remove_attribute_data-testname": 20,
+   "remove_attribute_src": 4,
+   "remove_iframe": 1,
+   "remove_protected": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "9bcee79896e670d5dc82a2b2ec122fe1857761b707526f751f082afadbb57063",
+  "file": "s12",
+  "inline_script_chars": 42,
+  "n_kept": 20,
+  "n_source": 22,
+  "potentially_dynamic": false,
+  "source": "accname/name/comp_tooltip.html",
+  "source_sha256": "f17ac55ebc5b28e00a2822c076f077ff5d630e80cf970bbf34e6ef844a6b6112"
+ },
+ {
+  "changes": {
+   "fragment": 2,
+   "remove_attribute_data-expectedrole": 12,
+   "remove_attribute_data-testname": 12,
+   "remove_script": 7
+  },
+  "derived_sha256": "61c27dab15e550d33f247d5bf88fdd9e637f51c041f9ae426c612371b63466f3",
+  "file": "s13",
+  "inline_script_chars": 41,
+  "n_kept": 12,
+  "n_source": 12,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/abstract-roles.html",
+  "source_sha256": "e8dfd92726803d517dd5d3672c01b56c90cfc2615a2fa98fe15d41d4cac4b066"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "remove_script": 6
+  },
+  "derived_sha256": "d9757838928217a84a8ee86c89d725ecbf2dd0032119d3b0b7a68e6128cb7a0f",
+  "file": "s14",
+  "inline_script_chars": 341,
+  "n_kept": 0,
+  "n_source": 0,
+  "potentially_dynamic": true,
+  "source": "wai-aria/role/basic.html",
+  "source_sha256": "6c3622e4dffc8436dc1ec54174114b392df4c3ab03e2f022e43b180830fd0b5e"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 10,
+   "remove_attribute_data-testname": 10,
+   "remove_script": 7
+  },
+  "derived_sha256": "58ce2d0eab4a2324d95f51d5159cfa4a0c461581ce342ffeb121fce277a1b7df",
+  "file": "s15",
+  "inline_script_chars": 41,
+  "n_kept": 10,
+  "n_source": 10,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/button-roles.html",
+  "source_sha256": "f9042446e3aea19fd0c0afc11b375be71040b357cbee059ef29f54db93162c82"
+ },
+ {
+  "changes": {
+   "fragment": 2,
+   "remove_attribute_data-expectedrole": 2,
+   "remove_attribute_data-testname": 2,
+   "remove_script": 7
+  },
+  "derived_sha256": "ba5f223be715a8b47ac1f8fe667d7b4e2652f0159232f2ee47035fa620440e86",
+  "file": "s16",
+  "inline_script_chars": 45,
+  "n_kept": 2,
+  "n_source": 2,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/contextual-roles.html",
+  "source_sha256": "c3127be70d7d7fcb326c69521dffa55db1bef7628fd9ac09ea338775ea31d682"
+ },
+ {
+  "changes": {
+   "fragment": 2,
+   "remove_attribute_data-expectedrole": 21,
+   "remove_attribute_data-testname": 22,
+   "remove_script": 7
+  },
+  "derived_sha256": "1d736071f4dc46667e1d5473aa77affdb005b6efe16ad3957205e6e03e69a2eb",
+  "file": "s17",
+  "inline_script_chars": 96,
+  "n_kept": 21,
+  "n_source": 21,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/fallback-roles.html",
+  "source_sha256": "488e0d9985f20138030af2fff41ba4c3d5ca6beae620b1b29aa467c5d22f1c01"
+ },
+ {
+  "changes": {
+   "fragment": 2,
+   "remove_attribute_data-expectedrole": 2,
+   "remove_attribute_data-testname": 2,
+   "remove_script": 7
+  },
+  "derived_sha256": "96f7d0c013176c9a892772421f9b727b625310892255208c6f8a1e4d5b32a514",
+  "file": "s18",
+  "inline_script_chars": 41,
+  "n_kept": 2,
+  "n_source": 2,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/form-roles.html",
+  "source_sha256": "2a43c6ed58a9c283bea35121a5ae2ccc4d9ed54b3340416dac711a060a9afdd6"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-testname": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "1fbbf7da705b9edb3dba13ae4f8dd349503e94400198712fbd7b2ceb9e3a5780",
+  "file": "s19",
+  "inline_script_chars": 56,
+  "n_kept": 0,
+  "n_source": 0,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/generic-roles.html",
+  "source_sha256": "8ee939bc4ed381cb7d78c76cd58ec4c1ff1f48cea210c27722489c5ced2cdee4"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 10,
+   "remove_attribute_data-testname": 10,
+   "remove_script": 7
+  },
+  "derived_sha256": "f1250dc6a02fb5a17ecc9ac68a7cba3ce58014866fb8a9cabc32bd739bd1c82d",
+  "file": "s20",
+  "inline_script_chars": 41,
+  "n_kept": 10,
+  "n_source": 10,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/grid-roles.html",
+  "source_sha256": "0431fabd69c96cd71a5817c42e70f1f86929b41c38d79ab453d9c25906fabb48"
+ },
+ {
+  "changes": {
+   "fragment": 3,
+   "remove_attribute_data-expectedrole": 36,
+   "remove_attribute_data-testname": 76,
+   "remove_meta": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "b20b5178220a9ffbacbe64ba9d8480f66e5dc08625dd867eb84b65d03dfaa763",
+  "file": "s21",
+  "inline_script_chars": 96,
+  "n_kept": 36,
+  "n_source": 36,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/invalid-roles.html",
+  "source_sha256": "9dd5af5866d18cd8977ab72f7317ba1162e85da2ed39e29fcfa4036bbd758849"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 3,
+   "remove_attribute_data-testname": 3,
+   "remove_script": 7
+  },
+  "derived_sha256": "86f646bd523b1a7a801883fa0696895d31222a406cd3d6d78f7bf777202d2897",
+  "file": "s22",
+  "inline_script_chars": 41,
+  "n_kept": 3,
+  "n_source": 3,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/list-roles.html",
+  "source_sha256": "e224816553bd2e8b2b3b9e6a74ef2bc94e7176e1589cf9d9df059afc5012f4af"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 6,
+   "remove_attribute_data-testname": 6,
+   "remove_script": 7
+  },
+  "derived_sha256": "a9ee4ecc749df96902670ecda4a088671fbb54de9dbe382f65c614bbbf235188",
+  "file": "s23",
+  "inline_script_chars": 45,
+  "n_kept": 6,
+  "n_source": 6,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/listbox-roles.html",
+  "source_sha256": "f699ca15c23a2d16ce0df9da084ba18a010556514f8a2fb8608094f89de5f452"
+ },
+ {
+  "changes": {
+   "css_url_removed": 0,
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 12,
+   "remove_attribute_data-testname": 12,
+   "remove_script": 7
+  },
+  "derived_sha256": "98b950ed1b44dc6deabd486a7177d151f4f3ae7fe7bf98161b1e7104faa98e16",
+  "file": "s24",
+  "inline_script_chars": 45,
+  "n_kept": 12,
+  "n_source": 12,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/menu-roles.html",
+  "source_sha256": "87807bdcfd1a533d17197a1a6894042f69db68c0f9c11145e57099e38ff32fbd"
+ },
+ {
+  "changes": {
+   "fragment": 2,
+   "remove_attribute_data-expectedrole": 2,
+   "remove_attribute_data-testname": 2,
+   "remove_script": 7
+  },
+  "derived_sha256": "235905f65e126c2fcc5f9b788fc0d5b764a5727b6a7247ad23e97d80868538db",
+  "file": "s25",
+  "inline_script_chars": 41,
+  "n_kept": 2,
+  "n_source": 2,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/region-roles.html",
+  "source_sha256": "205aa149c6a88b4ed639b7600d67aef4598f71cf85ed4049c40264e91c360df9"
+ },
+ {
+  "changes": {
+   "fragment": 3,
+   "remove_attribute_data-expectedrole": 4,
+   "remove_attribute_data-testname": 7,
+   "remove_script": 7
+  },
+  "derived_sha256": "00ad0f9a41d10eb93f45c18e32ec714763869b0d645d24eac0f776d6f4761613",
+  "file": "s26",
+  "inline_script_chars": 96,
+  "n_kept": 4,
+  "n_source": 4,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/role_none_conflict_resolution.html",
+  "source_sha256": "fa4f59275e2e961471c21e204b9d9cdb25455443a659e227cd7073cdea244128"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_script": 7
+  },
+  "derived_sha256": "6dc68dd930d2398060b244645170f77856eacdc99136f9cc8fb223fbd310448f",
+  "file": "s27",
+  "inline_script_chars": 3536,
+  "n_kept": 0,
+  "n_source": 0,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/roles.html",
+  "source_sha256": "cac2e79b0433371c1138a3514e49862bbb7441daa6da1bd596b7650bd5395b33"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 5,
+   "remove_attribute_data-testname": 7,
+   "remove_script": 7
+  },
+  "derived_sha256": "90d6dd3dbe83b15d86d036ead7ac634f5b36c89ff4543d82b911f03ec366a1c1",
+  "file": "s28",
+  "inline_script_chars": 96,
+  "n_kept": 5,
+  "n_source": 5,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/synonym-roles.html",
+  "source_sha256": "61cda72150891b9699e9e57fe3eda4cea39ff62fa8f1efe2b3bed9118a1e4151"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 37,
+   "remove_attribute_data-testname": 37,
+   "remove_script": 7
+  },
+  "derived_sha256": "848804c5128b0da58eab8d3ed71ed114a50909c845b713c9bcd630442b81261e",
+  "file": "s29",
+  "inline_script_chars": 45,
+  "n_kept": 37,
+  "n_source": 37,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/tab-roles.html",
+  "source_sha256": "efb7e426ec50e0033571100621971582f3439e42a3cb105fa601f833620f8afb"
+ },
+ {
+  "changes": {
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 9,
+   "remove_attribute_data-testname": 9,
+   "remove_script": 7
+  },
+  "derived_sha256": "f9a08d0c29eb157a697b91cfab779dc3a470ef550ca747b9a86b412b660920c7",
+  "file": "s30",
+  "inline_script_chars": 45,
+  "n_kept": 9,
+  "n_source": 9,
+  "potentially_dynamic": false,
+  "source": "wai-aria/role/table-roles.html",
+  "source_sha256": "d6da657c130b91f10c743c2319a5279302f734e002b3c92ea0f3c78452945056"
+ },
+ {
+  "changes": {
+   "css_url_removed": 1,
+   "fragment": 1,
+   "remove_attribute_data-expectedrole": 7,
+   "remove_attribute_data-testname": 7,
+   "remove_script": 7
+  },
+  "derived_sha256": "c37bd5f5eae6c1f65c007ed55dbebd9e3f00ecf1d963b59d758e4c03f8f16a41",
+  "file": "s31",
+  "inline_script_chars": 1513,
+  "n_kept": 7,
+  "n_source": 7,
+  "potentially_dynamic": true,
+  "source": "wai-aria/role/tree-roles.html",
+  "source_sha256": "e8ef65166910f0c3a8faf91c5a2bbd75b644c8a4e405c893b66fde4abfdc23cd"
+ }
+]

@@ -1,0 +1,166 @@
+{
+ "source": "web-platform-tests/wpt",
+ "commit": "107d1ff98114c6f5ff5a643663d20630d25ce715",
+ "files": [
+  {
+   "path": "accname/name/comp_embedded_control.html",
+   "size": 9002,
+   "sha": "40b7113476e79a1f66f7a62b72d8ac7ad8ee20ca"
+  },
+  {
+   "path": "accname/name/comp_hidden_not_referenced.html",
+   "size": 4669,
+   "sha": "cf6d6536f231bccf4db662b04a5347cdc6bae0cd"
+  },
+  {
+   "path": "accname/name/comp_host_language_label.html",
+   "size": 21045,
+   "sha": "41fda9bbe993396693349925142f1a55d4875e45"
+  },
+  {
+   "path": "accname/name/comp_label.html",
+   "size": 22039,
+   "sha": "263edcb63bd028f03803ae3787130cf549772e5e"
+  },
+  {
+   "path": "accname/name/comp_labeledby_non_standard.html",
+   "size": 1376,
+   "sha": "f86a62b34ef31d0949ea082fd243463865431c7b"
+  },
+  {
+   "path": "accname/name/comp_labelledby.html",
+   "size": 4864,
+   "sha": "26c2f5e5005cb9041e2e0b724f676a8e54ec035d"
+  },
+  {
+   "path": "accname/name/comp_labelledby_hidden_nodes.html",
+   "size": 10634,
+   "sha": "97a8c3922015eead8c32f71423c7d91277315bea"
+  },
+  {
+   "path": "accname/name/comp_name_from_content.html",
+   "size": 24123,
+   "sha": "5cc12b0c21bd9a0ade5f1e0df8dc2d6396f9c4f0"
+  },
+  {
+   "path": "accname/name/comp_name_from_content_alt_counter_invalidation.html",
+   "size": 1835,
+   "sha": "d659a6e7b3c713c618d002ee08b4c330f2b23494"
+  },
+  {
+   "path": "accname/name/comp_name_from_content_alt_counter_multi_instance.html",
+   "size": 1121,
+   "sha": "575062e6e01a04688a348eed90bde3cc8ec4626a"
+  },
+  {
+   "path": "accname/name/comp_name_from_content_display_contents.html",
+   "size": 4763,
+   "sha": "497889f0e2e3f3a23827ee517421f3072a05c291"
+  },
+  {
+   "path": "accname/name/comp_text_node.html",
+   "size": 10923,
+   "sha": "5b5feb6dc3e2716bf1e2bc65ff787e872abb81b5"
+  },
+  {
+   "path": "accname/name/comp_tooltip.html",
+   "size": 5541,
+   "sha": "fa398757ca9e67bf380a0a608bbe7266ede9878c"
+  },
+  {
+   "path": "wai-aria/role/abstract-roles.html",
+   "size": 1941,
+   "sha": "520ecf2dbb398d3978543b915813257e9c7a7b1c"
+  },
+  {
+   "path": "wai-aria/role/basic.html",
+   "size": 1081,
+   "sha": "5fbe1fe2aa50cc5b00a59280286c471e69049eef"
+  },
+  {
+   "path": "wai-aria/role/button-roles.html",
+   "size": 1883,
+   "sha": "23d0cd22d619f0c25cef10241151f09b30d25211"
+  },
+  {
+   "path": "wai-aria/role/contextual-roles.html",
+   "size": 3160,
+   "sha": "47dc4003832d954b683c5b7aa3d3a5cfbb0bd3e4"
+  },
+  {
+   "path": "wai-aria/role/fallback-roles.html",
+   "size": 6042,
+   "sha": "d90958e22ae4bdd7e936a9bf1ab932752504f4e5"
+  },
+  {
+   "path": "wai-aria/role/form-roles.html",
+   "size": 950,
+   "sha": "935899c583be85b4a8593567a94e87c826dc0d87"
+  },
+  {
+   "path": "wai-aria/role/generic-roles.html",
+   "size": 692,
+   "sha": "9a67312dd8cfbfdf2cb194cc5ac1d40b3c20afab"
+  },
+  {
+   "path": "wai-aria/role/grid-roles.html",
+   "size": 2254,
+   "sha": "c67119725869c0a6411686fe1840f08c920fec9c"
+  },
+  {
+   "path": "wai-aria/role/invalid-roles.html",
+   "size": 11314,
+   "sha": "3f4255083e1adf05202cad3a4ae8d4a58b7f5e07"
+  },
+  {
+   "path": "wai-aria/role/list-roles.html",
+   "size": 909,
+   "sha": "da097ce67e8932b6d4ec4d9a533b8b8fdf43b20c"
+  },
+  {
+   "path": "wai-aria/role/listbox-roles.html",
+   "size": 1438,
+   "sha": "100ef6bca72e6d8ad74c183e1245bed8f151cad8"
+  },
+  {
+   "path": "wai-aria/role/menu-roles.html",
+   "size": 2828,
+   "sha": "edb5cce5021c6a815d0f1aac7b82967daa7cb84c"
+  },
+  {
+   "path": "wai-aria/role/region-roles.html",
+   "size": 1010,
+   "sha": "d80570a97bcdddff7ba6669b792d76de72836913"
+  },
+  {
+   "path": "wai-aria/role/role_none_conflict_resolution.html",
+   "size": 1889,
+   "sha": "f9842040d1b209fdfc9761c29dd713da58a0355d"
+  },
+  {
+   "path": "wai-aria/role/roles.html",
+   "size": 4319,
+   "sha": "b645a4a78b29e1a91196b1dc55eef173c334b709"
+  },
+  {
+   "path": "wai-aria/role/synonym-roles.html",
+   "size": 1871,
+   "sha": "f9d3d7d0a9a9958e9a62d2e8f5b2fe33db968985"
+  },
+  {
+   "path": "wai-aria/role/tab-roles.html",
+   "size": 6908,
+   "sha": "99c4c0cb58960d09868bd86095f29f6b87ae52a6"
+  },
+  {
+   "path": "wai-aria/role/table-roles.html",
+   "size": 4978,
+   "sha": "c43533fc77aa1e6d7ee5ab1b94696edcffce7fe3"
+  },
+  {
+   "path": "wai-aria/role/tree-roles.html",
+   "size": 5353,
+   "sha": "cc56b3a56bd64eab7c929627f7e7a1d88423100e"
+  }
+ ]
+}
