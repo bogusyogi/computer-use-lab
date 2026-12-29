@@ -1,0 +1,1009 @@
+{
+ "arms": {
+  "32/digest": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 132,
+   "false_admission": 0,
+   "first": 264,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 0,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 264,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "32/full": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 132,
+   "false_admission": 0,
+   "first": 264,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 0,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 264,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "32/root": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 108,
+   "false_admission": 12,
+   "first": 234,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 24,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 234,
+   "unnecessary": 0,
+   "wrong_first": 12,
+   "wrong_second": 12
+  },
+  "32/stat": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 126,
+   "false_admission": 6,
+   "first": 258,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 6,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 258,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  },
+  "512/digest": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 132,
+   "false_admission": 0,
+   "first": 264,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 0,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 264,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "512/full": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 132,
+   "false_admission": 0,
+   "first": 264,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 0,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 264,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "512/root": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 108,
+   "false_admission": 12,
+   "first": 234,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 24,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 234,
+   "unnecessary": 0,
+   "wrong_first": 12,
+   "wrong_second": 12
+  },
+  "512/stat": {
+   "after_focus_change": 0,
+   "asked": 42,
+   "correct_admission": 126,
+   "false_admission": 6,
+   "first": 258,
+   "held": 30,
+   "in_place": 36,
+   "late": 24,
+   "missed": 6,
+   "n": 264,
+   "opportunity": 132,
+   "required": 42,
+   "second": 258,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  }
+ },
+ "costs": {
+  "32/digest": {
+   "bytes": [
+    6,
+    373207,
+    373207,
+    373207
+   ],
+   "changed": [
+    6,
+    74,
+    74,
+    74
+   ],
+   "cold_cpu": [
+    6,
+    229169857,
+    331529595,
+    331529595
+   ],
+   "cold_wall": [
+    6,
+    243819548,
+    348938265,
+    348938265
+   ],
+   "db_bytes": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "metadata": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    2995,
+    2995,
+    2995
+   ],
+   "parses": [
+    6,
+    69,
+    69,
+    69
+   ],
+   "peak_kib": [
+    6,
+    24596,
+    24600,
+    24600
+   ],
+   "recheck_cpu": [
+    264,
+    803937,
+    3004350,
+    7278055
+   ],
+   "recheck_wall": [
+    264,
+    811159,
+    5513512,
+    15085828
+   ],
+   "warm_cpu": [
+    258,
+    2218069,
+    5745159,
+    16403660
+   ],
+   "warm_wall": [
+    258,
+    4928289,
+    14189467,
+    22126046
+   ]
+  },
+  "32/full": {
+   "bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "changed": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "cold_cpu": [
+    6,
+    152012825,
+    287543281,
+    287543281
+   ],
+   "cold_wall": [
+    6,
+    153101941,
+    289305472,
+    289305472
+   ],
+   "db_bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "metadata": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    2926,
+    2926,
+    2926
+   ],
+   "parses": [
+    6,
+    2926,
+    2926,
+    2926
+   ],
+   "peak_kib": [
+    6,
+    23776,
+    23780,
+    23780
+   ],
+   "recheck_cpu": [
+    264,
+    1845176,
+    5326586,
+    13511225
+   ],
+   "recheck_wall": [
+    264,
+    1848746,
+    5331763,
+    23610469
+   ],
+   "warm_cpu": [
+    258,
+    2057261,
+    5381278,
+    18447622
+   ],
+   "warm_wall": [
+    258,
+    2060136,
+    5514934,
+    19256296
+   ]
+  },
+  "32/root": {
+   "bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "changed": [
+    6,
+    29,
+    29,
+    29
+   ],
+   "cold_cpu": [
+    6,
+    201405538,
+    305467747,
+    305467747
+   ],
+   "cold_wall": [
+    6,
+    212835802,
+    323604738,
+    323604738
+   ],
+   "db_bytes": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "metadata": [
+    6,
+    88,
+    88,
+    88
+   ],
+   "opens": [
+    6,
+    972,
+    972,
+    972
+   ],
+   "parses": [
+    6,
+    972,
+    972,
+    972
+   ],
+   "peak_kib": [
+    6,
+    24564,
+    24568,
+    24568
+   ],
+   "recheck_cpu": [
+    264,
+    76925,
+    4565522,
+    16593909
+   ],
+   "recheck_wall": [
+    264,
+    79209,
+    7577624,
+    45929803
+   ],
+   "warm_cpu": [
+    258,
+    2882831,
+    7973221,
+    22315697
+   ],
+   "warm_wall": [
+    258,
+    5281613,
+    16000426,
+    35312135
+   ]
+  },
+  "32/stat": {
+   "bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "changed": [
+    6,
+    73,
+    73,
+    73
+   ],
+   "cold_cpu": [
+    6,
+    177538827,
+    262200389,
+    262200389
+   ],
+   "cold_wall": [
+    6,
+    199714367,
+    273052965,
+    273052965
+   ],
+   "db_bytes": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "metadata": [
+    6,
+    2926,
+    2926,
+    2926
+   ],
+   "opens": [
+    6,
+    68,
+    68,
+    68
+   ],
+   "parses": [
+    6,
+    68,
+    68,
+    68
+   ],
+   "peak_kib": [
+    6,
+    24580,
+    24612,
+    24612
+   ],
+   "recheck_cpu": [
+    264,
+    473735,
+    2302577,
+    12909782
+   ],
+   "recheck_wall": [
+    264,
+    477194,
+    4993350,
+    24573805
+   ],
+   "warm_cpu": [
+    258,
+    1729173,
+    4364534,
+    7090759
+   ],
+   "warm_wall": [
+    258,
+    4046839,
+    13335211,
+    18191428
+   ]
+  },
+  "512/digest": {
+   "bytes": [
+    6,
+    5816183,
+    5816183,
+    5816183
+   ],
+   "changed": [
+    6,
+    554,
+    554,
+    554
+   ],
+   "cold_cpu": [
+    6,
+    230074287,
+    237749338,
+    237749338
+   ],
+   "cold_wall": [
+    6,
+    238590821,
+    282955507,
+    282955507
+   ],
+   "db_bytes": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "metadata": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    45715,
+    45715,
+    45715
+   ],
+   "parses": [
+    6,
+    549,
+    549,
+    549
+   ],
+   "peak_kib": [
+    6,
+    25848,
+    25872,
+    25872
+   ],
+   "recheck_cpu": [
+    264,
+    11413820,
+    21498801,
+    43060443
+   ],
+   "recheck_wall": [
+    264,
+    11635965,
+    22291440,
+    43090460
+   ],
+   "warm_cpu": [
+    258,
+    13046884,
+    26922292,
+    75450744
+   ],
+   "warm_wall": [
+    258,
+    15772161,
+    32314680,
+    95647454
+   ]
+  },
+  "512/full": {
+   "bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "changed": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "cold_cpu": [
+    6,
+    211324979,
+    271192866,
+    271192866
+   ],
+   "cold_wall": [
+    6,
+    211889537,
+    271494473,
+    271494473
+   ],
+   "db_bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "metadata": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    45166,
+    45166,
+    45166
+   ],
+   "parses": [
+    6,
+    45166,
+    45166,
+    45166
+   ],
+   "peak_kib": [
+    6,
+    25824,
+    25992,
+    25992
+   ],
+   "recheck_cpu": [
+    264,
+    35876938,
+    68925491,
+    249760132
+   ],
+   "recheck_wall": [
+    264,
+    35885422,
+    68932479,
+    259360697
+   ],
+   "warm_cpu": [
+    258,
+    36671075,
+    60614108,
+    148830893
+   ],
+   "warm_wall": [
+    258,
+    36824541,
+    63112792,
+    153021654
+   ]
+  },
+  "512/root": {
+   "bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "changed": [
+    6,
+    29,
+    29,
+    29
+   ],
+   "cold_cpu": [
+    6,
+    200739666,
+    308234301,
+    308234301
+   ],
+   "cold_wall": [
+    6,
+    208127377,
+    324777434,
+    324777434
+   ],
+   "db_bytes": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "metadata": [
+    6,
+    88,
+    88,
+    88
+   ],
+   "opens": [
+    6,
+    14892,
+    14892,
+    14892
+   ],
+   "parses": [
+    6,
+    14892,
+    14892,
+    14892
+   ],
+   "peak_kib": [
+    6,
+    26164,
+    26240,
+    26240
+   ],
+   "recheck_cpu": [
+    264,
+    75592,
+    38853848,
+    90694146
+   ],
+   "recheck_wall": [
+    264,
+    77687,
+    45242522,
+    103091918
+   ],
+   "warm_cpu": [
+    258,
+    31101384,
+    63699984,
+    111476481
+   ],
+   "warm_wall": [
+    258,
+    33755357,
+    68084928,
+    123602064
+   ]
+  },
+  "512/stat": {
+   "bytes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "changed": [
+    6,
+    553,
+    553,
+    553
+   ],
+   "cold_cpu": [
+    6,
+    249095816,
+    364646522,
+    364646522
+   ],
+   "cold_wall": [
+    6,
+    261182284,
+    373648356,
+    373648356
+   ],
+   "db_bytes": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "metadata": [
+    6,
+    45166,
+    45166,
+    45166
+   ],
+   "opens": [
+    6,
+    548,
+    548,
+    548
+   ],
+   "parses": [
+    6,
+    548,
+    548,
+    548
+   ],
+   "peak_kib": [
+    6,
+    25888,
+    25900,
+    25900
+   ],
+   "recheck_cpu": [
+    264,
+    6337782,
+    12598578,
+    25909816
+   ],
+   "recheck_wall": [
+    264,
+    6421916,
+    14488685,
+    50386657
+   ],
+   "warm_cpu": [
+    258,
+    8258347,
+    17031515,
+    34131801
+   ],
+   "warm_wall": [
+    258,
+    11073693,
+    23173108,
+    51563493
+   ]
+  }
+ },
+ "discrepancies": {
+  "32/root/in_place": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 6,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  },
+  "32/root/new_type": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 6,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 0,
+   "n": 6,
+   "opportunity": 0,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  },
+  "32/root/preserve_time": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 0,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "32/root/show": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 0,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "32/root/unrelated": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 0,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "32/stat/preserve_time": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 6,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  },
+  "512/root/in_place": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 6,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  },
+  "512/root/new_type": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 6,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 0,
+   "n": 6,
+   "opportunity": 0,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  },
+  "512/root/preserve_time": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 0,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "512/root/show": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 0,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "512/root/unrelated": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 0,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 0,
+   "wrong_second": 0
+  },
+  "512/stat/preserve_time": {
+   "after_focus_change": 0,
+   "asked": 0,
+   "correct_admission": 0,
+   "false_admission": 6,
+   "first": 0,
+   "held": 0,
+   "in_place": 6,
+   "late": 0,
+   "missed": 6,
+   "n": 6,
+   "opportunity": 6,
+   "required": 0,
+   "second": 0,
+   "unnecessary": 0,
+   "wrong_first": 6,
+   "wrong_second": 6
+  }
+ },
+ "queries": 2112
+}
