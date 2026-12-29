@@ -241,6 +241,8 @@ A [dedicated status read](STATUS-ANSWERS.md) recovered 26 of 48 fresh wordings a
 
 In a [comparison of all four saved models](MODEL-CHECKS.md), unanimous agreement with the rule left three incorrect choices and 73 unnecessary questions out of 120. One request explicitly excluded the top clip. All five selected its Delete button. The host should apply exclusions to the object set before projecting an object onto a command. If two eligible objects remain, ask which one. A reference to the second viewed item requires observed visit history. A current screen ordinal is a different fact.
 
+In the [read-only order experiment](VISITS.md), the person viewed objects 1, 4 and 2 and returned after each visit. “The second one I looked at” refers to 4. Across all 108 positions in a three-object permutation test, a verified visit log resolved every historical reference. Reusing the current display rank failed in 72. Capture a scoped history watermark when the question opens. A missing portion of history must produce a hold. The experiment supplied typed intent and object identity. The actual browser has no such general observation service yet.
+
 ## 12. Make the next comparison decisive
 
 Use the [62-row register](TRACKER.md) and keep failures in the denominator. The primary unit is an authorized job and its independently observed requirements. Never pool timing repeats, different apps and synthetic dialogue variants into a single success percentage.

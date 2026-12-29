@@ -1,0 +1,38 @@
+{
+  "permutations": {
+    "display_for_history": {
+      "exact": 36,
+      "wrong": 72
+    },
+    "pop_on_return": {
+      "unneeded_hold": 108
+    },
+    "stored_position": {
+      "exact": 36,
+      "wrong": 72
+    },
+    "scoped_visits": {
+      "exact": 108
+    },
+    "visible_position": {
+      "exact": 108
+    },
+    "ambiguous": {
+      "exact": 108
+    }
+  },
+  "examples": {
+    "s014": {
+      "with_evidence": "4",
+      "without_history": "history"
+    },
+    "s097": {
+      "with_evidence": "2",
+      "without_relation": "relation"
+    },
+    "s119": {
+      "with_evidence": "clarify",
+      "without_relation": "clarify"
+    }
+  }
+}

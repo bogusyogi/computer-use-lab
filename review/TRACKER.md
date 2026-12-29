@@ -42,7 +42,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 57 | Historical. Shortcut repair used 25 languages in one app. | Change app family and language together. Check the actual target before reusing a shortcut. |
 | 58–59 | Partial. [No-model paths](TRANSFER.md), [local inventory](../field/transfer/BASELINE.md), and saved controller runs. | Run the exact same planner alone and with helpers through each real harness. No unavailable path counts as a planner win. |
 | 60 | Partial. [Recognition](SEARCH-AND-QUESTIONS.md), [Stop](VOICE-STOP.md), [question ownership](BINDING.md) and [channel switching](CHANNELS.md). | Join onset timestamp, trusted owner and recognition final to the real browser receiver and interruption timeline. |
-| 61 | Partial. [Reserved pointing](POINTING-TRANSFER.md), [all four second readers](MODEL-CHECKS.md) and [historical model rescore](FIELD.md). No trained candidate scored here. | Score the registered chooser and pointer separately. Test omitted evidence, ambiguity and harmful guesses by task family. |
+| 61 | Partial. [Reserved pointing](POINTING-TRANSFER.md), [all four second readers](MODEL-CHECKS.md), [visit order](VISITS.md) and [historical model rescore](FIELD.md). No trained candidate scored here. | Score the registered chooser and pointer separately. Test omitted evidence, ambiguity and harmful guesses by task family. |
 | 62 | Partial. [288 recorded jobs](OUTCOMES.md) and [extra questions](STATUS-ANSWERS.md). | Have separate reviewers classify necessity before seeing success. Join to audible playback and include failed jobs and unavailable inference. |
 
 ## Acceptance practice

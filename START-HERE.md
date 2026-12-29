@@ -10,6 +10,7 @@
 python3 -B review/pack.py --verify
 python3 -B field/offline.py
 python3 -B field/pointing/verify_models.py
+python3 -B field/visits/check.py test
 python3 -B review/tables.py
 ~~~
 
