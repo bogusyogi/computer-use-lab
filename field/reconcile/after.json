@@ -1,0 +1,522 @@
+{
+ "retained": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "removed": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 2,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "plain_append": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "before": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 0,
+   "calls": 1,
+   "inserts": 0,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 0,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 0,
+    "queries": 2,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "late_proof": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 0,
+   "calls": 1,
+   "inserts": 0,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 0,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 0,
+    "queries": 2,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "durable_proof": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "proven",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "The archive and note were already completed."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 0,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "The archive and note were already completed."
+    ]
+   }
+  ]
+ },
+ "replaced": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 2,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "two_lines": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 2,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 2,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 2,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "unreadable": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 2,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "bad_reply": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 2,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "unsupported": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "stopped",
+    "archive": "proven",
+    "save": "unknown",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Archived. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "cancel": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "cancelled",
+    "archive": "proven",
+    "save": "sent",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Cancelled. Archive was completed. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "cancelled",
+    "archive": "proven",
+    "save": "sent",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Cancelled. Archive was completed. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "cancel_check": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "cancelled",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Cancelled. Archive was completed. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "cancelled",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 1,
+    "narrating": [
+     "Cancelled. Archive was completed. Check whether the note was saved."
+    ]
+   }
+  ]
+ }
+}

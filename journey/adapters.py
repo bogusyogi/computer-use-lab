@@ -1,7 +1,8 @@
 """What the service needs from a place it acts in. Each adapter reads, acts and checks in its own application, and decides nothing.
 Site:     find(words) -> items | open(item) | archive(item) -> (how, why) | archived(item) -> bool | close()
           how is delivered, partly delivered, not delivered or unknown. Only 'not delivered' means that nothing left.
-Document: a file that no application has open. desk.py has the same for one that is open in TextEdit or Notepad.
+Document: optional confirm_saved(reference) checks an earlier add without writing. Only True is evidence.
+          A file that no application has open. desk.py has the same for one that is open in TextEdit or Notepad.
           add(reference) -> '' when the document holds it, else the reason. It adds one line and never writes back what it read, so it cannot undo another program's edit.
 """
 import json,os,time
@@ -152,6 +153,26 @@ class LockedDocument:
         self.path = path
         self.base = base
 
+    def confirm_saved(self, ref):
+        """Check a prior effect on the same cooperating file, without opening for write."""
+        import fcntl
+        import stat
+        from desk import identity
+        if not self.base.startswith('file:') or not ref or ref.splitlines()!=[ref]:
+            return False
+        flags=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
+        try:
+            with os.fdopen(os.open(self.path, flags), 'rb', buffering=0) as f:
+                fd=f.fileno()
+                st=os.fstat(fd)
+                if not stat.S_ISREG(st.st_mode) or identity(st)!=self.base:
+                    return False
+                fcntl.flock(fd,fcntl.LOCK_SH|fcntl.LOCK_NB)
+                return (f.read().decode().splitlines().count(ref)==1 and
+                        identity(os.lstat(self.path))==self.base)
+        except (OSError, UnicodeError):
+            return False
+
     def add(self, ref):
         import fcntl
         import stat
@@ -190,6 +211,25 @@ class PartialSave(Exception):
 
 class FixtureDocument(LockedDocument):
     """Opt-in lab adapter. The host starts an editor in the same disposable directory."""
+    def confirm_saved(self, ref):
+        """Disk evidence alone does not settle a live editor. Never request a merge here."""
+        import socket
+        folder=Path(os.environ['CUA_QT_FIXTURE'])
+        if Path(self.path)!=folder/'notes':return False
+        try:
+            with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as sock:
+                sock.settimeout(5)
+                sock.connect(str(folder/'editor.sock'))
+                with sock.makefile('rwb') as io:
+                    return self.confirm_live(io,ref)
+        except OSError:
+            return False
+
+    def confirm_live(self,io,ref):
+        io.write((json.dumps(['check',ref])+'\n').encode())
+        io.flush()
+        return io.readline(80)==b'present\n' and super().confirm_saved(ref)
+
     def add(self, ref):
         import socket
         folder=Path(os.environ['CUA_QT_FIXTURE'])

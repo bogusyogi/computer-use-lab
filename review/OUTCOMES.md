@@ -1,3 +1,5 @@
+> Follow-up. [The worker now reconciles interrupted saves without repeating the write](NOTE-RECOVERY.md). The two-call behavior below describes 33e0a9e.
+
 # Cancelled is a state, not a claim that nothing happened
 
 **Two failures were separate.** In saved runs a client failed to convey cancellation. Independently, the service could correctly accept a cancellation and later announce the opposite. The repair here covers the lab service and does not revise historical scores or claim microphone behavior.

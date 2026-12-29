@@ -34,6 +34,9 @@ class ResumeFixture(Scenario):
             allow=switch.call(dict(call='allow',request='fresh',job=job,generation=4,item='r17'))
             assert allow['ok']
 
+    def confirm_saved(self,ref):
+        return self.notes.count(ref)==1
+
     def add(self,ref):
         self.after_add+=1
         self.hook('during_add')
@@ -81,9 +84,12 @@ class TestRecovery(unittest.TestCase):
         self.assertEqual(self.state()['steps']['save']['state'],'sent')
         self.assertFalse(self.f.notes)
         self.reopen()
-        self.assertEqual(self.f.after_add,2)
-        self.assertEqual((self.f.archives,self.f.notes),(['r18'],['B']))
-        self.assertEqual(self.state()['state'],'done')
+        # Failure before the mock writes is indistinguishable to the caller
+        # from a successful write followed by removal. Neither authorizes retry.
+        self.assertEqual(self.f.after_add,1)
+        self.assertEqual((self.f.archives,self.f.notes),(['r18'],[]))
+        self.assertEqual(self.state()['state'],'stopped')
+        self.assertEqual(self.state()['steps']['save']['state'],'unknown')
 
     def test_save_already_effective(self):
         self.f.failed_at='after_save'
@@ -91,7 +97,7 @@ class TestRecovery(unittest.TestCase):
             self.f.worker()
         self.assertEqual(self.f.notes,['B'])
         self.reopen()
-        self.assertEqual(self.f.after_add,2)  # a second entry, one idempotent write
+        self.assertEqual(self.f.after_add,1)  # a read-only check, no second write
         self.assertEqual((self.f.archives,self.f.notes),(['r18'],['B']))
         self.assertEqual(self.state()['state'],'done')
 

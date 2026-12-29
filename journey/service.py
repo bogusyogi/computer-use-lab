@@ -4,7 +4,7 @@ Callers only make calls (README.md). They hold no authority and may come and go.
 step and what was said. A worker is a process of its own that does the steps. It may die anywhere, and another one carries on from the record.
 Three things decide whether anything is sent, and they are read and written in one transaction just before it:
   the worker still owns the job (epoch), the job still means the same (generation, not cancelled), and the yes is for exactly this, unused, in time.
-A step that adds something is sent once. Marked as sent and not proven is 'unknown': it is never sent again, and the job says so and stops there.
+A pending effect is reconciled read-only. Missing proof stops the job. A provider can still lose the result of a single dispatch.
 """
 import hashlib,hmac,json,os,secrets,signal,socket,sqlite3,subprocess,sys,threading,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -192,7 +192,7 @@ class Service:
         with Tx(c):
             j=s.job(c,m)
             # Sent and not proven: look once more. That never sends anything, and a late effect may have shown itself since.
-            if j['state']=='stopped' and c.execute("select 1 from steps where job=? and name='archive' and state='unknown'",(j['id'],)).fetchone():c.execute("update jobs set state='ready',why='' where id=?",(j['id'],))
+            if j['state']=='stopped' and c.execute("select 1 from steps where job=? and name in ('archive','save') and state='unknown'",(j['id'],)).fetchone():c.execute("update jobs set state='ready',why='' where id=?",(j['id'],))
         return dict(ok=True,**s.report(c,j['id']))
     def report(s,c,job):
         """What is known, and how. 'unknown' stays unknown until the application itself shows otherwise."""
@@ -235,15 +235,39 @@ class Worker:
                 c.execute("insert or replace into steps values(?,'archive','sent','',?)",(s.id,time.time()))
                 return
             return claim(c,j,item,doc)
+    def reconcile_save(s,prior,doc,ref):
+        """A prior admission consumes this write even if a later read finds no line."""
+        if prior=='proven':
+            # This receipt is historical. The user may have edited the note since.
+            s.set('done',speech='The archive and note were already completed.')
+            return
+        if prior not in ('sent','unknown'):
+            s.set('stopped','Archived. Inspect the earlier note result before continuing.',
+                  speech='Check the earlier note result.')
+            return
+        check=getattr(doc,'confirm_saved',None)
+        try:
+            confirmed=callable(check) and check(ref) is True
+        except Exception:
+            # An unavailable provider cannot establish success or absence.
+            confirmed=False
+        if confirmed:
+            s.step('save','proven','the provider verified the existing reference')
+            s.set('done',speech='Done.')
+        else:
+            s.step('save','unknown','prior save unconfirmed, no further write')
+            s.set('stopped','Archived. The prior note is unconfirmed. It will not be written again.',
+                  speech='Archived. Check whether the note was saved.')
     def run(s):
         with Tx(s.c) as c:
             j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
             if j['state'] not in('working','ready') or j['pid']!=os.getpid() and alive(j['pid']):return
             c.execute('update jobs set pid=?,epoch=epoch+1 where id=?',(os.getpid(),s.id));s.epoch=j['epoch']+1
         from adapters import Site,document,PartialSave
-        g=json.loads(j['goal']);site=Site(g['site']);doc=document(g['document'],j['base'])
+        g=json.loads(j['goal']);site=None
         try:
             if j['state']=='working':
+                site=Site(g['site'])
                 x=site.find(g['report']);s.hook('found')
                 if not x:s.set('stopped','no such report');return
                 # Never pick between two for the person. One is still confirmed, because Archive cannot be undone.
@@ -255,6 +279,7 @@ class Worker:
                 if s.own(c)['state']!='ready':raise Lost('superseded')
                 say(c,s.id,'Working on it.')
             if s.got('archive')!='proven':
+                site=Site(g['site'])
                 if not s.got('archive'):
                     site.open(item);s.hook('before_archive');no=s.admit(item,g['document'])
                     if no:s.set('stopped',f'Archive was not sent: {no}');return
@@ -273,12 +298,16 @@ class Worker:
                 # Sent, by this worker or by one that is gone. Only the application can say whether it arrived.
                 if not site.archived(item):s.step('archive','unknown','sent, and the site does not show it');s.set('stopped','Archive was sent, but nothing shows that it arrived. It is not sent again');return
                 s.step('archive','proven','the site shows it as archived')
+            doc=document(g['document'],j['base'])
             s.hook('before_save')
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
-                # Mark admission atomically with the state check. 'sent' is
-                # uncertain until the idempotent document adapter reports proof.
-                s.step('save','sent','admitted, not yet verified')
+                prior=s.got('save')
+                if prior is None:
+                    s.step('save','sent','admitted, not yet verified')
+            if prior is not None:
+                s.reconcile_save(prior,doc,item['ref'])
+                return
             try:why=doc.add(item['ref'])
             except PartialSave as exc:
                 s.step('save','partial',str(exc))
@@ -289,7 +318,9 @@ class Worker:
             s.step('save','proven','the reference is in the document')
             s.set('done',speech='Done.')
         except Lost as e:print('left',s.id,e,file=sys.stderr)
-        finally:s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch));site.close()
+        finally:
+            s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch))
+            if site is not None:site.close()
 def hands(db):
     """Does the waiting steps in order, in one tab that stays. Ends after a quiet second, and the next step starts it again."""
     c=record(db)
