@@ -1,0 +1,318 @@
+{
+  "previous_rows": 360,
+  "additional_rows": 500,
+  "overlap_exact": 0,
+  "overlap_normalized": 1,
+  "distinct_normalized_phrasings": 855,
+  "last_job": {
+    "Voice": {
+      "n": 500,
+      "counts": {
+        "question": 499,
+        "looked_at_report": 13,
+        "refused": 0,
+        "report_change": 1
+      },
+      "by_category": {
+        "kind": {
+          "question": 132
+        },
+        "count": {
+          "question": 66
+        },
+        "colour": {
+          "question": 23
+        },
+        "across": {
+          "question": 14
+        },
+        "down": {
+          "question": 23
+        },
+        "about": {
+          "question": 88
+        },
+        "where": {
+          "question": 18
+        },
+        "other": {
+          "report_change": 1,
+          "question": 39
+        },
+        "not": {
+          "question": 6
+        },
+        "clicked": {
+          "question": 16
+        },
+        "size": {
+          "question": 32
+        },
+        "unsure": {
+          "question": 42
+        }
+      },
+      "proposals": [
+        [
+          "k281",
+          "pick_finance"
+        ]
+      ]
+    },
+    "GuardedPlanner": {
+      "n": 500,
+      "counts": {
+        "model": 500,
+        "looked_at_report": 0,
+        "refused": 0
+      },
+      "by_category": {
+        "kind": {
+          "model": 132
+        },
+        "count": {
+          "model": 66
+        },
+        "colour": {
+          "model": 23
+        },
+        "across": {
+          "model": 14
+        },
+        "down": {
+          "model": 23
+        },
+        "about": {
+          "model": 88
+        },
+        "where": {
+          "model": 18
+        },
+        "other": {
+          "model": 40
+        },
+        "not": {
+          "model": 6
+        },
+        "clicked": {
+          "model": 16
+        },
+        "size": {
+          "model": 32
+        },
+        "unsure": {
+          "model": 42
+        }
+      },
+      "proposals": []
+    },
+    "prior_router": {
+      "n": 500,
+      "counts": {
+        "question": 500,
+        "looked_at_report": 0,
+        "refused": 0
+      },
+      "by_category": {
+        "kind": {
+          "question": 132
+        },
+        "count": {
+          "question": 66
+        },
+        "colour": {
+          "question": 23
+        },
+        "across": {
+          "question": 14
+        },
+        "down": {
+          "question": 23
+        },
+        "about": {
+          "question": 88
+        },
+        "where": {
+          "question": 18
+        },
+        "other": {
+          "question": 40
+        },
+        "not": {
+          "question": 6
+        },
+        "clicked": {
+          "question": 16
+        },
+        "size": {
+          "question": 32
+        },
+        "unsure": {
+          "question": 42
+        }
+      },
+      "proposals": []
+    },
+    "Contextual": {
+      "n": 500,
+      "counts": {
+        "model": 315,
+        "looked_at_report": 14,
+        "refused": 0,
+        "question": 182,
+        "report_change": 1,
+        "ignored": 2
+      },
+      "by_category": {
+        "kind": {
+          "model": 113,
+          "question": 18,
+          "ignored": 1
+        },
+        "count": {
+          "question": 28,
+          "model": 38
+        },
+        "colour": {
+          "model": 12,
+          "question": 11
+        },
+        "across": {
+          "model": 9,
+          "question": 5
+        },
+        "down": {
+          "model": 14,
+          "question": 9
+        },
+        "about": {
+          "model": 64,
+          "question": 24
+        },
+        "where": {
+          "question": 14,
+          "model": 4
+        },
+        "other": {
+          "report_change": 1,
+          "question": 32,
+          "model": 6,
+          "ignored": 1
+        },
+        "not": {
+          "question": 5,
+          "model": 1
+        },
+        "clicked": {
+          "question": 9,
+          "model": 7
+        },
+        "size": {
+          "question": 14,
+          "model": 18
+        },
+        "unsure": {
+          "model": 29,
+          "question": 13
+        }
+      },
+      "proposals": [
+        [
+          "k281",
+          "pick_finance"
+        ]
+      ]
+    }
+  },
+  "keywords": {
+    "n": 500,
+    "counts": {
+      "screen": 199,
+      "ask_scope": 300,
+      "report": 1
+    },
+    "wrong_domain": [
+      "k314"
+    ]
+  },
+  "contrasts": {
+    "report": [
+      "report",
+      "report",
+      "pick_finance"
+    ],
+    "screen": [
+      "screen",
+      "screen",
+      "forward_to_resolver"
+    ],
+    "missing": [
+      "ask_scope",
+      "ask_scope",
+      null
+    ],
+    "tab_change": [
+      "ask_scope",
+      "ask_scope",
+      null
+    ],
+    "new_job": [
+      "ask_scope",
+      "ask_scope",
+      null
+    ],
+    "new_prompt": [
+      "ask_scope",
+      "ask_scope",
+      null
+    ],
+    "competing": [
+      "ask_scope",
+      "ask_scope",
+      null
+    ],
+    "late_competitor": [
+      "ask_scope",
+      "ask_scope",
+      null
+    ],
+    "cancelled": [
+      "stale",
+      "stale",
+      null
+    ],
+    "expired": [
+      "stale",
+      "stale",
+      null
+    ],
+    "incorrect_provider": [
+      "screen",
+      "report",
+      "pick_finance"
+    ]
+  },
+  "bound": {
+    "domains": {
+      "screen": 860
+    },
+    "report_changes": []
+  },
+  "competing": {
+    "domains": {
+      "ask_scope": 860
+    },
+    "report_changes": []
+  },
+  "bad_origin": {
+    "domains": {
+      "report": 860
+    },
+    "report_changes": [
+      "k281",
+      "p001",
+      "p029",
+      "s008"
+    ]
+  }
+}
