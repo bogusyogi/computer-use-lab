@@ -1,0 +1,118 @@
+{
+  "archive_pending.next_view.next": {
+    "schema": true,
+    "combined": false
+  },
+  "note_pending.next_view.next": {
+    "schema": true,
+    "combined": false
+  },
+  "lost_proof.next_view.next": {
+    "schema": true,
+    "combined": false
+  },
+  "unselected.next_view.next": {
+    "schema": false,
+    "combined": false
+  },
+  "end.next_view.phase": {
+    "schema": false,
+    "combined": false
+  },
+  "archive_verified.next_view.phase": {
+    "schema": true,
+    "combined": false
+  },
+  "archive_verified.next_view.generation": {
+    "schema": false,
+    "combined": false
+  },
+  "archive_pending.next_view.stop_epoch": {
+    "schema": false,
+    "combined": false
+  },
+  "archive_pending.next_view.choices": {
+    "schema": false,
+    "combined": false
+  },
+  "unselected.next_view.selection": {
+    "schema": false,
+    "combined": false
+  },
+  "unselected.next_view.choices": {
+    "schema": false,
+    "combined": false
+  },
+  "archive_pending.goal.effects.archive.permission": {
+    "schema": false,
+    "combined": false
+  },
+  "archive_verified.goal.effects.archive.consumed": {
+    "schema": false,
+    "combined": false
+  },
+  "end.goal.effects.note.key": {
+    "schema": true,
+    "combined": false
+  },
+  "end.goal.effects.note.object": {
+    "schema": true,
+    "combined": false
+  },
+  "end.goal.effects.note.destination": {
+    "schema": true,
+    "combined": false
+  },
+  "end.goal.effects.archive.payload": {
+    "schema": true,
+    "combined": false
+  },
+  "end.goal.effects.archive.key": {
+    "schema": true,
+    "combined": false
+  },
+  "end.goal.effects.note.permission": {
+    "schema": false,
+    "combined": false
+  },
+  "end.next_view.selection": {
+    "schema": false,
+    "combined": false
+  },
+  "note_pending.goal.open": {
+    "schema": true,
+    "combined": false
+  },
+  "end.goal.effects.note.reserved": {
+    "schema": false,
+    "combined": false
+  },
+  "end.goal.effects.archive.authorized": {
+    "schema": false,
+    "combined": false
+  },
+  "end.goal.effects.note.available": {
+    "schema": false,
+    "combined": false
+  },
+  "end.goal.effects.archive.consumed": {
+    "schema": false,
+    "combined": false
+  },
+  "end.receipt": {
+    "schema": false,
+    "combined": false
+  },
+  "end.goal.effects.note.raw": {
+    "schema": false,
+    "combined": false
+  },
+  "end.version": {
+    "schema": false,
+    "combined": false
+  },
+  "review.next_view.phase": {
+    "schema": true,
+    "combined": false
+  }
+}

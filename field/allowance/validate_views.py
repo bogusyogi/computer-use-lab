@@ -22,13 +22,31 @@ def coherent(x):
         return False
     if ("note" in g["satisfied"] or effects["note"]["available"]) and "archive" not in g["satisfied"]:
         return False
-    if v["selection"] is not None and v["selection"]>=v["choices"]:return False
-    if any(d["available"] and v["phase"]!="ready" for d in effects.values()):return False
-    if (v["next"]=="complete") != (not g["open"] and v["phase"]!="cancelled"):return False
-    if (v["next"]=="review_note") != (effects["note"]["permission"]=="review"):return False
-    if (v["next"]=="cancelled") != (v["phase"]=="cancelled"):return False
+    a,n=effects["archive"],effects["note"]
+    phase,pick=v["phase"],v["selection"]
+    if pick is not None and pick>=v["choices"]:return False
+    if phase=="working" and (v["choices"] or pick is not None):return False
+    if phase in ("choose","working","confirm") and any(
+            d["outcome"]!="unattempted" or d["authorized"]!=0 for d in effects.values()):return False
+    if phase=="done" and any(d["outcome"] not in ("verified","unknown") for d in effects.values()):return False
+    if a["object"]!=n["object"] or (pick is not None and a["key"]==n["key"]):return False
+    if a["permission"] in ("review","waiting"):return False
+    if n["permission"]=="review" and (phase!="stopped" or a["outcome"]!="verified"
+            or n["outcome"]!="unattempted" or n["authorized"]!=1):return False
+    # The conversation phase can lag actual proof. An explicit cancellation wins.
+    if phase=="cancelled":recommend="cancelled"
+    elif g["uncertain"]:recommend="reconcile"
+    elif not g["open"]:recommend="complete"
+    elif n["permission"]=="review":recommend="review_note"
+    else:recommend={"choose":"select","confirm":"confirm","working":"observe","ready":"observe"}.get(phase,"held")
+    if v["next"]!=recommend:return False
     for d in effects.values():
+        if d["available"] and phase!="ready":return False
         if d["consumed"]+d["reserved"]+d["available"]>d["limit"]:return False
+        if (d["consumed"] or d["reserved"]) and d["permission"]!="closed":return False
+        if d["destination"] is None:return False
+        if any((d[key] is None)!=(pick is None) for key in ("key","object","payload")):return False
+        if pick is None and (d["outcome"]!="unattempted" or d["authorized"]!=0):return False
     return True
 
 

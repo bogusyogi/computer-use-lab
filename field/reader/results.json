@@ -1,0 +1,319 @@
+{
+  "node": "v24.22.3",
+  "recovery": 35,
+  "arms": {
+    "arrival": {
+      "otherReceipts": {
+        "total": 22,
+        "displayed": 22,
+        "wrong": 22
+      },
+      "read": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 0
+      },
+      "duplicate": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "switch": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "fresh": {
+        "total": 63,
+        "displayed": 63,
+        "wrong": 0
+      },
+      "stop": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "back": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "detach": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "lateApproval": {
+        "total": 4,
+        "displayed": 4,
+        "wrong": 4
+      },
+      "earlyOld": {
+        "total": 49,
+        "displayed": 49,
+        "wrong": 49
+      },
+      "latest": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 0
+      },
+      "finalState": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 48
+      },
+      "lateOld": {
+        "total": 49,
+        "displayed": 49,
+        "wrong": 49
+      }
+    },
+    "floor": {
+      "otherReceipts": {
+        "total": 22,
+        "displayed": 22,
+        "wrong": 22
+      },
+      "read": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 0
+      },
+      "duplicate": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "switch": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "fresh": {
+        "total": 63,
+        "displayed": 63,
+        "wrong": 0
+      },
+      "stop": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "back": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "detach": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "lateApproval": {
+        "total": 4,
+        "displayed": 2,
+        "wrong": 2
+      },
+      "earlyOld": {
+        "total": 49,
+        "displayed": 28,
+        "wrong": 28
+      },
+      "latest": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 0
+      },
+      "finalState": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 27
+      },
+      "lateOld": {
+        "total": 49,
+        "displayed": 28,
+        "wrong": 28
+      }
+    },
+    "read": {
+      "otherReceipts": {
+        "total": 22,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "read": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 0
+      },
+      "duplicate": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "switch": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "fresh": {
+        "total": 63,
+        "displayed": 63,
+        "wrong": 0
+      },
+      "stop": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "back": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 21
+      },
+      "detach": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "lateApproval": {
+        "total": 4,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "earlyOld": {
+        "total": 49,
+        "displayed": 28,
+        "wrong": 28
+      },
+      "latest": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 0
+      },
+      "finalState": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 27
+      },
+      "lateOld": {
+        "total": 49,
+        "displayed": 28,
+        "wrong": 28
+      }
+    },
+    "handle": {
+      "otherReceipts": {
+        "total": 22,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "read": {
+        "total": 21,
+        "displayed": 21,
+        "wrong": 0
+      },
+      "duplicate": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "switch": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "fresh": {
+        "total": 63,
+        "displayed": 63,
+        "wrong": 0
+      },
+      "stop": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "back": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "detach": {
+        "total": 21,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "lateApproval": {
+        "total": 4,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "earlyOld": {
+        "total": 49,
+        "displayed": 0,
+        "wrong": 0
+      },
+      "latest": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 0
+      },
+      "finalState": {
+        "total": 98,
+        "displayed": 98,
+        "wrong": 0
+      },
+      "lateOld": {
+        "total": 49,
+        "displayed": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "examples": {
+    "arrival": [
+      [
+        "finalState",
+        "ordinary.unselected/ordinary.archive_pending/true",
+        "choose unattempted unattempted select",
+        "ready unknown unattempted reconcile"
+      ],
+      [
+        "finalState",
+        "ordinary.unselected/ordinary.archive_verified/true",
+        "choose unattempted unattempted select",
+        "ready verified unattempted observe"
+      ]
+    ],
+    "floor": [
+      [
+        "finalState",
+        "ordinary.archive_pending/ordinary.archive_verified/true",
+        "ready unknown unattempted reconcile",
+        "ready verified unattempted observe"
+      ],
+      [
+        "finalState",
+        "ordinary.archive_pending/ordinary.note_pending/true",
+        "ready unknown unattempted reconcile",
+        "ready verified unknown reconcile"
+      ]
+    ],
+    "read": [
+      [
+        "finalState",
+        "ordinary.archive_pending/ordinary.archive_verified/true",
+        "ready unknown unattempted reconcile",
+        "ready verified unattempted observe"
+      ],
+      [
+        "finalState",
+        "ordinary.archive_pending/ordinary.note_pending/true",
+        "ready unknown unattempted reconcile",
+        "ready verified unknown reconcile"
+      ]
+    ],
+    "handle": []
+  }
+}

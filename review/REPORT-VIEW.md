@@ -36,7 +36,7 @@ Each effect has a limit of one. Authorization records the historical extent of t
 
 Four inert schedules produced 47 snapshots. A cancellation during a save had Archive verified and Note uncertain. The last read preserved cancellation while verifying both effects. A note-only renewal kept Archive consumed. An old approval replayed after completion preserved its original response. A failed receipt insert rolled back the withdrawal and view together.
 
-The [shape and consistency checks](../field/allowance/validate_views.py) accepted the 47 snapshots and rejected 37 variations. JSON Schema enforces structure and local conditions. The companion checks enforce relationships across the lists, permissions and phases. [Seven ledger and response tests](../field/allowance/test_views.py) passed. These tests exercise the in-process Python API. No independent client, HTTP transport, real browser or shipping library was qualified.
+The [shape and consistency checks](../field/allowance/validate_views.py) accepted the 47 snapshots and rejected 37 variations. JSON Schema enforces structure and local conditions. The companion checks enforce relationships across the lists, permissions and phases. [Seven ledger and response tests](../field/allowance/test_views.py) passed. These tests exercise the in-process Python API. A [separate JavaScript reader](READER.md) now checks display order on these stored examples. No live transport, real browser or shipping library was qualified.
 
 ```sh
 python3 -B field/offline.py --only allowance
