@@ -1,3 +1,5 @@
+> Start with [the current lab results](review/STATUS.md) and [implementation design](review/DESIGN.md). This original comparison is background. The ZIP was a benchmark.
+
 # Data and results
 
 Everything needed to recount the results is here, except Prana's design documents, which are left out on purpose.

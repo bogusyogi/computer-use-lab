@@ -1,5 +1,12 @@
-# Scope and next checks
+# Offline entry point
 
+Run `python3 -B field/offline.py` from the lab root with Python 3.11 or later. All 40 listed programs passed on the lab checkout. The runner disables ordinary process, socket and browser launches inside each test. This protects against accidents in the listed programs. It is not an isolation boundary. The optional [schema](../review/REPORT-VIEW.md) and [second client](../review/READER.md) checks have extra dependencies.
+
+[Findings](../review/STATUS.md) · [current tests and blockers](../review/TRACKER.md) · [design](../review/DESIGN.md)
+
+## Earlier field study
+
+The commands in the original study below include live fixture programs, native tools and separately acquired assets. Those commands are historical records. Use the offline entry point for the handoff.
 
 See [dialogue regressions](../review/DIALOGUE.md) for updated rows 58, 60 and 62. All actions were mocked.
 The [field report](../review/FIELD.md) separates new observations from historical scores. This register supplements [Coverage](../review/Coverage.md). Previous successes were not rerun just to refresh dates. One observation per new arm is a regression check. No release or acceptance decision follows.

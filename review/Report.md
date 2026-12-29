@@ -1,3 +1,7 @@
+> The original report below is dated 28 December. See [current status](STATUS.md), [the 62-row register](TRACKER.md) and [the design](DESIGN.md). Older “running” and “next” labels describe the original checkpoint.
+>
+> The [strict rescore](FIELD.md) of 160 saved requests found 125 exact and four wrong actions for rules, 123 and 34 for rules with Qwen 0.8B, 129 and 24 with LFM3 1.7B, 135 and 21 with Qwen 2B, and 147 and six with Qwen 4B. These are proposals. There was no new trained-model run. [New dialogue tests](TRANSFER.md) keep unavailable inference separate. [Actual job outcomes](OUTCOMES.md) count completed and partial work separately.
+
 # Computer use and browser: ZIP design against blind work
 
 28 December 2026. *ZIP* means Prana's design documents, which are not in this repository. They were only an opponent to measure against. The goal is the best final design.

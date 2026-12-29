@@ -1,3 +1,7 @@
+> The original report below is dated 28 December. See [current status](STATUS.md), [the 62-row register](TRACKER.md) and [the design](DESIGN.md). Older “running” and “next” labels describe the original checkpoint.
+>
+> The [strict rescore](FIELD.md) of 160 saved requests found 125 exact and four wrong actions for rules, 123 and 34 for rules with Qwen 0.8B, 129 and 24 with LFM3 1.7B, 135 and 21 with Qwen 2B, and 147 and six with Qwen 4B. These are proposals. There was no new trained-model run. [New dialogue tests](TRANSFER.md) keep unavailable inference separate. [Actual job outcomes](OUTCOMES.md) count completed and partial work separately.
+
 # Computer use: every item asked for, and whether it has been benchmarked
 
 28 December 2026. Sources: the ZIP (chapters 02, 06, 10, 14, 18, browser audit 07, Skydive v1.5), your first message (Edition 12) and GPT's review.

@@ -1,9 +1,8 @@
-# Where to look, 29 December 2026
-Newest results: [review/STATUS.md](review/STATUS.md), counted in [review/TABLES.md](review/TABLES.md). The service: [journey/README.md](journey/README.md). Rival tools: [review/Rivals.md](review/Rivals.md). Saved maps: [review/Map.md](review/Map.md).
+# Computer Use Lab · 29 December 2026
 
-Open, in order: send a changing request once inside the library (nothing written yet), the approval claim inside the library, NOCA restore, three Mac map tasks, focus and a second desktop application, real speech, and the rows still marked Missing in [review/Coverage.md](review/Coverage.md).
+[Current findings and next experiments](review/STATUS.md) · [Design](review/DESIGN.md) · [Coverage](review/TRACKER.md) · [Historical handoff](review/STATUS-ee88617.md)
 
-What follows is the older log, kept as it was.
+The continuation is on `codex/cua-continuation-ee88617`. The two protections are implemented in the Python lab. Production integration, device qualification and actual VM recovery are still open. The remainder is historical.
 
 # State, 28 December 2026
 Finished and filed under results/final: record, point, guard, tabs (Intel), front, winfocus, requests.

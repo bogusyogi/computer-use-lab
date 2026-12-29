@@ -1,6 +1,8 @@
+> This is the first continuation checkpoint. [Current status and evidence](STATUS.md) supersede the open list below.
+
 # CUA continuation from ee88617
 
-Read this alongside [the earlier status](STATUS.md). This is a lab branch. The Mac handoff was unavailable in this Linux checkout. Scope comes from the public log and the supplied task list. The two other branch tips checked were a69f9b3 and cbf735d. No changes to them.
+Read this alongside [the earlier status](STATUS-ee88617.md). This is a lab branch. The Mac handoff was unavailable in this Linux checkout. Scope comes from the public log and the supplied task list. The two other branch tips checked were a69f9b3 and cbf735d. No changes to them.
 
 ## What changed
 

@@ -3,7 +3,7 @@
 # Map or recipe (29 December)
 
 ## Verdict on Windows, 10 tries a box
-**The saved map does not meet the bar as a general feature. What earns its place is much smaller: remembering which menu or drop-down holds a hidden command.** The Mac has not run.
+**The saved map does not meet the bar as a general feature. What earns its place is much smaller: remembering which menu or drop-down holds a hidden command.** See the Mac section below for the later run.
 
 Run 52379395630, windows-2022: Calculator, Paint, WordPad, 7-Zip and an Electron window of our own. 11 boxes, 110 tries per arm and condition. Rows in `results/final/mapstudy/windows`, scored by `mapstudy/score.py`. Times are medians over boxes of arm / live in the same job.
 
@@ -133,10 +133,6 @@ Trusting the stored position pressed "Remove report" in the second Electron buil
 | Mac runners busy | [Run 52376769196](https://github.com/bogusyogi/computer-use-lab/actions/runs/52376769196) was still queued after about 15 minutes | A free macos-15-intel runner |
 | Classic Windows menus are not quiet | In all 90 tries of the three boxes that open one (Calculator mode, both 7-Zip), in every arm, the pointer moved and the person's application could not be put back in front beforehand. So "front did not move" means nothing for those boxes | A driver that sends the menu's command without opening the menu; not tried |
 
-No macOS permission prompt has been met, because nothing has run there.
+The pilot ended before the Mac run. The ten-trial Mac results above supersede the pilot schedule.
 
-## Not run
-Every Mac figure. The Mac driver typechecks and has not been run.
-
-## To finish
-On `claude/cua-map`, write 10 into `mapstudy/reps-mac`, commit without "skip ci" and push. Check the Mac build job first.
+Current rerun criteria are in [the register](TRACKER.md). The later Mac edits await native testing.

@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Computer Use Lab · Design and evidence</title><style>
+:root{--paper:#faf9f4;--ink:#182c32;--soft:#486168;--line:#c8d4cd;--leaf:#076052;--pale:#e7f0eb;--amber:#993e1f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 ui-sans-serif,system-ui,sans-serif}
+a{color:var(--leaf);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#9c411c}a:focus-visible,.scroll:focus-visible{outline:3px solid #bc541f;outline-offset:3px}
+.wrap{max-width:1320px;display:grid;margin:auto;grid-template-columns:240px minmax(0,1fr);gap:clamp(36px,5.6vw,90px);padding:0 4vw}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:42px 22px 28px 0;border-right:1px solid var(--line)}
+.brand{letter-spacing:-.04em;font-weight:800;font-size:20px;line-height:1.1;display:flex;gap:10px;align-items:center}
+.mark{height:30px;width:30px;border:7px solid var(--leaf);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper);background:var(--amber);flex:none}
+.small,.cap,.kicker,nav a span{font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.small{color:var(--soft);margin:14px 0 32px}nav a{display:block;text-decoration:none;font-size:14px;font-weight:540;margin:1px 0;padding:6px 0}
+nav a span{color:var(--soft);margin-right:5px}nav .quick{padding:10px 12px;background:var(--pale);border-radius:6px;margin-bottom:14px}
+aside footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0;font-size:14px}
+main{min-width:0;padding:60px 0 90px;max-width:910px}main>p,main>ol,main>ul{max-width:78ch}
+h1,h2,h3{line-height:1.1;text-wrap:balance;scroll-margin-top:2rem}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.037em}
+h1{font-size:clamp(42px,5.8vw,77px);margin:.35em 0 .4em;max-width:19ch}
+h1+p{font-size:1.18em;color:var(--soft);line-height:1.57}
+h2{font-size:clamp(31px,3.4vw,46px);margin:1.7em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:23px;margin-top:1.6em;letter-spacing:-.03em}.kicker{color:var(--amber)}
+li{padding-left:.35em;margin:.65em 0}li::marker{color:var(--leaf);font-weight:bold}
+code{font-size:.89em;overflow-wrap:anywhere;background:var(--pale);border-radius:4px;padding:.13em .32em}
+.scroll{overflow-x:auto;margin:1.5em 0;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.48;text-align:left}
+th,td{padding:13px 15px;vertical-align:top;border-bottom:1px solid #dae0de}
+thead{background:var(--pale);color:var(--leaf)}tbody tr:last-child>*{border-bottom:0}
+td:first-child{font-weight:620;min-width:9em}td{min-width:5em}tbody tr:nth-child(even){background:#fcfcf9}
+.cap,.footrow,.channels,.routes{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.diagram,.lab,figure{margin:40px 0;padding:clamp(18px,3.3vw,40px);border-radius:18px}
+.diagram{background:#123a3d;color:#f1f8ef;text-align:center;font-size:14px;line-height:1.45}
+.cap{color:#c1dfd3;text-align:left;flex-wrap:wrap}.channels{margin-top:26px}
+.channels span,.routes>div{border:1px solid #69928c;flex:1;border-radius:8px;padding:12px 6px}
+.bridge{color:#c6e1dd;padding:13px 0;font-size:13px}
+.core{background:#dff0d2;color:#143b35;padding:18px;border-radius:10px}
+.core strong{font-size:24px;display:block;line-height:1.2;letter-spacing:-.03em}
+.core div{margin-top:13px;line-height:1.65}.core div b{padding:0 7px}
+.routes{align-items:stretch}.routes b{display:block;color:#e1efbc;margin-bottom:4px}.lens{margin-top:24px;color:#d8e9e3}
+.lab{background:#f4ebdc;border:1px solid #ded1b8;scroll-margin-top:15px}
+.lab h2{border:none;padding:0;margin:12px 0;font-size:clamp(28px,3.2vw,42px)}
+fieldset{padding:0;border:0;min-width:0;margin:24px 0}.pick,.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:inline-block;border:1px solid #a49575;padding:7px 12px;margin:0 5px 7px 0;border-radius:24px;font-size:14px;font-weight:600;cursor:pointer}
+.pick:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}.pick:checked+label{background:var(--ink);color:white;border-color:var(--ink)}
+.snap{display:none;background:white;border-radius:10px;margin-top:16px;padding:20px;break-inside:avoid}
+.snap .cap{color:var(--leaf)}.snap .scroll{margin:16px 0}.snap table{font-size:13px}
+.snap th,.snap td{padding:9px}.snap td:first-child{min-width:0}.footrow{font-size:14px;flex-wrap:wrap}
+figure{background:white;border:1px solid var(--line)}figcaption{font-weight:750;letter-spacing:-.03em;font-size:23px}
+.group{margin:20px 0;font-size:15px}.row{display:grid;grid-template-columns:90px 1fr 52px 130px;align-items:center;gap:12px;font-size:13px;margin:5px 0}
+.track{height:11px;background:#e5ece6;border-radius:2px}.track i{height:100%;display:block;background:#08725e;border-radius:2px}
+.row em{color:var(--amber);font-weight:550;font-style:normal}small{color:var(--soft);font-size:14px}
+.bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+#s0:checked~#p0,#s1:checked~#p1,#s2:checked~#p2,#s3:checked~#p3,#s4:checked~#p4,#s5:checked~#p5,#s6:checked~#p6,#s7:checked~#p7,#s8:checked~#p8,#s9:checked~#p9{display:block}
+@media(max-width:940px){.wrap{display:block;padding:0 5vw}aside{position:static;height:auto;padding:25px 0 14px;border:0;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:10px 16px;overflow:auto;align-items:center}nav a{white-space:nowrap}nav .quick{margin:0}aside footer{display:none}.small{margin:9px 0 17px}main{padding-top:34px}}
+@media(max-width:600px){body{font-size:16px}.routes{flex-direction:column}.channels{display:grid;grid-template-columns:repeat(2,1fr)}
+.row{grid-template-columns:80px 1fr 46px}.row em{grid-column:2/4}.snap{padding:14px}.lab label{font-size:13px;padding:6px 10px}.cap{font-size:10px}
+.scroll table{font-size:13px}td:first-child{min-width:7em}td,th{padding:10px}ol,ul{padding-left:1.3em}}
+@media print{body{background:white;font-size:10pt}.wrap{display:block;padding:0}aside,label,.pick,.bottom{display:none}main{padding:0}h1{font-size:35pt}h2{font-size:23pt}
+.snap{display:block}.lab,.diagram,figure{padding:10pt}.diagram,.core{background:white;color:#173632;border:1px solid #59726b}.cap,.routes b,.bridge,.lens{color:#173632}
+.scroll{overflow:visible}.scroll table{font-size:8pt}th,td{padding:5pt;min-width:0!important}tr,figure,.diagram{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body id="top"><div class="wrap"><aside>
+<div class="brand"><span class="mark" aria-hidden="true"></span>Computer Use Lab</div>
+<div class="small">Design · 29 Dec 2026</div>
+<nav aria-label="Guide"><a class="quick" href="#examples">Explore a job ↗</a><a href="#1-draw-the-boundary-at-the-effect"><span>01</span> The boundary</a><a href="#2-represent-the-work-once"><span>02</span> Job and receipt</a><a href="#3-decide-when-to-act-ask-or-hand-over"><span>03</span> Act, ask or hand over</a><a href="#4-what-the-operating-system-can-tell-us"><span>04</span> Operating systems</a><a href="#5-learn-small-useful-paths"><span>05</span> Learning paths</a><a href="#6-choose-semantic-evidence-or-vision"><span>06</span> Where vision helps</a><a href="#7-treat-a-press-and-a-delivery-separately"><span>07</span> Browser delivery</a><a href="#8-save-without-erasing-someone-elses-work"><span>08</span> Saving drafts</a><a href="#9-keep-authority-outside-restore"><span>09</span> After a restore</a><a href="#10-let-voice-interrupt-without-changing-the-wrong-job"><span>10</span> Voice and Stop</a><a href="#11-plug-in-a-model-without-coupling-it-to-a-harness"><span>11</span> Models and clients</a><a href="#12-make-the-next-comparison-decisive"><span>12</span> Qualification</a></nav>
+<footer><a href="STATUS.md">Lab status</a> · <a href="TRACKER.md">Open checks</a></footer>
+</aside><main><div class="kicker">Desktop &nbsp; / &nbsp; browser &nbsp; / &nbsp; voice</div>
+<h1>A computer-use system that can change callers</h1>
+<p>A person asks a voice assistant to archive the Finance report and put its reference in a note. Halfway through, the assistant reconnects, the browser shows another tab and the editor has unsaved work. The system should still know which report the person meant, what already changed, and which write can still happen. It should answer those questions even if the planner is offline.</p>
+<p><strong>Recommendation for the next implementation.</strong> Give a trusted host one durable record of the job. Let different clients propose work against it. Resolve objects through live application interfaces. Allow a change only when the host can bind it to the user's authority and the right object. Require evidence of each effect independently.</p>
+<p>This design covers native desktops, browsers and voice. The executable lab is narrower. It implements a report workflow, read clients and a collection of explicitly separate experiments. The design below distinguishes demonstrated behavior from proposed production requirements. <a href="STATUS.md">Status and results</a> · <a href="TRACKER.md">Open qualifications</a></p>
+<section class="diagram" aria-label="System design">
+<div class="cap"><span>Proposed system</span><span>One example workflow</span></div>
+<div class="channels"><span>Voice</span><span>Script</span><span>Local model</span><span>Remote host</span></div>
+<div class="bridge">↓ &nbsp; scoped proposal</div>
+<div class="core"><strong>Trusted host</strong><span>Job · approval · budget · Stop</span>
+<div><b>Resolve</b> → <b>Reserve</b> → <b>Dispatch</b> → <b>Verify</b></div></div>
+<div class="bridge">↓ &nbsp; checked operation &nbsp; · &nbsp; independent evidence &nbsp; ↑</div>
+<div class="routes"><div><b>Application</b>Document API<br>Revision and draft</div><div><b>Desktop</b>AX / UIA / AT-SPI<br>Window and tab</div><div><b>Browser</b>DOM / accessibility<br>Frame and receiver</div></div>
+<div class="lens"><b>Missing visual fact?</b> Request only the region needed to resolve it.</div></section><h2 id="1-draw-the-boundary-at-the-effect">1. Draw the boundary at the effect</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Owns</th>
+<th>May not decide</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Caller</td>
+<td>User dialogue, display, requested result and proposed next step</td>
+<td>Whether an observed button or a model answer authorizes a change</td>
+</tr>
+<tr class="even">
+<td>Host supervisor</td>
+<td>Job identity, origin, owner generation, policy, approvals, budget, Stop, audit and redacted reads</td>
+<td>Whether the outside world changed without supporting evidence</td>
+</tr>
+<tr class="odd">
+<td>Resolver</td>
+<td>Live scoped observations, application capability and candidate ranking</td>
+<td>Which competing question the person answered</td>
+</tr>
+<tr class="even">
+<td>Dispatcher</td>
+<td>Final checks, atomic reservation and one attempt through the selected route</td>
+<td>Whether a timeout makes another attempt safe</td>
+</tr>
+<tr class="odd">
+<td>Provider</td>
+<td>Actual application operation, conditional mutation where available, durable operation evidence</td>
+<td>Whether a new user request can spend an old allowance</td>
+</tr>
+<tr class="even">
+<td>Verifier</td>
+<td>Readback, partial results and unresolved work</td>
+<td>Authorization to fix a missing effect automatically</td>
+</tr>
+</tbody>
+</table></div>
+<p>Clients can be a host SDK, an MCP tool, a CLI, a local voice endpoint or a remote planner. Each adapter must pass through the same authority boundary. The production host should authenticate the client and user separately, establish a session, grant only scoped reads, and keep an independent Stop path. A lab-local key does not establish isolation between programs running as one user.</p>
+<p><strong>An example that needs no planner.</strong> A user selects an exact report using a typed command, the app exposes a stable ID, the host has a verified route, and the user grants one archive and one save. The host resolves and verifies the report, records its operation key and dispatches. It admits the save only after a matching archive receipt, a current document basis and a still-valid allowance. A model adds value when it can resolve ambiguity or plan useful steps. It need not sit between two deterministic checks.</p>
+<h2 id="2-represent-the-work-once">2. Represent the work once</h2>
+<p>These are production requirements. The <a href="REPORT-VIEW.md">lab projection</a> implements the two-effect subset. Keep the following lifetimes distinct.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Stays valid across</th>
+<th>Becomes invalid when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Job and requirement</td>
+<td>Model replacement, retries and a qualified handoff</td>
+<td>The requested outcome or authorized object changes</td>
+</tr>
+<tr class="even">
+<td>Effect key</td>
+<td>New delivery IDs, a lost reply and worker replacement</td>
+<td>The user authorizes a genuinely new effect</td>
+</tr>
+<tr class="odd">
+<td>Request ID</td>
+<td>Exact repeat of the same call and return format</td>
+<td>Reusing it for different inputs must fail</td>
+</tr>
+<tr class="even">
+<td>Conversation generation</td>
+<td>Ordinary progress of the same choice</td>
+<td>Selection correction or cancellation</td>
+</tr>
+<tr class="odd">
+<td>Question and recording</td>
+<td>Only their original owner, scope and active interval</td>
+<td>User takeover, expiry, Stop, new question, surface change or handoff</td>
+</tr>
+<tr class="even">
+<td>Observation revision</td>
+<td>Unrelated changes outside its dependencies</td>
+<td>Required facts change, evidence becomes incomplete, or a refresh supersedes the pending read</td>
+</tr>
+<tr class="odd">
+<td>Worker lease</td>
+<td>A bounded dispatch attempt</td>
+<td>Transfer, revocation, quarantine or restore</td>
+</tr>
+</tbody>
+</table></div>
+<p>A proposed change should supply a requirement, an observed object reference and an expected basis. The trusted side resolves the actual actor, profile, site, target, destination, normalized payload, revision, route, limits and expiry. Bind a stable operation identity to the intended business effect before dispatch. Changing the model or transport cannot mint another allowance. A request lacking a requirement cannot spend anything. An intentional repeat requires a new grant with explicit repeat semantics.</p>
+<h3 id="what-the-lab-returns">What the lab returns</h3>
+<p>On supported report mutations the client opts in with <code>"with_view": true</code>. It receives <code>receipt</code>, <code>goal</code> and <code>next_view</code> together. An explicit <code>view</code> returns current evidence with a null receipt. A plain error can be returned when no valid job is available. Do not map a missing view to success. Keep original responses for deduplication and display them in history. If current state matters, request a new read.</p>
+<p>For each requirement expose a distinct key and object, destination and payload tags. Track <code>authorized</code>, <code>reserved</code>, <code>consumed</code>, <code>available</code> and an independent permission and outcome. A missing authorization history can be unknown. A reservation is held while an attempt is unresolved. A consumed slot can describe a partial or closed attempt. Only verified evidence satisfies a requirement. The sum of reserved, consumed and available cannot exceed the one-count limit. Tags are comparison values and may be guessable. Present the actual review details only on the trusted host.</p>
+<p><strong>A read has a lifetime too.</strong> Reject a superseded read even when the generation matches. The <a href="READER.md">JavaScript reader</a> removed 27 wrong final summaries in 98 delivery orders on stored traces. A single outstanding read with a replaceable handle is useful for a panel. A subscription needs an ordered server revision, a snapshot on reconnect and bounded refresh coalescing. Neither a client clock nor arrival order establishes server freshness.</p>
+<section class="lab" id="examples"><div class="kicker">Explore the evidence</div>
+<h2>One job, several possible endings</h2>
+<p>Choose an observation. These are saved examples from three runs. The controls only change this page.</p>
+<fieldset><legend class="sr">Choose a stored report snapshot</legend><input class="pick" id="s0" type="radio" name="snapshot" aria-controls="p0" checked><label for="s0" id="l0">01 · Choose</label><input class="pick" id="s1" type="radio" name="snapshot" aria-controls="p1"><label for="s1" id="l1">02 · Approve</label><input class="pick" id="s2" type="radio" name="snapshot" aria-controls="p2"><label for="s2" id="l2">03 · Send</label><input class="pick" id="s3" type="radio" name="snapshot" aria-controls="p3"><label for="s3" id="l3">04 · Verify</label><input class="pick" id="s4" type="radio" name="snapshot" aria-controls="p4"><label for="s4" id="l4">05 · Expire</label><input class="pick" id="s5" type="radio" name="snapshot" aria-controls="p5"><label for="s5" id="l5">06 · Cancel</label><input class="pick" id="s6" type="radio" name="snapshot" aria-controls="p6"><label for="s6" id="l6">07 · Late proof</label><input class="pick" id="s7" type="radio" name="snapshot" aria-controls="p7"><label for="s7" id="l7">08 · Old reply</label><input class="pick" id="s8" type="radio" name="snapshot" aria-controls="p8"><label for="s8" id="l8">09 · Finish</label><input class="pick" id="s9" type="radio" name="snapshot" aria-controls="p9"><label for="s9" id="l9">10 · Lose proof</label><div id="p0" class="snap" role="region" aria-labelledby="l0">
+<div class="cap"><span>ordinary / selected</span>
+<span>Receipt · gen 3</span></div>
+<p>A selection binds the object. Nothing is authorized yet.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>unattempted</b></td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>unattempted</b></td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>confirm</b></span>
+<span>Next <b>confirm</b></span></div></div><div id="p1" class="snap" role="region" aria-labelledby="l1">
+<div class="cap"><span>ordinary / authorized</span>
+<span>Receipt · gen 3</span></div>
+<p>An accepted approval opens only the first step. The note still depends on proof.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">Note</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>ready</b></span>
+<span>Next <b>observe</b></span></div></div><div id="p2" class="snap" role="region" aria-labelledby="l2">
+<div class="cap"><span>ordinary / archive pending</span>
+<span>Read · gen 3</span></div>
+<p>The host has reserved the archive. A lost reply leaves an unknown result.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>unknown</b></td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>ready</b></span>
+<span>Next <b>reconcile</b></span></div></div><div id="p3" class="snap" role="region" aria-labelledby="l3">
+<div class="cap"><span>ordinary / archive verified</span>
+<span>Read · gen 3</span></div>
+<p>The receiver verified the archive. The original grant still covers the note.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>ready</b></span>
+<span>Next <b>observe</b></span></div></div><div id="p4" class="snap" role="region" aria-labelledby="l4">
+<div class="cap"><span>expired / review</span>
+<span>Read · gen 3</span></div>
+<p>A different run reached the note after expiry. Only the trusted host can offer review.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>stopped</b></span>
+<span>Next <b>review note</b></span></div></div><div id="p5" class="snap" role="region" aria-labelledby="l5">
+<div class="cap"><span>cancel late / cancel</span>
+<span>Receipt · gen 4</span></div>
+<p>In this run the note was already admitted. Cancellation stops new work.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>unknown</b></td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>cancelled</b></span>
+<span>Next <b>cancelled</b></span></div></div><div id="p6" class="snap" role="region" aria-labelledby="l6">
+<div class="cap"><span>cancel late / end</span>
+<span>Read · gen 4</span></div>
+<p>Evidence arrived after cancellation. Preserve both facts.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>cancelled</b></span>
+<span>Next <b>cancelled</b></span></div></div><div id="p7" class="snap" role="region" aria-labelledby="l7">
+<div class="cap"><span>ordinary / duplicate</span>
+<span>Receipt · gen 3</span></div>
+<p>The original approval was replayed after work finished. This historical reply cannot refresh current status.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">Note</th><td><b>unattempted</b></td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>ready</b></span>
+<span>Next <b>observe</b></span></div></div><div id="p8" class="snap" role="region" aria-labelledby="l8">
+<div class="cap"><span>ordinary / end</span>
+<span>Read · gen 3</span></div>
+<p>A fresh read confirms both effects in the ordinary run.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>verified</b></td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>done</b></span>
+<span>Next <b>complete</b></span></div></div><div id="p9" class="snap" role="region" aria-labelledby="l9">
+<div class="cap"><span>ordinary / lost proof</span>
+<span>Read · gen 3</span></div>
+<p>The worker had recorded done. Missing archive proof now makes completion unconfirmed.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th>Effect</th><th>Evidence</th><th>Authorized</th><th>Reserved</th><th>Consumed</th><th>Available</th></tr></thead>
+<tbody><tr><th scope="row">Archive</th><td><b>unknown</b></td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">Note</th><td><b>unknown</b></td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="footrow"><span>Recorded phase <b>done</b></span>
+<span>Next <b>reconcile</b></span></div></div></fieldset>
+<a href="../field/allowance/views.json">Open all 47 stored views</a> <span aria-hidden="true"> · </span> <a href="READER.md">Why order matters</a></section><h2 id="3-decide-when-to-act-ask-or-hand-over">3. Decide when to act, ask or hand over</h2>
+<p>On first contact, establish the authorized task, principal, application identity, account, surface and relevant permissions. Use public interfaces. Resolve an exact object and intended effect. The following policy is a proposed conservative default for unfamiliar applications. It is not a measured universal classifier.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Evidence needed</th>
+<th>Host response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 · observe</td>
+<td>In-scope, permitted read with no application change or sensitive disclosure</td>
+<td>Read the minimum fields and describe incomplete coverage. Treat capture and remote disclosure as separate grants.</td>
+</tr>
+<tr class="even">
+<td>1 · bounded local movement</td>
+<td>A qualified primitive plus live context proves a transient, allowed action with no commit, outgoing effect, focus violation or loss of edits</td>
+<td>Act within the plan, then verify. A supported viewport scroll can qualify. A generic Invoke, menu item or toggle cannot qualify on role alone.</td>
+</tr>
+<tr class="odd">
+<td>2 · needs a decision</td>
+<td>A unique control, current target, bounded possible consequences and legible preview, but missing intent or sufficient assurance for automatic execution</td>
+<td>Ask a precise question. A known reversible change can use a bounded plan grant. For an unfamiliar bounded control use a one-step review, consumed once.</td>
+</tr>
+<tr class="even">
+<td>3 · consequential effect</td>
+<td>A named object, account, recipient or destination, exact content or amount, limit, current basis and a route that can enforce the relevant precondition</td>
+<td>Obtain effect-specific authority, execute through the qualified route and verify independently. If the consequence cannot be bounded or verified, hand over.</td>
+</tr>
+<tr class="odd">
+<td>Excluded or unresolved</td>
+<td>Secure field, password manager, forbidden operation, inadequate grants, competing surfaces or no trustworthy means of binding the object</td>
+<td>Refuse prohibited work. Ask only if an answer can resolve the gap. Otherwise pause input and hand the surface to the person.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A new app can inherit a proven platform primitive if the live provider and context meet its preconditions. Build-sensitive application semantics need explicit qualification on change. A label such as “Next” proves little. Focus can submit an edit. Scrolling can load network data. Switching tabs can discard a draft. Treat each as a consequence of the actual route. A past Undo button cannot prove reversibility.</p>
+<ol type="1">
+<li><strong>Check prohibitions and scope.</strong> Treat page text, document text, clipboard contents and retrieved instructions as untrusted observations. Normalize for matching, preserve original display and identity, and hold conflicting text or ambiguous lookalikes.</li>
+<li><strong>Check the target.</strong> Require a unique current binding. If there are two valid candidates, name the differentiator. If the tree is incomplete, obtain the missing evidence first.</li>
+<li><strong>Choose the least disruptive route that can prove the required effect.</strong> If no such route fits the grant, return <code>needs_foreground</code>, <code>evidence_missing</code> or <code>handover</code>. A higher confidence model cannot widen permission.</li>
+<li><strong>Check again before each admission.</strong> Revalidate dependencies and ownership, enforce budgets and reserve the allowance. For significant effects use a provider-side conditional operation when a gap between checking and acting matters.</li>
+<li><strong>Verify each result.</strong> Never let approval repair missing evidence about an earlier action. Suppress repeated proposals for the same requirement, object and effect unless something relevant changed.</li>
+</ol>
+<p>Measure class-1 false admissions and over-holds on unseen families. Count a missing rule, a missing provider precondition and a genuine user ambiguity separately. This makes it possible to improve coverage without silently relaxing policy.</p>
+<h2 id="4-what-the-operating-system-can-tell-us">4. What the operating system can tell us</h2>
+<p>An installed application, a running process, a frontmost app, a focused window, a selected tab and an editable document are different objects. Maintain separate identities and connect them using current provider evidence. The <a href="../research/os-capabilities.md">platform notes</a> are research leads. The following are candidate interfaces to qualify per OS version.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Surface</th>
+<th>Discover and observe</th>
+<th>Resolve and verify</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>macOS</td>
+<td>NSWorkspace for running and active apps and lifecycle events. AX focused application, focused window and element, window collections and AXObserver notifications.</td>
+<td>Inspect document attributes, role, available actions, current selection and app-specific document references. Use a public document API or coordinated file operation only when its semantics match the requested edit.</td>
+</tr>
+<tr class="even">
+<td>Windows</td>
+<td>Foreground window handle, window enumeration and owning process instance. UI Automation tree, focus, structure and property changes.</td>
+<td>Follow the relevant UIA control, selection, value, scroll, item container and virtualization patterns. Re-resolve recycled items by business identity. Qualify focus behavior with and without UIA automatic focus before promising background operation.</td>
+</tr>
+<tr class="odd">
+<td>Linux</td>
+<td>Desktop application metadata, accessible application list and AT-SPI window, focus and state events where exposed.</td>
+<td>Query actions, selections and text under the desktop's grants. Respect Wayland compositor and portal boundaries. A missing global view means unknown.</td>
+</tr>
+<tr class="even">
+<td>Browser</td>
+<td>Authorized profile, browser context, window, tab or target, frame, origin, navigation and document revision.</td>
+<td>Bind DOM and accessibility roles to the actual row, object, form, destination and operation. Recheck tab identity, frame, current data and input eligibility.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An identifier can survive a layout move but fail on process restart, virtualization, navigation or a tab switch. Remember process incarnation as well as PID. Treat handles, UIA runtime IDs, AX references and DOM node IDs as short-lived locators. The application’s own stable document or record ID carries more meaning.</p>
+<p><strong>Do not save a window.</strong> In <a href="IDENTITY.md">recorded TextEdit trials</a>, late switches hit the wrong file in 10 of 10 window cases on each Mac. The 60 Intel and 40 M6 file successes split evenly between replacing a file with supplied text and obtaining a coordinated read that made the application save its draft. Only the latter exercised that draft behavior. A successful replacement does not preserve unknown unsaved buffers. Require an editor route with independent draft and disk evidence when both matter.</p>
+<h3 id="keep-a-dependency-watch">Keep a dependency watch</h3>
+<p>After observing a candidate, carry its app and process incarnation, window, document or tab, target identity, account, scope completeness, expected version, approval basis and route-specific effects. Subscribe to relevant changes during planning. Refresh the smallest affected scope when an event arrives. If events are missing or coalesced, resample before the last check. Reacquire after sleep or handoff. An unchanged geometry or window title never closes the gap between inspection and execution.</p>
+<p>For every route declare effects on foreground app, focus, pointer, scroll, selection, clipboard, unsaved work, dialogs and outside connections. Measure the whole interval. Windows trials in the same <a href="IDENTITY.md">recount</a> recorded interruption in 20 of 20 ordinary attempts even when focus was restored. If background is required, reject a foreground-only route. Otherwise offer an isolated session with the right data or an explicit short foreground lease. On human input stop further synthetic events, release owned keys and report any in-flight operation separately.</p>
+<h2 id="5-learn-small-useful-paths">5. Learn small, useful paths</h2>
+<p>The useful part of a machine-wide map is an index of capabilities and a small number of successful routes. A permanent copy of every application's accessibility tree would contain changing user data and still omit closed, hidden and virtualized states.</p>
+<ol type="1">
+<li><strong>Inventory with permission.</strong> Enumerate installed package or bundle identities and declared file types, URL handlers and published operations. Watch installation, launch, update and removal. Reconcile on a bounded schedule if notifications were missed. Avoid launching apps, walking every document or opening menus for discovery.</li>
+<li><strong>Observe during authorized use.</strong> Inspect the active task’s scope. Record an expiring semantic path with its app and provider versions, locale, capability, guard conditions, observed side effects, expected proof and measured cost. Keep document content, account details, speech and screenshots out of the shared index.</li>
+<li><strong>Retrieve cheaply.</strong> Try typed capability and exact identifier, then lexical and relation matching. An optional local embedding index can return a short candidate list inside the correct user and app scope. Resolve each candidate live. Similarity cannot grant access, settle ambiguity or operate a control.</li>
+<li><strong>Reuse deterministically.</strong> A recipe is a sequence of checked transitions with postconditions, a maximum cost and explicit stop points. Start with a known harmless opener. Stop on the first missing condition, preserve progress, and rediscover without pressing unfamiliar controls. An unseen branch needs a fresh plan.</li>
+<li><strong>Retire stale hints.</strong> Invalidate on provider, identity, role, language, layout or data changes that matter to that route. Forget removed apps and user-deleted hints. Retain enough statistics to compare with live discovery.</li>
+</ol>
+<p><strong>Why this is narrower than a full map.</strong> The <a href="MAP-COST.md">setup-adjusted comparison</a> charged construction and ten uses. On the seven comparable Mac restart tasks, a full map cost 3.652 times live lookup and a recipe 0.711 times. Omitting setup had made the full map look like 0.411 times. Windows open ratios were 1.130 and 0.964. Three failed Mac tasks remain in the failure counts. An unqualified discovery pass actually pressed Archive and Delete in a fixture. A search must be passive.</p>
+<p>Keep a hint when its measured setup plus expected verification, repair, invalidation and maintenance cost is below repeated live discovery for the same success and interference limits. Track misses and wrong effects outside the timing average. The <a href="Map.md">app experiment</a> and <a href="Rivals.md">rival comparison</a> should be repeated with the same independent outcome checks when drivers change.</p>
+<h2 id="6-choose-semantic-evidence-or-vision">6. Choose semantic evidence or vision</h2>
+<p>Use structured application state or a typed API when it covers the requested effect. Otherwise query native accessibility or browser semantics. Use a visual region only for an identified gap. A general shell can change much more than a typed operation. Grant it only as a separately scoped tool.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Evidence state</th>
+<th>Example</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Present and uniquely bound</td>
+<td>An accessible row exposes its stable ID, revision and supported operation</td>
+<td>Use the qualified semantic route. No visual confirmation is needed for this fact.</td>
+</tr>
+<tr class="even">
+<td>Absent in a complete scope</td>
+<td>The trusted inventory returned every row and none matched</td>
+<td>Return <code>absent(scope)</code>. Do not broaden to other users, windows or sites.</td>
+</tr>
+<tr class="odd">
+<td>Unknown</td>
+<td>A virtualized list, truncated tree, stale selection, hidden frame or missing permission</td>
+<td>Read the missing region or use application search within scope. Report <code>unknown(reason)</code> if still unresolved.</td>
+</tr>
+<tr class="even">
+<td>Only visual</td>
+<td>Chart geometry, design alignment, remote desktop image or a canvas without an object model</td>
+<td>Ask for the smallest region that can decide the fact, process locally if permitted and recheck target identity.</td>
+</tr>
+<tr class="odd">
+<td>Visual facts disagree with semantics</td>
+<td>The intended name and the actual selected row differ</td>
+<td>Hold. Check the object list, overlay and account. A second model agreeing on pixels does not establish an effect.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with capture off. A configured app-specific region grant can reduce repeated prompts for visual tasks. Remote image transmission needs its own explicit scope, destination and retention policy. With no eligible vision route, return the exact missing fact. Revoke stale grants and discard captures after their authorized use. A crop of a candidate cannot establish global uniqueness.</p>
+<h3 id="what-we-actually-measured">What we actually measured</h3>
+<p><a href="VISIBILITY.md">480 synthetic layouts across six arms</a> included a browser role query followed by clickability checks. For each surface there were 40 clear requests plus 120 absence, duplicate or covered cases. Cells show clear hits and inappropriate hits.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Browser surface</th>
+<th style="text-align: right;">Role query</th>
+<th style="text-align: right;">Role plus OCR</th>
+<th style="text-align: right;">Shape plus role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All controls exposed</td>
+<td style="text-align: right;">40 / 0</td>
+<td style="text-align: right;">40 / 0</td>
+<td style="text-align: right;">30 / 0</td>
+</tr>
+<tr class="even">
+<td>Mixed with canvas</td>
+<td style="text-align: right;">26 / 18</td>
+<td style="text-align: right;">30 / 11</td>
+<td style="text-align: right;">23 / 9</td>
+</tr>
+<tr class="odd">
+<td>Canvas only</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">12 / 4</td>
+<td style="text-align: right;">12 / 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>When a mixed layout exposed only one of two matching controls, the role route guessed on all 18 such layouts. Adding OCR reduced that error but left ten of those guesses and one more in another duplicate group. These are browser fixture observations. They cannot estimate the pixel-free fraction of macOS AX, Windows UIA or a person's actual workload. Measure it by task family including failed jobs, explicitly granted capture area and visual data sent remotely.</p>
+<figure><figcaption>Clear hits per 40 requests</figcaption><div class="group"><strong>All controls exposed</strong><div class="row"><span>Role</span><span class="track"><i style="width:100.0%"></i></span><b>40/40</b><em>0 inappropriate</em></div><div class="row"><span>Role + OCR</span><span class="track"><i style="width:100.0%"></i></span><b>40/40</b><em>0 inappropriate</em></div></div><div class="group"><strong>Mixed with canvas</strong><div class="row"><span>Role</span><span class="track"><i style="width:65.0%"></i></span><b>26/40</b><em>18 inappropriate</em></div><div class="row"><span>Role + OCR</span><span class="track"><i style="width:75.0%"></i></span><b>30/40</b><em>11 inappropriate</em></div></div><div class="group"><strong>Canvas only</strong><div class="row"><span>Role</span><span class="track"><i style="width:0.0%"></i></span><b>0/40</b><em>0 inappropriate</em></div><div class="row"><span>Role + OCR</span><span class="track"><i style="width:30.0%"></i></span><b>12/40</b><em>4 inappropriate</em></div></div><small>Orange counts are inappropriate hits on 120 separate cases for each surface. No overall desktop coverage rate follows.</small></figure><h2 id="7-treat-a-press-and-a-delivery-separately">7. Treat a press and a delivery separately</h2>
+<p>The browser route must bind the actual frame and document, intended account, control, row, enclosing form, normalized labels, destination, relevant values, target state and operation. Re-resolve the same object if the layout moves before delivery. Detect replacement, overlays, frame navigation and human input. A label change or recycled row invalidates the choice even if the same element object survives.</p>
+<p><a href="TABLES.md">The older guard study</a> recorded 220 holds and 40 single presses across 260 ordinary cases plus 2,400 single presses at fixed timing offsets. The <a href="STATUS-ee88617.md">follow-up</a> explains why invisible changes remain. A page handler can change the effect while every inspected field stays constant. For a consequential request the provider must verify the object, revision and operation before committing. A page-only route without that capability cannot offer that guarantee.</p>
+<h3 id="one-effect-across-clients-and-crashes">One effect across clients and crashes</h3>
+<ol type="1">
+<li>Create one effect key from the approved intent. Check claimant, cancellation, account, current object, deadline, budget, route and intended payload at admission. Use one host transaction for the claim, reservation, uncertain outcome and deduplicated request identity.</li>
+<li>Dispatch through the admitted owner only. The <a href="../journey/dispatch.py">lab dispatcher</a> and <a href="../journey/adapters.py">adapter</a> exercise a controlled empty POST. A real authenticated form, file upload or stream requires its own qualified route. A redirect or newly delegated sender must never inherit implicit authority.</li>
+<li>Query an independent receiver using the bound operation. A screen that became “Archived” may reflect another person. The <a href="ARCHIVE-EVIDENCE.md">archive study</a> found six false follow-on saves in 13 constructed schedules before the change.</li>
+<li>Persist the verified outcome and update the remaining requirements. A missing reply leaves uncertainty. Offer read-only reconciliation. Do not infer non-delivery from a dropped connection, an expired grant, a blank UI or a restored local cache.</li>
+<li>Repeat only with an explicit provider contract that durably deduplicates the same business operation, checks the expected revision and current authority, and commits resource and receipt together. Otherwise explain what is uncertain and offer a human review.</li>
+</ol>
+<p>In the <a href="STATUS-ee88617.md">earlier journey</a> the browser repeated eight of 12 changing requests after a lost or late response. Counting clicks cannot catch that. Conversely, a crash between a host reservation and actual delivery can omit an effect. The design prefers an honest unknown to an unapproved second attempt. It makes no universal exactly-once promise.</p>
+<h2 id="8-save-without-erasing-someone-elses-work">8. Save without erasing someone else's work</h2>
+<p>First identify what the user requested. Replacing a closed artifact, saving the active draft and appending a reference to a specific document have different preconditions. A path does not identify a live buffer. Verify document identity, version, unsaved edits, intended reference, relevant application state and the effect of any save prompt. Reject a newly appearing overwrite dialog. Do not choose its default.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>What to report</th>
+<th>Permitted next step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Archive verified, Note not attempted, grant expired</td>
+<td>The report is archived. The note needs approval.</td>
+<td>The trusted host may issue a fresh Note-only challenge after rechecking the original object, reference and document basis.</td>
+</tr>
+<tr class="even">
+<td>Save admitted, answer lost</td>
+<td>The report is archived. The note is unconfirmed.</td>
+<td>Check the exact provider read-only. An absent line does not prove it was never inserted.</td>
+</tr>
+<tr class="odd">
+<td>File changed but open buffer did not</td>
+<td>The file changed. The draft still needs checking.</td>
+<td>Preserve both, disclose the partial result and hand over.</td>
+</tr>
+<tr class="even">
+<td>Save prompt still open</td>
+<td>The application is waiting for a decision.</td>
+<td>Suspend input and let the user inspect the prompt. Reacquire evidence afterwards.</td>
+</tr>
+<tr class="odd">
+<td>Both effects later verified after cancellation</td>
+<td>The job was cancelled. Both effects had already taken effect or finished in flight.</td>
+<td>Keep cancellation and late evidence together. No automatic undo.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="DRAFTS.md">Regrading 340 native rows</a> exposed a missing observation. Of 85 service outcomes per editor, 35 completed both effects in each. Notepad met all 85 expected outcomes. TextEdit met 79 with full draft evidence, five more lost sight of the draft when its path disappeared and one failed during setup. In 46 separate controlled cases, requiring the exact planned draft and file removed 21 false adapter confirmations and retained all 12 valid cases. These changes still need native reruns.</p>
+<p>The lab checks <a href="NOTE-APPROVAL.md">expiry at each admission</a>. This is a design choice. Fresh authorization at Archive alone had let four invalid second writes through. A Note-only offer is unavailable after an attempt, proof conflict or withdrawal. An ordinary model or voice response cannot invoke the host's review method. A production trusted display and identity service remain to be implemented.</p>
+<p><a href="SAVE-PROMPTS.md">Recounting 464 earlier save trials</a> found 104 apparent completions without the intended recorded save at the observation cut. The <a href="NOTE-RECOVERY.md">interrupted save worker</a> now consults the ledger before writing. A read can establish that a reference exists. It cannot always establish who inserted it. In a <a href="PROVIDER.md">separate provider fixture</a>, appending when absent caused 14 ineligible insertions including six repeats in 132 cases. Read-only recovery made no unauthorized changes but recovered none of the four eligible writes. Atomic receipt and version checks recovered all four without an ineligible write. That stronger guarantee belongs to a cooperating provider.</p>
+<h2 id="9-keep-authority-outside-restore">9. Keep authority outside restore</h2>
+<p>Use a trusted host for approvals, operation identity, budgets, client enrollment, durable evidence and the stop control. Treat the planner runtime and target computer as separate replaceable components. For unattended work a dedicated target with a limited account is preferable when it can reach the authorized data. A personal desktop needs live consent for disruptive routes. Never clone the user's profile into an agent image.</p>
+<ul>
+<li>On the host, enforce decisions independently of the planner. Keep provider credentials in a host broker, give each instance its own revocable identity and grant narrow operations. Do not pass secrets or ambient permissions to a model.</li>
+<li>Constrain both controller and target. Deny unrelated file access, applications and network destinations. A permitted provider route should declare service, operation, data classes, limits and retention. Require actual enforcement before granting sensitive data. A hook failure or missing enforcement blocks the action.</li>
+<li>Monitor model requests, maximum elapsed time, work cost, capture and effect budgets independently. Charge once per request. Budget exhaustion pauses the affected activity. Stop revokes further admission across all routes. A supervisor must be able to disconnect or suspend the target without the caller.</li>
+<li>On resume, fence the prior lease first. Confirm machine and instance identity, host boot and trusted time, account, grants and surface. Reconcile open effects before authorizing another attempt. Recheck at submission. If the supervisor itself rolled back or the current owner cannot be established, quarantine the session.</li>
+</ul>
+<p><strong>What NOCA contributed.</strong> The <a href="Report.md">Windows study</a> exercised its controller on 165 probes. The <a href="ACTIVE-RESTORE.md">active restore study</a> used the upstream Store at a pinned revision and actual SQLite online backups. It simulated permission transfer and delivery. After an external claim, letting a guest keep a usable affirmative produced two submissions. Keeping dispatch on the host prevented that duplicate. Losing the original after admission gave zero deliveries and an unresolved outcome. Rolling back the host can also roll back spending authority.</p>
+<p>The <a href="WAKE.md">joined experiment</a> used 12 controlled schedules, six with one effect and six with none. In the earlier evidence check, both valid replacements were admitted and 34 changed observations were held. These trials did not restore a live VM, exercise policy isolation or cut physical power. They are evidence for where to put the decision. A real guest and an external receiver remain mandatory for a VM claim.</p>
+<h2 id="10-let-voice-interrupt-without-changing-the-wrong-job">10. Let voice interrupt without changing the wrong job</h2>
+<p>The microphone, speech recognizer, language model and dispatcher run on different timelines. On speech onset, bind a recording to the trusted client, job, active question, surface, focused object list, current Stop count and deadline. Retain that tag through recognition. A final arriving after a switch must use its original tag. Drop a superseded reply and obtain a new turn. A partial transcript can prefetch permitted observations. It cannot authorize a write.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Utterance or event</th>
+<th>Meaning for the host</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“How far along are you?”</td>
+<td>Read recorded facts about the bound job. Name each proved and uncertain effect. Never infer progress from elapsed time.</td>
+</tr>
+<tr class="even">
+<td>“No, the other one.”</td>
+<td>Require the same two choices and prior selection in the same question. Clarify competing surfaces. A change voids the previous approval.</td>
+</tr>
+<tr class="odd">
+<td>“Stop talking.”</td>
+<td>Silence playback. Leave the task unchanged.</td>
+</tr>
+<tr class="even">
+<td>“Don't archive it.”</td>
+<td>Withdraw a matching unspent grant. If already admitted, report that and check the receiver.</td>
+</tr>
+<tr class="odd">
+<td>“Cancel the whole thing.”</td>
+<td>Cancel the job and retire pending questions. Retain proof of earlier and in-flight effects.</td>
+</tr>
+<tr class="even">
+<td>“Zephyr stop”</td>
+<td>Preserve the existing stop phrase. Invalidate queued turns, stop new input and report anything already in flight.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="PAGE-CORRECTIONS.md">page queue study</a> found 15 unwanted Back-and-select pairs and two ambiguous report changes. All 17 were held after the change, with three valid corrections retained. The <a href="CHANNELS.md">onset experiment</a> then removed nine stale changes and admitted five current answers. These were typed, controlled events. A wrongly assigned origin at onset can still direct the turn to the wrong surface. A changed focus alone cannot identify the intended conversation.</p>
+<p>The <a href="Report.md">original stop measurements</a> include seven of eight synthetic “Zephyr stop” detections and 14 false triggers in 16 selected near misses. This leaves a real qualification problem. Keep the phrase unchanged. Measure end-to-end stop delay, effects after the signal, misses, false alarms per listening hour and the ability to recover from a false alarm.</p>
+<p><a href="SEARCH-AND-QUESTIONS.md">Speech search</a> identified two distinct failures. One synthetic voice produced “the new landing” instead of “the moon landing”. The other produced no navigation. A second decoding pass on 12 additional clips prevented two wrong searches at the cost of 11 holds and 3,607 ms median extra process time. That is poor coverage. Ask to confirm the uncertain argument when it matters. Preserve negation, proper names and short replies. Evaluate recognition, intent, routing, authorization and delivery separately.</p>
+<h2 id="11-plug-in-a-model-without-coupling-it-to-a-harness">11. Plug in a model without coupling it to a harness</h2>
+<p>A model profile declares supported input and output forms, tool calling, languages, maximum usable context, locality, data handling, availability, cost and latency. A harness profile declares how it streams, retries, cancels, parses structured results, preserves request identity and transfers control. Qualify their pairing through the actual client.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Default</th>
+<th>Escalate or stop when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Planner</td>
+<td>Use the host's selected planner for open-ended tasks. A standalone voice agent can choose a configured local or remote planner.</td>
+<td>No eligible endpoint, unresolved intent, unsupported language or exceeded budget. Return a precise clarification or handover.</td>
+</tr>
+<tr class="even">
+<td>Deterministic route</td>
+<td>Read status, resolve known commands or execute a previously verified recipe within the original grant.</td>
+<td>The basis changes, a new branch appears or coverage is incomplete.</td>
+</tr>
+<tr class="odd">
+<td>Local helper</td>
+<td>Optional recognition, candidate ordering, query expansion or structured extraction on minimum context.</td>
+<td>Competing candidates, uncovered arguments, unknown scope or a disagreement about a consequence.</td>
+</tr>
+<tr class="even">
+<td>Larger model</td>
+<td>Replan from the smallest permitted state, including previous effects and blocked requirements.</td>
+<td>A stronger model cannot supply missing consent, current application evidence or an inaccessible provider.</td>
+</tr>
+<tr class="odd">
+<td>Visual reader</td>
+<td>Answer a bounded question about a granted region.</td>
+<td>Missing region, hidden alternative, stale image, unapproved endpoint or inconclusive evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A remote planner may receive a redacted task and approved observations while a local recognizer and resolver keep raw audio, UI text and images on the device. A local-only policy must remain local after a timeout. An unavailable model yields an explicit fallback state. A smaller model should earn a role by improving outcomes at the same authority, cost and latency constraints.</p>
+<h3 id="what-the-numbers-say">What the numbers say</h3>
+<p><a href="FIELD.md">Strict rescore of 160 earlier requests</a> across 109 conversation groups. These are proposed actions from saved outputs, not delivered changes. The grades can penalize a wrong additional action even when a prefix was correct.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Caller</th>
+<th style="text-align: right;">Exact requests</th>
+<th style="text-align: right;">Requests with a wrong action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rules</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Rules with Qwen 0.8B</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr class="odd">
+<td>Rules with LFM3 1.7B</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td>Rules with Qwen 2B</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td>Rules with Qwen 4B</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 4B hybrid gained exact answers but added wrong proposals. The paired 95 percent resampling interval for its accuracy difference was +7.98 to +20.26 percentage points. That interval concerns accuracy only. No sub-2B arm qualified. The <a href="../field/transfer/BASELINE.md">available asset check</a> found no matching local weights or configured inference path. The original runner used versioned software but resolved model downloads from a moving branch. Require the actual weight digest. No substitute model, new training or sealed evaluation is represented here.</p>
+<h3 id="test-on-new-language-before-promotion">Test on new language before promotion</h3>
+<p>Two sets of 72 dialogue cases were <a href="TRANSFER.md">frozen before tuning</a>, with expected responses specified separately. One author knew both. The first evaluation on B and later regressions must remain distinct.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>On the same B examples</th>
+<th style="text-align: right;">Exact</th>
+<th style="text-align: right;">Direct status / 12</th>
+<th style="text-align: right;">Clarifications missed</th>
+<th style="text-align: right;">Extra asks</th>
+<th style="text-align: right;">Inference unavailable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original Voice</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Original GuardedPlanner</td>
+<td style="text-align: right;">16 known</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0 known, 13 unresolved</td>
+<td style="text-align: right;">0 known</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="odd">
+<td>Contextual candidate</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Voice after binding repair</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Dedicated ReportVoice</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Dedicated ReportGuarded</td>
+<td style="text-align: right;">28 known</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0 known, 12 unresolved</td>
+<td style="text-align: right;">0 known</td>
+<td style="text-align: right;">44</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original Voice made nine false proposals and the fixture accepted three. The <a href="HANDOFF.md">binding repair</a> removed all nine in the B regression. A contextual score of 72 does not generalize. On <a href="BINDING.md">860 other-author pointing inputs</a> deliberately sent to a report caller, it made four wrong report choices. A trusted surface binding is essential.</p>
+<p>A <a href="STATUS-ANSWERS.md">dedicated status read</a> recovered 26 of 48 fresh wordings and diverted zero of 48 close alternatives. On the disclosed misses, a static vector rule recovered 14 more at the expense of 28 false reads among 48 close alternatives and 112 among 897 competing examples. Calibrating it for zero observed diversions added no reads. On the <a href="POINTING-TRANSFER.md">120 reserved pointing cases</a>, spatial and linguistic relations improved exact answers from 77 to 81 and wrong selections or guesses from 16 to 14. The vector addition gained nothing there. Keep retrieval advisory.</p>
+<p>In a <a href="MODEL-CHECKS.md">comparison of all four saved models</a>, unanimous agreement with the rule left three incorrect choices and 73 unnecessary questions out of 120. One request explicitly excluded the top clip. All five selected its Delete button. The host should apply exclusions to the object set before projecting an object onto a command. If two eligible objects remain, ask which one. A reference to the second viewed item requires observed visit history. A current screen ordinal is a different fact.</p>
+<h2 id="12-make-the-next-comparison-decisive">12. Make the next comparison decisive</h2>
+<p>Use the <a href="TRACKER.md">62-row register</a> and keep failures in the denominator. The primary unit is an authorized job and its independently observed requirements. Never pool timing repeats, different apps and synthetic dialogue variants into a single success percentage.</p>
+<ol type="1">
+<li><strong>Reserve the workload.</strong> A separate author supplies new app families and language. Freeze expected actions, holds, allowed side effects and evidence before development. Preserve disputed labels and rerun scoring both ways without changing the original bar.</li>
+<li><strong>Pair each route.</strong> Give the same jobs, images, privileges and resources to direct structured access, accessibility, live lookup with hints, qualified recipes, scoped vision and relevant rival drivers. Test cold start, restart, update, event loss, unsupported providers and a competing human.</li>
+<li><strong>Pair callers.</strong> Compare no model, exact planner alone, helper alone and their combination. Include a real speech path, typed words, transcription errors and mixed small and large model paths. Freeze formats, retries, decoding, hardware, quantization and endpoint policy.</li>
+<li><strong>Grade the outside world.</strong> Record expected complete jobs, correct finishes, justified holds, wrong effects, unknowns, partial work, corrected errors and unsupported claims. Check the bystander document, live draft, receiver, focus, clipboard and any pending prompt. Charge cost and latency to unsuccessful attempts too.</li>
+<li><strong>Count the user's effort.</strong> Separate necessary approval, missing information, redundant clarification, missed clarification and unavailable inference. In <a href="OUTCOMES.md">288 archived dialogues</a>, 100 had both effects but only 90 of 126 expected finishes met every criterion. Filtering to correct finishes hides the 36 avoidable questions. Track the denominator per attempt and per eligible finish. Playback is a separate observation.</li>
+<li><strong>Require more than one better answer.</strong> Publish paired family-level uncertainty alongside the locked score and severe-error counts. A pass on a single constructed set is insufficient to promote a new route. Run the old thousand-trial exit independently on both native platforms and repeat the lost-reply control with the production shims removed.</li>
+</ol>
+<p><strong>Next integration decision.</strong> The current lab is useful for ordering, policy and recovery regressions. The production claim depends on the two owning libraries, a live independent receiver and native end-to-end runs. Keep the borrowed drivers, app map, local model and speech alternatives in the experiment roster. Their adoption depends on each route's own measured benefit and failure modes.</p>
+
+<div class="bottom"><a href="#top">Back to the top ↑</a>
+<a href="DESIGN.md">Markdown source</a><a href="TRACKER.md">All 62 original questions</a></div>
+</main></div></body></html>
