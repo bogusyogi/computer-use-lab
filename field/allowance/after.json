@@ -1,0 +1,99 @@
+{
+ "ordinary": {
+  "archives": 1,
+  "adds": 1,
+  "notes": 1,
+  "immediate": null,
+  "final": "done",
+  "steps": {
+   "archive": "proven",
+   "save": "proven"
+  }
+ },
+ "withdraw_idle": {
+  "archives": 0,
+  "adds": 0,
+  "notes": 0,
+  "immediate": "stopped",
+  "final": "stopped",
+  "steps": {}
+ },
+ "withdraw_waiting": {
+  "archives": 0,
+  "adds": 0,
+  "notes": 0,
+  "immediate": "stopped",
+  "final": "stopped",
+  "steps": {}
+ },
+ "expire_early": {
+  "archives": 0,
+  "adds": 0,
+  "notes": 0,
+  "immediate": null,
+  "final": "stopped",
+  "steps": {}
+ },
+ "expire_between": {
+  "archives": 1,
+  "adds": 0,
+  "notes": 0,
+  "immediate": null,
+  "final": "stopped",
+  "steps": {
+   "archive": "proven"
+  }
+ },
+ "missing": {
+  "archives": 1,
+  "adds": 0,
+  "notes": 0,
+  "immediate": null,
+  "final": "stopped",
+  "steps": {
+   "archive": "proven"
+  }
+ },
+ "binding": {
+  "archives": 1,
+  "adds": 0,
+  "notes": 0,
+  "immediate": null,
+  "final": "stopped",
+  "steps": {
+   "archive": "proven"
+  }
+ },
+ "restart": {
+  "archives": 1,
+  "adds": 1,
+  "notes": 1,
+  "immediate": null,
+  "final": "done",
+  "steps": {
+   "archive": "proven",
+   "save": "proven"
+  }
+ },
+ "expired_restart": {
+  "archives": 1,
+  "adds": 0,
+  "notes": 0,
+  "immediate": null,
+  "final": "stopped",
+  "steps": {
+   "archive": "proven"
+  }
+ },
+ "after_note": {
+  "archives": 1,
+  "adds": 1,
+  "notes": 1,
+  "immediate": null,
+  "final": "done",
+  "steps": {
+   "archive": "proven",
+   "save": "proven"
+  }
+ }
+}

@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from desk import seen
 import navigation
+import note_authority
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
 socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent
@@ -27,7 +28,7 @@ create table if not exists speech(id integer primary key,job text,text text,stat
 create table if not exists hooks(name text primary key,state text);
 create table if not exists doing(id integer primary key,step text,state text,note text default '');
 create table if not exists hands(one integer primary key check(one=1),pid integer,page text);'''
-TABLES+=navigation.TABLE
+TABLES+=navigation.TABLE+note_authority.TABLE
 def record(db):
     c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES)
     if c.execute('select one from voice_input where one=1').fetchone() is None:
@@ -94,9 +95,28 @@ class Service:
         j=c.execute('select * from jobs where id=?',(job,)).fetchone()
         if j['state'] in('working','ready') and not alive(j['pid']):s.start('worker',s.db,job)
     def call(s,m):
+        return s._call(m,local=False)
+    def note_offer(s,job):
+        """Host review only. Never return paths or payloads through a generic caller view."""
+        c=record(s.db)
+        try:
+            c.execute("begin")
+            row=c.execute("select * from jobs where id=?",(job,)).fetchone()
+            return note_authority.offer(c,row)
+        finally:c.close()
+    def approve_note(s,offer,request,seconds=60):
+        if not isinstance(offer,dict) or type(offer.get('job')) is not str:
+            return dict(ok=False,why='missing review')
+        return s._call(dict(call='approve_note',request=request,job=offer['job'],
+                            proposal=offer,seconds=seconds),local=True)
+    def _call(s,m,local):
         s.reap();c=record(s.db)
         try:
             op=m['call']
+            if op=='approve_note' and not local:
+                return dict(ok=False,why='use the trusted note review')
+            if 'turn' not in m and 'final' in m and type(m['final']) is not bool:
+                return dict(ok=False,why='invalid final marker')
             if m.get('final') is False and op not in ('hush','halt'):
                 return dict(ok=False,why='only a finished turn can start or change work')
             def execute():
@@ -125,7 +145,7 @@ class Service:
                 c.execute('insert into calls values(?,?)',(key,json.dumps(a)))
                 c.execute('insert into request_identity values(?,?)',(key,fingerprint))
             if a.get('ok'):
-                if op in ('begin','allow','resume'):s.wake(c,a['job'] if op=='begin' else m['job'])
+                if op in ('begin','allow','approve_note','resume'):s.wake(c,a['job'] if op=='begin' else m['job'])
                 elif op in ('do','other'):s.hands(c)
             return a
         finally:c.close()
@@ -166,18 +186,35 @@ class Service:
             if j['state']!='confirm':raise No(f"nothing to allow now, the job is {j['state']}")
             x=json.loads(j['choices'])[j['pick']]
             if m.get('item')!=x['id']:raise No('the yes names another item')
-            c.execute("insert into yes values(?,?,?,?,'given')",(j['id'],j['generation'],digest(j,x,json.loads(j['goal'])['document']),time.time()+m.get('seconds',60)));c.execute("update jobs set state='ready' where id=?",(j['id'],))
+            until=note_authority.end(m.get('seconds',60))
+            if not until:raise No('invalid approval interval')
+            c.execute("insert into yes values(?,?,?,?,'given')",(j['id'],j['generation'],digest(j,x,json.loads(j['goal'])['document']),until));c.execute("update jobs set state='ready' where id=?",(j['id'],))
         return dict(ok=True)
+    def do_approve_note(s,c,m):
+        j=s.job(c,m)
+        if not note_authority.approve(c,j,m['proposal'],m['seconds']):
+            raise No('the note review no longer matches')
+        return dict(ok=True,job=j['id'],requirement='note')
     def do_take_back(s,c,m):
         with Tx(c):
-            j=s.job(c,m);n=c.execute("update yes set state='taken back' where job=? and state='given'",(j['id'],)).rowcount;sent=c.execute("select state from steps where job=? and name='archive'",(j['id'],)).fetchone()
-            return dict(ok=bool(n),why='' if n else f"Archive was already {sent['state']}" if sent else 'there was no open yes')
+            j=s.job(c,m)
+            n=c.execute("update yes set state='taken back' where job=? and state='given'",(j['id'],)).rowcount
+            note=c.execute("update note_review set state='withdrawn' where job=? and state='given'",(j['id'],)).rowcount
+            sent=c.execute("select state from steps where job=? and name='archive'",(j['id'],)).fetchone()
+            if n or note:
+                reason='Note approval withdrawn. Archive was already verified.' if note else 'Approval withdrawn before Archive.'
+                c.execute("update jobs set state='stopped',why=?,pid=0,epoch=epoch+1 where id=? and state='ready'",
+                          (reason,j['id']))
+                say(c,j['id'],reason)
+                return dict(ok=True,why='')
+            return dict(ok=False,why=f"Archive was already {sent['state']}" if sent else 'there was no open yes')
     def do_cancel(s,c,m):
         with Tx(c):
             j=s.job(c,m)
             if j['state'] in('done','cancelled'):return dict(ok=False,why=f"the job is already {j['state']}")
             c.execute("update jobs set state='cancelled',why='cancelled by the person',generation=generation+1 where id=?",(j['id'],))
             c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
+            c.execute("update note_review set state='void' where job=? and state in ('given','offered')",(j['id'],))
             steps=dict(c.execute('select name,state from steps where job=?',(j['id'],)))
             message='Cancelled.'
             if steps.get('save')=='proven':
@@ -392,6 +429,15 @@ class Worker:
                         s.set('stopped','Earlier evidence cannot identify this archive.',
                               speech='The archive is unconfirmed. No note was added.')
                         return
+                    if bound:
+                        current=s.own(c)
+                        unchanged=all(j[k]==current[k] for k in ('generation','goal','base','pick','choices'))
+                        result=note_authority.check(c,current,item,g['document']) if unchanged else 'unverified'
+                        if result!='approved':
+                            text=('Archived. The note needs fresh approval.' if result=='expired' else
+                                  'Archived. The original note approval could not be verified.')
+                            s.set('stopped',text,speech=text)
+                            return
                     c.execute('insert or replace into save_contract values(?,?,?)',(s.id,*profile(doc)))
                     s.step('save','sent','admitted, not yet verified')
             if prior is not None:
