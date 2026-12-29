@@ -9,6 +9,7 @@ A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use 
 | `allow` | `job`, `generation`, `item`, `seconds` | The yes, for that item, document and generation. Once, and for a limited time |
 | `take_back` | `job` | Withdraws a yes that has not been used. If Archive already went out, it says so |
 | `cancel` | `job` | Ends the job, and returns what had already happened |
+| `view` | `job` | Read [goal, allowance counts and next state](../review/REPORT-VIEW.md) without free-text fields |
 | `status` | `job` | What is known, and how. Changes nothing |
 | `hush` | `job` | Stops the voice only |
 | `do` | `steps` | Queue lab page moves. If the last is a click the caller receives a selection reference |
@@ -17,6 +18,8 @@ A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use 
 | `halt` | No job required | Stops speech and waiting commands, expires the listening turn and advances the shared Stop counter. Running work may finish |
 | `resume` | `job` | Carries on after a crash, from any client. Never sends an uncertain step again |
 
+- Use `with_view: true` on a report mutation for a receipt and the next view together. Replays return the original snapshot. A fresh `view` answers what happened later.
+- On the strong path the approval deadline applies to the first note write too. An expired, unattempted note with intact prior evidence can be authorized through [host-only review](../review/NOTE-APPROVAL.md). The direct browser and weak fixtures remain controls.
 - `final: false` marks an unfinished turn. Only `hush` and the existing `halt` interrupt accept one.
 - `generation` on any call ties it to the question it answers. An old one is refused.
 - Voice callers include a `basis` on choose and allow to compare the full observed choice, question state and generation in the service transaction. It is a concurrency condition. Approval and worker ownership are checked separately. The legacy script interface can omit it.

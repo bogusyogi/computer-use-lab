@@ -24,6 +24,8 @@ with tempfile.TemporaryDirectory(dir='field') as td:
 # file, positional arguments, and byte-exact reference where applicable
 CHECKS={
     "allowance":(
+        ("field/allowance/views.py",(),"field/allowance/views.json"),
+        ("field/allowance/test_views.py",(),None),
         ("field/allowance/replay.py",(),"field/allowance/after.json"),
         ("field/allowance/test_note.py",(),None)),
     "wake":(

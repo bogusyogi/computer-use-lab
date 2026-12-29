@@ -1,0 +1,2494 @@
+{
+ "ordinary": {
+  "initial": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "begin",
+    "request": "013e4119dcc5ee87481bb66c2688a7bd4e17f0998af904bda3b9554fc7feca8d",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "working",
+    "choices": 0,
+    "selection": null,
+    "next": "observe"
+   }
+  },
+  "unselected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "choose",
+    "choices": 2,
+    "selection": null,
+    "next": "select"
+   }
+  },
+  "first": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "d728e12bafcceeed016f369db442b986fd37015bf45195aba73ba50ae8069729",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "2446578d6b66d68da30941cb1b73c7a45517454e465d542b182eb9cd5e03bcee",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "fb6afefa2367b5a8acbce8b4d06cdd832a63464e7793c4c8c0d8dd2fb678cb5e",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "d5b969d8bcd6237c66cc1fa143d1ee49e7060f041ebd22027fff6cc4afb5a0b8",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "6e0cdfe1ffb8d1f35300720fa42ccb56004b2b115a08fb83d5f33f6f0e8b3396",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 2,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 0,
+    "next": "confirm"
+   }
+  },
+  "selected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "e4d5b6c587d7280d98b3369db7c5c4ee3b1d730563bffde4b03eefd59a91c7c5",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "old_choice": {
+   "version": "report-view/1",
+   "ok": false,
+   "receipt": {
+    "call": "allow",
+    "request": "58a1b9eba612d50a09dde8192df3b1d0e653ac66848d83c36773d3f501ddec4b",
+    "accepted": false
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "authorized": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "archive_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [
+     "archive"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "archive_verified": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "note_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [
+     "note"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "duplicate": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "end": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive",
+     "note"
+    ],
+    "open": [],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "done",
+    "choices": 2,
+    "selection": 1,
+    "next": "complete"
+   }
+  },
+  "lost_proof": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [
+     "archive",
+     "note"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "done",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  }
+ },
+ "expired": {
+  "initial": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "begin",
+    "request": "013e4119dcc5ee87481bb66c2688a7bd4e17f0998af904bda3b9554fc7feca8d",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "working",
+    "choices": 0,
+    "selection": null,
+    "next": "observe"
+   }
+  },
+  "unselected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "choose",
+    "choices": 2,
+    "selection": null,
+    "next": "select"
+   }
+  },
+  "first": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "d728e12bafcceeed016f369db442b986fd37015bf45195aba73ba50ae8069729",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "2446578d6b66d68da30941cb1b73c7a45517454e465d542b182eb9cd5e03bcee",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "fb6afefa2367b5a8acbce8b4d06cdd832a63464e7793c4c8c0d8dd2fb678cb5e",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "d5b969d8bcd6237c66cc1fa143d1ee49e7060f041ebd22027fff6cc4afb5a0b8",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "6e0cdfe1ffb8d1f35300720fa42ccb56004b2b115a08fb83d5f33f6f0e8b3396",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 2,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 0,
+    "next": "confirm"
+   }
+  },
+  "selected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "e4d5b6c587d7280d98b3369db7c5c4ee3b1d730563bffde4b03eefd59a91c7c5",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "old_choice": {
+   "version": "report-view/1",
+   "ok": false,
+   "receipt": {
+    "call": "allow",
+    "request": "58a1b9eba612d50a09dde8192df3b1d0e653ac66848d83c36773d3f501ddec4b",
+    "accepted": false
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "authorized": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "archive_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [
+     "archive"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "archive_verified": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "review": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "review",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "stopped",
+    "choices": 2,
+    "selection": 1,
+    "next": "review_note"
+   }
+  },
+  "note_only": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "note_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [
+     "note"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "duplicate": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "end": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive",
+     "note"
+    ],
+    "open": [],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "done",
+    "choices": 2,
+    "selection": 1,
+    "next": "complete"
+   }
+  }
+ },
+ "cancel_early": {
+  "initial": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "begin",
+    "request": "013e4119dcc5ee87481bb66c2688a7bd4e17f0998af904bda3b9554fc7feca8d",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "working",
+    "choices": 0,
+    "selection": null,
+    "next": "observe"
+   }
+  },
+  "unselected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "choose",
+    "choices": 2,
+    "selection": null,
+    "next": "select"
+   }
+  },
+  "first": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "d728e12bafcceeed016f369db442b986fd37015bf45195aba73ba50ae8069729",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "2446578d6b66d68da30941cb1b73c7a45517454e465d542b182eb9cd5e03bcee",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "fb6afefa2367b5a8acbce8b4d06cdd832a63464e7793c4c8c0d8dd2fb678cb5e",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "d5b969d8bcd6237c66cc1fa143d1ee49e7060f041ebd22027fff6cc4afb5a0b8",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "6e0cdfe1ffb8d1f35300720fa42ccb56004b2b115a08fb83d5f33f6f0e8b3396",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 2,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 0,
+    "next": "confirm"
+   }
+  },
+  "selected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "e4d5b6c587d7280d98b3369db7c5c4ee3b1d730563bffde4b03eefd59a91c7c5",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "old_choice": {
+   "version": "report-view/1",
+   "ok": false,
+   "receipt": {
+    "call": "allow",
+    "request": "58a1b9eba612d50a09dde8192df3b1d0e653ac66848d83c36773d3f501ddec4b",
+    "accepted": false
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "authorized": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "archive_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [
+     "archive"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "cancel": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "cancel",
+    "request": "1e336d5ef8c6652e045a895c694d7afb6d1096de46f9ffd54ce13e42f7b36645",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [
+     "archive"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "revoked",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 4,
+    "stop_epoch": 0,
+    "phase": "cancelled",
+    "choices": 2,
+    "selection": 1,
+    "next": "cancelled"
+   }
+  },
+  "duplicate": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "end": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "held"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "revoked",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 4,
+    "stop_epoch": 0,
+    "phase": "cancelled",
+    "choices": 2,
+    "selection": 1,
+    "next": "cancelled"
+   }
+  }
+ },
+ "cancel_late": {
+  "initial": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "begin",
+    "request": "013e4119dcc5ee87481bb66c2688a7bd4e17f0998af904bda3b9554fc7feca8d",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "working",
+    "choices": 0,
+    "selection": null,
+    "next": "observe"
+   }
+  },
+  "unselected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": null,
+      "object": null,
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": null,
+      "object": null,
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": null,
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "unselected",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 1,
+    "stop_epoch": 0,
+    "phase": "choose",
+    "choices": 2,
+    "selection": null,
+    "next": "select"
+   }
+  },
+  "first": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "d728e12bafcceeed016f369db442b986fd37015bf45195aba73ba50ae8069729",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "2446578d6b66d68da30941cb1b73c7a45517454e465d542b182eb9cd5e03bcee",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "fb6afefa2367b5a8acbce8b4d06cdd832a63464e7793c4c8c0d8dd2fb678cb5e",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "d5b969d8bcd6237c66cc1fa143d1ee49e7060f041ebd22027fff6cc4afb5a0b8",
+      "object": "a0e296debc1417869aa22761e3f54314b95c9ea084c0aa9eb612c23109b091fc",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "6e0cdfe1ffb8d1f35300720fa42ccb56004b2b115a08fb83d5f33f6f0e8b3396",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 2,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 0,
+    "next": "confirm"
+   }
+  },
+  "selected": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "choose",
+    "request": "e4d5b6c587d7280d98b3369db7c5c4ee3b1d730563bffde4b03eefd59a91c7c5",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "old_choice": {
+   "version": "report-view/1",
+   "ok": false,
+   "receipt": {
+    "call": "allow",
+    "request": "58a1b9eba612d50a09dde8192df3b1d0e653ac66848d83c36773d3f501ddec4b",
+    "accepted": false
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 0,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "awaiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "confirm",
+    "choices": 2,
+    "selection": 1,
+    "next": "confirm"
+   }
+  },
+  "authorized": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "archive_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [
+     "archive"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "archive_verified": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "note_pending": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [
+     "note"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "reconcile"
+   }
+  },
+  "cancel": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "cancel",
+    "request": "8d35afc478ebd551939caaa7e1abc2ad134e5c77a237da28933cb7c41c6e353d",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [
+     "archive"
+    ],
+    "open": [
+     "note"
+    ],
+    "uncertain": [
+     "note"
+    ],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 1,
+      "consumed": 0,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "unknown"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 4,
+    "stop_epoch": 0,
+    "phase": "cancelled",
+    "choices": 2,
+    "selection": 1,
+    "next": "cancelled"
+   }
+  },
+  "duplicate": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": {
+    "call": "allow",
+    "request": "104c054d8452cebce4a249c5f30106f134e26faf92d4462e356b164d2bbc99ea",
+    "accepted": true
+   },
+   "goal": {
+    "satisfied": [],
+    "open": [
+     "archive",
+     "note"
+    ],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 1,
+      "permission": "available",
+      "outcome": "unattempted"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 0,
+      "available": 0,
+      "permission": "waiting",
+      "outcome": "unattempted"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 3,
+    "stop_epoch": 0,
+    "phase": "ready",
+    "choices": 2,
+    "selection": 1,
+    "next": "observe"
+   }
+  },
+  "end": {
+   "version": "report-view/1",
+   "ok": true,
+   "receipt": null,
+   "goal": {
+    "satisfied": [
+     "archive",
+     "note"
+    ],
+    "open": [],
+    "uncertain": [],
+    "effects": {
+     "archive": {
+      "key": "07a11e1b15cdcc182774e6d6d58c04988e0ad3b95110624e18ee33dc9989e89f",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "4583d67c089fc486a4781ca4bf87ccd638b9c17475bd3662fb767486a3d61678",
+      "payload": "1c9ca755c1cb89d12f0b6785b9e2d64db04c3298d359c1170bc7b744ea619d8d",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     },
+     "note": {
+      "key": "e1b189793b0157b96c7e23378377f68dc4a80068c7b8607ebe6921bc67fc4478",
+      "object": "a4ab8bbe1dc3a38a5320d5c5c0404bb7d32b3031d1dacf0aea8a8898e82e09cd",
+      "destination": "a16f30692a60e3d092b2b0137e91f1a990b74e23118b9d91f6e651fafce9ef38",
+      "payload": "431ec545bd9203234b64b5a7dab6807a93e7020eaf922f865c5bab6bdee6c43b",
+      "limit": 1,
+      "authorized": 1,
+      "reserved": 0,
+      "consumed": 1,
+      "available": 0,
+      "permission": "closed",
+      "outcome": "verified"
+     }
+    }
+   },
+   "next_view": {
+    "job": "j6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "generation": 4,
+    "stop_epoch": 0,
+    "phase": "cancelled",
+    "choices": 2,
+    "selection": 1,
+    "next": "cancelled"
+   }
+  }
+ }
+}

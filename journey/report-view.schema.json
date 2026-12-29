@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CUA laboratory report view, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version","ok","receipt","goal","next_view"],
+  "properties": {
+    "version": {"const":"report-view/1"},
+    "ok": {"type":"boolean"},
+    "receipt": {"oneOf":[{"type":"null"},{"$ref":"#/$defs/receipt"}]},
+    "goal": {"$ref":"#/$defs/goal"},
+    "next_view": {"$ref":"#/$defs/view"}
+  },
+  "allOf": [
+    {"if":{"properties":{"ok":{"const":false}}},
+     "then":{"properties":{"receipt":{"type":"object","properties":{"accepted":{"const":false}}}}},
+     "else":{"properties":{"receipt":{"properties":{"accepted":{"const":true}}}}}}
+  ],
+  "$defs":{
+    "tag": {"type":"string","pattern":"^[a-f0-9]{64}$","maxLength":64},
+    "identity": {"oneOf":[{"type":"null"},{"$ref":"#/$defs/tag"}]},
+    "bit": {"type":"integer","minimum":0,"maximum":1},
+    "receipt": {
+      "type":"object","additionalProperties":false,
+      "required":["request","call","accepted"],
+      "properties":{
+        "request":{"$ref":"#/$defs/tag"},
+        "call":{"enum":["begin","choose","allow","take_back","cancel","resume","hush","approve_note"]},
+        "accepted":{"type":"boolean"}
+      }
+    },
+    "view":{
+      "type":"object","additionalProperties":false,
+      "required":["job","generation","stop_epoch","phase","choices","selection","next"],
+      "properties":{
+        "job":{"type":"string","minLength":1},
+        "generation":{"type":"integer","minimum":1},
+        "stop_epoch":{"type":"integer","minimum":0},
+        "phase":{"enum":["working","choose","confirm","ready","stopped","done","cancelled"]},
+        "choices":{"type":"integer","minimum":0},
+        "selection":{"type":["integer","null"],"minimum":0},
+        "next":{"enum":["observe","select","confirm","review_note","reconcile","cancelled","complete","held"]}
+      },
+      "allOf":[
+        {"if":{"properties":{"phase":{"const":"cancelled"}}},"then":{"properties":{"next":{"const":"cancelled"}}}},
+        {"if":{"properties":{"phase":{"const":"confirm"}}},"then":{"properties":{"selection":{"type":"integer"},"choices":{"minimum":1}}}}
+      ]
+    },
+    "names":{
+      "type":"array","uniqueItems":true,"maxItems":2,
+      "items":{"enum":["archive","note"]}
+    },
+    "goal":{
+      "type":"object","additionalProperties":false,
+      "required":["satisfied","open","uncertain","effects"],
+      "properties":{
+        "satisfied":{"$ref":"#/$defs/names"},
+        "open":{"$ref":"#/$defs/names"},
+        "uncertain":{"$ref":"#/$defs/names"},
+        "effects":{
+          "type":"object","additionalProperties":false,
+          "required":["archive","note"],
+          "properties":{"archive":{"$ref":"#/$defs/effect"},"note":{"$ref":"#/$defs/effect"}}
+        }
+      }
+    },
+    "effect":{
+      "type":"object","additionalProperties":false,
+      "required":["key","object","destination","payload","limit","authorized","reserved","consumed","available","permission","outcome"],
+      "properties":{
+        "key":{"$ref":"#/$defs/identity"},
+        "object":{"$ref":"#/$defs/identity"},
+        "destination":{"$ref":"#/$defs/identity"},
+        "payload":{"$ref":"#/$defs/identity"},
+        "limit":{"const":1},
+        "authorized":{"oneOf":[{"$ref":"#/$defs/bit"},{"type":"null"}]},
+        "reserved":{"$ref":"#/$defs/bit"},
+        "consumed":{"$ref":"#/$defs/bit"},
+        "available":{"$ref":"#/$defs/bit"},
+        "permission":{"enum":["unselected","awaiting","waiting","unverified","available","expired","closed","review","revoked"]},
+        "outcome":{"enum":["unattempted","held","verified","unknown","partial","prompt"]}
+      },
+      "allOf":[
+        {"if":{"properties":{"permission":{"const":"available"}}},
+         "then":{"properties":{"available":{"const":1},"authorized":{"const":1},"outcome":{"const":"unattempted"},
+            "key":{"$ref":"#/$defs/tag"},"object":{"$ref":"#/$defs/tag"},"destination":{"$ref":"#/$defs/tag"},"payload":{"$ref":"#/$defs/tag"}}},
+         "else":{"properties":{"available":{"const":0}}}},
+        {"if":{"properties":{"outcome":{"enum":["unknown","prompt"]}}},
+         "then":{"properties":{"permission":{"const":"closed"},"reserved":{"const":1},"consumed":{"const":0}}},
+         "else":{"properties":{"reserved":{"const":0}}}},
+        {"if":{"properties":{"outcome":{"enum":["verified","partial"]}}},
+         "then":{"properties":{"permission":{"const":"closed"},"consumed":{"const":1}}}},
+        {"if":{"properties":{"outcome":{"const":"unattempted"}}},
+         "then":{"properties":{"reserved":{"const":0},"consumed":{"const":0}}}},
+        {"if":{"properties":{"authorized":{"const":0}},"required":["authorized"]},
+         "then":{"properties":{"reserved":{"const":0},"consumed":{"const":0}}}}
+      ]
+    }
+  }
+}

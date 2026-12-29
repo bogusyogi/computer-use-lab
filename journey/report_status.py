@@ -68,6 +68,14 @@ def project(job,view):
                 or entry["state"] not in _WORDS[operation]):
             return None
         states[operation]=entry["state"]
+    goal=view.get("goal")
+    if "goal" in view:
+        if type(goal) is not dict or type(goal.get("effects")) is not dict:
+            return None
+        for step,req in (("archive","archive"),("save","note")):
+            proof=goal["effects"].get(req)
+            if type(proof) is not dict or (states.get(step)=="proven")!=(proof.get("outcome")=="verified"):
+                return None
     phase=view["state"]
     if "save" in states and states.get("archive")!="proven":
         return None
@@ -85,6 +93,8 @@ def project(job,view):
             parts.append(_WORDS[operation][states[operation]])
         elif phase in ("stopped","cancelled"):
             parts.append("No "+("archive" if operation=="archive" else "note")+" attempt is recorded.")
+    if goal and goal["effects"]["note"].get("permission")=="review":
+        parts.append("The note needs fresh approval.")
     return dict(ok=True,job=job,generation=view["generation"],state=phase,
                 steps={k:dict(state=v) for k,v in states.items()},answer=" ".join(parts))
 

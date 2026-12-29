@@ -12,6 +12,7 @@ from pathlib import Path
 from desk import seen
 import navigation
 import note_authority
+import effect_view
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
 socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent
@@ -113,6 +114,8 @@ class Service:
         s.reap();c=record(s.db)
         try:
             op=m['call']
+            if type(m.get('with_view',False)) is not bool or (m.get('with_view') and op not in effect_view.CHANGES):
+                return dict(ok=False,why='unsupported view request')
             if op=='approve_note' and not local:
                 return dict(ok=False,why='use the trusted note review')
             if 'turn' not in m and 'final' in m and type(m['final']) is not bool:
@@ -122,7 +125,7 @@ class Service:
             def execute():
                 try:return getattr(s,'do_'+op)(c,m)
                 except No as e:return dict(ok=False,why=str(e))
-            if op in ('status','doing'):
+            if op in ('status','doing','view'):
                 # A status response must be one snapshot, including speech and Stop.
                 c.execute('begin')
                 try:return execute()
@@ -142,10 +145,14 @@ class Service:
                     a=dict(ok=False,why='the original listening turn is no longer current')
                 else:
                     a=execute()
+                target=a.get('job') if op=='begin' else m.get('job')
+                if m.get('with_view') and target:
+                    ack=dict(call=op,request=effect_view.tag('request',key),accepted=a.get('ok') is True)
+                    a=effect_view.project(c,target,ack) or a
                 c.execute('insert into calls values(?,?)',(key,json.dumps(a)))
                 c.execute('insert into request_identity values(?,?)',(key,fingerprint))
             if a.get('ok'):
-                if op in ('begin','allow','approve_note','resume'):s.wake(c,a['job'] if op=='begin' else m['job'])
+                if op in ('begin','allow','approve_note','resume'):s.wake(c,target)
                 elif op in ('do','other'):s.hands(c)
             return a
         finally:c.close()
@@ -251,7 +258,12 @@ class Service:
     def hands(s,c):
         r=c.execute('select pid from hands').fetchone()
         if not r or not alive(r['pid']):s.start('hands',s.db,s.runtime)
-    def do_status(s,c,m):s.job(c,m);return dict(ok=True,**s.report(c,m['job']))
+    def do_view(s,c,m):
+        s.job(c,m)
+        return effect_view.project(c,m['job'])
+    def do_status(s,c,m):
+        s.job(c,m)
+        return dict(ok=True,**s.report(c,m['job']))
     def do_resume(s,c,m):
         with Tx(c):
             j=s.job(c,m)
@@ -261,7 +273,7 @@ class Service:
     def report(s,c,job):
         """What is known, and how. 'unknown' stays unknown until the application itself shows otherwise."""
         j=c.execute('select * from jobs where id=?',(job,)).fetchone();st=c.execute('select name,state,note from steps where job=? order by at',(job,)).fetchall()
-        return dict(job=job,state=j['state'],why=j['why'],generation=j['generation'],stop_epoch=stop_epoch(c),choices=json.loads(j['choices'] or '[]'),pick=j['pick'],worker=alive(j['pid']),steps={x['name']:dict(state=x['state'],note=x['note']) for x in st},
+        return dict(job=job,goal=effect_view.project(c,job)['goal'],state=j['state'],why=j['why'],generation=j['generation'],stop_epoch=stop_epoch(c),choices=json.loads(j['choices'] or '[]'),pick=j['pick'],worker=alive(j['pid']),steps={x['name']:dict(state=x['state'],note=x['note']) for x in st},
             speech=[dict(text=x['text'],state=x['state']) for x in c.execute('select text,state from speech where job=? order by id',(job,))])
 class Lost(Exception):pass
 class Worker:
