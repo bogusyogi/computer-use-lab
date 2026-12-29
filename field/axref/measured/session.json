@@ -1,0 +1,358 @@
+{
+ "attempts": [],
+ "chromium": "156.0.8078.79",
+ "files": {
+  "s00": {
+   "addr_only": [],
+   "ax_nodes": 240,
+   "dom_cases": 29,
+   "ns": {
+    "ax": 110124568,
+    "dom": 85140947,
+    "ids": 23774198
+   },
+   "visible_nodes": 231
+  },
+  "s01": {
+   "addr_only": [],
+   "ax_nodes": 65,
+   "dom_cases": 8,
+   "ns": {
+    "ax": 53449790,
+    "dom": 85439962,
+    "ids": 72000156
+   },
+   "visible_nodes": 47
+  },
+  "s02": {
+   "addr_only": [],
+   "ax_nodes": 940,
+   "dom_cases": 84,
+   "ns": {
+    "ax": 146351733,
+    "dom": 57664186,
+    "ids": 45338550
+   },
+   "visible_nodes": 875
+  },
+  "s03": {
+   "addr_only": [],
+   "ax_nodes": 442,
+   "dom_cases": 131,
+   "ns": {
+    "ax": 111557621,
+    "dom": 67269489,
+    "ids": 26569644
+   },
+   "visible_nodes": 427
+  },
+  "s04": {
+   "addr_only": [],
+   "ax_nodes": 38,
+   "dom_cases": 3,
+   "ns": {
+    "ax": 9394898,
+    "dom": 15097339,
+    "ids": 15139012
+   },
+   "visible_nodes": 36
+  },
+  "s05": {
+   "addr_only": [],
+   "ax_nodes": 116,
+   "dom_cases": 10,
+   "ns": {
+    "ax": 29106180,
+    "dom": 24782244,
+    "ids": 20956050
+   },
+   "visible_nodes": 114
+  },
+  "s06": {
+   "addr_only": [],
+   "ax_nodes": 305,
+   "dom_cases": 27,
+   "ns": {
+    "ax": 55307760,
+    "dom": 27960397,
+    "ids": 22908102
+   },
+   "visible_nodes": 176
+  },
+  "s07": {
+   "addr_only": [],
+   "ax_nodes": 861,
+   "dom_cases": 79,
+   "ns": {
+    "ax": 88793400,
+    "dom": 34690509,
+    "ids": 55897297
+   },
+   "visible_nodes": 811
+  },
+  "s08": {
+   "addr_only": [],
+   "ax_nodes": 57,
+   "dom_cases": 3,
+   "ns": {
+    "ax": 10781344,
+    "dom": 10670322,
+    "ids": 5471534
+   },
+   "visible_nodes": 52
+  },
+  "s09": {
+   "addr_only": [],
+   "ax_nodes": 23,
+   "dom_cases": 3,
+   "ns": {
+    "ax": 6320471,
+    "dom": 9960740,
+    "ids": 3507518
+   },
+   "visible_nodes": 21
+  },
+  "s10": {
+   "addr_only": [],
+   "ax_nodes": 94,
+   "dom_cases": 13,
+   "ns": {
+    "ax": 20466669,
+    "dom": 27427118,
+    "ids": 15718409
+   },
+   "visible_nodes": 77
+  },
+  "s11": {
+   "addr_only": [],
+   "ax_nodes": 246,
+   "dom_cases": 50,
+   "ns": {
+    "ax": 43484597,
+    "dom": 32409386,
+    "ids": 18693772
+   },
+   "visible_nodes": 244
+  },
+  "s12": {
+   "addr_only": [],
+   "ax_nodes": 76,
+   "dom_cases": 20,
+   "ns": {
+    "ax": 23135726,
+    "dom": 25298065,
+    "ids": 18421350
+   },
+   "visible_nodes": 61
+  },
+  "s13": {
+   "addr_only": [],
+   "ax_nodes": 50,
+   "dom_cases": 12,
+   "ns": {
+    "ax": 10536199,
+    "dom": 23195708,
+    "ids": 8728571
+   },
+   "visible_nodes": 48
+  },
+  "s14": {
+   "addr_only": [],
+   "ax_nodes": 7,
+   "dom_cases": 0,
+   "ns": {
+    "ax": 5835147,
+    "dom": 13169481,
+    "ids": 3832745
+   },
+   "visible_nodes": 5
+  },
+  "s15": {
+   "addr_only": [],
+   "ax_nodes": 21,
+   "dom_cases": 10,
+   "ns": {
+    "ax": 13570063,
+    "dom": 10644692,
+    "ids": 6901381
+   },
+   "visible_nodes": 19
+  },
+  "s16": {
+   "addr_only": [],
+   "ax_nodes": 21,
+   "dom_cases": 2,
+   "ns": {
+    "ax": 12088154,
+    "dom": 19115785,
+    "ids": 11779951
+   },
+   "visible_nodes": 19
+  },
+  "s17": {
+   "addr_only": [],
+   "ax_nodes": 80,
+   "dom_cases": 21,
+   "ns": {
+    "ax": 17749169,
+    "dom": 12194955,
+    "ids": 7834155
+   },
+   "visible_nodes": 78
+  },
+  "s18": {
+   "addr_only": [],
+   "ax_nodes": 22,
+   "dom_cases": 2,
+   "ns": {
+    "ax": 17027174,
+    "dom": 21455811,
+    "ids": 13941582
+   },
+   "visible_nodes": 20
+  },
+  "s19": {
+   "addr_only": [],
+   "ax_nodes": 14,
+   "dom_cases": 0,
+   "ns": {
+    "ax": 10351511,
+    "dom": 9711048,
+    "ids": 12128996
+   },
+   "visible_nodes": 12
+  },
+  "s20": {
+   "addr_only": [],
+   "ax_nodes": 49,
+   "dom_cases": 10,
+   "ns": {
+    "ax": 19776524,
+    "dom": 15572310,
+    "ids": 16672875
+   },
+   "visible_nodes": 47
+  },
+  "s21": {
+   "addr_only": [],
+   "ax_nodes": 276,
+   "dom_cases": 36,
+   "ns": {
+    "ax": 39772133,
+    "dom": 39511306,
+    "ids": 20793349
+   },
+   "visible_nodes": 274
+  },
+  "s22": {
+   "addr_only": [],
+   "ax_nodes": 18,
+   "dom_cases": 3,
+   "ns": {
+    "ax": 9958700,
+    "dom": 14897591,
+    "ids": 6911326
+   },
+   "visible_nodes": 16
+  },
+  "s23": {
+   "addr_only": [],
+   "ax_nodes": 42,
+   "dom_cases": 6,
+   "ns": {
+    "ax": 10413554,
+    "dom": 11047595,
+    "ids": 7574914
+   },
+   "visible_nodes": 38
+  },
+  "s24": {
+   "addr_only": [],
+   "ax_nodes": 73,
+   "dom_cases": 12,
+   "ns": {
+    "ax": 21083616,
+    "dom": 17535238,
+    "ids": 7581153
+   },
+   "visible_nodes": 71
+  },
+  "s25": {
+   "addr_only": [],
+   "ax_nodes": 22,
+   "dom_cases": 2,
+   "ns": {
+    "ax": 10617109,
+    "dom": 10799056,
+    "ids": 4813920
+   },
+   "visible_nodes": 20
+  },
+  "s26": {
+   "addr_only": [],
+   "ax_nodes": 39,
+   "dom_cases": 4,
+   "ns": {
+    "ax": 15531480,
+    "dom": 8967174,
+    "ids": 35729837
+   },
+   "visible_nodes": 37
+  },
+  "s27": {
+   "addr_only": [],
+   "ax_nodes": 11,
+   "dom_cases": 0,
+   "ns": {
+    "ax": 34913211,
+    "dom": 12295878,
+    "ids": 10166760
+   },
+   "visible_nodes": 9
+  },
+  "s28": {
+   "addr_only": [],
+   "ax_nodes": 37,
+   "dom_cases": 5,
+   "ns": {
+    "ax": 11678887,
+    "dom": 9508119,
+    "ids": 5040931
+   },
+   "visible_nodes": 33
+  },
+  "s29": {
+   "addr_only": [],
+   "ax_nodes": 114,
+   "dom_cases": 37,
+   "ns": {
+    "ax": 90676713,
+    "dom": 20311448,
+    "ids": 8894304
+   },
+   "visible_nodes": 104
+  },
+  "s30": {
+   "addr_only": [],
+   "ax_nodes": 130,
+   "dom_cases": 9,
+   "ns": {
+    "ax": 51857615,
+    "dom": 26100465,
+    "ids": 93098916
+   },
+   "visible_nodes": 128
+  },
+  "s31": {
+   "addr_only": [],
+   "ax_nodes": 99,
+   "dom_cases": 7,
+   "ns": {
+    "ax": 105921845,
+    "dom": 20856939,
+    "ids": 15274864
+   },
+   "visible_nodes": 80
+  }
+ }
+}
