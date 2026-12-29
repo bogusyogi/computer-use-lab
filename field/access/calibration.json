@@ -1,0 +1,87 @@
+{
+ "phases": {
+  "content/default/0": "2222222222",
+  "content/default/1": "2222222222",
+  "content/each/0": "==========",
+  "content/each/1": "==========",
+  "content/early/0": "==========",
+  "content/early/1": "==========",
+  "content/loaded/0": "==========",
+  "content/loaded/1": "==========",
+  "navigate/default/0": "2222222222",
+  "navigate/default/1": "2222222222",
+  "navigate/each/0": "==========",
+  "navigate/each/1": "==========",
+  "navigate/early/0": "2222222222",
+  "navigate/early/1": "2222222222",
+  "navigate/loaded/0": "======2=22",
+  "navigate/loaded/1": "======2=22"
+ },
+ "rates": {
+  "content/default": {
+   "both": 20,
+   "both_visible": 20,
+   "match": 0,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "content/each": {
+   "both": 0,
+   "both_visible": 20,
+   "match": 20,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "content/early": {
+   "both": 0,
+   "both_visible": 20,
+   "match": 20,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "content/loaded": {
+   "both": 0,
+   "both_visible": 20,
+   "match": 20,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "navigate/default": {
+   "both": 20,
+   "both_visible": 20,
+   "match": 0,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "navigate/each": {
+   "both": 0,
+   "both_visible": 20,
+   "match": 20,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "navigate/early": {
+   "both": 20,
+   "both_visible": 20,
+   "match": 0,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  },
+  "navigate/loaded": {
+   "both": 6,
+   "both_visible": 20,
+   "match": 14,
+   "n": 20,
+   "observed": 20,
+   "order_kept": 20
+  }
+ },
+ "total": 160
+}
