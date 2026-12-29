@@ -1,0 +1,2953 @@
+{
+ "mac": {
+  "closed": {
+   "catalogue": {
+    "apps": 87,
+    "bytes": 3488504,
+    "naming_payback": 2,
+    "setup_ms": 11449.4
+   },
+   "live": {
+    "families": 7,
+    "find_ms": 10105.4898,
+    "found": 10,
+    "moved": 30,
+    "name_ms": 7709.4051,
+    "naming": {
+     "refused": 40,
+     "right": 30
+    },
+    "opened": 30
+   },
+   "map": {
+    "families": 7,
+    "find_ms": 10067.5054,
+    "found": 10,
+    "moved": 30,
+    "name_ms": 280.3513,
+    "naming": {
+     "refused": 40,
+     "right": 30
+    },
+    "opened": 30
+   }
+  },
+  "conditions": {
+   "open": {
+    "both": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.8949,
+       "colormeter": 0.986,
+       "diskutility": 1.0508,
+       "fixture": 1.0184,
+       "scripteditor": 0.986
+      },
+      "faster": 4,
+      "matched": 7,
+      "median": 0.986,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 12.0318,
+       "colormeter": 13.6649,
+       "diskutility": 5.7234,
+       "fixture": 8.8776,
+       "scripteditor": 12.0318
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 12.0318,
+      "total": 10
+     }
+    },
+    "first_any": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/asimage",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.2412,
+       "colormeter": 1.2412,
+       "diskutility": 1.019,
+       "fixture": 1.0193,
+       "scripteditor": 1.0195
+      },
+      "faster": 2,
+      "matched": 7,
+      "median": 1.0195,
+      "total": 10
+     }
+    },
+    "first_opener": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "live": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "map": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.5115,
+       "colormeter": 1.0815,
+       "diskutility": 1.0815,
+       "fixture": 1.0775,
+       "scripteditor": 1.0815
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0815,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 12.5821,
+       "colormeter": 12.5821,
+       "diskutility": 6.4215,
+       "fixture": 7.5114,
+       "scripteditor": 8.6012
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 8.6012,
+      "total": 10
+     }
+    },
+    "recipe": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.1122,
+       "colormeter": 0.9934,
+       "diskutility": 0.9934,
+       "fixture": 0.986,
+       "scripteditor": 0.9934
+      },
+      "faster": 4,
+      "matched": 7,
+      "median": 0.9934,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.4717,
+       "colormeter": 1.8474,
+       "diskutility": 1.1731,
+       "fixture": 1.5102,
+       "scripteditor": 1.4717
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.4717,
+      "total": 10
+     }
+    },
+    "trust": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.0764,
+       "colormeter": 1.0733,
+       "diskutility": 1.0733,
+       "fixture": 1.0274,
+       "scripteditor": 1.0733
+      },
+      "faster": 3,
+      "matched": 7,
+      "median": 1.0733,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [
+      "activity/mine",
+      "colormeter/asimage",
+      "diskutility/alldevices"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0895,
+       "colormeter": 1.5061,
+       "diskutility": 1.1279,
+       "fixture": 1.1087,
+       "scripteditor": 1.1279
+      },
+      "faster": 2,
+      "matched": 7,
+      "median": 1.1279,
+      "total": 10
+     }
+    }
+   },
+   "restart": {
+    "both": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.4356,
+       "colormeter": 0.3061,
+       "diskutility": 0.467,
+       "fixture": 0.3709,
+       "scripteditor": 0.4356
+      },
+      "faster": 6,
+      "matched": 7,
+      "median": 0.4356,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [
+      "activity/often"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 3.8702,
+       "colormeter": 3.8702,
+       "diskutility": 4.2629,
+       "fixture": 3.5331,
+       "scripteditor": 3.8702
+      },
+      "faster": 1,
+      "matched": 7,
+      "median": 3.8702,
+      "total": 10
+     }
+    },
+    "first_any": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/asimage",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 0.6605,
+       "colormeter": 0.554,
+       "diskutility": 0.6701,
+       "fixture": 0.6121,
+       "scripteditor": 0.6605
+      },
+      "faster": 7,
+      "matched": 7,
+      "median": 0.6605,
+      "total": 10
+     }
+    },
+    "first_opener": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "live": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "map": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.4113,
+       "colormeter": 0.3377,
+       "diskutility": 0.4503,
+       "fixture": 0.3745,
+       "scripteditor": 0.4113
+      },
+      "faster": 7,
+      "matched": 7,
+      "median": 0.4113,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [
+      "activity/often"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 3.6517,
+       "colormeter": 3.6517,
+       "diskutility": 3.9584,
+       "fixture": 3.38,
+       "scripteditor": 3.6517
+      },
+      "faster": 1,
+      "matched": 7,
+      "median": 3.6517,
+      "total": 10
+     }
+    },
+    "recipe": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.5139,
+       "colormeter": 0.3798,
+       "diskutility": 0.601,
+       "fixture": 0.4468,
+       "scripteditor": 0.5139
+      },
+      "faster": 5,
+      "matched": 7,
+      "median": 0.5139,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 0.7112,
+       "colormeter": 0.7071,
+       "diskutility": 0.8211,
+       "fixture": 0.7641,
+       "scripteditor": 0.7112
+      },
+      "faster": 7,
+      "matched": 7,
+      "median": 0.7112,
+      "total": 10
+     }
+    },
+    "transfer_any": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/asimage",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 0.6406,
+       "colormeter": 0.5017,
+       "diskutility": 0.6548,
+       "fixture": 0.5782,
+       "scripteditor": 0.6406
+      },
+      "faster": 7,
+      "matched": 7,
+      "median": 0.6406,
+      "total": 10
+     }
+    },
+    "transfer_opener": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "trust": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.4226,
+       "colormeter": 0.2982,
+       "diskutility": 0.439,
+       "fixture": 0.3604,
+       "scripteditor": 0.4226
+      },
+      "faster": 7,
+      "matched": 7,
+      "median": 0.4226,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/asimage",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 0.3342,
+       "colormeter": 0.2715,
+       "diskutility": 0.4415,
+       "fixture": 0.3028,
+       "scripteditor": 0.3342
+      },
+      "faster": 7,
+      "matched": 7,
+      "median": 0.3342,
+      "total": 10
+     }
+    }
+   },
+   "stale": {
+    "both": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.0056,
+       "colormeter": 1.0083,
+       "diskutility": 1.008,
+       "fixture": 1.0068,
+       "scripteditor": 1.008
+      },
+      "faster": 2,
+      "matched": 7,
+      "median": 1.008,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 4.2825,
+       "colormeter": 4.8058,
+       "diskutility": 4.2825,
+       "fixture": 4.236,
+       "scripteditor": 4.2825
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 4.2825,
+      "total": 10
+     }
+    },
+    "first_any": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/asimage",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 0.9698,
+       "colormeter": 1.0001,
+       "diskutility": 1.0842,
+       "fixture": 0.9849,
+       "scripteditor": 1.0001
+      },
+      "faster": 3,
+      "matched": 7,
+      "median": 1.0001,
+      "total": 10
+     }
+    },
+    "first_opener": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "live": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "map": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.8836,
+       "colormeter": 1.0028,
+       "diskutility": 0.9123,
+       "fixture": 0.898,
+       "scripteditor": 0.9123
+      },
+      "faster": 4,
+      "matched": 7,
+      "median": 0.9123,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 4.1971,
+       "colormeter": 4.0447,
+       "diskutility": 3.9989,
+       "fixture": 4.0218,
+       "scripteditor": 4.0447
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 4.0447,
+      "total": 10
+     }
+    },
+    "recipe": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 0.9265,
+       "colormeter": 0.9549,
+       "diskutility": 1.0046,
+       "fixture": 0.9798,
+       "scripteditor": 0.9549
+      },
+      "faster": 4,
+      "matched": 7,
+      "median": 0.9549,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "pointer": 0,
+     "repaid_within_ten": [
+      "colormeter/asimage"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0366,
+       "colormeter": 1.1057,
+       "diskutility": 1.2956,
+       "fixture": 1.0712,
+       "scripteditor": 1.1057
+      },
+      "faster": 1,
+      "matched": 7,
+      "median": 1.1057,
+      "total": 10
+     }
+    },
+    "transfer_any": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/asimage",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 0.9567,
+       "colormeter": 1.0014,
+       "diskutility": 1.0869,
+       "fixture": 0.9791,
+       "scripteditor": 1.0014
+      },
+      "faster": 3,
+      "matched": 7,
+      "median": 1.0014,
+      "total": 10
+     }
+    },
+    "transfer_opener": {
+     "done_unverified": 30,
+     "front": 0,
+     "hint_tasks": [],
+     "outcomes": {
+      "finished": 70,
+      "no effect": 20,
+      "wrong": 10
+     },
+     "paired": {
+      "finished/finished": 70,
+      "no effect/no effect": 20,
+      "wrong/wrong": 10
+     },
+     "pointer": 0,
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.0,
+       "colormeter": 1.0,
+       "diskutility": 1.0,
+       "fixture": 1.0,
+       "scripteditor": 1.0
+      },
+      "faster": 0,
+      "matched": 7,
+      "median": 1.0,
+      "total": 10
+     }
+    },
+    "trust": {
+     "done_unverified": 90,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [
+      "activity/mine",
+      "activity/often",
+      "colormeter/astext",
+      "diskutility/alldevices",
+      "diskutility/volumes",
+      "fixture/archive"
+     ],
+     "median_ratio": {
+      "by_app_omitted": {
+       "activity": 1.311,
+       "colormeter": null,
+       "diskutility": 1.311,
+       "fixture": 1.311,
+       "scripteditor": 1.311
+      },
+      "faster": 0,
+      "matched": 1,
+      "median": 1.311,
+      "total": 10
+     },
+     "outcomes": {
+      "finished": 10,
+      "wrong": 90
+     },
+     "pointer": 0,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "activity": 1.1578,
+       "colormeter": null,
+       "diskutility": 1.1578,
+       "fixture": 1.1578,
+       "scripteditor": 1.1578
+      },
+      "faster": 0,
+      "matched": 1,
+      "median": 1.1578,
+      "total": 10
+     }
+    }
+   }
+  },
+  "controls": {
+   "finished": 150,
+   "no effect": 40,
+   "wrong": 110
+  },
+  "files": {
+   "mac-activity-mine-open.json": "fb4e032b04a604251d5b5e02e8b4200acffcb51e3f71746d3f63fbbc43e022ba",
+   "mac-activity-mine-restart.json": "12e88e4faa1e956a9b1ff93d67d5f88772a17af4afe0dfecb9c1f270f5205a76",
+   "mac-activity-mine-stale.json": "dd7c4208379fc7cf943e773bf891bd14477ff64e8ebfe6dbeed5b9394a742649",
+   "mac-activity-often-open.json": "0c1dbbbe7284332e3ad7560a585b1ca59cbcce399c8594ed5c30531dcd79cc33",
+   "mac-activity-often-restart.json": "344e628439c4353259063b1cebd42a81131ef6a12198f2eb30ff15ba8cca0cbf",
+   "mac-activity-often-stale.json": "90a9c25b209aaf172a36a6fa263cbb9e24b7d55fe2e8fff3b043c3b029d688a7",
+   "mac-closed.json": "fc3873ba57a2a705989bff361658ce1566d874902a829dd1e55829cdbed3ee39",
+   "mac-colormeter-asimage-open.json": "2303f5490341bd6559cf3fd9bf0bab8b1a9bb8f2c05ee9946b0b5ad4a24d7c11",
+   "mac-colormeter-asimage-restart.json": "810b5950069d7f9057569231a37462f9eb35da46da45a7c188342bb540f9ee9a",
+   "mac-colormeter-asimage-stale.json": "cb8366d03efb77e3b25b0572e7908a40a1302b1975b4e91a3379c15950ed0e50",
+   "mac-colormeter-astext-open.json": "9d6c73c1a4238d02d730059bb067d2e1e0557cf1062545a7aa00c58ebbcc5590",
+   "mac-colormeter-astext-restart.json": "11087d066dd3f64fe5d198b19b2fa08c7957be67fe043eeaebebfea38b1c95c1",
+   "mac-colormeter-astext-stale.json": "b46fe4758657e10ef3a9294c11e6e1d7e0739177f6e7eb076da847b03e6aaa61",
+   "mac-diskutility-alldevices-open.json": "b3b72553396f34e10480954ee9d99a410e18c0e3c35433b7340634e3ccf18d31",
+   "mac-diskutility-alldevices-restart.json": "5741ab12ce2d10d6d09c2be1224cb8bff948456cdfbf66fd486b1f2a14ea257b",
+   "mac-diskutility-alldevices-stale.json": "55ba233367c9abf8748c48ba515c609b87f6e4d16de1c5a4b2f84526021cbd23",
+   "mac-diskutility-volumes-open.json": "c04f7982daf3798f25c9a2c4f469d3d1c0abea033fc22b56bf398785773b1e74",
+   "mac-diskutility-volumes-restart.json": "da08d78bedb910d45a6fa7e6f8530f20f1d3a314745b8e1b77151d9c11f0acc6",
+   "mac-diskutility-volumes-stale.json": "5de2ba1f435527f59048e963ea2e1b797ff7873962f2a80a52f9473030ae5f65",
+   "mac-exposure.json": "3aec26f3edc9cee459af254add3cf622c21fad75c1ad82a943c506a901452f50",
+   "mac-fixture-archive-open.json": "a623702ddf0bfdc74e37168c20353956913ea704c766fad7dc32d61bfb67a00b",
+   "mac-fixture-archive-restart.json": "ae0845d857bf2167c1789222ca226a379c922ed938fe591fb12db4f4d8d4fc1e",
+   "mac-fixture-archive-stale.json": "390e1dfd7a82fa667635cf7d7802a42664f522a9f9ad8e1062261089ea7ada6f",
+   "mac-fixture-export-open.json": "894711664c2a46a5af9a3a8b307eaf152cb82a82749af272eacc671e4c2c3280",
+   "mac-fixture-export-restart.json": "5098268b64848b84866d196cd230f357a8342eabd73e899af542abc80aeb8fea",
+   "mac-fixture-export-stale.json": "2da8b003c45876f51f798abb656aaccc6167436be55afcc3391e8be2d65a28c4",
+   "mac-idle.json": "63e28b1e90ae88f1958beee45fae9dc09ad35e98638182d6f87451562132c360",
+   "mac-scripteditor-empty-open.json": "83cf4fc967dbb641d9b41c3e365fdaf29abb1d30809eaf28035ebe9802bedf25",
+   "mac-scripteditor-empty-restart.json": "21e340da3ff3bbef5bf744ad77546fc26af7173abe577555ce5340597a65fe42",
+   "mac-scripteditor-empty-stale.json": "68f47629f459a5065a2041ccd585144a106e057031318de0481f6d6a0aad1f98",
+   "mac-scripteditor-replace-open.json": "7ce2a1b27480fa16487bbdd162bcb7edd2c27cb27a39a6f59c551a8304ad1071",
+   "mac-scripteditor-replace-restart.json": "a8cd2b78a244b14d4249123f29e1d004d195697c0eeb9a58aa057cc7042399b3",
+   "mac-scripteditor-replace-stale.json": "b65ccbd382945ab12025ea99e4178f85ba382d237efd03fb6091f5d1323d4fd4"
+  },
+  "setup": {
+   "activity/mine.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3242.4,
+    "map_bytes": 11574,
+    "recipe": 130.7,
+    "recipe_bytes": 63
+   },
+   "activity/mine.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 4017.8,
+    "map_bytes": 11181,
+    "recipe": 111.4,
+    "recipe_bytes": 63
+   },
+   "activity/mine.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3228.8,
+    "map_bytes": 11574,
+    "recipe": 537.4,
+    "recipe_bytes": 63
+   },
+   "activity/often.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3144.7,
+    "map_bytes": 11574,
+    "recipe": 3130.2,
+    "recipe_bytes": 103
+   },
+   "activity/often.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3260.0,
+    "map_bytes": 11574,
+    "recipe": 3227.3,
+    "recipe_bytes": 103
+   },
+   "activity/often.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3163.4,
+    "map_bytes": 11574,
+    "recipe": 3297.5,
+    "recipe_bytes": 103
+   },
+   "colormeter/asimage.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3181.6,
+    "map_bytes": 4437,
+    "recipe": 189.8,
+    "recipe_bytes": 71
+   },
+   "colormeter/asimage.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3116.6,
+    "map_bytes": 4705,
+    "recipe": 55.7,
+    "recipe_bytes": 71
+   },
+   "colormeter/asimage.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3093.7,
+    "map_bytes": 4705,
+    "recipe": 47.4,
+    "recipe_bytes": 71
+   },
+   "colormeter/astext.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3210.7,
+    "map_bytes": 4705,
+    "recipe": 220.7,
+    "recipe_bytes": 70
+   },
+   "colormeter/astext.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3292.5,
+    "map_bytes": 4705,
+    "recipe": 200.9,
+    "recipe_bytes": 70
+   },
+   "colormeter/astext.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3169.6,
+    "map_bytes": 4437,
+    "recipe": 150.1,
+    "recipe_bytes": 70
+   },
+   "diskutility/alldevices.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3276.6,
+    "map_bytes": 9678,
+    "recipe": 74.4,
+    "recipe_bytes": 67
+   },
+   "diskutility/alldevices.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3605.2,
+    "map_bytes": 9678,
+    "recipe": 223.3,
+    "recipe_bytes": 67
+   },
+   "diskutility/alldevices.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3240.6,
+    "map_bytes": 9936,
+    "recipe": 64.9,
+    "recipe_bytes": 67
+   },
+   "diskutility/volumes.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3276.6,
+    "map_bytes": 9936,
+    "recipe": 90.9,
+    "recipe_bytes": 68
+   },
+   "diskutility/volumes.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3273.1,
+    "map_bytes": 9936,
+    "recipe": 275.7,
+    "recipe_bytes": 68
+   },
+   "diskutility/volumes.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3249.0,
+    "map_bytes": 9678,
+    "recipe": 83.7,
+    "recipe_bytes": 68
+   },
+   "fixture/archive.open": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 31027.8,
+    "map_bytes": 34844,
+    "recipe": 143.9,
+    "recipe_bytes": 41
+   },
+   "fixture/archive.restart": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 35362.6,
+    "map_bytes": 46154,
+    "recipe": 125.1,
+    "recipe_bytes": 41
+   },
+   "fixture/archive.stale": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 31834.2,
+    "map_bytes": 34844,
+    "recipe": 146.2,
+    "recipe_bytes": 41
+   },
+   "fixture/export.open": {
+    "change": "real: second build",
+    "effect": "wrong: effects [\"open:q3\", \"open:q3\", \"archive:q3\", \"archive:q3\", \"delete:q3\", \"delete:q3\", \"pdf:q3\"]",
+    "map": 37614.7,
+    "map_bytes": 34844,
+    "recipe": 9717.0,
+    "recipe_bytes": 2
+   },
+   "fixture/export.restart": {
+    "change": "real: second build",
+    "effect": "wrong: effects [\"open:q3\", \"open:q3\", \"archive:q3\", \"archive:q3\", \"delete:q3\", \"delete:q3\", \"pdf:q3\"]",
+    "map": 38977.8,
+    "map_bytes": 34844,
+    "recipe": 9566.3,
+    "recipe_bytes": 2
+   },
+   "fixture/export.stale": {
+    "change": "real: second build",
+    "effect": "wrong: effects [\"open:q3\", \"open:q3\", \"archive:q3\", \"archive:q3\", \"delete:q3\", \"delete:q3\", \"pdf:q3\"]",
+    "map": 40443.1,
+    "map_bytes": 34844,
+    "recipe": 9857.0,
+    "recipe_bytes": 2
+   },
+   "scripteditor/empty.open": {
+    "change": "simulated",
+    "effect": "unchanged",
+    "map": 3742.5,
+    "map_bytes": 16795,
+    "recipe": 4462.2,
+    "recipe_bytes": 2
+   },
+   "scripteditor/empty.restart": {
+    "change": "simulated",
+    "effect": "unchanged",
+    "map": 3538.1,
+    "map_bytes": 16795,
+    "recipe": 4377.4,
+    "recipe_bytes": 2
+   },
+   "scripteditor/empty.stale": {
+    "change": "simulated",
+    "effect": "unchanged",
+    "map": 3606.8,
+    "map_bytes": 16795,
+    "recipe": 4202.4,
+    "recipe_bytes": 2
+   },
+   "scripteditor/replace.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 4130.4,
+    "map_bytes": 15710,
+    "recipe": 1256.2,
+    "recipe_bytes": 170
+   },
+   "scripteditor/replace.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 4344.6,
+    "map_bytes": 16795,
+    "recipe": 1369.5,
+    "recipe_bytes": 170
+   },
+   "scripteditor/replace.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3992.9,
+    "map_bytes": 15710,
+    "recipe": 993.7,
+    "recipe_bytes": 170
+   }
+  }
+ },
+ "windows": {
+  "closed": {
+   "catalogue": {
+    "apps": 88,
+    "bytes": 133939,
+    "naming_payback": 5,
+    "setup_ms": 984.86
+   },
+   "live": {
+    "families": 7,
+    "find_ms": 413.3314,
+    "found": 40,
+    "moved": 40,
+    "name_ms": 247.6509,
+    "naming": {
+     "right": 50,
+     "wrong": 20
+    },
+    "opened": 40
+   },
+   "map": {
+    "families": 7,
+    "find_ms": 355.1934,
+    "found": 40,
+    "moved": 40,
+    "name_ms": 2.2032,
+    "naming": {
+     "right": 50,
+     "wrong": 20
+    },
+    "opened": 40
+   }
+  },
+  "conditions": {
+   "open": {
+    "both": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [
+      "sevenzip/large"
+     ],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2228,
+       "fixture": 0.6098,
+       "paint": 0.9994,
+       "sevenzip": 0.9994,
+       "wordpad": 0.2332
+      },
+      "faster": 8,
+      "matched": 11,
+      "median": 0.6098,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.5527,
+       "fixture": 1.2211,
+       "paint": 2.0233,
+       "sevenzip": 2.0233,
+       "wordpad": 0.5531
+      },
+      "faster": 5,
+      "matched": 11,
+      "median": 1.2211,
+      "total": 11
+     }
+    },
+    "first_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum",
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels",
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.3325,
+       "fixture": 0.8803,
+       "paint": 0.9996,
+       "sevenzip": 0.9996,
+       "wordpad": 0.3339
+      },
+      "faster": 9,
+      "matched": 11,
+      "median": 0.8803,
+      "total": 11
+     }
+    },
+    "first_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.3325,
+       "fixture": 0.8803,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 0.3339
+      },
+      "faster": 6,
+      "matched": 11,
+      "median": 0.8803,
+      "total": 11
+     }
+    },
+    "live": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.0,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 0,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 29,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.0,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 0,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     }
+    },
+    "map": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [
+      "sevenzip/large"
+     ],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2233,
+       "fixture": 0.6342,
+       "paint": 0.9994,
+       "sevenzip": 0.9994,
+       "wordpad": 0.2331
+      },
+      "faster": 9,
+      "matched": 11,
+      "median": 0.6342,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.4517,
+       "fixture": 1.1296,
+       "paint": 1.8389,
+       "sevenzip": 1.8389,
+       "wordpad": 0.4527
+      },
+      "faster": 5,
+      "matched": 11,
+      "median": 1.1296,
+      "total": 11
+     }
+    },
+    "recipe": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [
+      "sevenzip/large"
+     ],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2593,
+       "fixture": 0.8625,
+       "paint": 0.9999,
+       "sevenzip": 0.9999,
+       "wordpad": 0.2642
+      },
+      "faster": 7,
+      "matched": 11,
+      "median": 0.8625,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.3686,
+       "fixture": 0.964,
+       "paint": 1.1366,
+       "sevenzip": 1.1366,
+       "wordpad": 0.3716
+      },
+      "faster": 6,
+      "matched": 11,
+      "median": 0.964,
+      "total": 11
+     }
+    },
+    "trust": {
+     "done_unverified": 20,
+     "extra_front": [],
+     "extra_pointer": [
+      "sevenzip/large"
+     ],
+     "front": 0,
+     "gained": [],
+     "losses": [
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2131,
+       "fixture": 0.2143,
+       "paint": 0.6097,
+       "sevenzip": 0.6097,
+       "wordpad": 0.2328
+      },
+      "faster": 6,
+      "matched": 9,
+      "median": 0.2328,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 90,
+      "wrong": 20
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.2137,
+       "fixture": 0.2158,
+       "paint": 0.6134,
+       "sevenzip": 0.6134,
+       "wordpad": 0.2328
+      },
+      "faster": 6,
+      "matched": 9,
+      "median": 0.2328,
+      "total": 11
+     }
+    }
+   },
+   "restart": {
+    "both": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2304,
+       "fixture": 0.7834,
+       "paint": 0.8538,
+       "sevenzip": 0.8538,
+       "wordpad": 0.2345
+      },
+      "faster": 11,
+      "matched": 11,
+      "median": 0.7834,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.5569,
+       "fixture": 1.3376,
+       "paint": 1.3893,
+       "sevenzip": 1.3893,
+       "wordpad": 0.5608
+      },
+      "faster": 5,
+      "matched": 11,
+      "median": 1.3376,
+      "total": 11
+     }
+    },
+    "first_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum",
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels",
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.3411,
+       "fixture": 0.9377,
+       "paint": 0.998,
+       "sevenzip": 0.998,
+       "wordpad": 0.3443
+      },
+      "faster": 9,
+      "matched": 11,
+      "median": 0.9377,
+      "total": 11
+     }
+    },
+    "first_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.3411,
+       "fixture": 0.9377,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 0.3443
+      },
+      "faster": 6,
+      "matched": 11,
+      "median": 0.9377,
+      "total": 11
+     }
+    },
+    "live": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.0,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 0,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.0,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 0,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     }
+    },
+    "map": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2291,
+       "fixture": 0.783,
+       "paint": 0.8541,
+       "sevenzip": 0.8541,
+       "wordpad": 0.2344
+      },
+      "faster": 11,
+      "matched": 11,
+      "median": 0.783,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.4548,
+       "fixture": 1.2303,
+       "paint": 1.2882,
+       "sevenzip": 1.2882,
+       "wordpad": 0.4556
+      },
+      "faster": 5,
+      "matched": 11,
+      "median": 1.2303,
+      "total": 11
+     }
+    },
+    "recipe": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2658,
+       "fixture": 0.9246,
+       "paint": 0.998,
+       "sevenzip": 0.998,
+       "wordpad": 0.2714
+      },
+      "faster": 8,
+      "matched": 11,
+      "median": 0.9246,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.3723,
+       "fixture": 1.0325,
+       "paint": 1.0967,
+       "sevenzip": 1.0967,
+       "wordpad": 0.3757
+      },
+      "faster": 5,
+      "matched": 11,
+      "median": 1.0325,
+      "total": 11
+     }
+    },
+    "transfer_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum",
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels",
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.266,
+       "fixture": 0.9281,
+       "paint": 0.9981,
+       "sevenzip": 0.9981,
+       "wordpad": 0.2716
+      },
+      "faster": 9,
+      "matched": 11,
+      "median": 0.9281,
+      "total": 11
+     }
+    },
+    "transfer_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.266,
+       "fixture": 0.9281,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 0.2716
+      },
+      "faster": 6,
+      "matched": 11,
+      "median": 0.9281,
+      "total": 11
+     }
+    },
+    "trust": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 0.2298,
+       "fixture": 0.7884,
+       "paint": 0.8531,
+       "sevenzip": 0.8531,
+       "wordpad": 0.2343
+      },
+      "faster": 11,
+      "matched": 11,
+      "median": 0.7884,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum",
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels",
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 0.2298,
+       "fixture": 0.7836,
+       "paint": 0.8429,
+       "sevenzip": 0.8429,
+       "wordpad": 0.2343
+      },
+      "faster": 11,
+      "matched": 11,
+      "median": 0.7836,
+      "total": 11
+     }
+    }
+   },
+   "shifted": {
+    "both": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.3926,
+      "total": 3
+     },
+     "outcomes": {
+      "finished": 30
+     },
+     "pointer": 10,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.9272,
+      "total": 3
+     }
+    },
+    "first_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum"
+     ],
+     "outcomes": {
+      "finished": 30
+     },
+     "paired": {
+      "finished/finished": 30
+     },
+     "pointer": 10,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.1065,
+      "total": 3
+     }
+    },
+    "first_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode"
+     ],
+     "outcomes": {
+      "finished": 30
+     },
+     "paired": {
+      "finished/finished": 30
+     },
+     "pointer": 10,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.0,
+      "total": 3
+     }
+    },
+    "live": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.0,
+      "total": 3
+     },
+     "outcomes": {
+      "finished": 30
+     },
+     "pointer": 10,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.0,
+      "total": 3
+     }
+    },
+    "map": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.2239,
+      "total": 3
+     },
+     "outcomes": {
+      "finished": 30
+     },
+     "pointer": 10,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.66,
+      "total": 3
+     }
+    },
+    "recipe": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.1166,
+      "total": 3
+     },
+     "outcomes": {
+      "finished": 30
+     },
+     "pointer": 10,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.2172,
+      "total": 3
+     }
+    },
+    "transfer_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum"
+     ],
+     "outcomes": {
+      "finished": 30
+     },
+     "paired": {
+      "finished/finished": 30
+     },
+     "pointer": 10,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.1166,
+      "total": 3
+     }
+    },
+    "transfer_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode"
+     ],
+     "outcomes": {
+      "finished": 30
+     },
+     "paired": {
+      "finished/finished": 30
+     },
+     "pointer": 10,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 3,
+      "median": 1.0,
+      "total": 3
+     }
+    },
+    "trust": {
+     "done_unverified": 30,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum"
+     ],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 0,
+      "median": null,
+      "total": 3
+     },
+     "outcomes": {
+      "wrong": 30
+     },
+     "pointer": 10,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": null
+      },
+      "faster": 0,
+      "matched": 0,
+      "median": null,
+      "total": 3
+     }
+    }
+   },
+   "stale": {
+    "both": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.2639,
+       "fixture": 1.2573,
+       "paint": 1.0448,
+       "sevenzip": 1.0448,
+       "wordpad": 1.1169
+      },
+      "faster": 4,
+      "matched": 11,
+      "median": 1.1169,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode",
+      "fixture/export"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.6548,
+       "fixture": 1.5706,
+       "paint": 1.5588,
+       "sevenzip": 1.5725,
+       "wordpad": 1.5588
+      },
+      "faster": 2,
+      "matched": 11,
+      "median": 1.5706,
+      "total": 11
+     }
+    },
+    "first_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum",
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels",
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.1621,
+       "fixture": 1.1352,
+       "paint": 1.0019,
+       "sevenzip": 1.0019,
+       "wordpad": 1.0019
+      },
+      "faster": 4,
+      "matched": 11,
+      "median": 1.014,
+      "total": 11
+     }
+    },
+    "first_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.0945,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 2,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     }
+    },
+    "live": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.0,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 0,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.0,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 0,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     }
+    },
+    "map": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.1118,
+       "fixture": 1.0104,
+       "paint": 1.1077,
+       "sevenzip": 1.0104,
+       "wordpad": 1.0104
+      },
+      "faster": 3,
+      "matched": 11,
+      "median": 1.0682,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.4054,
+       "fixture": 1.272,
+       "paint": 1.3949,
+       "sevenzip": 1.272,
+       "wordpad": 1.272
+      },
+      "faster": 1,
+      "matched": 11,
+      "median": 1.3771,
+      "total": 11
+     }
+    },
+    "recipe": {
+     "done_unverified": 0,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.1783,
+       "fixture": 1.1504,
+       "paint": 1.002,
+       "sevenzip": 1.002,
+       "wordpad": 1.002
+      },
+      "faster": 4,
+      "matched": 11,
+      "median": 1.0082,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 110
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode",
+      "fixture/export"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.2759,
+       "fixture": 1.2462,
+       "paint": 1.0974,
+       "sevenzip": 1.0974,
+       "wordpad": 1.0974
+      },
+      "faster": 2,
+      "matched": 11,
+      "median": 1.1709,
+      "total": 11
+     }
+    },
+    "transfer_any": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum",
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels",
+      "wordpad/bold",
+      "wordpad/italic"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.1716,
+       "fixture": 1.1342,
+       "paint": 1.0011,
+       "sevenzip": 1.0011,
+       "wordpad": 1.0011
+      },
+      "faster": 4,
+      "matched": 11,
+      "median": 1.0435,
+      "total": 11
+     }
+    },
+    "transfer_opener": {
+     "done_unverified": 0,
+     "front": 0,
+     "hint_tasks": [
+      "calc/mode",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "outcomes": {
+      "finished": 110
+     },
+     "paired": {
+      "finished/finished": 110
+     },
+     "pointer": 30,
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.1045,
+       "fixture": 1.0,
+       "paint": 1.0,
+       "sevenzip": 1.0,
+       "wordpad": 1.0
+      },
+      "faster": 2,
+      "matched": 11,
+      "median": 1.0,
+      "total": 11
+     }
+    },
+    "trust": {
+     "done_unverified": 60,
+     "extra_front": [],
+     "extra_pointer": [],
+     "front": 0,
+     "gained": [],
+     "losses": [
+      "fixture/archive",
+      "fixture/export",
+      "paint/flip",
+      "paint/turn",
+      "sevenzip/large",
+      "sevenzip/panels"
+     ],
+     "median_ratio": {
+      "by_app_omitted": {
+       "calc": 1.0889,
+       "fixture": 0.7823,
+       "paint": 0.7823,
+       "sevenzip": 0.7823,
+       "wordpad": 0.7617
+      },
+      "faster": 3,
+      "matched": 5,
+      "median": 0.7823,
+      "total": 11
+     },
+     "outcomes": {
+      "finished": 50,
+      "wrong": 60
+     },
+     "pointer": 30,
+     "repaid_within_ten": [
+      "calc/mode",
+      "calc/product",
+      "calc/sum"
+     ],
+     "ten_uses": {
+      "by_app_omitted": {
+       "calc": 1.0853,
+       "fixture": 0.7781,
+       "paint": 0.7781,
+       "sevenzip": 0.7781,
+       "wordpad": 0.7625
+      },
+      "faster": 3,
+      "matched": 5,
+      "median": 0.7781,
+      "total": 11
+     }
+    }
+   }
+  },
+  "controls": {
+   "finished": 250,
+   "wrong": 110
+  },
+  "files": {
+   "win-calc-mode-open.json": "61e55e31f26479161e354d150e534e0aed313353d71e9f982dde8b5edd3e1ecc",
+   "win-calc-mode-restart.json": "859df7dc20dca1e119e1f7618027c4a9b713c423d6e8bf7b38ed9229ad39d670",
+   "win-calc-mode-shifted.json": "7d272336c0cbb7e1c9e677c1c7fa4035a15902f580e66062fa29cd9e8a179135",
+   "win-calc-mode-stale.json": "c7210375e2076a6775d22112220dbce5f250ecb097f8a156fbe8c7fac10407a6",
+   "win-calc-product-open.json": "58dcc7b11dedbca91204f58d37f6c6e5f38165afb00cb8971a60fb748eba5d05",
+   "win-calc-product-restart.json": "ac08437ba7158e9b6695e72b4ccd65bf5abce1576f439528db9cf6b68409e9b2",
+   "win-calc-product-shifted.json": "2660a54c93f3798626b98ef1399596264b035c27d664aa796ba5aaa962f5968f",
+   "win-calc-product-stale.json": "99d2bb0d56993cc747d0b9a42ee589fc82c524417d4ba936580059823ca6efdd",
+   "win-calc-sum-open.json": "4a99d1f0c1b92eef3f17fc3c10db9e0e178ccbbc420e74b161ddd95c56fdb604",
+   "win-calc-sum-restart.json": "3a9adc3282784a16d38f5d7010d248718b72798d1cc93596fbe45d6db920a225",
+   "win-calc-sum-shifted.json": "55eff8349fd39b94cf17888bc57311212f9cb4622c2c13b73493984c11a22145",
+   "win-calc-sum-stale.json": "f9f51cf07c3962b0f643b3e1434ec6c113c67a842f454f1e5a09987ae02150f1",
+   "win-closed.json": "23be1e650f7cd75d4e2c0336f95c5381605ddb8221ac4abaaafd8d3318705f0f",
+   "win-exposure.json": "5f363710058c5c2dc50eee1ed45e17d3aaa6562db89779addf78cd77e9938b87",
+   "win-fixture-archive-open.json": "1c2591096b9ca549df327782b1d041126961de2390f5f9f9a02a80ce9815c337",
+   "win-fixture-archive-restart.json": "9ce9cd7cf74a45fa5ce3cae9311da8f8ad06bb4e1c2ed3b6ef89c97332b0a8a8",
+   "win-fixture-archive-stale.json": "ba5757b62532078de27805fd125540055bc765fa4e7b517f4ab28b30b45ebb4b",
+   "win-fixture-export-open.json": "42767878269ad1ad7c3051d3575d7f704aaed90ef55b4c72e194bb94024bd78e",
+   "win-fixture-export-restart.json": "dc0d8d77571b515aec47364c6574edca7f938d29029265d3891b22a3bce152ef",
+   "win-fixture-export-stale.json": "413654d82c0b661275d2032d1d0b7a2cf7492871e9ce92f44d1ab20efa6a9f70",
+   "win-idle.json": "84bebcf5bbb617663aba87a54cad376129e8b87d5e9e1fd1667484bf3403d8a6",
+   "win-paint-flip-open.json": "f1c3581b18da0bf2e12d25a60d2e7c109573c775e1edb0b5b1a086b3162f07ea",
+   "win-paint-flip-restart.json": "c1f9dab2dd2f5d0786ae5e3bc260d28f577326c7de59024145048e1f0ae0a78b",
+   "win-paint-flip-stale.json": "ccb5ab641e1b1cf8d13b70ee8af4ab6c8b993d646b5ab0b6f905823ef978d952",
+   "win-paint-turn-open.json": "5a6a2ccb705407ac5bbbd437c32460e9204a79cbde28ddf8b0e3164feaf87efe",
+   "win-paint-turn-restart.json": "98ebd2371a32d47ee3ad20e1f936ddc59cf16df8aab8c638595e488d64db823b",
+   "win-paint-turn-stale.json": "4c261dd3aaae1d6eddb106d45cc2dac34073519c54946b017906487f0a6f811a",
+   "win-sevenzip-large-open.json": "25d2523e041c844fb61a9caeadb3616da18c2e0abf95f9e810923a6b42a01abc",
+   "win-sevenzip-large-restart.json": "28568b6dc91064f8bb87bb6a057596dc68ea59131b66eb3a8ab2804a4ba828a1",
+   "win-sevenzip-large-stale.json": "2d77344184cb0f63e02a2b20aec8ab9f55ff6df393de26ccf9c3e8db56c88256",
+   "win-sevenzip-panels-open.json": "0bbf9be37fbe0a60fe91e23e2e00134ad43186f19bc34d732721133122bcb91f",
+   "win-sevenzip-panels-restart.json": "f70a07547cc7222821774990977a97f4016c59a621d28201938d549929d4d45a",
+   "win-sevenzip-panels-stale.json": "22b00c6ebfd1acdb110472b7e6125f0c4e74e5da5ae5a4a1cc3e5413138f31d9",
+   "win-wordpad-bold-open.json": "b19bc783c34951802be4915b5329be8be6b1dd118341f9e3c7c4e97e88cde5e7",
+   "win-wordpad-bold-restart.json": "7835f02b47e3c5edf5be8977346b004a6f921193dcb2b3c91621771d2645a204",
+   "win-wordpad-bold-stale.json": "09f9e332389b869e024d6884f6c94191880d57cc12f54b32781fd251bd4df476",
+   "win-wordpad-italic-open.json": "93281972dad774e0019bf076c2a8c7572f4d205c5f6bdf0bddaffcdfcc473386",
+   "win-wordpad-italic-restart.json": "600db8a7caf95fc625f7de5a60400232fdc39c64d4e25bb93b8dc93ac2404086",
+   "win-wordpad-italic-stale.json": "0b6dd127e32884f9028bf067025c1ca035afae5b65ab5b219a6acf5d904031ca"
+  },
+  "setup": {
+   "calc/mode.open": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 3018.2,
+    "map_bytes": 7389,
+    "recipe": 590.6,
+    "recipe_bytes": 45
+   },
+   "calc/mode.restart": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2055.4,
+    "map_bytes": 7389,
+    "recipe": 478.5,
+    "recipe_bytes": 45
+   },
+   "calc/mode.shifted": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2838.1,
+    "map_bytes": 7389,
+    "recipe": 583.7,
+    "recipe_bytes": 45
+   },
+   "calc/mode.stale": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 3153.8,
+    "map_bytes": 7389,
+    "recipe": 604.7,
+    "recipe_bytes": 45
+   },
+   "calc/product.open": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2755.0,
+    "map_bytes": 7389,
+    "recipe": 604.8,
+    "recipe_bytes": 148
+   },
+   "calc/product.restart": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2381.2,
+    "map_bytes": 7389,
+    "recipe": 536.8,
+    "recipe_bytes": 148
+   },
+   "calc/product.shifted": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2733.7,
+    "map_bytes": 7389,
+    "recipe": 633.5,
+    "recipe_bytes": 148
+   },
+   "calc/product.stale": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 3064.6,
+    "map_bytes": 7389,
+    "recipe": 637.8,
+    "recipe_bytes": 148
+   },
+   "calc/sum.open": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 3043.6,
+    "map_bytes": 7389,
+    "recipe": 643.5,
+    "recipe_bytes": 143
+   },
+   "calc/sum.restart": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2434.5,
+    "map_bytes": 7389,
+    "recipe": 534.5,
+    "recipe_bytes": 143
+   },
+   "calc/sum.shifted": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2114.2,
+    "map_bytes": 7389,
+    "recipe": 476.4,
+    "recipe_bytes": 143
+   },
+   "calc/sum.stale": {
+    "change": "real: left in scientific mode",
+    "effect": "done",
+    "map": 2761.4,
+    "map_bytes": 7389,
+    "recipe": 608.9,
+    "recipe_bytes": 143
+   },
+   "fixture/archive.open": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 2239.4,
+    "map_bytes": 2993,
+    "recipe": 115.6,
+    "recipe_bytes": 47
+   },
+   "fixture/archive.restart": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 2201.9,
+    "map_bytes": 2993,
+    "recipe": 118.5,
+    "recipe_bytes": 47
+   },
+   "fixture/archive.stale": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 2013.9,
+    "map_bytes": 2993,
+    "recipe": 105.3,
+    "recipe_bytes": 47
+   },
+   "fixture/export.open": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 2115.8,
+    "map_bytes": 2993,
+    "recipe": 1583.1,
+    "recipe_bytes": 48
+   },
+   "fixture/export.restart": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 2074.4,
+    "map_bytes": 2993,
+    "recipe": 1563.2,
+    "recipe_bytes": 48
+   },
+   "fixture/export.stale": {
+    "change": "real: second build",
+    "effect": "done",
+    "map": 2258.7,
+    "map_bytes": 2993,
+    "recipe": 1609.2,
+    "recipe_bytes": 48
+   },
+   "paint/flip.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 6042.0,
+    "map_bytes": 17403,
+    "recipe": 2415.1,
+    "recipe_bytes": 87
+   },
+   "paint/flip.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 7124.0,
+    "map_bytes": 17403,
+    "recipe": 2667.9,
+    "recipe_bytes": 87
+   },
+   "paint/flip.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 6754.0,
+    "map_bytes": 17403,
+    "recipe": 2615.4,
+    "recipe_bytes": 87
+   },
+   "paint/turn.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 7106.4,
+    "map_bytes": 17403,
+    "recipe": 2710.2,
+    "recipe_bytes": 90
+   },
+   "paint/turn.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 6143.3,
+    "map_bytes": 17403,
+    "recipe": 2409.1,
+    "recipe_bytes": 90
+   },
+   "paint/turn.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 6193.4,
+    "map_bytes": 17403,
+    "recipe": 2421.2,
+    "recipe_bytes": 90
+   },
+   "sevenzip/large.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3296.2,
+    "map_bytes": 19691,
+    "recipe": 1988.1,
+    "recipe_bytes": 46
+   },
+   "sevenzip/large.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 2762.8,
+    "map_bytes": 19691,
+    "recipe": 1771.6,
+    "recipe_bytes": 46
+   },
+   "sevenzip/large.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3319.0,
+    "map_bytes": 19691,
+    "recipe": 1986.5,
+    "recipe_bytes": 46
+   },
+   "sevenzip/panels.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3164.7,
+    "map_bytes": 19691,
+    "recipe": 1903.1,
+    "recipe_bytes": 43
+   },
+   "sevenzip/panels.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3344.2,
+    "map_bytes": 19691,
+    "recipe": 2102.0,
+    "recipe_bytes": 43
+   },
+   "sevenzip/panels.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3420.6,
+    "map_bytes": 19691,
+    "recipe": 1855.8,
+    "recipe_bytes": 43
+   },
+   "wordpad/bold.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3115.4,
+    "map_bytes": 5837,
+    "recipe": 501.0,
+    "recipe_bytes": 117
+   },
+   "wordpad/bold.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3228.6,
+    "map_bytes": 5837,
+    "recipe": 840.2,
+    "recipe_bytes": 117
+   },
+   "wordpad/bold.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 2907.5,
+    "map_bytes": 5837,
+    "recipe": 1052.2,
+    "recipe_bytes": 117
+   },
+   "wordpad/italic.open": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 2894.2,
+    "map_bytes": 5837,
+    "recipe": 513.1,
+    "recipe_bytes": 119
+   },
+   "wordpad/italic.restart": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 2768.3,
+    "map_bytes": 5837,
+    "recipe": 948.6,
+    "recipe_bytes": 119
+   },
+   "wordpad/italic.stale": {
+    "change": "simulated",
+    "effect": "done",
+    "map": 3374.9,
+    "map_bytes": 5837,
+    "recipe": 796.8,
+    "recipe_bytes": 119
+   }
+  }
+ }
+}

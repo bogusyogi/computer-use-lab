@@ -1,0 +1,54 @@
+{
+ "mac": {
+  "closed_live": {
+   "found": 10,
+   "front_when_queried": 30,
+   "named_right": 30,
+   "queried": 30,
+   "total": 70
+  },
+  "logged_export_effects": {
+   "archive:q3": 300,
+   "delete:q3": 300,
+   "help": 100,
+   "open:q3": 300
+  },
+  "setup": {
+   "activity/mine/done": 3,
+   "activity/often/done": 3,
+   "colormeter/asimage/done": 3,
+   "colormeter/astext/done": 3,
+   "diskutility/alldevices/done": 3,
+   "diskutility/volumes/done": 3,
+   "fixture/archive/done": 3,
+   "fixture/export/wrong": 3,
+   "scripteditor/empty/unchanged": 3,
+   "scripteditor/replace/done": 3
+  },
+  "task_attempts": 1500
+ },
+ "windows": {
+  "closed_live": {
+   "found": 40,
+   "front_when_queried": 40,
+   "named_right": 50,
+   "queried": 40,
+   "total": 70
+  },
+  "logged_export_effects": {},
+  "setup": {
+   "calc/mode/done": 4,
+   "calc/product/done": 4,
+   "calc/sum/done": 4,
+   "fixture/archive/done": 3,
+   "fixture/export/done": 3,
+   "paint/flip/done": 3,
+   "paint/turn/done": 3,
+   "sevenzip/large/done": 3,
+   "sevenzip/panels/done": 3,
+   "wordpad/bold/done": 3,
+   "wordpad/italic/done": 3
+  },
+  "task_attempts": 1800
+ }
+}

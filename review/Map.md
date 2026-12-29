@@ -1,3 +1,5 @@
+> [Later analysis of setup cost, discovery effects and conditional app launches](MAP-COST.md) qualifies the original conclusions.
+
 # Map or recipe (29 December)
 
 ## Verdict on Windows, 10 tries a box
