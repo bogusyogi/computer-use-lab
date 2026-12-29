@@ -1,0 +1,1 @@
+{"affinity_cpus":5,"architecture":"x86_64","glib":[2,84,4],"idle_ms":930,"idle_tick_ms":200,"methods":["fresh","startup","periodic","watch","journal","direct"],"pilot":false,"platform":"linux","python":"3.13.5","sizes":[32,512],"sqlite":"3.46.1"}
