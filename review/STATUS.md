@@ -1,3 +1,5 @@
+> On this branch, start with [the continuation and open tasks](CONTINUE.md). The status below describes the earlier checkpoint.
+
 # Status for an outside check, 28 December 2026
 
 Branch `claude/rightkit-compare`. Detail: [LOG.md](../LOG.md), [Report.md](Report.md), [Coverage.md](Coverage.md). Report.md and Coverage.md do not yet include the small-model work below.

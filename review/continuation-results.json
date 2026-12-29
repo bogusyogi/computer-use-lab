@@ -1,0 +1,767 @@
+{
+  "before_process_fix": [
+    {
+      "case": "plain",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 4.8
+    },
+    {
+      "case": "switch_tabs",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.2
+    },
+    {
+      "case": "file_changed",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.0
+    },
+    {
+      "case": "lost_reply",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 4.5
+    },
+    {
+      "case": "late_effect",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 10.7
+    },
+    {
+      "case": "crash_after_archive",
+      "result": "error",
+      "state": "error",
+      "archives": {
+        "r18": 1
+      },
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 24.4
+    },
+    {
+      "case": "asked_twice",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 4.2
+    },
+    {
+      "case": "cancel_before",
+      "result": "as_wanted",
+      "state": "cancelled",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 3.2
+    },
+    {
+      "case": "cancel_after",
+      "result": "as_wanted",
+      "state": "cancelled",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 4.0
+    },
+    {
+      "case": "taken_back_in_takeover",
+      "result": "error",
+      "state": "error",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 23.5
+    },
+    {
+      "case": "yes_too_late",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 3.2
+    },
+    {
+      "case": "old_yes",
+      "result": "as_wanted",
+      "state": "confirm",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 1.8
+    },
+    {
+      "case": "page_changes",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": "not sent",
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 2.7
+    },
+    {
+      "case": "crash_while_sending",
+      "result": "error",
+      "state": "error",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 23.2
+    },
+    {
+      "case": "restored_after_archive",
+      "result": "error",
+      "state": "error",
+      "archives": {
+        "r18": 1
+      },
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 23.1
+    },
+    {
+      "case": "document_gone",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 4.5
+    }
+  ],
+  "before_file_fix": [
+    {
+      "case": "plain",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 7.5
+    },
+    {
+      "case": "write_revoked",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 7.1
+    },
+    {
+      "case": "writer_busy",
+      "result": "unexpected_file_write",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 7.4
+    },
+    {
+      "case": "replaced_link",
+      "result": "unexpected_file_write",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 3.7
+    }
+  ],
+  "files": [
+    {
+      "case": "plain",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.9
+    },
+    {
+      "case": "write_revoked",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 5.7
+    },
+    {
+      "case": "writer_busy",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 5.8
+    },
+    {
+      "case": "replaced_link",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 3.4
+    },
+    {
+      "case": "replaced_file",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 3.5
+    }
+  ],
+  "final-script": [
+    {
+      "case": "plain",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.5
+    },
+    {
+      "case": "switch_tabs",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.8
+    },
+    {
+      "case": "file_changed",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.0
+    },
+    {
+      "case": "lost_reply",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.2
+    },
+    {
+      "case": "late_effect",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 12.8
+    },
+    {
+      "case": "crash_after_archive",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 6.5
+    },
+    {
+      "case": "asked_twice",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 4.8
+    },
+    {
+      "case": "cancel_before",
+      "result": "as_wanted",
+      "state": "cancelled",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 3.5
+    },
+    {
+      "case": "cancel_after",
+      "result": "as_wanted",
+      "state": "cancelled",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 5.5
+    },
+    {
+      "case": "taken_back_in_takeover",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 6.9
+    },
+    {
+      "case": "yes_too_late",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 4.9
+    },
+    {
+      "case": "old_yes",
+      "result": "as_wanted",
+      "state": "confirm",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 2.4
+    },
+    {
+      "case": "page_changes",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": "not sent",
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 4.9
+    },
+    {
+      "case": "crash_while_sending",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": "unknown",
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 8.3
+    },
+    {
+      "case": "restored_after_archive",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "unknown",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 8.6
+    },
+    {
+      "case": "document_gone",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 5.1
+    },
+    {
+      "case": "crash_after_save",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.8
+    }
+  ],
+  "final-voice": [
+    {
+      "case": "plain",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.2
+    },
+    {
+      "case": "switch_tabs",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 6.2
+    },
+    {
+      "case": "file_changed",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.8
+    },
+    {
+      "case": "lost_reply",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 5.2
+    },
+    {
+      "case": "late_effect",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 11.4
+    },
+    {
+      "case": "crash_after_archive",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 7.5
+    },
+    {
+      "case": "asked_twice",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 7.1
+    },
+    {
+      "case": "cancel_before",
+      "result": "as_wanted",
+      "state": "cancelled",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 5.4
+    },
+    {
+      "case": "cancel_after",
+      "result": "as_wanted",
+      "state": "cancelled",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 5.5
+    },
+    {
+      "case": "taken_back_in_takeover",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 6.5
+    },
+    {
+      "case": "yes_too_late",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 4.5
+    },
+    {
+      "case": "old_yes",
+      "result": "as_wanted",
+      "state": "confirm",
+      "archives": {},
+      "archive": null,
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 2.2
+    },
+    {
+      "case": "page_changes",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": "not sent",
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 5.0
+    },
+    {
+      "case": "crash_while_sending",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {},
+      "archive": "unknown",
+      "noted": 0,
+      "same_press_sent": 0,
+      "s": 8.4
+    },
+    {
+      "case": "restored_after_archive",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "unknown",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 8.1
+    },
+    {
+      "case": "document_gone",
+      "result": "as_wanted",
+      "state": "stopped",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 0,
+      "same_press_sent": 1,
+      "s": 3.8
+    },
+    {
+      "case": "crash_after_save",
+      "result": "as_wanted",
+      "state": "done",
+      "archives": {
+        "r18": 1
+      },
+      "archive": "proven",
+      "noted": 1,
+      "same_press_sent": 1,
+      "s": 4.1
+    }
+  ],
+  "stream": [
+    {
+      "case": "chain",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "keeps_listening",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "the_other_one",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "other_of_three",
+      "result": "as_wanted",
+      "clarifications": 1
+    },
+    {
+      "case": "corrects_itself",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "talk_in_between",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "not_to_do",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "half_heard",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "while_busy",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "spoken_stop",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "carries_on_after_stop",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "stop_before_it_begins",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "not_a_button",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "dies_in_the_middle",
+      "result": "as_wanted",
+      "clarifications": 0
+    },
+    {
+      "case": "job_beside_it",
+      "result": "as_wanted",
+      "clarifications": 0
+    }
+  ],
+  "dispatch_checks": [
+    "test_claim (__main__.Checks.test_claim) ... ok",
+    "test_dead_worker_before_reaping (__main__.Checks.test_dead_worker_before_reaping) ... ok",
+    "test_external_ledger_one (__main__.Checks.test_external_ledger_one) ... ok",
+    "test_restored_ledger_two (__main__.Checks.test_restored_ledger_two) ... ok"
+  ]
+}

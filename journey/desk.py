@@ -6,8 +6,17 @@ The person's unsaved text is kept, and saved along with the added line, because 
 import ctypes,hashlib,json,os,subprocess,sys,time
 from pathlib import Path
 H=Path(__file__).parent;WIN=os.name=='nt'
+def identity(st):
+    return f'file:{st.st_dev}:{st.st_ino}'
+
 def seen(path):
     """What was on disk when the job began. '' when there is nothing."""
+    if sys.platform == 'linux' and os.environ.get('CUA_DESK')!='1':
+        import stat
+        try:
+            st=os.lstat(path)
+            return identity(st) if stat.S_ISREG(st.st_mode) else ''
+        except OSError:return ''
     try:return hashlib.sha256(Path(path).read_bytes()).hexdigest()
     except OSError:return ''
 if WIN:

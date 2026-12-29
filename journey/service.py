@@ -31,15 +31,24 @@ class Tx:
     def __enter__(s):s.c.execute('begin immediate');return s.c
     def __exit__(s,kind,*_):s.c.execute('rollback' if kind else 'commit')
 class No(Exception):pass
-def digest(job,item,document):return hashlib.sha256(json.dumps([job['id'],job['generation'],'archive once, then add its reference to the document',item,document],sort_keys=True).encode()).hexdigest()
+from dispatch import claim, digest
 def alive(pid):
     if os.name=='nt':
         # There, os.kill(pid, 0) would end the process.
         import ctypes;k=ctypes.WinDLL('kernel32');k.OpenProcess.restype=ctypes.c_void_p;h=k.OpenProcess(0x101000,False,pid) if pid else None
         if not h:return False
         w=k.WaitForSingleObject(ctypes.c_void_p(h),0);k.CloseHandle(ctypes.c_void_p(h));return w==258
-    try:os.kill(pid,0);return pid>0
-    except OSError:return False
+    if pid <= 0:return False
+    if sys.platform == 'linux':
+        # An orphan can remain a zombie indefinitely in a container.
+        # Signal 0 succeeds even though it can never finish its job.
+        try:
+            state=Path(f'/proc/{pid}/stat').read_bytes().rsplit(b') ',1)[1].split()[0]
+            if state in (b'Z',b'X'):return False
+        except (OSError,IndexError):pass
+    try:os.kill(pid,0);return True
+    except ProcessLookupError:return False
+    except OSError:return True
 def say(c,job,text):c.execute("update speech set state='stopped' where job=? and state='playing'",(job,));c.execute("insert into speech(job,text,state) values(?,?,'playing')",(job,text))
 class Service:
     def __init__(s,db):s.db=db;s.kids=[];s.lock=threading.Lock()
@@ -180,14 +189,11 @@ class Worker:
     def admit(s,item,doc):
         """The last word before Archive. Everything it depends on is read, and the sending written down, in one go."""
         with Tx(s.c) as c:
-            j=s.own(c);y=c.execute('select * from yes where job=? and generation=?',(s.id,j['generation'])).fetchone()
-            if s.weak:c.execute("insert or replace into steps values(?,'archive','sent','',?)",(s.id,time.time()));return
-            if j['state']!='ready':return f"the job is {j['state']}"
-            if not y or y['state']!='given':return 'the yes was '+(y['state'] if y else 'never given')
-            if time.time()>=y['until']:return 'the yes came too long ago'
-            if y['content']!=digest(j,item,doc):return 'the yes was for something else'
-            if c.execute("select 1 from steps where job=? and name='archive'",(s.id,)).fetchone():return 'it has already gone out'
-            c.execute("update yes set state='used' where job=? and generation=?",(s.id,j['generation']));c.execute("insert into steps values(?,'archive','sent','',?)",(s.id,time.time()))
+            j=s.own(c)
+            if s.weak:
+                c.execute("insert or replace into steps values(?,'archive','sent','',?)",(s.id,time.time()))
+                return
+            return claim(c,j,item,doc)
     def run(s):
         with Tx(s.c) as c:
             j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()

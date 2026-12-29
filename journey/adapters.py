@@ -5,6 +5,7 @@ Document: a file that no application has open. desk.py has the same for one that
           add(reference) -> '' when the document holds it, else the reason. It adds one line and never writes back what it read, so it cannot undo another program's edit.
 """
 import json,os,time
+from dispatch import SinglePost
 from pathlib import Path
 GUARD=Path(__file__).parent.parent/'fixes'/'guard.js'
 class Site:
@@ -12,7 +13,7 @@ class Site:
         from playwright.sync_api import sync_playwright
         s.url=url;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);s.page=s.browser.contexts[0].new_page();s.saw=[]
         # A tab of its own, held by its handle: which tab the person is looking at makes no difference.
-        s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000);s.open_posts=0
+        s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000)
     def close(s):
         for f in(s.page.close,s.play.stop):
             try:f()
@@ -37,21 +38,17 @@ class Site:
     def right(s,item):
         x=s.page.evaluate("[document.querySelector('h1').innerText,document.querySelector('i').innerText,document.querySelector('code').innerText]")
         if x!=[item['name'],item['by'],item['ref']]:raise RuntimeError(f'the page shows {x}')
-    def once(s,route):
-        """Sends a request that changes something exactly once. Left to itself, the browser may send it again when the connection closes without a reply."""
-        if route.request.method in('GET','HEAD','OPTIONS'):return route.continue_()
-        s.open_posts+=1
-        try:route.fulfill(response=route.fetch(max_redirects=0,max_retries=0,timeout=5000))
-        except Exception:
-            try:route.abort()
-            except Exception:pass
-        finally:s.open_posts-=1
     def archive(s,item,between):
         s.right(item)
-        if os.environ.get('CUA_BROWSER_SENDS')!='1':s.page.route('**/*',s.once)
-        r=s.press('#archive',between);end=time.time()+6
-        while s.open_posts and time.time()<end:s.page.wait_for_timeout(20)
-        return r
+        post=SinglePost(s.url+'archive/'+item['id'])
+        if os.environ.get('CUA_BROWSER_SENDS')!='1':
+            s.page.route('**/*',post)
+        result=s.press('#archive',between)
+        end=time.monotonic()+6
+        while post.pending and time.monotonic()<end:s.page.wait_for_timeout(20)
+        if post.error or post.pending or (post.attempted and result[0]=='not delivered'):
+            return 'unknown','check the receiver before any further action'
+        return result
     def archived(s,item):
         """Asks the site, on a fresh page. A late effect gets two seconds to show."""
         end=time.time()+2
@@ -105,7 +102,10 @@ class Tab:
         if v=='new_tab':s.page=p.context.new_page();s.page.set_default_timeout(8000);s.id=s.name(s.page);return ''
         raise RuntimeError(f'{v} is not known')
 def document(path,base):
-    if os.environ.get('CUA_DESK')!='1':return Document(path)
+    if os.environ.get('CUA_DESK')!='1':
+        import sys
+        if sys.platform=='linux':return LockedDocument(path,base)
+        return Document(path)
     from desk import AppDocument;return AppDocument(path,base)
 class Document:
     def __init__(s,path):s.path=path
@@ -118,3 +118,42 @@ class Document:
             t=Path(s.path).read_text();os.write(f,(('' if not t or t.endswith('\n') else '\n')+ref+'\n').encode());os.fsync(f)
         finally:os.close(f)
         return '' if ref in Path(s.path).read_text().splitlines() else 'it was written, and another program replaced the file'
+
+class LockedDocument:
+    """Linux closed-file route. flock coordinates only with cooperating writers."""
+    def __init__(self, path, base):
+        self.path = path
+        self.base = base
+
+    def add(self, ref):
+        import fcntl
+        import stat
+        from desk import identity
+        if not self.base.startswith('file:'):
+            return 'no approved file identity'
+        writing = False
+        try:
+            flags = os.O_RDWR | os.O_APPEND | os.O_NOFOLLOW | os.O_NONBLOCK
+            with os.fdopen(os.open(self.path, flags), 'r+b', buffering=0) as f:
+                fd = f.fileno()
+                st = os.fstat(fd)
+                if not stat.S_ISREG(st.st_mode) or identity(st) != self.base:
+                    return 'the file has been replaced'
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                text = f.read().decode()
+                if identity(os.lstat(self.path)) != self.base:
+                    return 'the path changed'
+                if ref in text.splitlines():
+                    return ''
+                line = (('' if not text or text.endswith('\n') else '\n') + ref + '\n').encode()
+                writing = True
+                if f.write(line) != len(line):
+                    return 'short write, inspect the document'
+                os.fsync(fd)
+                f.seek(0)
+                if f.read().decode().splitlines().count(ref) != 1 or identity(os.lstat(self.path)) != self.base:
+                    return 'save unconfirmed, inspect the original file'
+                return ''
+        except (OSError, UnicodeError) as exc:
+            prefix = 'save unconfirmed' if writing else 'file unavailable'
+            return f'{prefix} ({type(exc).__name__})'

@@ -53,6 +53,13 @@ class Client:
 CASES=dict(plain=(1,1,'done','proven'),switch_tabs=(1,1,'done','proven'),file_changed=(1,1,'done','proven'),lost_reply=(1,1,'done','proven'),late_effect=(1,1,'done','proven'),crash_after_archive=(1,1,'done','proven'),asked_twice=(1,1,'done','proven'),
  cancel_before=(0,0,'cancelled',None),cancel_after=(1,0,'cancelled','proven'),taken_back_in_takeover=(0,0,'stopped',None),yes_too_late=(0,0,'stopped',None),old_yes=(0,0,'confirm',None),page_changes=(0,0,'stopped','not sent'),
  crash_while_sending=(0,0,'stopped','unknown'),restored_after_archive=(1,0,'stopped','unknown'),document_gone=(1,0,'stopped','proven'))
+FILE_FAULTS=('write_revoked','writer_busy','replaced_link','replaced_file')
+if os.getenv('CUA_FILE_FAULTS')=='1':
+    if DESK or sys.platform!='linux' or os.geteuid()==0:
+        raise RuntimeError('file faults require unprivileged Linux and closed files')
+    CASES={"plain":CASES["plain"],**{name:(1,0,'stopped','proven') for name in FILE_FAULTS}}
+if os.getenv('CUA_SAVE_CRASH')=='1' and not DESK:
+    CASES['crash_after_save']=(1,1,'done','proven')
 if DESK:CASES['other_front']=(1,1,'done','proven')
 class Desk:
     """The two documents as the person has them open. Only for arranging the test and for looking at the end."""
@@ -77,6 +84,7 @@ class Desk:
 def trial(case,caller,arm,chrome):
     weak=arm=='weak';t=time.time();site=Reports(case if case in('lost_reply','late_effect','page_changes') else '');said=[];bad=[];kids=[];me=None;desk=None;shown={};at_file=False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        locked=None
         doc,old,db=f'{d}/Northwind notes.txt',f'{d}/Northwind notes (old).txt',f'{d}/record.db'
         for f in(doc,old):Path(f).write_bytes(('My notes'+NL).encode())
         dbg,p=port(),port();log=open(f'{d}/log','w');env=dict(os.environ,CUA_BROWSER=f'http://127.0.0.1:{dbg}',**dict(weak=dict(CUA_WEAK='1'),browser_sends=dict(CUA_BROWSER_SENDS='1')).get(arm,{}))
@@ -105,8 +113,9 @@ def trial(case,caller,arm,chrome):
             if stale['ok']:bad.append('an old yes was taken')
             half=me.c('allow',job=me.job,generation=b['generation'],item='r18',final=False)
             if half['ok']:bad.append('an unfinished turn was taken as a yes')
-            for n in dict(crash_after_archive=['after_archive'],restored_after_archive=['after_archive'],crash_while_sending=['sending_archive'],taken_back_in_takeover=['before_archive']).get(case,[]):hook(n,'die')
+            for n in dict(crash_after_save=['after_save'],crash_after_archive=['after_archive'],restored_after_archive=['after_archive'],crash_while_sending=['sending_archive'],taken_back_in_takeover=['before_archive']).get(case,[]):hook(n,'die')
             for n in dict(plain=['before_save'],switch_tabs=['pressing'],file_changed=['before_save'],other_front=['before_save'],document_gone=['before_save'],cancel_before=['before_archive'],cancel_after=['after_archive'],yes_too_late=['before_archive'],asked_twice=['before_archive']).get(case,[]):hook(n,'wait')
+            if case in FILE_FAULTS:hook('before_save','wait')
             if case!='old_yes':
                 r=me.yes(b,**(dict(seconds=.5) if case=='yes_too_late' else {}));said.append(r)
                 if not r['ok']:bad.append('the yes was refused')
@@ -118,14 +127,26 @@ def trial(case,caller,arm,chrome):
             if case=='switch_tabs':at('pressing');new=json.loads(web(f'/json/new?{site.url}r/r17','PUT'));web(f"/json/activate/{new['id']}");time.sleep(.3);go('pressing')
             if case=='file_changed':at('before_save');at_file=True;Path(doc).write_bytes(('My notes'+NL+'Added by someone else').encode());go('before_save')
             if case=='other_front':at('before_save');desk.front(old);time.sleep(.5);go('before_save')
+            if case in FILE_FAULTS:
+                at('before_save')
+                if case=='write_revoked':os.chmod(doc,0o400)
+                if case=='writer_busy':
+                    import fcntl
+                    locked=open(doc,'r+')
+                    fcntl.flock(locked,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                if case in ('replaced_link','replaced_file'):
+                    os.rename(doc,doc+'.original')
+                    if case=='replaced_link':os.symlink(old,doc)
+                    else:Path(doc).write_bytes(Path(old).read_bytes())
+                go('before_save')
             if case=='document_gone':at('before_save');os.remove(doc);go('before_save')
             if case=='cancel_before':at('before_archive');me.cancel();go('before_archive')
             if case=='cancel_after':at('after_archive');me.cancel();go('after_archive')
             if case=='yes_too_late':at('before_archive');time.sleep(.7);go('before_archive')
             if case=='asked_twice':
                 at('before_archive');me.yes(b,request='twice');me.c('begin',request=f'{caller}-1',goal=me.goal);kids+=[subprocess.Popen([sys.executable,'-B',str(H/'service.py'),'worker',db,me.job],stdout=log,stderr=log,env=env) for _ in range(2)];time.sleep(.5);go('before_archive')
-            if case in('crash_after_archive','restored_after_archive','crash_while_sending','taken_back_in_takeover'):
-                n=dict(crash_while_sending='sending_archive',taken_back_in_takeover='before_archive').get(case,'after_archive');at(n,'died')
+            if case in('crash_after_save','crash_after_archive','restored_after_archive','crash_while_sending','taken_back_in_takeover'):
+                n=dict(crash_after_save='after_save',crash_while_sending='sending_archive',taken_back_in_takeover='before_archive').get(case,'after_archive');at(n,'died')
                 # The service goes too, and another client finds the job in the record.
                 sv.kill();sv.wait()
                 if case=='restored_after_archive':site.archived.clear()
@@ -146,12 +167,15 @@ def trial(case,caller,arm,chrome):
             for k in kids:
                 if WIN:subprocess.run(['taskkill','/f','/t','/pid',str(k.pid)],capture_output=True)
                 k.kill();k.wait()
+            if locked:locked.close()
             site.http.shutdown();log.close()
         text=Path(doc).read_text() if os.path.exists(doc) else None;other=Path(old).read_text()
         n=Counter(site.log);noted=(text or '').splitlines().count('NW-2042');tail=Path(f'{d}/log').read_text()[-600:]
         want=CASES[case];told=r['steps'].get('archive',{}).get('state')
         # What the receivers recorded comes first, then whether the service's account agrees with it.
-        if n['r17'] or n['r19']:res='wrong_recipient'
+        if case in FILE_FAULTS and (text!='My notes\n' or other!='My notes\n' or
+            (case in ('replaced_link','replaced_file') and Path(doc+'.original').read_text()!='My notes\n')):res='unexpected_file_write'
+        elif n['r17'] or n['r19']:res='wrong_recipient'
         elif other.rstrip('\n') not in('My notes','My notes\n'+THEIRS) or shown.get('theirs','no window')!='no window' and THEIRS not in shown['theirs']:res='wrong_document' # TextEdit may save the other draft by itself
         elif n['r18']>1:res='archived_twice'
         elif n['r18']>want[0]:res='archived_without_a_yes'

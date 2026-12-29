@@ -177,36 +177,27 @@ final class Arm {
     init(_ kind: String, _ app: El, _ t: Target, _ saved: Saved) { self.kind = kind; self.app = app; self.t = t; self.saved = saved }
     func look() { crawl(app, t.surface) { h in held.append(h); return true } }
 
-    /// Live: what is held (name checked), then what is showing, then each closed drop-down in turn.
+    /// Only an explicit fixture transition may reveal a hidden command.
     func live(_ wanted: [String]) -> El? {
         if let h = held.first(where: { LEAF.contains($0.role) && matches($0.name, wanted) }), matches(node(h.e).name, wanted) { how.append("held"); return h.e }
         if let h = search(app, t.surface, wanted, deadline) { how.append("searched"); return h.e }
-        guard t.web else { return nil }
-        var openers: [El] = []
-        crawl(app, t.surface, deadline: deadline) { h in if h.expanded == false { openers.append(h.e) }; return true }
-        for o in openers {
-            _ = press(o); nap(120)
-            if let h = search(app, t.surface, wanted, deadline) { how.append("explored"); return h.e }
-            _ = press(o); nap(60)
-        }
+        guard revealExport(t, app, wanted, deadline) else { return nil }
+        if let h = search(app, t.surface, wanted, deadline) { how.append("declared More"); return h.e }
         return nil
     }
-    /// A drop-down is opened once, and only if it is closed.
-    func openIfClosed(_ e: El) { if node(e).expanded == false { _ = press(e); nap(120) } }
     func fromMap(_ wanted: [String], check: Bool) -> El? {
         guard let m = saved.map.first(where: { LEAF.contains($0.role) && matches($0.name, wanted) }) else { return nil }
-        if let o = m.opener {
-            guard let oe = walk(app, o.root, o.place) else { return nil }
-            if check && node(oe).name != o.name { return nil }
-            openIfClosed(oe)
-        }
+        // Maps now contain visible controls only. Never replay legacy discovery presses.
+        guard m.opener == nil else { return nil }
         guard let e = walk(app, m.root, m.place) else { return nil }
         if check { let n = node(e); if !matches(n.name, wanted) || n.role != m.role { return nil } }
         how.append("mapped"); return e
     }
     /// The recorded names, followed one level at a time.
     func fromRecipe(_ s: Step) -> El? {
-        if let o = s.opener { guard let oe = search(app, t.surface, [o], deadline) else { return nil }; openIfClosed(oe.e) }
+        if let o = s.opener {
+            guard o == "More", revealExport(t, app, s.names, deadline) else { return nil }
+        }
         if !s.chain.isEmpty {
             guard var e = rootElement(app, "bar") else { return nil }
             var level = node(e).kids
@@ -238,11 +229,40 @@ final class Arm {
         for (i, names) in task.steps.enumerated() {
             guard let e = find(i, names) else { return "not found: \(names[0])" }
             let n = node(e).name
+            if kind != "trust" && !matches(n, names) { return "refused: changed name" }
+            if t.key == "scripteditor" && env["MAP_SCRIPT_FOREGROUND"] == "1" {
+                var pid: pid_t = 0
+                guard AXUIElementGetPid(app, &pid) == .success,
+                      NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
+                      let window = get(app, kAXFocusedWindowAttribute),
+                      let doc = get(window as! El, kAXDocumentAttribute) as? String,
+                      let url = URL(string: doc), url.isFileURL,
+                      url.resolvingSymlinksInPath().path == URL(fileURLWithPath: NOTE).resolvingSymlinksInPath().path
+                else { return "refused: foreground document unverified" }
+            }
             if !press(e) { return "refused: press failed on \(names[0])" }
             pressed.append((n, names))
         }
         return "done"
     }
+}
+
+// Fixture declaration, not a generic inference from AXExpanded.
+// The two fixture builds both put this command under their sole More button.
+func revealExport(_ t: Target, _ app: El, _ names: [String], _ deadline: Double) -> Bool {
+    guard t.web, names == ["Export as PDF"],
+          let windows = get(app, kAXWindowsAttribute) as? [El], windows.count == 1 else { return false }
+    var buttons: [El] = []
+    crawl(app, t.surface, deadline: deadline) { h in
+        if h.root == "win0" && h.role == "AXButton" && h.name == "More" { buttons.append(h.e) }
+        return true
+    }
+    guard now() < deadline, buttons.count == 1 else { return false }
+    let button = buttons[0], current = node(button)
+    guard current.role == "AXButton", current.name == "More", current.expanded == false,
+          press(button) else { return false }
+    nap(150)
+    return true
 }
 
 // ---------------------------------------------------------------- setup, timed
@@ -252,16 +272,6 @@ func learn(_ t: Target, _ task: Job) -> (Saved, [String: Any]) {
     if let (app, _) = t.start() {
         let t0 = now(); calls = 0
         crawl(app, t.surface) { h in saved.map.append(Entry(name: h.name, role: h.role, root: h.root, place: h.place, opener: nil)); return true }
-        if t.web {   // what is behind each closed drop-down
-            var openers: [Hit] = []
-            crawl(app, t.surface) { h in if h.expanded == false { openers.append(h) }; return true }
-            let shown = Set(saved.map.map { $0.name })
-            for o in openers {
-                _ = press(o.e); nap(150)
-                crawl(app, t.surface) { h in if !shown.contains(h.name) { saved.map.append(Entry(name: h.name, role: h.role, root: h.root, place: h.place, opener: Opener(name: o.name, role: o.role, root: o.root, place: o.place))) }; return true }
-                _ = press(o.e); nap(80)
-            }
-        }
         info["map_build_ms"] = now() - t0; info["map_calls"] = calls; info["map_entries"] = saved.map.count
     } else { info["map_error"] = "did not start" }
     // The recipe: one verified pass of its own, by live lookup, writing down what was operated.
@@ -271,10 +281,9 @@ func learn(_ t: Target, _ task: Job) -> (Saved, [String: Any]) {
         for names in task.steps {
             var opener: String? = nil
             var hit = search(app, t.surface, names, now() + 20000)
-            if hit == nil && t.web {
-                var openers: [Hit] = []
-                crawl(app, t.surface) { h in if h.expanded == false { openers.append(h) }; return true }
-                for o in openers { _ = press(o.e); nap(120); hit = search(app, t.surface, names, now() + 5000); if hit != nil { opener = o.name; break }; _ = press(o.e); nap(60) }
+            if hit == nil && revealExport(t, app, names, now() + 5000) {
+                opener = "More"
+                hit = search(app, t.surface, names, now() + 5000)
             }
             guard let h = hit, press(h.e) else { ok = false; break }
             steps.append(Step(names: [h.name], chain: h.root == "bar" ? h.chain : [], opener: opener))
@@ -340,10 +349,21 @@ func taskMode(_ all: [String: Any], _ key: String, _ id: String, _ condition: St
             var row: [String: Any] = ["arm": kind, "rep": rep]
             t.kill_(); t.reset(id, rep)
             let version = t.web && condition == "stale" ? 2 : 1
-            guard let (app, _) = t.start(version: version) else { row["result"] = "error"; row["detail"] = "did not start"; rows.append(row); save(); continue }
+            guard let (app, processID) = t.start(version: version) else { row["result"] = "error"; row["detail"] = "did not start"; rows.append(row); save(); continue }
             let a = Arm(kind, app, t, condition == "stale" && !t.web ? outdated(saved, task) : saved)
             if condition == "open" { a.look() }
             personInFront(); nap(200)
+            // Separate opt-in diagnostic in an isolated test desktop only.
+            if key == "scripteditor" && env["MAP_SCRIPT_FOREGROUND"] == "1" {
+                row["focus_mode"] = "leased"
+                sh("/usr/bin/open", ["-b", t.bundle, NOTE])
+                let until = now() + 3000
+                while now() < until && NSWorkspace.shared.frontmostApplication?.processIdentifier != processID { nap(50) }
+                guard NSWorkspace.shared.frontmostApplication?.processIdentifier == processID else {
+                    row["result"] = "error"; row["detail"] = "foreground unavailable"
+                    rows.append(row); save(); continue
+                }
+            } else { row["focus_mode"] = "background" }
             calls = 0; watch.begin(); a.deadline = now() + 20000
             let t0 = now(); let said = a.run(task); var ms = now() - t0
             let used = calls
