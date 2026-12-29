@@ -1,0 +1,9 @@
+# Check the draft as well as the file
+
+The scorer in the archived journey allows a missing window on a hold. The TextEdit adapter accepts “no window” in its comparison loop. Its Swift reader uses that one string for a missing path match, inaccessible text area or missing value. The Notepad adapter accepts a reference on disk without a matching live read. These are source findings. They are not measurements on the current OS.
+
+**Disclosed records.** Recount all 340 archived rows for Notepad and TextEdit. The five missing Mac windows after removal, the single setup error and aggregate outcomes have already been inspected. Preserve the historical grade. Independently check both exact draft values and both files. Normalize only CRLF. Losing the intended file is expected in the removal scenario. Losing sight of the draft is unresolved. Do not count an unknown draft as lost data or as preserved. For a full completion require one intended archive and one note in the exact draft and file with the other file and draft intact.
+
+**New inert cases.** For a named two-draft route require a readable live value and a single exact reference on disk and in the live value. Require all original text and significant line endings, apart from CRLF. Exercise both an existing reference and a freshly added one. Include missing, duplicate and changed contents, a changed document, invalid reference and a missing window both before and after a save. Require no extra write on readback. Exercise the application adapters with scripted data at the operating system boundary only. Neither native executable, live process, website nor actual note may be used.
+
+**Limit.** An equality check cannot prevent a write in the last interval. No claim of a provider transaction, verified prompt state, whole-machine focus preservation or real application qualification. Keep native tests on the register.
