@@ -1,3 +1,5 @@
+> Latest test — [browser handoff with a pending response](BROWSER-HANDOFF.md).
+
 > Live-copy follow-up — [which worker may act after a restore](OWNERSHIP.md).
 
 > Latest follow-up — [Request replay, browser admission and NOCA recovery](RECOVERY.md).

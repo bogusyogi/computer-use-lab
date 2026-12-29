@@ -86,14 +86,17 @@ class Approval:
 
 class MailGate:
     """Install on the dedicated fixture page after it has loaded. Reject every other request."""
-    def __init__(self, approval, scope):
+    def __init__(self, approval, scope, *, owner_epoch=None):
+        # The host pins this at route creation. Never refresh a stale worker
+        # from the ledger or take the generation from page-supplied fields.
+        self.owner_epoch=owner_epoch
         self.approval, self.scope=approval,dict(scope)
 
     async def __call__(self, route):
         r=route.request
         try:
-            if r.method!='POST' or not r.post_data_buffer or not self.approval.claim(
-                    self.scope,r.url,r.post_data_buffer):
+            if r.method!='POST' or not r.post_data_buffer or not self.approval.claim_current(
+                    self.scope,r.url,r.post_data_buffer,self.owner_epoch):
                 return await route.abort()
             response=await route.fetch(max_retries=0,max_redirects=0,timeout=5000)
             # Only the fixture's specific acknowledgement proves acceptance here.
