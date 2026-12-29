@@ -1,0 +1,457 @@
+{
+ "clean": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "preexisting": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "no_precondition": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "before_then_foreign": [
+  {
+   "state": "ready",
+   "archive": "sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "refused_then_foreign": [
+  {
+   "state": "ready",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "foreign": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "after": [
+  {
+   "state": "ready",
+   "archive": "sent",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "wrong_shape": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "string": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "integer": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "read_timeout": [
+  {
+   "state": "ready",
+   "archive": "sent",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "Working on it."
+   ]
+  }
+ ],
+ "late": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 2,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 2,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "unseen": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "Working on it."
+   ]
+  }
+ ]
+}
