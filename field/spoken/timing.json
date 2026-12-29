@@ -1,0 +1,377 @@
+{
+  "both": {
+    "coverage": {
+      "0": {
+        "extra": 0,
+        "isolated_second": 12,
+        "joined": 24,
+        "midpoint": 12,
+        "missing": 0,
+        "n": 24,
+        "strict": 0,
+        "two": 12
+      },
+      "100": {
+        "extra": 0,
+        "isolated_second": 18,
+        "joined": 15,
+        "midpoint": 18,
+        "missing": 0,
+        "n": 24,
+        "strict": 9,
+        "two": 18
+      },
+      "1200": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "300": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "700": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "all": {
+        "extra": 0,
+        "isolated_second": 102,
+        "joined": 39,
+        "midpoint": 102,
+        "missing": 0,
+        "n": 120,
+        "strict": 81,
+        "two": 102
+      },
+      "awb": {
+        "extra": 0,
+        "isolated_second": 26,
+        "joined": 12,
+        "midpoint": 26,
+        "missing": 0,
+        "n": 30,
+        "strict": 18,
+        "two": 26
+      },
+      "kal": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 11,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 30,
+        "strict": 19,
+        "two": 24
+      },
+      "ordinary": {
+        "extra": 0,
+        "isolated_second": 68,
+        "joined": 26,
+        "midpoint": 68,
+        "missing": 0,
+        "n": 80,
+        "strict": 54,
+        "two": 68
+      },
+      "rms": {
+        "extra": 0,
+        "isolated_second": 23,
+        "joined": 9,
+        "midpoint": 23,
+        "missing": 0,
+        "n": 30,
+        "strict": 21,
+        "two": 23
+      },
+      "slt": {
+        "extra": 0,
+        "isolated_second": 29,
+        "joined": 7,
+        "midpoint": 29,
+        "missing": 0,
+        "n": 30,
+        "strict": 23,
+        "two": 29
+      },
+      "stop": {
+        "extra": 0,
+        "isolated_second": 34,
+        "joined": 13,
+        "midpoint": 34,
+        "missing": 0,
+        "n": 40,
+        "strict": 27,
+        "two": 34
+      }
+    },
+    "detection_minus_start_ms": 150.0
+  },
+  "default": {
+    "coverage": {
+      "0": {
+        "extra": 0,
+        "isolated_second": 0,
+        "joined": 24,
+        "midpoint": 0,
+        "missing": 0,
+        "n": 24,
+        "strict": 0,
+        "two": 0
+      },
+      "100": {
+        "extra": 0,
+        "isolated_second": 1,
+        "joined": 23,
+        "midpoint": 1,
+        "missing": 0,
+        "n": 24,
+        "strict": 1,
+        "two": 1
+      },
+      "1200": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "300": {
+        "extra": 0,
+        "isolated_second": 9,
+        "joined": 15,
+        "midpoint": 9,
+        "missing": 0,
+        "n": 24,
+        "strict": 9,
+        "two": 9
+      },
+      "700": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "all": {
+        "extra": 0,
+        "isolated_second": 58,
+        "joined": 62,
+        "midpoint": 58,
+        "missing": 0,
+        "n": 120,
+        "strict": 58,
+        "two": 58
+      },
+      "awb": {
+        "extra": 0,
+        "isolated_second": 12,
+        "joined": 18,
+        "midpoint": 12,
+        "missing": 0,
+        "n": 30,
+        "strict": 12,
+        "two": 12
+      },
+      "kal": {
+        "extra": 0,
+        "isolated_second": 12,
+        "joined": 18,
+        "midpoint": 12,
+        "missing": 0,
+        "n": 30,
+        "strict": 12,
+        "two": 12
+      },
+      "ordinary": {
+        "extra": 0,
+        "isolated_second": 39,
+        "joined": 41,
+        "midpoint": 39,
+        "missing": 0,
+        "n": 80,
+        "strict": 39,
+        "two": 39
+      },
+      "rms": {
+        "extra": 0,
+        "isolated_second": 17,
+        "joined": 13,
+        "midpoint": 17,
+        "missing": 0,
+        "n": 30,
+        "strict": 17,
+        "two": 17
+      },
+      "slt": {
+        "extra": 0,
+        "isolated_second": 17,
+        "joined": 13,
+        "midpoint": 17,
+        "missing": 0,
+        "n": 30,
+        "strict": 17,
+        "two": 17
+      },
+      "stop": {
+        "extra": 0,
+        "isolated_second": 19,
+        "joined": 21,
+        "midpoint": 19,
+        "missing": 0,
+        "n": 40,
+        "strict": 19,
+        "two": 19
+      }
+    },
+    "detection_minus_start_ms": 300.0
+  },
+  "ratio": {
+    "coverage": {
+      "0": {
+        "extra": 0,
+        "isolated_second": 0,
+        "joined": 24,
+        "midpoint": 0,
+        "missing": 0,
+        "n": 24,
+        "strict": 0,
+        "two": 0
+      },
+      "100": {
+        "extra": 0,
+        "isolated_second": 4,
+        "joined": 20,
+        "midpoint": 4,
+        "missing": 0,
+        "n": 24,
+        "strict": 4,
+        "two": 4
+      },
+      "1200": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "300": {
+        "extra": 0,
+        "isolated_second": 10,
+        "joined": 14,
+        "midpoint": 10,
+        "missing": 0,
+        "n": 24,
+        "strict": 10,
+        "two": 10
+      },
+      "700": {
+        "extra": 0,
+        "isolated_second": 24,
+        "joined": 0,
+        "midpoint": 24,
+        "missing": 0,
+        "n": 24,
+        "strict": 24,
+        "two": 24
+      },
+      "all": {
+        "extra": 0,
+        "isolated_second": 62,
+        "joined": 58,
+        "midpoint": 62,
+        "missing": 0,
+        "n": 120,
+        "strict": 62,
+        "two": 62
+      },
+      "awb": {
+        "extra": 0,
+        "isolated_second": 12,
+        "joined": 18,
+        "midpoint": 12,
+        "missing": 0,
+        "n": 30,
+        "strict": 12,
+        "two": 12
+      },
+      "kal": {
+        "extra": 0,
+        "isolated_second": 12,
+        "joined": 18,
+        "midpoint": 12,
+        "missing": 0,
+        "n": 30,
+        "strict": 12,
+        "two": 12
+      },
+      "ordinary": {
+        "extra": 0,
+        "isolated_second": 43,
+        "joined": 37,
+        "midpoint": 43,
+        "missing": 0,
+        "n": 80,
+        "strict": 43,
+        "two": 43
+      },
+      "rms": {
+        "extra": 0,
+        "isolated_second": 17,
+        "joined": 13,
+        "midpoint": 17,
+        "missing": 0,
+        "n": 30,
+        "strict": 17,
+        "two": 17
+      },
+      "slt": {
+        "extra": 0,
+        "isolated_second": 21,
+        "joined": 9,
+        "midpoint": 21,
+        "missing": 0,
+        "n": 30,
+        "strict": 21,
+        "two": 21
+      },
+      "stop": {
+        "extra": 0,
+        "isolated_second": 19,
+        "joined": 21,
+        "midpoint": 19,
+        "missing": 0,
+        "n": 40,
+        "strict": 19,
+        "two": 19
+      }
+    },
+    "detection_minus_start_ms": 300.0
+  }
+}
