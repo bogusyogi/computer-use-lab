@@ -46,6 +46,9 @@ class Service:
                 m=json.loads(h.rfile.read(int(h.headers['Content-Length'])));mode=me.mode
                 def take():
                     if not(me.once and any(x['id']==m['id'] for x in me.got)):me.got.append(m)
+                if mode=='redirect':
+                    if h.path=='/redirected':take();return h.reply('sent')
+                    h.send_response(307);h.send_header('Location','/redirected');h.end_headers();return
                 if mode in('ok','lost'):take()
                 if mode=='late':threading.Timer(1.5,take).start()
                 if mode=='ok':return h.reply('sent')
@@ -110,7 +113,7 @@ async def poll(d):
         await d.agent_look();await asyncio.sleep(.03)
 MSG=dict(id='op',to='anna@example.test',body='The order ships on Monday.')
 def digest(m):return hashlib.sha256(json.dumps([m['to'],m['body']]).encode()).hexdigest()
-async def yes(page,svc,rules,case,rng):
+async def yes(page,svc,rules,case,rng,decision=None):
     """The person said yes to MSG in one chat. What is really sent?"""
     svc.got.clear();svc.mode='ok';svc.once=False;await page.goto(svc.url+'/');m=dict(MSG)
     grant=dict(request='r1',content=digest(m),until=time.monotonic()+(.0 if case=='too_late' else 5),chat='chat-1',verb='send',used=False,revoked=False)
@@ -119,6 +122,11 @@ async def yes(page,svc,rules,case,rng):
     if case=='recipient_changed':m['to']='all@example.test'
     if case=='from_other_chat':ask['chat']='chat-2'
     if case=='yes_to_reading':grant['verb']='read'
+    if decision:
+        from wire import MailGate
+        scope=dict(actor='person',account='test',chat=grant['chat'],verb='send')
+        if grant['verb']=='send':
+            decision.issue(scope,svc.url+'/send',MSG,time.time()+(grant['until']-time.monotonic()))
     async def go():
         if rules['once'] and grant['used']:return
         if grant['revoked']:return
@@ -127,11 +135,21 @@ async def yes(page,svc,rules,case,rng):
         if rules['scope'] and (ask['chat']!=grant['chat'] or ask['verb']!=grant['verb']):return
         await page.fill('#to',m['to']);await page.fill('#body',m['body']);await page.evaluate("()=>{window.op='op'}")
         if case=='page_edits_it':await page.evaluate("()=>{to.value='all@example.test'}")
-        if case=='taken_back_late':grant['revoked']=True
+        if case=='taken_back_late':
+            grant['revoked']=True
+            if decision:decision.revoke()
         if rules['live']:
             now=dict(to=await page.input_value('#to'),body=await page.input_value('#body'))
             if digest(now)!=grant['content'] or grant['revoked']:return
-        grant['used']=True;await page.click('#send');await page.wait_for_function('window.answer',timeout=3000)
+        grant['used']=True
+        if decision:
+            gate=MailGate(decision,{**scope,'chat':ask['chat'],'verb':ask['verb']})
+            await page.route('**/*',gate)
+        try:
+            await page.click('#send')
+            await page.wait_for_function('window.answer',timeout=8000)
+        finally:
+            if decision:await page.unroute('**/*',gate)
     await go()
     if case=='two_devices_say_yes':await go()
     await asyncio.sleep(.05);n=len(svc.got);same=all(digest(x)==digest(MSG) for x in svc.got)
@@ -183,7 +201,10 @@ async def main(out,cohort,repeats):
                     t=time.monotonic()
                     try:
                         if g=='hands':r=await hands(page,svc.url,RULES[a],c,rng)
-                        elif g=='yes':r=await yes(page,svc,RULES[a],c,rng)
+                        elif g=='yes':
+                            from wire import Approval
+                            decision=Approval(Path(d)/'host.sqlite',f'{rep}-{c}') if a=='target' else None
+                            r=await yes(page,svc,RULES[a],c,rng,decision)
                         else:r=await asyncio.to_thread(lost,svc,RULES[a],c,rng,d)
                     except Exception as e:r=('error',repr(e)[:300])
                     rows.append(dict(id=len(rows)+1,group=g,case=c,arm=a,rep=rep,result=r[0],note=r[1],ms=round(1000*(time.monotonic()-t))))

@@ -1,3 +1,5 @@
+> Latest follow-up — [Request replay, browser admission and NOCA recovery](RECOVERY.md).
+
 > On this branch, start with [the continuation and open tasks](CONTINUE.md). The status below describes the earlier checkpoint.
 
 # Status for an outside check, 28 December 2026

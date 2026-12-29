@@ -16,6 +16,7 @@ H=Path(__file__).parent
 TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0,base text default '');
 create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));
 create table if not exists steps(job text,name text,state text,note text,at real,primary key(job,name));
+create table if not exists request_identity(request text primary key,fingerprint text not null);
 create table if not exists calls(request text primary key,answer text);
 create table if not exists speech(id integer primary key,job text,text text,state text);
 create table if not exists hooks(name text primary key,state text);
@@ -28,8 +29,15 @@ def record(db):
 class Tx:
     """One transaction that holds the record from its first line."""
     def __init__(s,c):s.c=c
-    def __enter__(s):s.c.execute('begin immediate');return s.c
-    def __exit__(s,kind,*_):s.c.execute('rollback' if kind else 'commit')
+    def __enter__(s):
+        s.nested=s.c.in_transaction
+        s.c.execute('savepoint operation' if s.nested else 'begin immediate')
+        return s.c
+    def __exit__(s,kind,*_):
+        if s.nested:
+            if kind:s.c.execute('rollback to operation')
+            s.c.execute('release operation')
+        else:s.c.execute('rollback' if kind else 'commit')
 class No(Exception):pass
 from dispatch import claim, digest
 def alive(pid):
@@ -71,13 +79,30 @@ class Service:
     def call(s,m):
         s.reap();c=record(s.db)
         try:
-            # The same request twice gets the same answer, and does its work once.
-            old=c.execute('select answer from calls where request=?',(m['request'],)).fetchone()
-            if old:return json.loads(old[0])
-            if m.get('final') is False and m['call'] not in('hush','halt'):return dict(ok=False,why='only a finished turn can start or change work')
-            try:a=getattr(s,'do_'+m['call'])(c,m)
-            except No as e:a=dict(ok=False,why=str(e))
-            if m['call'] not in('status','doing'):c.execute('insert or ignore into calls values(?,?)',(m['request'],json.dumps(a)))
+            op=m['call']
+            if m.get('final') is False and op not in ('hush','halt'):
+                return dict(ok=False,why='only a finished turn can start or change work')
+            def execute():
+                try:return getattr(s,'do_'+op)(c,m)
+                except No as e:return dict(ok=False,why=str(e))
+            if op in ('status','doing'):return execute()
+            key=m['request']
+            if not isinstance(key,str) or not key:return dict(ok=False,why='missing request identity')
+            fingerprint=hashlib.sha256(json.dumps(m,sort_keys=True,allow_nan=False).encode()).hexdigest()
+            # Serialize lookup, mutation and receipt. Never start a worker before commit.
+            with Tx(c):
+                old=c.execute('''select answer,fingerprint from calls
+                    left join request_identity using(request) where request=?''',(key,)).fetchone()
+                if old:
+                    if old['fingerprint']!=fingerprint:
+                        return dict(ok=False,why='changed or legacy request, check status')
+                    return json.loads(old['answer'])
+                a=execute()
+                c.execute('insert into calls values(?,?)',(key,json.dumps(a)))
+                c.execute('insert into request_identity values(?,?)',(key,fingerprint))
+            if a.get('ok'):
+                if op in ('begin','allow','resume'):s.wake(c,a['job'] if op=='begin' else m['job'])
+                elif op in ('do','other'):s.hands(c)
             return a
         finally:c.close()
     def job(s,c,m):
@@ -87,9 +112,9 @@ class Service:
         if 'generation' in m and m['generation']!=j['generation']:raise No(f"that was about step {m['generation']} of the conversation, and it is now {j['generation']}")
         return j
     def do_begin(s,c,m):
-        g=m['goal'];assert set(g)=={'site','report','document'},'the goal names a site, a report and a document';job='j'+hashlib.sha256(m['request'].encode()).hexdigest()[:8]
-        with Tx(c):c.execute("insert or ignore into jobs(id,request,goal,state,base) values(?,?,?,'working',?)",(job,m['request'],json.dumps(g),seen(g['document'])));say(c,job,'Looking for the report.')
-        s.wake(c,job);return dict(ok=True,job=job)
+        g=m['goal'];assert set(g)=={'site','report','document'},'the goal names a site, a report and a document';job='j'+hashlib.sha256(m['request'].encode()).hexdigest()
+        with Tx(c):c.execute("insert into jobs(id,request,goal,state,base) values(?,?,?,'working',?)",(job,m['request'],json.dumps(g),seen(g['document'])));say(c,job,'Looking for the report.')
+        return dict(ok=True,job=job)
     def do_choose(s,c,m):
         """which: a number, or 'other' where there are two."""
         with Tx(c):
@@ -113,7 +138,7 @@ class Service:
             x=json.loads(j['choices'])[j['pick']]
             if m.get('item')!=x['id']:raise No('the yes names another item')
             c.execute("insert into yes values(?,?,?,?,'given')",(j['id'],j['generation'],digest(j,x,json.loads(j['goal'])['document']),time.time()+m.get('seconds',60)));c.execute("update jobs set state='ready' where id=?",(j['id'],))
-        s.wake(c,j['id']);return dict(ok=True)
+        return dict(ok=True)
     def do_take_back(s,c,m):
         with Tx(c):
             j=s.job(c,m);n=c.execute("update yes set state='taken back' where job=? and state='given'",(j['id'],)).rowcount;sent=c.execute("select state from steps where job=? and name='archive'",(j['id'],)).fetchone()
@@ -132,7 +157,7 @@ class Service:
         for x in m['steps']:
             if x[0] not in HARMLESS:raise No(f'{x[0]} is not something this does without asking')
         with Tx(c):ids=[c.execute("insert into doing(step,state) values(?,'waiting')",(json.dumps(x),)).lastrowid for x in m['steps']]
-        s.hands(c);return dict(ok=True,ids=ids)
+        return dict(ok=True,ids=ids)
     def do_other(s,c,m):
         """'No, the other one', about the last thing opened. Only where there were two."""
         if c.execute("select 1 from doing where state in('waiting','running')").fetchone():raise No('the last step is still running')
@@ -154,7 +179,7 @@ class Service:
             j=s.job(c,m)
             # Sent and not proven: look once more. That never sends anything, and a late effect may have shown itself since.
             if j['state']=='stopped' and c.execute("select 1 from steps where job=? and name='archive' and state='unknown'",(j['id'],)).fetchone():c.execute("update jobs set state='ready',why='' where id=?",(j['id'],))
-        s.wake(c,j['id']);return dict(ok=True,**s.report(c,j['id']))
+        return dict(ok=True,**s.report(c,j['id']))
     def report(s,c,job):
         """What is known, and how. 'unknown' stays unknown until the application itself shows otherwise."""
         j=c.execute('select * from jobs where id=?',(job,)).fetchone();st=c.execute('select name,state,note from steps where job=? order by at',(job,)).fetchall()
