@@ -1,0 +1,63 @@
+{
+  "targets": [
+    "LFM3-1.7B-Q4_K_M.gguf",
+    "Qwen3.5-2B-Q4_K_M.gguf",
+    "Qwen3.5-4B-Q4_K_M.gguf"
+  ],
+  "workflow": "84e7fbdcd49a95acdf789117f190a12dedd79070",
+  "roots": {
+    "lab": {
+      "present": true,
+      "exact_names": [],
+      "gguf_files": 0,
+      "archives": 10,
+      "archive_gguf_members": 0,
+      "unreadable_zip": 0,
+      "runner_files": 0,
+      "other_weight_formats": 0,
+      "large_files": 2
+    },
+    "supplied_files": {
+      "present": true,
+      "exact_names": [],
+      "gguf_files": 0,
+      "archives": 0,
+      "archive_gguf_members": 0,
+      "unreadable_zip": 0,
+      "runner_files": 0,
+      "other_weight_formats": 0,
+      "large_files": 0
+    },
+    "hf_hub": {
+      "present": false
+    },
+    "llama_cache": {
+      "present": false
+    },
+    "ollama": {
+      "present": false
+    },
+    "models": {
+      "present": false
+    },
+    "opt_models": {
+      "present": false
+    }
+  },
+  "CUA_PLANNER_configured": false,
+  "programs": {
+    "llama-server": false,
+    "llama-cli": false,
+    "ollama": false
+  },
+  "python": {
+    "llama_cpp": false,
+    "transformers": false,
+    "torch": false,
+    "mlx": false
+  },
+  "wink_vectors": {
+    "size": 307300350,
+    "sha256": "ee21d840774c8cdc31ac46695f51fd5052432c1605baa965c8077712b8d75068"
+  }
+}
