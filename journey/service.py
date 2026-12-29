@@ -16,6 +16,8 @@ H=Path(__file__).parent
 TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0,base text default '');
 create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));
 create table if not exists steps(job text,name text,state text,note text,at real,primary key(job,name));
+create table if not exists voice_input(one integer primary key check(one=1),stop_epoch integer not null default 0,
+    host text,owner text,job text,turn text,basis text,opened integer,expires integer);
 create table if not exists archive_proof(job text primary key,operation text not null);
 create table if not exists save_contract(job text primary key,provider text not null,inspect integer not null);
 create table if not exists request_identity(request text primary key,fingerprint text not null);
@@ -27,7 +29,10 @@ create table if not exists hands(one integer primary key check(one=1),pid intege
 # Steps that only look or move. They need no yes. Everything else has a route of its own, or is asked about.
 HARMLESS={'open_browser','go','search','click','back','forward','reload','scroll','new_tab'}
 def record(db):
-    c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES);return c
+    c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES)
+    if c.execute('select one from voice_input where one=1').fetchone() is None:
+        c.execute('insert or ignore into voice_input(one) values(1)')
+    return c
 class Tx:
     """One transaction that holds the record from its first line."""
     def __init__(s,c):s.c=c
@@ -43,6 +48,8 @@ class Tx:
 class No(Exception):pass
 from dispatch import claim, digest
 from archive_receipt import identifier
+from listener import consume
+from uuid import uuid4
 from question import stamp
 from save_evidence import Signal, resolve, profile
 def alive(pid):
@@ -62,9 +69,14 @@ def alive(pid):
     try:os.kill(pid,0);return True
     except ProcessLookupError:return False
     except OSError:return True
+def stop_epoch(c):
+    return c.execute('select stop_epoch from voice_input where one=1').fetchone()[0]
 def say(c,job,text):c.execute("update speech set state='stopped' where job=? and state='playing'",(job,));c.execute("insert into speech(job,text,state) values(?,?,'playing')",(job,text))
 class Service:
-    def __init__(s,db):s.db=db;s.kids=[];s.lock=threading.Lock()
+    def __init__(s,db):
+        s.db=db;s.kids=[];s.lock=threading.Lock()
+        s.runtime=uuid4().hex
+        s.turn_time=time.monotonic_ns
     def start(s,*a):
         with s.lock:s.kids.append(subprocess.Popen([sys.executable,'-B',str(H/'service.py'),*a]))
     def reap(s):
@@ -90,7 +102,11 @@ class Service:
             def execute():
                 try:return getattr(s,'do_'+op)(c,m)
                 except No as e:return dict(ok=False,why=str(e))
-            if op in ('status','doing'):return execute()
+            if op in ('status','doing'):
+                # A status response must be one snapshot, including speech and Stop.
+                c.execute('begin')
+                try:return execute()
+                finally:c.rollback()
             key=m['request']
             if not isinstance(key,str) or not key:return dict(ok=False,why='missing request identity')
             fingerprint=hashlib.sha256(json.dumps(m,sort_keys=True,allow_nan=False).encode()).hexdigest()
@@ -102,7 +118,10 @@ class Service:
                     if old['fingerprint']!=fingerprint:
                         return dict(ok=False,why='changed or legacy request, check status')
                     return json.loads(old['answer'])
-                a=execute()
+                if 'turn' in m and not consume(c,s.runtime,m,s.turn_time()):
+                    a=dict(ok=False,why='the original listening turn is no longer current')
+                else:
+                    a=execute()
                 c.execute('insert into calls values(?,?)',(key,json.dumps(a)))
                 c.execute('insert into request_identity values(?,?)',(key,fingerprint))
             if a.get('ok'):
@@ -116,7 +135,7 @@ class Service:
         # Something said about an earlier state of the job cannot steer the present one.
         if 'generation' in m and (type(m['generation']) is not int or m['generation']!=j['generation']):raise No(f"that was about step {m['generation']} of the conversation, and it is now {j['generation']}")
         if 'basis' in m:
-            expected=stamp(j['id'],j['generation'],j['state'],j['pick'],json.loads(j['choices'] or '[]'))
+            expected=stamp(j['id'],j['generation'],j['state'],j['pick'],json.loads(j['choices'] or '[]'),stop_epoch(c))
             if m['basis']!=expected:raise No('the report question has changed, check status')
         return j
     def do_begin(s,c,m):
@@ -138,7 +157,7 @@ class Service:
             # stop the replacement question or suppress the next wake-up.
             c.execute("update jobs set pick=?,state='confirm',generation=generation+1,epoch=epoch+1,pid=0 where id=?",(w,j['id']));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
             x=json.loads(j['choices'])[w];say(c,j['id'],f"Archive {x['name']}, {x['by']}, and note it in {json.loads(j['goal'])['document']}?")
-            return dict(ok=True,job=j['id'],generation=j['generation']+1,item=x)
+            return dict(ok=True,job=j['id'],generation=j['generation']+1,item=x,stop_epoch=stop_epoch(c))
     def do_allow(s,c,m):
         """The yes. It names the item, and holds for that item, this document and this generation, once and for a limited time."""
         with Tx(c):
@@ -192,6 +211,7 @@ class Service:
         return s.do_do(c,dict(steps=[['back'],['click',3-n['picked']]]))
     def do_halt(s,c,m):
         """The spoken stop: the voice and every waiting step. A step that has begun ends, and is reported."""
+        c.execute("update voice_input set stop_epoch=stop_epoch+1,turn=null where one=1")
         n=c.execute("update doing set state='stopped' where state='waiting'").rowcount;c.execute("update speech set state='stopped' where state='playing'");return dict(ok=True,stopped=n)
     def do_doing(s,c,m):return dict(ok=True,steps=[dict(id=x['id'],step=json.loads(x['step']),state=x['state'],note=x['note']) for x in c.execute('select * from doing order by id')],speech=c.execute("select count(*) from speech where state='playing'").fetchone()[0])
     def hands(s,c):
@@ -207,7 +227,7 @@ class Service:
     def report(s,c,job):
         """What is known, and how. 'unknown' stays unknown until the application itself shows otherwise."""
         j=c.execute('select * from jobs where id=?',(job,)).fetchone();st=c.execute('select name,state,note from steps where job=? order by at',(job,)).fetchall()
-        return dict(job=job,state=j['state'],why=j['why'],generation=j['generation'],choices=json.loads(j['choices'] or '[]'),pick=j['pick'],worker=alive(j['pid']),steps={x['name']:dict(state=x['state'],note=x['note']) for x in st},
+        return dict(job=job,state=j['state'],why=j['why'],generation=j['generation'],stop_epoch=stop_epoch(c),choices=json.loads(j['choices'] or '[]'),pick=j['pick'],worker=alive(j['pid']),steps={x['name']:dict(state=x['state'],note=x['note']) for x in st},
             speech=[dict(text=x['text'],state=x['state']) for x in c.execute('select text,state from speech where job=? order by id',(job,))])
 class Lost(Exception):pass
 class Worker:

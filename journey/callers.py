@@ -86,8 +86,12 @@ class Voice(Script):
                 return ask('Which open report question?')
             x=view['choices']
             gen=view['generation']
-            basis=stamp(job,gen,view['state'],view.get('pick'),x)
+            basis=stamp(job,gen,view['state'],view.get('pick'),x,view.get('stop_epoch',0))
             w=a.get('which')
+            if (s.asked or s.carried or {}).get('stop_epoch',0)!=view.get('stop_epoch',0):
+                s.asked=s.carried=None
+                if call=='allow' or w=='other':
+                    return ask('Please review the selection again after Stop.')
             if call=='allow':
                 if not matches(s.asked,view):return ask('Yes to which question?')
                 item=x[view['pick']]

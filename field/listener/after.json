@@ -1,0 +1,51 @@
+{
+ "plain": {
+  "state": "ready",
+  "generation": 2,
+  "pick": 0,
+  "accepted": true,
+  "ask": false
+ },
+ "interrupt": {
+  "state": "ready",
+  "generation": 2,
+  "pick": 0,
+  "accepted": true,
+  "ask": false
+ },
+ "late_yes": {
+  "state": "confirm",
+  "generation": 2,
+  "pick": 0,
+  "accepted": false,
+  "ask": true
+ },
+ "late_correction": {
+  "state": "confirm",
+  "generation": 2,
+  "pick": 0,
+  "accepted": false,
+  "ask": true
+ },
+ "external_stop": {
+  "state": "confirm",
+  "generation": 2,
+  "pick": 0,
+  "accepted": false,
+  "ask": true
+ },
+ "during_read": {
+  "state": "confirm",
+  "generation": 2,
+  "pick": 0,
+  "accepted": false,
+  "ask": false
+ },
+ "cancel": {
+  "state": "cancelled",
+  "generation": 3,
+  "pick": 0,
+  "accepted": true,
+  "ask": false
+ }
+}
