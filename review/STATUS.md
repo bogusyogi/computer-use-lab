@@ -1,3 +1,5 @@
+> New wording — [frozen dialogue comparison and local model inventory](TRANSFER.md).
+
 > Latest follow-up — [job binding, correction and status regressions](DIALOGUE.md).
 
 > Latest follow-up — [spoken search, typed recovery and question necessity](SEARCH-AND-QUESTIONS.md).
