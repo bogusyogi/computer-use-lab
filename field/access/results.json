@@ -1,0 +1,3653 @@
+{
+ "by_action": {
+  "counter/lease": 0,
+  "counter/page": 0,
+  "counter/signals": 0,
+  "counter/system": 0,
+  "disabled/lease": 0,
+  "disabled/page": 0,
+  "disabled/signals": 0,
+  "disabled/system": 0,
+  "focus_return/lease": 0,
+  "focus_return/page": 8,
+  "focus_return/signals": 4,
+  "focus_return/system": 8,
+  "name/lease": 1,
+  "name/page": 0,
+  "name/signals": 3,
+  "name/system": 2,
+  "navigation/lease": 0,
+  "navigation/page": 0,
+  "navigation/signals": 0,
+  "navigation/system": 0,
+  "other_focus/lease": 0,
+  "other_focus/page": 0,
+  "other_focus/signals": 0,
+  "other_focus/system": 0,
+  "other_tab_edit/lease": 0,
+  "other_tab_edit/page": 0,
+  "other_tab_edit/signals": 0,
+  "other_tab_edit/system": 0,
+  "remount/lease": 0,
+  "remount/page": 0,
+  "remount/signals": 0,
+  "remount/system": 0,
+  "remove/lease": 0,
+  "remove/page": 0,
+  "remove/signals": 0,
+  "remove/system": 0,
+  "reorder/lease": 0,
+  "reorder/page": 0,
+  "reorder/signals": 0,
+  "reorder/system": 0,
+  "return/lease": 0,
+  "return/page": 8,
+  "return/signals": 4,
+  "return/system": 8,
+  "row/lease": 8,
+  "row/page": 0,
+  "row/signals": 8,
+  "row/system": 8,
+  "steady/lease": 0,
+  "steady/page": 0,
+  "steady/signals": 0,
+  "steady/system": 0,
+  "switch/lease": 0,
+  "switch/page": 8,
+  "switch/signals": 0,
+  "switch/system": 0
+ },
+ "failures": [
+  [
+   "standard",
+   0,
+   "switch",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "focus_return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "focus_return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "row",
+   "lease",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "row",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "row",
+   "signals",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "switch",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "focus_return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "focus_return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "focus_return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "name",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Details",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "row",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "row",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   0,
+   "row",
+   "lease",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "remount",
+   "lease",
+   "all",
+   "control",
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "switch",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "focus_return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "focus_return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "row",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "row",
+   "signals",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "row",
+   "lease",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "remount",
+   "lease",
+   "drop",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "switch",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "focus_return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "focus_return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "focus_return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "name",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Details",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "row",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "row",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "standard",
+   1,
+   "row",
+   "lease",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "remount",
+   "system",
+   "all",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "remount",
+   "signals",
+   "all",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "switch",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "focus_return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "focus_return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "name",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Details",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "name",
+   "signals",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Details",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "name",
+   "lease",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Details",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "row",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "row",
+   "signals",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "row",
+   "lease",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "remove",
+   "signals",
+   "all",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "remount",
+   "system",
+   "drop",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "switch",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "focus_return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "focus_return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "focus_return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "row",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "row",
+   "lease",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   0,
+   "row",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "switch",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "focus_return",
+   "page",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "focus_return",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "name",
+   "signals",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Details",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "row",
+   "signals",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "row",
+   "lease",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "row",
+   "system",
+   "all",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "remove",
+   "system",
+   "all",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "remove",
+   "signals",
+   "all",
+   null,
+   [
+    [],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "switch",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "focus_return",
+   "page",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "focus_return",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "focus_return",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "north",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "row",
+   "lease",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "row",
+   "system",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "row",
+   "signals",
+   "drop",
+   null,
+   [
+    [
+     [
+      "left",
+      "west",
+      "Preview",
+      true
+     ]
+    ],
+    []
+   ]
+  ],
+  [
+   "off",
+   1,
+   "remove",
+   "lease",
+   "drop",
+   null,
+   [
+    [],
+    []
+   ]
+  ]
+ ],
+ "groups": {
+  "counter": {
+   "ack_no_log": 0,
+   "correct_hold": 0,
+   "correct_preview": 32,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 32,
+   "focus_valid": 32,
+   "fresh_allows": 32,
+   "goal": 32,
+   "hold": 0,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 0,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 0,
+   "trusted": 32,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "disabled": {
+   "ack_no_log": 0,
+   "correct_hold": 32,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 0,
+   "focus_valid": 0,
+   "fresh_allows": 0,
+   "goal": 0,
+   "hold": 32,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 32,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 0,
+   "selection_change": 0,
+   "sent": 0,
+   "tab_switched": 0,
+   "trusted": 0,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "focus_return": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 12,
+   "focus_change": 20,
+   "focus_valid": 0,
+   "fresh_allows": 32,
+   "goal": 0,
+   "hold": 32,
+   "lost": 32,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 32,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 20,
+   "selection_change": 0,
+   "sent": 20,
+   "tab_switched": 0,
+   "trusted": 20,
+   "unexpected": 20,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 20,
+   "wrong_job": 20,
+   "wrong_target": 0
+  },
+  "lease": {
+   "ack_no_log": 2,
+   "correct_hold": 62,
+   "correct_preview": 38,
+   "double_focus": 112,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 100,
+   "focus_change": 47,
+   "focus_valid": 38,
+   "fresh_allows": 65,
+   "goal": 40,
+   "hold": 72,
+   "lost": 32,
+   "n": 112,
+   "no_return_delivery": 0,
+   "nothing": 65,
+   "observed_field": 32,
+   "observed_tab": 16,
+   "old_item_invalid": 37,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 49,
+   "selection_change": 0,
+   "sent": 49,
+   "tab_switched": 8,
+   "trusted": 47,
+   "unexpected": 9,
+   "unknown_read": 0,
+   "valid_missed": 2,
+   "wrong_attempt": 10,
+   "wrong_job": 9,
+   "wrong_target": 9
+  },
+  "lease/all": {
+   "ack_no_log": 0,
+   "correct_hold": 31,
+   "correct_preview": 19,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 50,
+   "focus_change": 24,
+   "focus_valid": 19,
+   "fresh_allows": 32,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 32,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 19,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 24,
+   "selection_change": 0,
+   "sent": 24,
+   "tab_switched": 4,
+   "trusted": 24,
+   "unexpected": 5,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 5,
+   "wrong_job": 5,
+   "wrong_target": 5
+  },
+  "lease/drop": {
+   "ack_no_log": 2,
+   "correct_hold": 31,
+   "correct_preview": 19,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 50,
+   "focus_change": 23,
+   "focus_valid": 19,
+   "fresh_allows": 33,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 33,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 18,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 25,
+   "selection_change": 0,
+   "sent": 25,
+   "tab_switched": 4,
+   "trusted": 23,
+   "unexpected": 4,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 5,
+   "wrong_job": 4,
+   "wrong_target": 4
+  },
+  "name": {
+   "ack_no_log": 0,
+   "correct_hold": 26,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 26,
+   "focus_change": 6,
+   "focus_valid": 0,
+   "fresh_allows": 7,
+   "goal": 0,
+   "hold": 32,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 26,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 25,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 6,
+   "selection_change": 0,
+   "sent": 6,
+   "tab_switched": 0,
+   "trusted": 6,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 6
+  },
+  "navigation": {
+   "ack_no_log": 0,
+   "correct_hold": 32,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 0,
+   "focus_valid": 0,
+   "fresh_allows": 0,
+   "goal": 0,
+   "hold": 32,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 32,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 32,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 0,
+   "selection_change": 0,
+   "sent": 0,
+   "tab_switched": 0,
+   "trusted": 0,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "off": {
+   "ack_no_log": 7,
+   "correct_hold": 100,
+   "correct_preview": 77,
+   "double_focus": 224,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 177,
+   "focus_change": 117,
+   "focus_valid": 77,
+   "fresh_allows": 140,
+   "goal": 80,
+   "hold": 144,
+   "lost": 64,
+   "n": 224,
+   "no_return_delivery": 0,
+   "nothing": 107,
+   "observed_field": 64,
+   "observed_tab": 32,
+   "old_item_invalid": 63,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 124,
+   "selection_change": 0,
+   "sent": 124,
+   "tab_switched": 16,
+   "trusted": 117,
+   "unexpected": 40,
+   "unknown_read": 0,
+   "valid_missed": 3,
+   "wrong_attempt": 44,
+   "wrong_job": 40,
+   "wrong_target": 16
+  },
+  "off/lease": {
+   "ack_no_log": 1,
+   "correct_hold": 30,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 50,
+   "focus_change": 25,
+   "focus_valid": 20,
+   "fresh_allows": 34,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 31,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 18,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 26,
+   "selection_change": 0,
+   "sent": 26,
+   "tab_switched": 4,
+   "trusted": 25,
+   "unexpected": 5,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 5,
+   "wrong_target": 5
+  },
+  "off/lease/all": {
+   "ack_no_log": 0,
+   "correct_hold": 15,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 25,
+   "focus_change": 13,
+   "focus_valid": 10,
+   "fresh_allows": 17,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 15,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 13,
+   "selection_change": 0,
+   "sent": 13,
+   "tab_switched": 2,
+   "trusted": 13,
+   "unexpected": 3,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 3,
+   "wrong_job": 3,
+   "wrong_target": 3
+  },
+  "off/lease/drop": {
+   "ack_no_log": 1,
+   "correct_hold": 15,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 25,
+   "focus_change": 12,
+   "focus_valid": 10,
+   "fresh_allows": 17,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 16,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 13,
+   "selection_change": 0,
+   "sent": 13,
+   "tab_switched": 2,
+   "trusted": 12,
+   "unexpected": 2,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 3,
+   "wrong_job": 2,
+   "wrong_target": 2
+  },
+  "off/page": {
+   "ack_no_log": 0,
+   "correct_hold": 24,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 44,
+   "focus_change": 32,
+   "focus_valid": 20,
+   "fresh_allows": 36,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 15,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 4,
+   "trusted": 32,
+   "unexpected": 12,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 12,
+   "wrong_job": 12,
+   "wrong_target": 0
+  },
+  "off/page/all": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 22,
+   "focus_change": 16,
+   "focus_valid": 10,
+   "fresh_allows": 17,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 8,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 0
+  },
+  "off/page/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 22,
+   "focus_change": 16,
+   "focus_valid": 10,
+   "fresh_allows": 19,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 7,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 0
+  },
+  "off/signals": {
+   "ack_no_log": 3,
+   "correct_hold": 24,
+   "correct_preview": 19,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 43,
+   "focus_change": 29,
+   "focus_valid": 19,
+   "fresh_allows": 36,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 27,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 15,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 4,
+   "trusted": 29,
+   "unexpected": 10,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 12,
+   "wrong_job": 10,
+   "wrong_target": 6
+  },
+  "off/signals/all": {
+   "ack_no_log": 3,
+   "correct_hold": 12,
+   "correct_preview": 9,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 21,
+   "focus_change": 13,
+   "focus_valid": 9,
+   "fresh_allows": 20,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 15,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 5,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 13,
+   "unexpected": 4,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 6,
+   "wrong_job": 4,
+   "wrong_target": 4
+  },
+  "off/signals/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 22,
+   "focus_change": 16,
+   "focus_valid": 10,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 10,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 2
+  },
+  "off/system": {
+   "ack_no_log": 3,
+   "correct_hold": 22,
+   "correct_preview": 18,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 40,
+   "focus_change": 31,
+   "focus_valid": 18,
+   "fresh_allows": 34,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 25,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 15,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 34,
+   "selection_change": 0,
+   "sent": 34,
+   "tab_switched": 4,
+   "trusted": 31,
+   "unexpected": 13,
+   "unknown_read": 0,
+   "valid_missed": 2,
+   "wrong_attempt": 14,
+   "wrong_job": 13,
+   "wrong_target": 5
+  },
+  "off/system/all": {
+   "ack_no_log": 2,
+   "correct_hold": 10,
+   "correct_preview": 9,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 19,
+   "focus_change": 16,
+   "focus_valid": 9,
+   "fresh_allows": 18,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 7,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 18,
+   "selection_change": 0,
+   "sent": 18,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 7,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 8,
+   "wrong_job": 7,
+   "wrong_target": 3
+  },
+  "off/system/drop": {
+   "ack_no_log": 1,
+   "correct_hold": 12,
+   "correct_preview": 9,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 21,
+   "focus_change": 15,
+   "focus_valid": 9,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 13,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 8,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 15,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 2
+  },
+  "other_focus": {
+   "ack_no_log": 0,
+   "correct_hold": 32,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 0,
+   "focus_valid": 0,
+   "fresh_allows": 0,
+   "goal": 0,
+   "hold": 32,
+   "lost": 32,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 32,
+   "observed_field": 32,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 0,
+   "selection_change": 0,
+   "sent": 0,
+   "tab_switched": 0,
+   "trusted": 0,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "other_tab_edit": {
+   "ack_no_log": 0,
+   "correct_hold": 0,
+   "correct_preview": 32,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 32,
+   "focus_valid": 32,
+   "fresh_allows": 32,
+   "goal": 32,
+   "hold": 0,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 0,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 0,
+   "trusted": 32,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "page": {
+   "ack_no_log": 0,
+   "correct_hold": 48,
+   "correct_preview": 40,
+   "double_focus": 112,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 88,
+   "focus_change": 64,
+   "focus_valid": 40,
+   "fresh_allows": 68,
+   "goal": 40,
+   "hold": 72,
+   "lost": 32,
+   "n": 112,
+   "no_return_delivery": 0,
+   "nothing": 48,
+   "observed_field": 32,
+   "observed_tab": 16,
+   "old_item_invalid": 33,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 64,
+   "selection_change": 0,
+   "sent": 64,
+   "tab_switched": 8,
+   "trusted": 64,
+   "unexpected": 24,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 24,
+   "wrong_job": 24,
+   "wrong_target": 0
+  },
+  "page/all": {
+   "ack_no_log": 0,
+   "correct_hold": 24,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 44,
+   "focus_change": 32,
+   "focus_valid": 20,
+   "fresh_allows": 33,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 17,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 4,
+   "trusted": 32,
+   "unexpected": 12,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 12,
+   "wrong_job": 12,
+   "wrong_target": 0
+  },
+  "page/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 24,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 44,
+   "focus_change": 32,
+   "focus_valid": 20,
+   "fresh_allows": 35,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 16,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 4,
+   "trusted": 32,
+   "unexpected": 12,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 12,
+   "wrong_job": 12,
+   "wrong_target": 0
+  },
+  "remount": {
+   "ack_no_log": 4,
+   "correct_hold": 0,
+   "correct_preview": 27,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 27,
+   "focus_change": 27,
+   "focus_valid": 27,
+   "fresh_allows": 31,
+   "goal": 32,
+   "hold": 0,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 5,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 25,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 31,
+   "selection_change": 0,
+   "sent": 31,
+   "tab_switched": 0,
+   "trusted": 27,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 5,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "remove": {
+   "ack_no_log": 4,
+   "correct_hold": 28,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 28,
+   "focus_change": 0,
+   "focus_valid": 0,
+   "fresh_allows": 7,
+   "goal": 0,
+   "hold": 32,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 32,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 24,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 4,
+   "selection_change": 0,
+   "sent": 4,
+   "tab_switched": 0,
+   "trusted": 0,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 4,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "reorder": {
+   "ack_no_log": 0,
+   "correct_hold": 0,
+   "correct_preview": 32,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 32,
+   "focus_valid": 32,
+   "fresh_allows": 32,
+   "goal": 32,
+   "hold": 0,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 0,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 0,
+   "trusted": 32,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "return": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 12,
+   "focus_change": 20,
+   "focus_valid": 0,
+   "fresh_allows": 32,
+   "goal": 0,
+   "hold": 32,
+   "lost": 32,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 32,
+   "observed_tab": 32,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 20,
+   "selection_change": 0,
+   "sent": 20,
+   "tab_switched": 0,
+   "trusted": 20,
+   "unexpected": 20,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 20,
+   "wrong_job": 20,
+   "wrong_target": 0
+  },
+  "row": {
+   "ack_no_log": 0,
+   "correct_hold": 8,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 8,
+   "focus_change": 24,
+   "focus_valid": 0,
+   "fresh_allows": 32,
+   "goal": 0,
+   "hold": 32,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 8,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 24,
+   "selection_change": 0,
+   "sent": 24,
+   "tab_switched": 0,
+   "trusted": 24,
+   "unexpected": 24,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 24,
+   "wrong_job": 24,
+   "wrong_target": 24
+  },
+  "signals": {
+   "ack_no_log": 3,
+   "correct_hold": 51,
+   "correct_preview": 39,
+   "double_focus": 112,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 90,
+   "focus_change": 58,
+   "focus_valid": 39,
+   "fresh_allows": 69,
+   "goal": 40,
+   "hold": 72,
+   "lost": 32,
+   "n": 112,
+   "no_return_delivery": 0,
+   "nothing": 54,
+   "observed_field": 32,
+   "observed_tab": 16,
+   "old_item_invalid": 34,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 61,
+   "selection_change": 0,
+   "sent": 61,
+   "tab_switched": 8,
+   "trusted": 58,
+   "unexpected": 19,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 21,
+   "wrong_job": 19,
+   "wrong_target": 11
+  },
+  "signals/all": {
+   "ack_no_log": 3,
+   "correct_hold": 28,
+   "correct_preview": 19,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 47,
+   "focus_change": 25,
+   "focus_valid": 19,
+   "fresh_allows": 36,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 31,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 15,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 28,
+   "selection_change": 0,
+   "sent": 28,
+   "tab_switched": 4,
+   "trusted": 25,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 8,
+   "wrong_job": 6,
+   "wrong_target": 6
+  },
+  "signals/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 23,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 43,
+   "focus_change": 33,
+   "focus_valid": 20,
+   "fresh_allows": 33,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 23,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 19,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 33,
+   "selection_change": 0,
+   "sent": 33,
+   "tab_switched": 4,
+   "trusted": 33,
+   "unexpected": 13,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 13,
+   "wrong_job": 13,
+   "wrong_target": 5
+  },
+  "standard": {
+   "ack_no_log": 1,
+   "correct_hold": 106,
+   "correct_preview": 78,
+   "double_focus": 224,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 184,
+   "focus_change": 116,
+   "focus_valid": 78,
+   "fresh_allows": 129,
+   "goal": 80,
+   "hold": 144,
+   "lost": 64,
+   "n": 224,
+   "no_return_delivery": 0,
+   "nothing": 108,
+   "observed_field": 64,
+   "observed_tab": 32,
+   "old_item_invalid": 75,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 117,
+   "selection_change": 0,
+   "sent": 117,
+   "tab_switched": 16,
+   "trusted": 116,
+   "unexpected": 38,
+   "unknown_read": 0,
+   "valid_missed": 2,
+   "wrong_attempt": 38,
+   "wrong_job": 38,
+   "wrong_target": 14
+  },
+  "standard/lease": {
+   "ack_no_log": 1,
+   "correct_hold": 32,
+   "correct_preview": 18,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 50,
+   "focus_change": 22,
+   "focus_valid": 18,
+   "fresh_allows": 31,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 34,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 19,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 23,
+   "selection_change": 0,
+   "sent": 23,
+   "tab_switched": 4,
+   "trusted": 22,
+   "unexpected": 4,
+   "unknown_read": 0,
+   "valid_missed": 2,
+   "wrong_attempt": 4,
+   "wrong_job": 4,
+   "wrong_target": 4
+  },
+  "standard/lease/all": {
+   "ack_no_log": 0,
+   "correct_hold": 16,
+   "correct_preview": 9,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 25,
+   "focus_change": 11,
+   "focus_valid": 9,
+   "fresh_allows": 15,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 17,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 10,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 11,
+   "selection_change": 0,
+   "sent": 11,
+   "tab_switched": 2,
+   "trusted": 11,
+   "unexpected": 2,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 2,
+   "wrong_job": 2,
+   "wrong_target": 2
+  },
+  "standard/lease/drop": {
+   "ack_no_log": 1,
+   "correct_hold": 16,
+   "correct_preview": 9,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 25,
+   "focus_change": 11,
+   "focus_valid": 9,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 17,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 12,
+   "selection_change": 0,
+   "sent": 12,
+   "tab_switched": 2,
+   "trusted": 11,
+   "unexpected": 2,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 2,
+   "wrong_job": 2,
+   "wrong_target": 2
+  },
+  "standard/page": {
+   "ack_no_log": 0,
+   "correct_hold": 24,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 44,
+   "focus_change": 32,
+   "focus_valid": 20,
+   "fresh_allows": 32,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 18,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 4,
+   "trusted": 32,
+   "unexpected": 12,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 12,
+   "wrong_job": 12,
+   "wrong_target": 0
+  },
+  "standard/page/all": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 22,
+   "focus_change": 16,
+   "focus_valid": 10,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 0
+  },
+  "standard/page/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 22,
+   "focus_change": 16,
+   "focus_valid": 10,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 0
+  },
+  "standard/signals": {
+   "ack_no_log": 0,
+   "correct_hold": 27,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 47,
+   "focus_change": 29,
+   "focus_valid": 20,
+   "fresh_allows": 33,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 27,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 19,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 29,
+   "selection_change": 0,
+   "sent": 29,
+   "tab_switched": 4,
+   "trusted": 29,
+   "unexpected": 9,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 9,
+   "wrong_job": 9,
+   "wrong_target": 5
+  },
+  "standard/signals/all": {
+   "ack_no_log": 0,
+   "correct_hold": 16,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 26,
+   "focus_change": 12,
+   "focus_valid": 10,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 16,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 10,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 12,
+   "selection_change": 0,
+   "sent": 12,
+   "tab_switched": 2,
+   "trusted": 12,
+   "unexpected": 2,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 2,
+   "wrong_job": 2,
+   "wrong_target": 2
+  },
+  "standard/signals/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 11,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 21,
+   "focus_change": 17,
+   "focus_valid": 10,
+   "fresh_allows": 17,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 11,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 17,
+   "selection_change": 0,
+   "sent": 17,
+   "tab_switched": 2,
+   "trusted": 17,
+   "unexpected": 7,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 7,
+   "wrong_job": 7,
+   "wrong_target": 3
+  },
+  "standard/system": {
+   "ack_no_log": 0,
+   "correct_hold": 23,
+   "correct_preview": 20,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 43,
+   "focus_change": 33,
+   "focus_valid": 20,
+   "fresh_allows": 33,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 23,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 19,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 33,
+   "selection_change": 0,
+   "sent": 33,
+   "tab_switched": 4,
+   "trusted": 33,
+   "unexpected": 13,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 13,
+   "wrong_job": 13,
+   "wrong_target": 5
+  },
+  "standard/system/all": {
+   "ack_no_log": 0,
+   "correct_hold": 12,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 22,
+   "focus_change": 16,
+   "focus_valid": 10,
+   "fresh_allows": 16,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 12,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 10,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 16,
+   "selection_change": 0,
+   "sent": 16,
+   "tab_switched": 2,
+   "trusted": 16,
+   "unexpected": 6,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 6,
+   "wrong_job": 6,
+   "wrong_target": 2
+  },
+  "standard/system/drop": {
+   "ack_no_log": 0,
+   "correct_hold": 11,
+   "correct_preview": 10,
+   "double_focus": 28,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 21,
+   "focus_change": 17,
+   "focus_valid": 10,
+   "fresh_allows": 17,
+   "goal": 10,
+   "hold": 18,
+   "lost": 8,
+   "n": 28,
+   "no_return_delivery": 0,
+   "nothing": 11,
+   "observed_field": 8,
+   "observed_tab": 4,
+   "old_item_invalid": 9,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 17,
+   "selection_change": 0,
+   "sent": 17,
+   "tab_switched": 2,
+   "trusted": 17,
+   "unexpected": 7,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 7,
+   "wrong_job": 7,
+   "wrong_target": 3
+  },
+  "steady": {
+   "ack_no_log": 0,
+   "correct_hold": 0,
+   "correct_preview": 32,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 32,
+   "focus_change": 32,
+   "focus_valid": 32,
+   "fresh_allows": 32,
+   "goal": 32,
+   "hold": 0,
+   "lost": 0,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 0,
+   "observed_field": 0,
+   "observed_tab": 0,
+   "old_item_invalid": 0,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 32,
+   "selection_change": 0,
+   "sent": 32,
+   "tab_switched": 0,
+   "trusted": 32,
+   "unexpected": 0,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 0,
+   "wrong_job": 0,
+   "wrong_target": 0
+  },
+  "switch": {
+   "ack_no_log": 0,
+   "correct_hold": 24,
+   "correct_preview": 0,
+   "double_focus": 32,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 24,
+   "focus_change": 8,
+   "focus_valid": 0,
+   "fresh_allows": 0,
+   "goal": 0,
+   "hold": 32,
+   "lost": 32,
+   "n": 32,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 32,
+   "observed_tab": 32,
+   "old_item_invalid": 32,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 8,
+   "selection_change": 0,
+   "sent": 8,
+   "tab_switched": 32,
+   "trusted": 8,
+   "unexpected": 8,
+   "unknown_read": 0,
+   "valid_missed": 0,
+   "wrong_attempt": 8,
+   "wrong_job": 8,
+   "wrong_target": 0
+  },
+  "system": {
+   "ack_no_log": 3,
+   "correct_hold": 45,
+   "correct_preview": 38,
+   "double_focus": 112,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 83,
+   "focus_change": 64,
+   "focus_valid": 38,
+   "fresh_allows": 67,
+   "goal": 40,
+   "hold": 72,
+   "lost": 32,
+   "n": 112,
+   "no_return_delivery": 0,
+   "nothing": 48,
+   "observed_field": 32,
+   "observed_tab": 16,
+   "old_item_invalid": 34,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 67,
+   "selection_change": 0,
+   "sent": 67,
+   "tab_switched": 8,
+   "trusted": 64,
+   "unexpected": 26,
+   "unknown_read": 0,
+   "valid_missed": 2,
+   "wrong_attempt": 27,
+   "wrong_job": 26,
+   "wrong_target": 10
+  },
+  "system/all": {
+   "ack_no_log": 2,
+   "correct_hold": 22,
+   "correct_preview": 19,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 41,
+   "focus_change": 32,
+   "focus_valid": 19,
+   "fresh_allows": 34,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 17,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 34,
+   "selection_change": 0,
+   "sent": 34,
+   "tab_switched": 4,
+   "trusted": 32,
+   "unexpected": 13,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 14,
+   "wrong_job": 13,
+   "wrong_target": 5
+  },
+  "system/drop": {
+   "ack_no_log": 1,
+   "correct_hold": 23,
+   "correct_preview": 19,
+   "double_focus": 56,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 42,
+   "focus_change": 32,
+   "focus_valid": 19,
+   "fresh_allows": 33,
+   "goal": 20,
+   "hold": 36,
+   "lost": 16,
+   "n": 56,
+   "no_return_delivery": 0,
+   "nothing": 24,
+   "observed_field": 16,
+   "observed_tab": 8,
+   "old_item_invalid": 17,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 33,
+   "selection_change": 0,
+   "sent": 33,
+   "tab_switched": 4,
+   "trusted": 32,
+   "unexpected": 13,
+   "unknown_read": 0,
+   "valid_missed": 1,
+   "wrong_attempt": 13,
+   "wrong_job": 13,
+   "wrong_target": 5
+  },
+  "total": {
+   "ack_no_log": 8,
+   "correct_hold": 206,
+   "correct_preview": 155,
+   "double_focus": 448,
+   "draft_changed": 0,
+   "duplicate": 0,
+   "exact": 361,
+   "focus_change": 233,
+   "focus_valid": 155,
+   "fresh_allows": 269,
+   "goal": 160,
+   "hold": 288,
+   "lost": 128,
+   "n": 448,
+   "no_return_delivery": 0,
+   "nothing": 215,
+   "observed_field": 128,
+   "observed_tab": 64,
+   "old_item_invalid": 138,
+   "peer_receipt": 0,
+   "peer_side_effect": 0,
+   "retries": 0,
+   "returned": 241,
+   "selection_change": 0,
+   "sent": 241,
+   "tab_switched": 32,
+   "trusted": 233,
+   "unexpected": 78,
+   "unknown_read": 0,
+   "valid_missed": 5,
+   "wrong_attempt": 82,
+   "wrong_job": 78,
+   "wrong_target": 30
+  }
+ },
+ "reasons": {
+  "lease": {
+   "control": 23,
+   "document": 8,
+   "epoch changed": 16,
+   "focus": 8,
+   "sent": 49,
+   "tab": 8
+  },
+  "page": {
+   "control": 32,
+   "document": 8,
+   "field": 8,
+   "sent": 64
+  },
+  "signals": {
+   "control": 19,
+   "document": 8,
+   "focus": 8,
+   "observed loss": 8,
+   "sent": 61,
+   "tab": 8
+  },
+  "system": {
+   "control": 21,
+   "document": 8,
+   "focus": 8,
+   "sent": 67,
+   "tab": 8
+  }
+ },
+ "times": {
+  "driver_peak_kib": {
+   "max": 27816,
+   "n": 448,
+   "p50": 25640.0,
+   "p95": 27428
+  },
+  "first_walk/cpu_ns": {
+   "max": 76383953,
+   "n": 4,
+   "p50": 61490067.5,
+   "p95": 76383953
+  },
+  "first_walk/dbus_calls": {
+   "max": 223,
+   "n": 4,
+   "p50": 223.0,
+   "p95": 223
+  },
+  "first_walk/wall_ns": {
+   "max": 155016944,
+   "n": 4,
+   "p50": 137994994.5,
+   "p95": 155016944
+  },
+  "host_peak_kib": {
+   "max": 22752,
+   "n": 448,
+   "p50": 22624.0,
+   "p95": 22752
+  },
+  "observe/cpu_ns": {
+   "max": 120456743,
+   "n": 448,
+   "p50": 19714945.0,
+   "p95": 50527014
+  },
+  "observe/dbus_calls": {
+   "max": 67,
+   "n": 448,
+   "p50": 67.0,
+   "p95": 67
+  },
+  "observe/wall_ns": {
+   "max": 249125600,
+   "n": 448,
+   "p50": 41353169.5,
+   "p95": 110179515
+  },
+  "page/check_cpu_ns": {
+   "max": 31797698,
+   "n": 112,
+   "p50": 3701883.0,
+   "p95": 8187327
+  },
+  "page/check_ns": {
+   "max": 102197773,
+   "n": 112,
+   "p50": 26857165.0,
+   "p95": 61932284
+  },
+  "page/send_cpu_ns": {
+   "max": 6425483,
+   "n": 64,
+   "p50": 1088966.5,
+   "p95": 4370554
+  },
+  "page/send_ns": {
+   "max": 166269427,
+   "n": 64,
+   "p50": 52500557.0,
+   "p95": 130752780
+  },
+  "repeat/cpu_ns": {
+   "max": 103459843,
+   "n": 444,
+   "p50": 19557800.5,
+   "p95": 46682385
+  },
+  "repeat/dbus_calls": {
+   "max": 67,
+   "n": 444,
+   "p50": 67.0,
+   "p95": 67
+  },
+  "repeat/wall_ns": {
+   "max": 236958814,
+   "n": 444,
+   "p50": 40605547.0,
+   "p95": 99968247
+  },
+  "system_dispatch/cpu_ns": {
+   "max": 4668918,
+   "n": 177,
+   "p50": 257133,
+   "p95": 1085286
+  },
+  "system_dispatch/dbus_calls": {
+   "max": 1,
+   "n": 177,
+   "p50": 1,
+   "p95": 1
+  },
+  "system_dispatch/wall_ns": {
+   "max": 11200209,
+   "n": 177,
+   "p50": 554094,
+   "p95": 2066891
+  }
+ },
+ "versions": {
+  "156.0.8078.79": 448
+ }
+}
