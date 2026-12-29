@@ -1,0 +1,1 @@
+{"arch":"x86_64","available_cores":5,"blocks":22,"cpu":"AMD EPYC 9V74 80-Core Processor","kernel":"6.18.64","primed":3,"python":"3.12.14","rss_kib":["VmRSS","VmHWM","ru_maxrss"],"system":"Linux","times":"ns","worker_cores":1}
