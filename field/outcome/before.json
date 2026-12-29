@@ -1,0 +1,144 @@
+{
+  "none": {
+    "archives": 1,
+    "notes": 1,
+    "acknowledged": null,
+    "at_cancel": {},
+    "end": "done",
+    "after": {
+      "archive": "proven",
+      "save": "proven"
+    },
+    "narrating": [
+      "Done."
+    ]
+  },
+  "found": {
+    "archives": 0,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {},
+    "end": "cancelled",
+    "after": {},
+    "narrating": [
+      "I found 2. Which one?"
+    ]
+  },
+  "before_archive": {
+    "archives": 0,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {},
+    "end": "cancelled",
+    "after": {},
+    "narrating": [
+      "Cancelled."
+    ]
+  },
+  "sending_archive": {
+    "archives": 1,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {
+      "archive": "sent"
+    },
+    "end": "cancelled",
+    "after": {
+      "archive": "proven"
+    },
+    "narrating": [
+      "Cancelled."
+    ]
+  },
+  "pressing": {
+    "archives": 1,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {
+      "archive": "sent"
+    },
+    "end": "cancelled",
+    "after": {
+      "archive": "proven"
+    },
+    "narrating": [
+      "Cancelled."
+    ]
+  },
+  "after_archive": {
+    "archives": 1,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {
+      "archive": "sent"
+    },
+    "end": "cancelled",
+    "after": {
+      "archive": "proven"
+    },
+    "narrating": [
+      "Cancelled."
+    ]
+  },
+  "before_save": {
+    "archives": 1,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {
+      "archive": "proven"
+    },
+    "end": "cancelled",
+    "after": {
+      "archive": "proven"
+    },
+    "narrating": [
+      "Cancelled."
+    ]
+  },
+  "inside_save": {
+    "archives": 1,
+    "notes": 1,
+    "acknowledged": true,
+    "at_cancel": {
+      "archive": "proven"
+    },
+    "end": "cancelled",
+    "after": {
+      "archive": "proven",
+      "save": "proven"
+    },
+    "narrating": [
+      "Done."
+    ]
+  },
+  "after_save": {
+    "archives": 1,
+    "notes": 1,
+    "acknowledged": true,
+    "at_cancel": {
+      "archive": "proven"
+    },
+    "end": "cancelled",
+    "after": {
+      "archive": "proven",
+      "save": "proven"
+    },
+    "narrating": [
+      "Done."
+    ]
+  },
+  "late": {
+    "archives": 1,
+    "notes": 1,
+    "acknowledged": false,
+    "at_cancel": {},
+    "end": "done",
+    "after": {
+      "archive": "proven",
+      "save": "proven"
+    },
+    "narrating": [
+      "Done."
+    ]
+  }
+}
