@@ -1,0 +1,7 @@
+# Is a full accessibility tree also an event subscription?
+
+The first reader saw no `Accessibility.nodesUpdated` within 350 ms, including obvious text changes. This could be the subscription shape. It does not show that Chromium has no useful events. Keep those records.
+
+Replay the six existing benign synthetic changes. Use a new page and CDP session for each. Compare full tree alone, direct partial requests, node-and-ancestor requests and an explicit root and child walk. Keep the same initial full read for the ground truth. Also enable CSS event delivery. Use three repeats per subscription and change in rotated order. Subscribe before the controlled change. Record which target requests were actually made, in-scope events by 350 and 1,000 ms, page events, stylesheet notifications, DOM mutations, elapsed collection time, the backend identity and final semantic state. Check all methods against the same final facts. Keep any unsupported path in the results with its error. Wait until the second window on every arm, with no direct post-change evidence read before both cutoffs.
+
+Measure omissions, the number of final-state rereads and the number of CDP setup calls for each route. Distinguish true final drift from a transient label which returned or an unrelated edit. Keep this separate from native accessibility, broad event delivery guarantees or any browser action. An apparently perfect event combination in these schedules is still a hint. Drop signals deliberately to test whether a final dependency read covers the loss.

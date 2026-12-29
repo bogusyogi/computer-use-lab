@@ -1,0 +1,125 @@
+{
+ "chromium": "156.0.8078.79",
+ "counts": {
+  "aria": {
+   "ax": 0,
+   "changed": 4,
+   "changed_bindings": 4,
+   "changed_identity": 0,
+   "changed_names": 4,
+   "dom": 4,
+   "n": 4,
+   "page_ax": 0
+  },
+  "bounce": {
+   "ax": 0,
+   "changed": 0,
+   "changed_bindings": 0,
+   "changed_identity": 0,
+   "changed_names": 0,
+   "dom": 4,
+   "n": 4,
+   "page_ax": 0
+  },
+  "css": {
+   "ax": 0,
+   "changed": 4,
+   "changed_bindings": 12,
+   "changed_identity": 0,
+   "changed_names": 12,
+   "dom": 0,
+   "n": 4,
+   "page_ax": 0
+  },
+  "replace": {
+   "ax": 0,
+   "changed": 4,
+   "changed_bindings": 4,
+   "changed_identity": 4,
+   "changed_names": 0,
+   "dom": 4,
+   "n": 4,
+   "page_ax": 0
+  },
+  "text": {
+   "ax": 0,
+   "changed": 4,
+   "changed_bindings": 4,
+   "changed_identity": 0,
+   "changed_names": 4,
+   "dom": 4,
+   "n": 4,
+   "page_ax": 0
+  },
+  "unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "changed_bindings": 0,
+   "changed_identity": 0,
+   "changed_names": 0,
+   "dom": 4,
+   "n": 4,
+   "page_ax": 0
+  }
+ },
+ "derived_after": [
+  "228 label",
+  "228 label",
+  "228 label"
+ ],
+ "derived_before": [
+  "5051 label",
+  "5051 label",
+  "5051 label"
+ ],
+ "routes": {
+  "always": {
+   "bindings_missed": 0,
+   "changed": 16,
+   "n": 24,
+   "refresh": 24,
+   "unnecessary_final": 8,
+   "unobserved": 0
+  },
+  "dom": {
+   "bindings_missed": 12,
+   "changed": 16,
+   "n": 24,
+   "refresh": 20,
+   "unnecessary_final": 8,
+   "unobserved": 4
+  },
+  "dropped": {
+   "bindings_missed": 24,
+   "changed": 16,
+   "n": 24,
+   "refresh": 0,
+   "unnecessary_final": 0,
+   "unobserved": 16
+  },
+  "either": {
+   "bindings_missed": 12,
+   "changed": 16,
+   "n": 24,
+   "refresh": 20,
+   "unnecessary_final": 8,
+   "unobserved": 4
+  },
+  "event": {
+   "bindings_missed": 24,
+   "changed": 16,
+   "n": 24,
+   "refresh": 0,
+   "unnecessary_final": 0,
+   "unobserved": 16
+  },
+  "reuse": {
+   "bindings_missed": 24,
+   "changed": 16,
+   "n": 24,
+   "refresh": 0,
+   "unnecessary_final": 0,
+   "unobserved": 16
+  }
+ }
+}
