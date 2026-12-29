@@ -1,0 +1,11 @@
+# Can a small local model usefully check a rule?
+
+Retrospective comparison after seeing the published headlines, the 4B results, the relation study and the three public pointing sets. These results are historical predictions. There is no inference, no new sealed data, no new prompts, no training and no action. The comparison is distinct from open-ended planning.
+
+For each set separately, join all nine archived arms by ID, requested text and expected choice. Retain the prediction from each saved model alone and its own archived hybrid. Use the existing public question labels, keep the original 4B comparison and show both the historical and current rule versions. The historical quantization differs. Avoid rankings of model families.
+
+**Additional uses of each saved model.** Compare an exact match requirement with the current deterministic rule, and with its frozen relation overlay. If the exact choice differs, request clarification. Measure unanimous agreement between the current rule and all four standalone models too. Use these as permission-free analytical comparisons only. Count gains and new errors by ID relative to current rules. Retain unknown or invalid outputs separately. Treat an invented out-of-range choice as wrong, never as a clarification.
+
+**Question cost.** For each arm count exact, unnecessary clarifications, wrong targets, guesses on ambiguous requests, wrong when undo is explicitly unavailable, and the number of saved errors shared with the current rule. At costs of one, five and twenty unnecessary questions per wrong selection or guess, report total loss. For cases where a stricter arm saves wrong actions but asks more, give the break-even cost. Do not infer personal preferences from a hypothetical price.
+
+Primary diagnostic is point3 with the other sets for context. It was reserved for the earlier rule development and is now disclosed. Report the number of cases where every standalone model agrees with an incorrect rule, where the rule is wrong but a model has the answer, and where no recorded choice offers the right answer. A correct model among four is an optimistic ceiling. It cannot be selected using the answer key in operation. If one arm dominates on a disclosed set, require a fresh independent workload before recommending adoption.
