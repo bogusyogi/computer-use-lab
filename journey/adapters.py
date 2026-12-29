@@ -136,6 +136,10 @@ class Tab:
         c=s.page.context.new_cdp_session(s.page)
         try:return c.send('Page.getNavigationHistory')
         finally:c.detach()
+    def reattach_after_history(s):
+        s.play.stop()
+        try:s.attach(s.id,strict=True)
+        except navigation.Hold as e:raise RuntimeError('lost tab after navigation') from e
     def history(s,by,route=None):
         """Use browser history IDs, including when the browser restores a cached page."""
         c=s.page.context.new_cdp_session(s.page)
@@ -150,9 +154,7 @@ class Tab:
                 if time.time()>end:raise RuntimeError('the browser did not go there')
                 time.sleep(.03)
         finally:c.detach()
-        s.play.stop()
-        try:s.attach(s.id,strict=True)
-        except navigation.Hold as e:raise RuntimeError('lost tab after navigation') from e
+        s.reattach_after_history()
         s.page.wait_for_load_state('domcontentloaded')
         if s.page.url!=want:raise RuntimeError('unexpected history destination')
         return want
