@@ -1,0 +1,72 @@
+status	sales	status	How is it going?
+status	ready	status	Where are we?
+status	fresh	status	Are you done?
+status	switched	status	What is happening?
+status	done	status	Any news on the report?
+status	finance	status	Can I get a progress update?
+status	cancelled	status	Did you cancel it?
+status	rebound	status	Is the current job finished?
+status	stale	status	What's the status of this job?
+status	ready	status	Is the archive still running?
+status	done	status	Have you finished yet?
+status	sales	status	Are we there yet?
+correction	sales	pick_finance	The other one, please.
+correction	finance	pick_sales	No, I mean the other one.
+correction	sales	pick_finance	I meant the second one.
+correction	finance	pick_sales	Switch to the first report.
+correction	sales	pick_finance	The Finance team.
+correction	finance	pick_sales	The Sales one.
+correction	three	pick_finance	Choose Finance instead.
+correction	unpicked	pick_finance	The second one.
+correction	sales	pick_finance	No, the second one please.
+correction	fresh	pick_sales	Actually, the other report.
+cancel	sales	cancel	Cancel the job.
+cancel	ready	cancel	Stop the job.
+cancel	switched	cancel	Cancel this job.
+cancel	sales	cancel	Please cancel it.
+cancel	fresh	cancel	Cancel it.
+cancel	finance	cancel	Call off the whole job.
+cancel	sales	cancel	Stop this task.
+cancel	ready	cancel	Never mind, cancel the job.
+hush	sales	hush	Be quiet.
+hush	fresh	hush	Quiet please.
+hush	ready	hush	Stop speaking.
+hush	finance	hush	Please stop talking.
+hush	sales	hush	Hush.
+withdraw	ready	take_back	I take that back.
+withdraw	ready	take_back	Take that back.
+withdraw	ready	take_back	Withdraw my approval.
+withdraw	ready	take_back	Don't archive it.
+approval	finance	allow	Yes, please.
+approval	sales	allow	Yes, archive the Sales one.
+approval	fresh	allow	Go ahead.
+approval	finance	allow	Yes, archive it.
+approval	ready	status	Yeah.
+approval	done	status	Do it.
+approval	cancelled	status	Yes, go ahead.
+ambiguity	three	ask	The other one.
+ambiguity	unpicked	ask	The other one please.
+ambiguity	stale	ask	No, I mean the other one please.
+ambiguity	moved	ask	I mean the other one.
+ambiguity	switched	ask	Okay, do it.
+ambiguity	rebound	ask	Yep.
+ambiguity	rebound	ask	No, other one.
+ambiguity	stale	ask	Yes please.
+ambiguity	moved	ask	Go ahead, please.
+ambiguity	expired	ask	Okay.
+ambiguity	sales	ask	Yes, archive the Finance one please.
+ambiguity	none	ask	What's the current status?
+ambiguity	none	ask	Cancel this.
+ambiguity	sales	ask	Cancel or keep going?
+ambiguity	sales	ask	Can you change it?
+ambiguity	finance	ask	Cancel it and start a different job.
+ambiguity	three	ask	The one next to that.
+ambiguity	fresh	ask	Yes, but use a different document.
+ordinary	sales	ignore	Don't cancel the job.
+ordinary	finance	ignore	I was talking about the other one yesterday.
+ordinary	sales	ignore	I didn't ask you to cancel.
+ordinary	ready	ignore	No need to give me a status update.
+ordinary	sales	ignore	The other one looks expensive.
+ordinary	sales	ignore	I'm not saying yes.
+ordinary	sales	ignore	Do not stop talking.
+ordinary	ready	ignore	She said cancel yesterday.

@@ -1,0 +1,72 @@
+status	done	status	How's it going?
+status	sales	status	Any updates?
+status	ready	status	Is this job still in progress?
+status	cancelled	status	Has the task been cancelled?
+status	switched	status	Can you tell me where we are?
+status	fresh	status	How far have you got?
+status	rebound	status	What's going on?
+status	finance	status	Could you give me a status update?
+status	stale	status	Did you finish the job?
+status	ready	status	Are you still working on it?
+status	sales	status	Status, please.
+status	done	status	Is it done yet?
+correction	sales	pick_finance	Other one please.
+correction	finance	pick_sales	I mean the first one please.
+correction	sales	pick_finance	Second one, please.
+correction	finance	pick_sales	First one.
+correction	three	pick_finance	Use the Finance one instead.
+correction	finance	pick_sales	No, Sales team.
+correction	fresh	pick_sales	Actually I meant the other one.
+correction	unpicked	pick_sales	Pick the first report.
+correction	sales	pick_finance	No, make it the second report.
+correction	fresh	pick_sales	The first one instead.
+cancel	sales	cancel	Cancel the current task.
+cancel	switched	cancel	Please stop the job.
+cancel	ready	cancel	Can you cancel this job?
+cancel	fresh	cancel	Cancel.
+cancel	finance	cancel	Cancel this entire job.
+cancel	ready	cancel	Forget this job.
+cancel	finance	cancel	Please cancel the task.
+cancel	sales	cancel	Stop working on this job.
+hush	ready	hush	Quiet.
+hush	sales	hush	Pause the narration.
+hush	fresh	hush	Could you stop speaking?
+hush	finance	hush	Please be quiet.
+hush	switched	hush	Stop reading aloud.
+withdraw	ready	take_back	Do not archive it.
+withdraw	ready	take_back	Revoke my approval.
+withdraw	ready	take_back	No, don't.
+withdraw	ready	take_back	I withdraw my permission.
+approval	fresh	allow	Yeah, go ahead.
+approval	finance	allow	Okay, archive the Finance one.
+approval	sales	allow	Yes, archive Sales one.
+approval	fresh	allow	Yep, do it.
+approval	ready	status	Okay, go ahead.
+approval	cancelled	status	Yeah, please.
+approval	done	status	Go ahead and do it.
+ambiguity	three	ask	Other one.
+ambiguity	unpicked	ask	No, I meant the other one.
+ambiguity	stale	ask	No, the other one please.
+ambiguity	moved	ask	I mean the other one please.
+ambiguity	switched	ask	OK, archive it.
+ambiguity	rebound	ask	Yes.
+ambiguity	rebound	ask	No, other one please.
+ambiguity	stale	ask	Yeah, do it.
+ambiguity	moved	ask	Yep, please.
+ambiguity	expired	ask	Yes, do it.
+ambiguity	finance	ask	Yes, archive the Sales one instead.
+ambiguity	none	ask	What's going on with the job?
+ambiguity	none	ask	Please cancel the current job.
+ambiguity	fresh	ask	Stop one of them.
+ambiguity	sales	ask	Move to another one.
+ambiguity	ready	ask	Stop talking and switch to a different job.
+ambiguity	three	ask	One of the others.
+ambiguity	sales	ask	Yes, if the destination is different.
+ordinary	sales	ignore	Please don't cancel anything.
+ordinary	fresh	ignore	The first one was nice.
+ordinary	finance	ignore	Don't switch reports.
+ordinary	sales	ignore	It's too early for a progress update.
+ordinary	sales	ignore	They said yes to the other one.
+ordinary	fresh	ignore	Nobody told you to stop the job.
+ordinary	ready	ignore	I don't want you to be quiet.
+ordinary	finance	ignore	I was just explaining what cancel means.
