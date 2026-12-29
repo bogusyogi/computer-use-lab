@@ -83,8 +83,8 @@ class Child(service.Worker):
         if get(self.wire)=='exit':os._exit(EXIT)
 
 
-def work(db,job,wire):
-    child=Child(db,job)
+def work(db,job,wire,worker_type=Child):
+    child=worker_type(db,job)
     child.wire=wire
     try:child.run()
     finally:
@@ -99,6 +99,8 @@ class Manual(service.Service):
 
 
 class Run:
+    worker_type=Child
+
     def __init__(self,browser,folder,case,repeat):
         self.case=case
         self.fired=False
@@ -156,7 +158,7 @@ class Run:
     def worker(self):
         ctx=mp.get_context('spawn')
         parent,child=ctx.Pipe()
-        p=ctx.Process(target=work,args=(self.q.db,self.job,child))
+        p=ctx.Process(target=work,args=(self.q.db,self.job,child,self.worker_type))
         p.start()
         child.close()
         try:

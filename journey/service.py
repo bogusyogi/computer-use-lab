@@ -319,6 +319,10 @@ class Worker:
     def open_site(s,url):
         from adapters import Site
         return Site(url)
+    def open_document(s,path,base):
+        """Keep the provider choice in the trusted worker, outside the incoming goal."""
+        from adapters import document
+        return document(path,base)
     def own(s,c):
         j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
         if j['epoch']!=s.epoch:raise Lost('another worker has the job')
@@ -398,7 +402,7 @@ class Worker:
             j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
             if j['state'] not in('working','ready') or j['pid']!=os.getpid() and alive(j['pid']):return
             c.execute('update jobs set pid=?,epoch=epoch+1 where id=?',(os.getpid(),s.id));s.epoch=j['epoch']+1
-        from adapters import document,PartialSave
+        from adapters import PartialSave
         g=json.loads(j['goal']);site=None
         try:
             if j['state']=='working':
@@ -482,7 +486,7 @@ class Worker:
                            'weak comparison control, only report state observed')
                     if bound:
                         c.execute('insert or replace into archive_proof values(?,?)',(s.id,operation))
-            doc=document(g['document'],j['base'])
+            doc=s.open_document(g['document'],j['base'])
             s.hook('before_save')
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
