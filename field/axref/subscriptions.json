@@ -1,0 +1,892 @@
+{
+ "details": {
+  "ancestors/1000/aria": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/1000/bounce": {
+   "ax": 3,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/1000/css": {
+   "ax": 3,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/1000/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/1000/text": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/1000/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "ancestors/350/aria": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/350/bounce": {
+   "ax": 3,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/350/css": {
+   "ax": 3,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/350/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/350/text": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "ancestors/350/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "children/1000/aria": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/1000/bounce": {
+   "ax": 3,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/1000/css": {
+   "ax": 3,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 3
+  },
+  "children/1000/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/1000/text": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/1000/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/350/aria": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/350/bounce": {
+   "ax": 3,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/350/css": {
+   "ax": 3,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 3
+  },
+  "children/350/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/350/text": {
+   "ax": 3,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "children/350/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 3
+  },
+  "full/1000/aria": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/1000/bounce": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/1000/css": {
+   "ax": 0,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 0
+  },
+  "full/1000/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/1000/text": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/1000/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/350/aria": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/350/bounce": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/350/css": {
+   "ax": 0,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 0
+  },
+  "full/350/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/350/text": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "full/350/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/1000/aria": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/1000/bounce": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/1000/css": {
+   "ax": 0,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 0
+  },
+  "partial/1000/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/1000/text": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/1000/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/350/aria": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/350/bounce": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/350/css": {
+   "ax": 0,
+   "changed": 3,
+   "css": 3,
+   "dom": 0,
+   "n": 3,
+   "page": 0
+  },
+  "partial/350/replace": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/350/text": {
+   "ax": 0,
+   "changed": 3,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  },
+  "partial/350/unrelated": {
+   "ax": 0,
+   "changed": 0,
+   "css": 0,
+   "dom": 3,
+   "n": 3,
+   "page": 0
+  }
+ },
+ "routes": {
+  "ancestors/1000": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 3,
+    "n": 18,
+    "refresh": 12,
+    "stale": 3,
+    "unchanged_read": 3
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 15,
+    "stale": 0,
+    "unchanged_read": 3
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "ancestors/350": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 3,
+    "n": 18,
+    "refresh": 12,
+    "stale": 3,
+    "unchanged_read": 3
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 15,
+    "stale": 0,
+    "unchanged_read": 3
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "children/1000": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 3,
+    "n": 18,
+    "refresh": 12,
+    "stale": 3,
+    "unchanged_read": 3
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "children/350": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 3,
+    "n": 18,
+    "refresh": 12,
+    "stale": 3,
+    "unchanged_read": 3
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "full/1000": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "full/350": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "partial/1000": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  },
+  "partial/350": {
+   "all_signals": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "ax": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "dom": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_ax": {
+    "missed_objects": 9,
+    "n": 18,
+    "refresh": 15,
+    "stale": 3,
+    "unchanged_read": 6
+   },
+   "dom_css": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   },
+   "dropped": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "page": {
+    "missed_objects": 18,
+    "n": 18,
+    "refresh": 0,
+    "stale": 12,
+    "unchanged_read": 0
+   },
+   "verify": {
+    "missed_objects": 0,
+    "n": 18,
+    "refresh": 18,
+    "stale": 0,
+    "unchanged_read": 6
+   }
+  }
+ },
+ "signatures": {
+  "aria": 1,
+  "bounce": 1,
+  "css": 1,
+  "replace": 1,
+  "text": 1,
+  "unrelated": 1
+ },
+ "stats": {
+  "ancestors": {
+   "calls": 54,
+   "changed": 12,
+   "elapsed_us": 633149,
+   "requested": 54,
+   "runs": 18
+  },
+  "children": {
+   "calls": 216,
+   "changed": 12,
+   "elapsed_us": 2127446,
+   "requested": 54,
+   "runs": 18
+  },
+  "full": {
+   "calls": 0,
+   "changed": 12,
+   "elapsed_us": 200,
+   "requested": 0,
+   "runs": 18
+  },
+  "partial": {
+   "calls": 54,
+   "changed": 12,
+   "elapsed_us": 587265,
+   "requested": 54,
+   "runs": 18
+  }
+ }
+}

@@ -58,6 +58,8 @@ Bind owner and question at speech onset. Preserve a local, independent Stop chan
 
 ## Reproduction
 
+The grammar comparison, locked source hashes and regenerated queue behavior in this report are historical. Use [the exact earlier caller and worker](https://github.com/bogusyogi/computer-use-lab/tree/0b4ba7eba7476d6a24d03fcd9b33c2a96afd302f) for `check_grammar.py` and the regeneration block. The first three recounts below use stored observations. The current listener intentionally holds incomplete corrections. See [the browser study](VOICE-BROWSER.md) and [streaming Stop](STREAMING-STOP.md) for later measurements.
+
 Run at the repository root. Portable recounts require Python only. Live devices and networking are unnecessary.
 
 ~~~sh
