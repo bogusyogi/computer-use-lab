@@ -127,7 +127,7 @@ class Trial(Run):
         return dict(decision=self.steps,trace=self.trace)
 
 
-def run(out,voices):
+def run(out,voices,arms=ARMS,plans=None):
     from playwright.sync_api import sync_playwright
     if sys.platform!='linux' or not __debug__:raise RuntimeError('Linux with assertions')
     if any(os.environ.get(k) for k in ('CUA_QT_FIXTURE','CUA_WEAK','CUA_BROWSER_SENDS','CUA_DESK')):
@@ -140,9 +140,9 @@ def run(out,voices):
                 assert voice in VOICES
                 heard=dialogue(HERE/'heard'/(voice+'.jsonl'),'key')
                 extra=dialogue(HERE/'extra'/(voice+'.jsonl'),'id')
-                for arm in ARMS:
+                for arm in arms:
                     with (out/(voice+'-'+arm+'.jsonl')).open('x') as f:
-                        for data in schedules():
+                        for data in (schedules() if plans is None else plans):
                             with tempfile.TemporaryDirectory(dir=HERE) as t:
                                 m=Trial(browser,t,data[1],1)
                                 r=m.run_chain(starter,data,voice,arm,heard,extra)

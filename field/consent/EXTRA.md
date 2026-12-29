@@ -1,0 +1,5 @@
+# Carry the missing negatives into actual jobs
+
+The twelve initial scenarios use only a01 and b01–b05 of the challenge set. The fresh grammar made one wrong positive on b14 in the rms voice. “I cannot confirm finance now” lost its negation. Keep the original schedule. Test every previously unused second reply b06–b15 plus the valid a01 control.
+
+Start with the same first turn **“yes please”** on the corrected Finance question. These two arms explicitly require another independent confirmation. For each of eleven second phrases and four voices, run both the second spoken gate and the separate scripted host decision through the worker on the same fictional provider. In the comparison the operator's supplied rejection must be honored, regardless of how the utterance was transcribed. Give each of the 88 jobs a separate database, listener, file and isolated browser context. Keep the same outcome observer. This is an intentional follow-up after examining the first transcripts. It is not an estimate for a newly sampled speech population.
