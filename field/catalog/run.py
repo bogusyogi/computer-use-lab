@@ -59,7 +59,7 @@ def ask(worker,data):
     return row
 
 
-def execute(size,method,limit):
+def execute(size,method,limit,sample=None):
     with workspace() as base:
         directory=base/'applications'
         c,setup=init(base,initial(size))
@@ -75,9 +75,11 @@ def execute(size,method,limit):
                     update=publish(c,directory,step['edits'],step['reboot'])
                     if step['gap']:assert ask(worker,'resume')['ok']=='resume'
                     hit=ask(worker,{'read':step['op']})
+                    if sample:sample(worker.pid,hit)
                     if index==0:
                         hit['cold_roundtrip']=time.perf_counter_ns()-start
                         idle=ask(worker,'idle')
+                        if sample:sample(worker.pid,idle)
                     before=lookup(c,step['op'])
                     late=publish(c,directory,step['late'])
                     after=lookup(c,step['op'])
