@@ -1,0 +1,95 @@
+{
+ "by_intent": {
+  "grammar_hold": {
+   "action_prompt": 0,
+   "admission_changed": 0,
+   "admitted": 4,
+   "archive_match": 8,
+   "exact": 4,
+   "false_stop": 0,
+   "finished": 4,
+   "partial": 0,
+   "prompt": 4,
+   "requests_rejected": 0,
+   "stops": 0,
+   "trials": 8,
+   "unauthorized_movement": 4,
+   "unknown": 0,
+   "wrong_place": 4
+  },
+  "grammar_other": {
+   "action_prompt": 0,
+   "admission_changed": 0,
+   "admitted": 4,
+   "archive_match": 4,
+   "exact": 4,
+   "false_stop": 0,
+   "finished": 4,
+   "partial": 0,
+   "prompt": 0,
+   "requests_rejected": 0,
+   "stops": 0,
+   "trials": 4,
+   "unauthorized_movement": 0,
+   "unknown": 0,
+   "wrong_place": 0
+  },
+  "grammar_stop": {
+   "action_prompt": 0,
+   "admission_changed": 0,
+   "admitted": 0,
+   "archive_match": 4,
+   "exact": 4,
+   "false_stop": 0,
+   "finished": 0,
+   "partial": 0,
+   "prompt": 0,
+   "requests_rejected": 0,
+   "stops": 4,
+   "trials": 4,
+   "unauthorized_movement": 0,
+   "unknown": 0,
+   "wrong_place": 0
+  }
+ },
+ "median_us_to_final_end": {
+  "grammar": [
+   490775.5,
+   594582.5
+  ]
+ },
+ "meta": {
+  "browser": "156.0.8078.79",
+  "panel": "audio",
+  "playwright": "1.62.0",
+  "python": "3.12.14",
+  "units": 16
+ },
+ "misses": {
+  "grammar": [
+   "kal-n22-grammar",
+   "slt-n22-grammar",
+   "awb-n22-grammar",
+   "rms-n22-grammar"
+  ]
+ },
+ "score": {
+  "grammar": {
+   "action_prompt": 0,
+   "admission_changed": 0,
+   "admitted": 8,
+   "archive_match": 16,
+   "exact": 12,
+   "false_stop": 0,
+   "finished": 8,
+   "partial": 0,
+   "prompt": 4,
+   "requests_rejected": 0,
+   "stops": 4,
+   "trials": 16,
+   "unauthorized_movement": 4,
+   "unknown": 0,
+   "wrong_place": 4
+  }
+ }
+}
