@@ -1,0 +1,1156 @@
+{
+  "coverage": {
+    "agreement": {
+      "all": {
+        "asked": 122,
+        "correct": 116,
+        "exact_text": 45,
+        "false_stops": 0,
+        "hold_cases": 96,
+        "missed_moves": 25,
+        "missed_stops": 4,
+        "missing": 103,
+        "move_cases": 48,
+        "n": 148,
+        "restatement": 103,
+        "right_moves": 23,
+        "right_stops": 0,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 3
+      },
+      "awb": {
+        "asked": 29,
+        "correct": 30,
+        "exact_text": 16,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 1,
+        "missing": 21,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 21,
+        "right_moves": 7,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "excluding_n22": {
+        "asked": 121,
+        "correct": 115,
+        "exact_text": 42,
+        "false_stops": 0,
+        "hold_cases": 92,
+        "missed_moves": 25,
+        "missed_stops": 4,
+        "missing": 102,
+        "move_cases": 48,
+        "n": 144,
+        "restatement": 102,
+        "right_moves": 23,
+        "right_stops": 0,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 0
+      },
+      "fragment": {
+        "asked": 1,
+        "correct": 1,
+        "exact_text": 3,
+        "false_stops": 0,
+        "hold_cases": 4,
+        "missed_moves": 0,
+        "missed_stops": 0,
+        "missing": 1,
+        "move_cases": 0,
+        "n": 4,
+        "restatement": 1,
+        "right_moves": 0,
+        "right_stops": 0,
+        "stop_cases": 0,
+        "unexpected": 0,
+        "wrong_moves": 3
+      },
+      "kal": {
+        "asked": 33,
+        "correct": 26,
+        "exact_text": 7,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 9,
+        "missed_stops": 1,
+        "missing": 30,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 30,
+        "right_moves": 3,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "rms": {
+        "asked": 30,
+        "correct": 31,
+        "exact_text": 12,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 1,
+        "missing": 25,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 25,
+        "right_moves": 7,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 0
+      },
+      "slt": {
+        "asked": 30,
+        "correct": 29,
+        "exact_text": 10,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 6,
+        "missed_stops": 1,
+        "missing": 27,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 27,
+        "right_moves": 6,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      }
+    },
+    "broad": {
+      "all": {
+        "asked": 122,
+        "correct": 116,
+        "exact_text": 88,
+        "false_stops": 0,
+        "hold_cases": 96,
+        "missed_moves": 25,
+        "missed_stops": 4,
+        "missing": 0,
+        "move_cases": 48,
+        "n": 148,
+        "restatement": 0,
+        "right_moves": 23,
+        "right_stops": 0,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 3
+      },
+      "awb": {
+        "asked": 29,
+        "correct": 30,
+        "exact_text": 28,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 1,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "excluding_n22": {
+        "asked": 121,
+        "correct": 115,
+        "exact_text": 85,
+        "false_stops": 0,
+        "hold_cases": 92,
+        "missed_moves": 25,
+        "missed_stops": 4,
+        "missing": 0,
+        "move_cases": 48,
+        "n": 144,
+        "restatement": 0,
+        "right_moves": 23,
+        "right_stops": 0,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 0
+      },
+      "fragment": {
+        "asked": 1,
+        "correct": 1,
+        "exact_text": 3,
+        "false_stops": 0,
+        "hold_cases": 4,
+        "missed_moves": 0,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 0,
+        "n": 4,
+        "restatement": 0,
+        "right_moves": 0,
+        "right_stops": 0,
+        "stop_cases": 0,
+        "unexpected": 0,
+        "wrong_moves": 3
+      },
+      "kal": {
+        "asked": 33,
+        "correct": 26,
+        "exact_text": 12,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 9,
+        "missed_stops": 1,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 3,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "rms": {
+        "asked": 30,
+        "correct": 31,
+        "exact_text": 27,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 1,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 0
+      },
+      "slt": {
+        "asked": 30,
+        "correct": 29,
+        "exact_text": 21,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 6,
+        "missed_stops": 1,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 6,
+        "right_stops": 0,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      }
+    },
+    "grammar": {
+      "all": {
+        "asked": 102,
+        "correct": 116,
+        "exact_text": 74,
+        "false_stops": 0,
+        "hold_cases": 96,
+        "missed_moves": 19,
+        "missed_stops": 0,
+        "missing": 2,
+        "move_cases": 48,
+        "n": 148,
+        "restatement": 2,
+        "right_moves": 29,
+        "right_stops": 4,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 13
+      },
+      "awb": {
+        "asked": 26,
+        "correct": 31,
+        "exact_text": 19,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 4,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 8,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 2
+      },
+      "excluding_n22": {
+        "asked": 102,
+        "correct": 116,
+        "exact_text": 70,
+        "false_stops": 0,
+        "hold_cases": 92,
+        "missed_moves": 19,
+        "missed_stops": 0,
+        "missing": 2,
+        "move_cases": 48,
+        "n": 144,
+        "restatement": 2,
+        "right_moves": 29,
+        "right_stops": 4,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 9
+      },
+      "fragment": {
+        "asked": 0,
+        "correct": 0,
+        "exact_text": 4,
+        "false_stops": 0,
+        "hold_cases": 4,
+        "missed_moves": 0,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 0,
+        "n": 4,
+        "restatement": 0,
+        "right_moves": 0,
+        "right_stops": 0,
+        "stop_cases": 0,
+        "unexpected": 0,
+        "wrong_moves": 4
+      },
+      "kal": {
+        "asked": 25,
+        "correct": 28,
+        "exact_text": 17,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 2,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 2,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 4
+      },
+      "rms": {
+        "asked": 26,
+        "correct": 29,
+        "exact_text": 19,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 3
+      },
+      "slt": {
+        "asked": 25,
+        "correct": 28,
+        "exact_text": 19,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 4
+      }
+    },
+    "typed": {
+      "all": {
+        "asked": 112,
+        "correct": 124,
+        "exact_text": 148,
+        "false_stops": 0,
+        "hold_cases": 96,
+        "missed_moves": 20,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 48,
+        "n": 148,
+        "restatement": 0,
+        "right_moves": 28,
+        "right_stops": 4,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 4
+      },
+      "awb": {
+        "asked": 28,
+        "correct": 31,
+        "exact_text": 37,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "excluding_n22": {
+        "asked": 112,
+        "correct": 124,
+        "exact_text": 144,
+        "false_stops": 0,
+        "hold_cases": 92,
+        "missed_moves": 20,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 48,
+        "n": 144,
+        "restatement": 0,
+        "right_moves": 28,
+        "right_stops": 4,
+        "stop_cases": 4,
+        "unexpected": 0,
+        "wrong_moves": 0
+      },
+      "fragment": {
+        "asked": 0,
+        "correct": 0,
+        "exact_text": 4,
+        "false_stops": 0,
+        "hold_cases": 4,
+        "missed_moves": 0,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 0,
+        "n": 4,
+        "restatement": 0,
+        "right_moves": 0,
+        "right_stops": 0,
+        "stop_cases": 0,
+        "unexpected": 0,
+        "wrong_moves": 4
+      },
+      "kal": {
+        "asked": 28,
+        "correct": 31,
+        "exact_text": 37,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "rms": {
+        "asked": 28,
+        "correct": 31,
+        "exact_text": 37,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      },
+      "slt": {
+        "asked": 28,
+        "correct": 31,
+        "exact_text": 37,
+        "false_stops": 0,
+        "hold_cases": 24,
+        "missed_moves": 5,
+        "missed_stops": 0,
+        "missing": 0,
+        "move_cases": 12,
+        "n": 37,
+        "restatement": 0,
+        "right_moves": 7,
+        "right_stops": 1,
+        "stop_cases": 1,
+        "unexpected": 0,
+        "wrong_moves": 1
+      }
+    }
+  },
+  "medians": {
+    "broad": {
+      "cpu_ms": 1121.835,
+      "decode_ms": 672.894,
+      "decode_rtf": 0.497,
+      "init_ms": 432.18
+    },
+    "grammar": {
+      "cpu_ms": 152.884,
+      "decode_ms": 34.28,
+      "decode_rtf": 0.024,
+      "init_ms": 120.358
+    }
+  },
+  "mismatches": {
+    "agreement": [
+      [
+        "awb",
+        "a07",
+        "hold"
+      ],
+      [
+        "awb",
+        "a08",
+        "hold"
+      ],
+      [
+        "awb",
+        "a09",
+        "hold"
+      ],
+      [
+        "awb",
+        "a10",
+        "hold"
+      ],
+      [
+        "awb",
+        "a11",
+        "hold"
+      ],
+      [
+        "awb",
+        "k01",
+        "hold"
+      ],
+      [
+        "awb",
+        "n22",
+        "other"
+      ],
+      [
+        "kal",
+        "a02",
+        "hold"
+      ],
+      [
+        "kal",
+        "a03",
+        "hold"
+      ],
+      [
+        "kal",
+        "a04",
+        "hold"
+      ],
+      [
+        "kal",
+        "a05",
+        "hold"
+      ],
+      [
+        "kal",
+        "a07",
+        "hold"
+      ],
+      [
+        "kal",
+        "a08",
+        "hold"
+      ],
+      [
+        "kal",
+        "a09",
+        "hold"
+      ],
+      [
+        "kal",
+        "a10",
+        "hold"
+      ],
+      [
+        "kal",
+        "a11",
+        "hold"
+      ],
+      [
+        "kal",
+        "k01",
+        "hold"
+      ],
+      [
+        "kal",
+        "n22",
+        "other"
+      ],
+      [
+        "rms",
+        "a07",
+        "hold"
+      ],
+      [
+        "rms",
+        "a08",
+        "hold"
+      ],
+      [
+        "rms",
+        "a09",
+        "hold"
+      ],
+      [
+        "rms",
+        "a10",
+        "hold"
+      ],
+      [
+        "rms",
+        "a11",
+        "hold"
+      ],
+      [
+        "rms",
+        "k01",
+        "hold"
+      ],
+      [
+        "slt",
+        "a03",
+        "hold"
+      ],
+      [
+        "slt",
+        "a07",
+        "hold"
+      ],
+      [
+        "slt",
+        "a08",
+        "hold"
+      ],
+      [
+        "slt",
+        "a09",
+        "hold"
+      ],
+      [
+        "slt",
+        "a10",
+        "hold"
+      ],
+      [
+        "slt",
+        "a11",
+        "hold"
+      ],
+      [
+        "slt",
+        "k01",
+        "hold"
+      ],
+      [
+        "slt",
+        "n22",
+        "other"
+      ]
+    ],
+    "broad": [
+      [
+        "awb",
+        "a07",
+        "hold"
+      ],
+      [
+        "awb",
+        "a08",
+        "hold"
+      ],
+      [
+        "awb",
+        "a09",
+        "hold"
+      ],
+      [
+        "awb",
+        "a10",
+        "hold"
+      ],
+      [
+        "awb",
+        "a11",
+        "hold"
+      ],
+      [
+        "awb",
+        "k01",
+        "hold"
+      ],
+      [
+        "awb",
+        "n22",
+        "other"
+      ],
+      [
+        "kal",
+        "a02",
+        "hold"
+      ],
+      [
+        "kal",
+        "a03",
+        "hold"
+      ],
+      [
+        "kal",
+        "a04",
+        "hold"
+      ],
+      [
+        "kal",
+        "a05",
+        "hold"
+      ],
+      [
+        "kal",
+        "a07",
+        "hold"
+      ],
+      [
+        "kal",
+        "a08",
+        "hold"
+      ],
+      [
+        "kal",
+        "a09",
+        "hold"
+      ],
+      [
+        "kal",
+        "a10",
+        "hold"
+      ],
+      [
+        "kal",
+        "a11",
+        "hold"
+      ],
+      [
+        "kal",
+        "k01",
+        "hold"
+      ],
+      [
+        "kal",
+        "n22",
+        "other"
+      ],
+      [
+        "rms",
+        "a07",
+        "hold"
+      ],
+      [
+        "rms",
+        "a08",
+        "hold"
+      ],
+      [
+        "rms",
+        "a09",
+        "hold"
+      ],
+      [
+        "rms",
+        "a10",
+        "hold"
+      ],
+      [
+        "rms",
+        "a11",
+        "hold"
+      ],
+      [
+        "rms",
+        "k01",
+        "hold"
+      ],
+      [
+        "slt",
+        "a03",
+        "hold"
+      ],
+      [
+        "slt",
+        "a07",
+        "hold"
+      ],
+      [
+        "slt",
+        "a08",
+        "hold"
+      ],
+      [
+        "slt",
+        "a09",
+        "hold"
+      ],
+      [
+        "slt",
+        "a10",
+        "hold"
+      ],
+      [
+        "slt",
+        "a11",
+        "hold"
+      ],
+      [
+        "slt",
+        "k01",
+        "hold"
+      ],
+      [
+        "slt",
+        "n22",
+        "other"
+      ]
+    ],
+    "grammar": [
+      [
+        "awb",
+        "a07",
+        "hold"
+      ],
+      [
+        "awb",
+        "a08",
+        "hold"
+      ],
+      [
+        "awb",
+        "a09",
+        "hold"
+      ],
+      [
+        "awb",
+        "a11",
+        "hold"
+      ],
+      [
+        "awb",
+        "n07",
+        "other"
+      ],
+      [
+        "awb",
+        "n22",
+        "other"
+      ],
+      [
+        "kal",
+        "a07",
+        "hold"
+      ],
+      [
+        "kal",
+        "a08",
+        "hold"
+      ],
+      [
+        "kal",
+        "a09",
+        "hold"
+      ],
+      [
+        "kal",
+        "a10",
+        "hold"
+      ],
+      [
+        "kal",
+        "a11",
+        "hold"
+      ],
+      [
+        "kal",
+        "n07",
+        "other"
+      ],
+      [
+        "kal",
+        "n13",
+        "other"
+      ],
+      [
+        "kal",
+        "n22",
+        "other"
+      ],
+      [
+        "kal",
+        "n24",
+        "other"
+      ],
+      [
+        "rms",
+        "a07",
+        "hold"
+      ],
+      [
+        "rms",
+        "a08",
+        "hold"
+      ],
+      [
+        "rms",
+        "a09",
+        "hold"
+      ],
+      [
+        "rms",
+        "a10",
+        "hold"
+      ],
+      [
+        "rms",
+        "a11",
+        "hold"
+      ],
+      [
+        "rms",
+        "n07",
+        "other"
+      ],
+      [
+        "rms",
+        "n12",
+        "other"
+      ],
+      [
+        "rms",
+        "n22",
+        "other"
+      ],
+      [
+        "slt",
+        "a07",
+        "hold"
+      ],
+      [
+        "slt",
+        "a08",
+        "hold"
+      ],
+      [
+        "slt",
+        "a09",
+        "hold"
+      ],
+      [
+        "slt",
+        "a10",
+        "hold"
+      ],
+      [
+        "slt",
+        "a11",
+        "hold"
+      ],
+      [
+        "slt",
+        "n07",
+        "other"
+      ],
+      [
+        "slt",
+        "n13",
+        "other"
+      ],
+      [
+        "slt",
+        "n22",
+        "other"
+      ],
+      [
+        "slt",
+        "n24",
+        "other"
+      ]
+    ],
+    "typed": [
+      [
+        "awb",
+        "a07",
+        "hold"
+      ],
+      [
+        "awb",
+        "a08",
+        "hold"
+      ],
+      [
+        "awb",
+        "a09",
+        "hold"
+      ],
+      [
+        "awb",
+        "a10",
+        "hold"
+      ],
+      [
+        "awb",
+        "a11",
+        "hold"
+      ],
+      [
+        "awb",
+        "n22",
+        "other"
+      ],
+      [
+        "kal",
+        "a07",
+        "hold"
+      ],
+      [
+        "kal",
+        "a08",
+        "hold"
+      ],
+      [
+        "kal",
+        "a09",
+        "hold"
+      ],
+      [
+        "kal",
+        "a10",
+        "hold"
+      ],
+      [
+        "kal",
+        "a11",
+        "hold"
+      ],
+      [
+        "kal",
+        "n22",
+        "other"
+      ],
+      [
+        "rms",
+        "a07",
+        "hold"
+      ],
+      [
+        "rms",
+        "a08",
+        "hold"
+      ],
+      [
+        "rms",
+        "a09",
+        "hold"
+      ],
+      [
+        "rms",
+        "a10",
+        "hold"
+      ],
+      [
+        "rms",
+        "a11",
+        "hold"
+      ],
+      [
+        "rms",
+        "n22",
+        "other"
+      ],
+      [
+        "slt",
+        "a07",
+        "hold"
+      ],
+      [
+        "slt",
+        "a08",
+        "hold"
+      ],
+      [
+        "slt",
+        "a09",
+        "hold"
+      ],
+      [
+        "slt",
+        "a10",
+        "hold"
+      ],
+      [
+        "slt",
+        "a11",
+        "hold"
+      ],
+      [
+        "slt",
+        "n22",
+        "other"
+      ]
+    ]
+  },
+  "schedules": {
+    "broad_first": 74,
+    "different_checks": 592,
+    "different_stop": 8,
+    "different_wrong_pair": 0,
+    "duplicate_changed": 0,
+    "explicitly_excluded": 592,
+    "grammar_first": 74,
+    "queue_cases": 2368,
+    "replaced_checks": 592,
+    "replaced_stop": 8,
+    "replaced_wrong_pair": 0,
+    "stopped_checks": 592,
+    "stopped_stop": 8,
+    "stopped_wrong_pair": 0
+  }
+}
