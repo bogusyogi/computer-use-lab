@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from desk import seen
 import navigation
+import page_release
 import note_authority
 import effect_view
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
@@ -29,7 +30,7 @@ create table if not exists speech(id integer primary key,job text,text text,stat
 create table if not exists hooks(name text primary key,state text);
 create table if not exists doing(id integer primary key,step text,state text,note text default '');
 create table if not exists hands(one integer primary key check(one=1),pid integer,page text);'''
-TABLES+=navigation.TABLE+note_authority.TABLE
+TABLES+=navigation.TABLE+note_authority.TABLE+page_release.TABLE
 def record(db):
     c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES)
     if c.execute('select one from voice_input where one=1').fetchone() is None:
@@ -247,13 +248,14 @@ class Service:
     def do_other(s,c,m):
         """Only for the original stream's current two-result selection."""
         try:
-            return navigation.correct(c,m.get('selection'),s.runtime,stop_epoch(c),s.turn_time())
+            answer=navigation.correct(c,m.get('selection'),s.runtime,stop_epoch(c),s.turn_time())
         except ValueError as e:
             raise No(str(e)) from None
+        return page_release.bind(c,answer,'turn' in m)
     def do_halt(s,c,m):
         """The spoken stop: the voice and every waiting step. A step that has begun ends, and is reported."""
         c.execute("update voice_input set stop_epoch=stop_epoch+1,turn=null where one=1")
-        n=c.execute("update doing set state='stopped' where state='waiting'").rowcount;c.execute("update speech set state='stopped' where state='playing'");return dict(ok=True,stopped=n)
+        n=c.execute("update doing set state='stopped' where state='waiting'").rowcount;c.execute("update speech set state='stopped' where state='playing'");return dict(ok=True,stopped=n,running=page_release.pending(c))
     def do_doing(s,c,m):return dict(ok=True,steps=[dict(id=x['id'],step=json.loads(x['step']),state=x['state'],note=x['note']) for x in c.execute('select * from doing order by id')],speech=c.execute("select count(*) from speech where state='playing'").fetchone()[0])
     def hands(s,c):
         r=c.execute('select pid from hands').fetchone()
@@ -485,6 +487,30 @@ class Worker:
         finally:
             s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch))
             if site is not None:site.close()
+def execute_page_step(c,work,tab,runtime,clock=time.monotonic_ns):
+    """Release only after the adapter has checked the current browser surface."""
+    x,route=work
+    def release():
+        with Tx(c):
+            page_release.issue(c,x,route,runtime,clock())
+    state='done'
+    try:
+        if tab.page.is_closed():raise navigation.Hold('lost tab')
+        note=tab.do(json.loads(x['step']),route,release=release if route is not None else None)
+    except navigation.Hold as e:
+        state,note='not done',str(e)
+    except Exception as e:
+        state,note='unknown',type(e).__name__
+    with Tx(c):
+        if route is not None:
+            issued=c.execute('select 1 from correction_release where id=? and released is not null',
+                             (x['id'],)).fetchone()
+            if state=='not done' and issued:state='unknown'
+            if state=='done' and not issued:state,note='unknown','missing browser release'
+        c.execute("update doing set state=?,note=? where id=? and state='running'",(state,note,x['id']))
+        c.execute('update hands set page=?',(tab.id,))
+    return state
+
 def hands(db,runtime=None):
     """Does the waiting steps in order, in one tab that stays. Ends after a quiet second, and the next step starts it again."""
     c=record(db)
@@ -492,8 +518,8 @@ def hands(db,runtime=None):
         r=c.execute('select * from hands').fetchone()
         if r and r['pid']!=os.getpid() and alive(r['pid']):return
         c.execute('insert or replace into hands values(1,?,?)',(os.getpid(),r['page'] if r else ''))
-        # A dead worker may have navigated or submitted a search. Never infer non-delivery.
-        c.execute("update doing set state='unknown',note='the program doing it ended' where state='running'")
+        # Only a correction with a registered, unissued permit proves it never left.
+        page_release.recover(c)
     from adapters import Tab
     tab=None
     page=r['page'] if r else ''
@@ -508,12 +534,13 @@ def hands(db,runtime=None):
             try:
                 if not tab:
                     tab=Tab(page,json.loads(os.environ.get('CUA_PLACES','{}')),strict=route is not None)
-                state,note='done',tab.do(json.loads(x['step']),route)
-            except navigation.Hold as e:state,note='not done',str(e)
-            except Exception as e:state,note='unknown',type(e).__name__
-            with Tx(c):
-                c.execute('update doing set state=?,note=? where id=?',(state,note,x['id']))
-                if tab:c.execute('update hands set page=?',(tab.id,))
+            except Exception as e:
+                state=('not done' if isinstance(e,navigation.Hold) else 'unknown')
+                with Tx(c):
+                    c.execute("update doing set state=?,note=? where id=? and state='running'",
+                              (state,type(e).__name__,x['id']))
+            else:
+                execute_page_step(c,work,tab,runtime)
             quiet=time.time()+1
     finally:
         if tab:tab.close()

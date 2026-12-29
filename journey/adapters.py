@@ -140,7 +140,7 @@ class Tab:
         s.play.stop()
         try:s.attach(s.id,strict=True)
         except navigation.Hold as e:raise RuntimeError('lost tab after navigation') from e
-    def history(s,by,route=None):
+    def history(s,by,route=None,release=None):
         """Use browser history IDs, including when the browser restores a cached page."""
         c=s.page.context.new_cdp_session(s.page)
         try:
@@ -148,6 +148,9 @@ class Tab:
             if route is not None:navigation.check(route,s.name(s.page),h)
             if not 0<=i<len(h['entries']) or h['entries'][i]['url']=='about:blank':raise RuntimeError('no such page')
             want=h['entries'][i]['url']
+            if route is not None:
+                if release is None:raise navigation.Hold('missing correction release')
+                release()
             c.send('Page.navigateToHistoryEntry',dict(entryId=h['entries'][i]['id']))
             end=time.time()+8
             while c.send('Page.getNavigationHistory')['currentIndex']!=i:
@@ -158,7 +161,7 @@ class Tab:
         s.page.wait_for_load_state('domcontentloaded')
         if s.page.url!=want:raise RuntimeError('unexpected history destination')
         return want
-    def do(s,step,route=None):
+    def do(s,step,route=None,release=None):
         """Only a bound correction can supply a route."""
         v,a=step[0],(step[1:]+[None])[0];p=s.page
         if route is not None and v not in ('back','click'):raise RuntimeError('unexpected correction')
@@ -177,6 +180,9 @@ class Tab:
             n=len(options);i=n if a==-1 else a
             if not 1<=i<=n:raise navigation.Hold(f'there are {n} here')
             url=before['entries'][before['currentIndex']]['url']
+            if route is not None:
+                if release is None:raise navigation.Hold('missing correction release')
+                release()
             with p.expect_navigation(wait_until='domcontentloaded'):
                 p.evaluate(s.LINKS,dict(page=url,items=options,index=i-1))
             at=p.url
@@ -184,7 +190,7 @@ class Tab:
             route=navigation.receipt(s.name(p),before,s.entries(),options,i,at)
             return json.dumps(dict(picked=i,of=n,at=at,route=route))
         if v=='reload':p.reload(wait_until='domcontentloaded');return p.url
-        if v in('back','forward'):return s.history(-1 if v=='back' else 1,route)
+        if v in('back','forward'):return s.history(-1 if v=='back' else 1,route,release)
         if v=='scroll':p.mouse.wheel(0,600 if a=='down' else -600);return ''
         if v=='new_tab':s.page=p.context.new_page();s.page.set_default_timeout(8000);s.id=s.name(s.page);return ''
         raise RuntimeError(f'{v} is not known')

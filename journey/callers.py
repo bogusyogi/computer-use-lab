@@ -201,7 +201,9 @@ class Stream(Voice):
             else:
                 r=s.make(call,a)
         elif call=='choose' and a.get('which')=='other':
-            if not s.selection:r=dict(ok=False,ask='Which two results do you mean?')
+            if not re.fullmatch(r'(?:no,? )?(?:i mean(?:t)? )?(?:the )?other one(?: please)?',clean(text)):
+                r=dict(ok=False,ask='Please finish the result choice.')
+            elif not s.selection:r=dict(ok=False,ask='Which two results do you mean?')
             else:
                 r=s.c('other',selection=s.selection)
                 s.selection=r.get('selection') if r.get('ok') else None
