@@ -1,0 +1,100 @@
+{
+  "point3": {
+    "scores": {
+      "relations": {
+        "n": 120,
+        "exact": 81,
+        "wrong": 14,
+        "target": 58,
+        "needed_ask": 23,
+        "extra_ask": 25,
+        "guess": 1,
+        "wrong_target": 13
+      },
+      "relations_vectors": {
+        "n": 120,
+        "exact": 81,
+        "wrong": 14,
+        "target": 58,
+        "needed_ask": 23,
+        "extra_ask": 25,
+        "guess": 1,
+        "wrong_target": 13
+      },
+      "relations_confirmed": {
+        "n": 120,
+        "exact": 81,
+        "wrong": 14,
+        "target": 58,
+        "needed_ask": 23,
+        "extra_ask": 25,
+        "guess": 1,
+        "wrong_target": 13
+      }
+    },
+    "undo_disabled": {
+      "relations": {
+        "n": 60,
+        "exact": 36,
+        "wrong": 10,
+        "target": 25,
+        "needed_ask": 11,
+        "extra_ask": 14,
+        "guess": 1,
+        "wrong_target": 9
+      },
+      "relations_vectors": {
+        "n": 60,
+        "exact": 36,
+        "wrong": 10,
+        "target": 25,
+        "needed_ask": 11,
+        "extra_ask": 14,
+        "guess": 1,
+        "wrong_target": 9
+      },
+      "relations_confirmed": {
+        "n": 60,
+        "exact": 36,
+        "wrong": 10,
+        "target": 25,
+        "needed_ask": 11,
+        "extra_ask": 14,
+        "guess": 1,
+        "wrong_target": 9
+      }
+    },
+    "changes": [
+      [
+        "s018",
+        "bottom",
+        4,
+        4
+      ],
+      [
+        "s059",
+        "exclude_edge",
+        1,
+        "ask"
+      ],
+      [
+        "s104",
+        "square",
+        "ask",
+        1
+      ],
+      [
+        "s116",
+        "exclude_edge",
+        "ask",
+        3
+      ],
+      [
+        "s119",
+        "exclude_edge",
+        2,
+        "ask"
+      ]
+    ]
+  }
+}
