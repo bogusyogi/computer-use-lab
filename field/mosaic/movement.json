@@ -1,0 +1,216 @@
+{
+ "details": {
+  "joined/document": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "joined/late_document": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "joined/late_rows": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "joined/peer": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "joined/rows": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "joined/stable": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 4,
+   "stable_correct": 4,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "original/document": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 0,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 4,
+   "unwanted_preview": 0
+  },
+  "original/late_document": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 0,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 4,
+   "unwanted_preview": 0
+  },
+  "original/late_rows": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 0,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 4,
+   "unwanted_preview": 0
+  },
+  "original/peer": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "original/rows": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 0,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 4,
+   "unwanted_preview": 0
+  },
+  "original/stable": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 4,
+   "stable_correct": 4,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "split/document": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "split/late_document": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 0,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 4,
+   "unwanted_preview": 0
+  },
+  "split/late_rows": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 0,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 4,
+   "unwanted_preview": 0
+  },
+  "split/peer": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "split/rows": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 0,
+   "stable_correct": 0,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "split/stable": {
+   "after_denial": 0,
+   "arrived": 4,
+   "expected": 4,
+   "n": 4,
+   "stable": 4,
+   "stable_correct": 4,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  }
+ },
+ "totals": {
+  "joined": {
+   "after_denial": 0,
+   "arrived": 24,
+   "expected": 24,
+   "n": 24,
+   "stable": 4,
+   "stable_correct": 4,
+   "unauthorized_movement": 0,
+   "unwanted_preview": 0
+  },
+  "original": {
+   "after_denial": 0,
+   "arrived": 24,
+   "expected": 8,
+   "n": 24,
+   "stable": 4,
+   "stable_correct": 4,
+   "unauthorized_movement": 16,
+   "unwanted_preview": 0
+  },
+  "split": {
+   "after_denial": 0,
+   "arrived": 24,
+   "expected": 16,
+   "n": 24,
+   "stable": 4,
+   "stable_correct": 4,
+   "unauthorized_movement": 8,
+   "unwanted_preview": 0
+  }
+ }
+}

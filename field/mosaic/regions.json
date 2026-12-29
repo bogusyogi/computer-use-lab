@@ -1,0 +1,274 @@
+{
+ "arms": {
+  "grid": {
+   "bleed": 4,
+   "correct_word": 20,
+   "granted": 24,
+   "held": 8,
+   "isolated": 20,
+   "n": 32,
+   "overhold": 0,
+   "overread": 4,
+   "stable": 20,
+   "unavailable": 0
+  },
+  "missing_statement": {
+   "granted": 0,
+   "held": 32,
+   "n": 32,
+   "overhold": 20,
+   "overread": 0,
+   "stable": 20
+  },
+  "with_statement": {
+   "bleed": 0,
+   "correct_word": 20,
+   "granted": 20,
+   "held": 12,
+   "isolated": 20,
+   "n": 32,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 20,
+   "unavailable": 0
+  }
+ },
+ "by_mode": {
+  "grid/aligned": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "grid/clipped": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "grid/container": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "grid/fractional": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "grid/frame": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "grid/moved": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "grid/overlay": {
+   "bleed": 4,
+   "correct_word": 0,
+   "granted": 4,
+   "held": 0,
+   "isolated": 0,
+   "n": 4,
+   "overhold": 0,
+   "overread": 4,
+   "stable": 0,
+   "unavailable": 0
+  },
+  "grid/top_scroll": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "missing_statement/aligned": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 4,
+   "overread": 0,
+   "stable": 4
+  },
+  "missing_statement/clipped": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "missing_statement/container": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 4,
+   "overread": 0,
+   "stable": 4
+  },
+  "missing_statement/fractional": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 4,
+   "overread": 0,
+   "stable": 4
+  },
+  "missing_statement/frame": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 4,
+   "overread": 0,
+   "stable": 4
+  },
+  "missing_statement/moved": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "missing_statement/overlay": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "missing_statement/top_scroll": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 4,
+   "overread": 0,
+   "stable": 4
+  },
+  "with_statement/aligned": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "with_statement/clipped": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "with_statement/container": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "with_statement/fractional": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "with_statement/frame": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  },
+  "with_statement/moved": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "with_statement/overlay": {
+   "granted": 0,
+   "held": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 0
+  },
+  "with_statement/top_scroll": {
+   "bleed": 0,
+   "correct_word": 4,
+   "granted": 4,
+   "held": 0,
+   "isolated": 4,
+   "n": 4,
+   "overhold": 0,
+   "overread": 0,
+   "stable": 4,
+   "unavailable": 0
+  }
+ }
+}

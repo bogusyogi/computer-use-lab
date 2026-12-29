@@ -81,8 +81,13 @@ def rectangle(granted,current,rule):
 
 def read(p,box):
     from PIL import Image
+    from playwright.sync_api import Error
     from surface import ocr
-    png=p.screenshot(clip=dict(zip(('x','y','width','height'),box,strict=True)),type='png',scale='device')
+    try:
+        png=p.screenshot(clip=dict(zip(('x','y','width','height'),box,strict=True)),type='png',scale='device')
+    except Error as exc:
+        if 'Clipped area is either empty or outside' not in str(exc):raise
+        return dict(box=box,error='clip_outside')
     with Image.open(BytesIO(png)) as img:
         pure=tint=ink=0
         for n,color in img.getcolors(img.width*img.height):
@@ -95,9 +100,12 @@ def read(p,box):
     return dict(box=box,dims=dims,pure=pure,tint=tint,ink=ink,words=tokens,ocr_us=cpu,wall_us=wall)
 
 
-def run(out):
+def run(out,resume=False):
     from playwright.sync_api import sync_playwright
-    with out.open('x') as target,sync_playwright() as pw:
+    prior=[json.loads(l) for l in out.read_text().splitlines()] if resume else []
+    keys=[(row['scale'],row['mode']) for row in prior]
+    if keys!=[(s,k) for s in SCALES for k in SCENES][:len(keys)]:raise ValueError('incomplete prefix')
+    with out.open('a' if resume else 'x') as target,sync_playwright() as pw:
         b=pw.chromium.launch(headless=True,chromium_sandbox=True,executable_path='/usr/bin/chromium')
         try:
             for scale in SCALES:
@@ -106,6 +114,7 @@ def run(out):
                 context.set_offline(True)
                 context.route('**/*',lambda r:r.abort())
                 for mode in SCENES:
+                    if (scale,mode) in keys:continue
                     p=context.new_page()
                     tile=scene(p,mode)
                     before=geometry(p,tile)
@@ -150,6 +159,11 @@ def score(out):
             else:
                 x=r['images'][idx]
                 assert candidate==x['box']
+                if x.get('error'):
+                    stats['unavailable']+=1
+                    by_arm[name+'/'+group].update(stats)
+                    by_mode[mode+'/'+name].update(stats)
+                    continue
                 word=' '.join(t[0] for t in x['words'])
                 readable=word=='Harbor'
                 stats.update(read=1,pure_surround=x['pure']>0,any_tint=x['tint']>0,tinted_pixels=x['tint'],
@@ -163,4 +177,4 @@ if __name__=='__main__':
     f=Path(sys.argv[1])
     if len(sys.argv)>2 and sys.argv[2]=='--check':
         print(json.dumps(score(f),indent=1,sort_keys=True))
-    else:run(f)
+    else:run(f,len(sys.argv)>2 and sys.argv[2]=="--resume")

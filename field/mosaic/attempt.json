@@ -1,0 +1,11 @@
+{
+ "original": "3ed1c3be16463d734534c79e6b8b3cc7ed4305bf",
+ "scale": 1,
+ "completed": [
+  "aligned",
+  "fractional"
+ ],
+ "next_scene": "top_scroll",
+ "failure": "Page.screenshot: Clipped area is either empty or outside the resulting image",
+ "handling": "Preserve the prefix. Count rejected clip requests individually. Resume at the interrupted scene. No score was computed before recovery."
+}
