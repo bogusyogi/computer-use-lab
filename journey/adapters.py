@@ -43,6 +43,7 @@ class Site:
         finally:control.detach()
         s.install_guard()
     def install_guard(s):
+        s.release=None
         s.saw=[]
         # A tab of its own, held by its handle: which tab the person is looking at makes no difference.
         s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000)
@@ -61,10 +62,16 @@ class Site:
         p=s.page;box=p.locator(sel).bounding_box();s.saw.clear();between()
         a=p.evaluate("s=>__guard.arm(s,__guard.seen(s))",sel)
         if a!='armed':return 'not delivered',a
+        if sel=='#archive' and s.release is not None and s.release(False) is not True:
+            p.evaluate('__guard.free()')
+            return 'not delivered','host held the press'
         p.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);p.mouse.down();p.mouse.up();p.wait_for_timeout(50)
         try:r=p.evaluate('window.__guard?__guard.free():null')
         except Exception:r=None
         r=r or (s.saw[-1] if s.saw else dict(how='unknown',why='the page went away'));return r['how'],r['why']
+    def bind_release(s,fn):
+        if not callable(fn) or s.release is not None:raise ValueError('invalid host gate')
+        s.release=fn
     def bind_archive(s,operation):
         if not valid(operation):raise ValueError("invalid operation")
         s.operation=operation
@@ -81,11 +88,16 @@ class Site:
         if s.operation and s.page.locator('#state').inner_text()!='open':
             return 'not delivered','the report is no longer open'
         post=s.post_for(item)
+        if s.operation is not None and s.release is None:
+            return 'not delivered','host delivery check unavailable'
+        post.release=s.release
         if os.environ.get('CUA_BROWSER_SENDS')!='1':
             s.page.route('**/*',post)
         result=s.press('#archive',between)
         end=time.monotonic()+6
         while post.pending and time.monotonic()<end:s.page.wait_for_timeout(20)
+        if post.held and not post.pending and not post.error:
+            return 'not delivered','host held the request'
         if post.error or post.pending or (post.attempted and result[0]=='not delivered'):
             return 'unknown','check the receiver before any further action'
         return result

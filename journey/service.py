@@ -14,6 +14,7 @@ import navigation
 import page_release
 import note_authority
 import effect_view
+import effect_release
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
 socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent
@@ -30,7 +31,7 @@ create table if not exists speech(id integer primary key,job text,text text,stat
 create table if not exists hooks(name text primary key,state text);
 create table if not exists doing(id integer primary key,step text,state text,note text default '');
 create table if not exists hands(one integer primary key check(one=1),pid integer,page text);'''
-TABLES+=navigation.TABLE+note_authority.TABLE+page_release.TABLE
+TABLES+=navigation.TABLE+note_authority.TABLE+page_release.TABLE+effect_release.TABLE
 def record(db):
     c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES)
     if c.execute('select one from voice_input where one=1').fetchone() is None:
@@ -209,6 +210,10 @@ class Service:
             n=c.execute("update yes set state='taken back' where job=? and state='given'",(j['id'],)).rowcount
             note=c.execute("update note_review set state='withdrawn' where job=? and state='given'",(j['id'],)).rowcount
             sent=c.execute("select state from steps where job=? and name='archive'",(j['id'],)).fetchone()
+            if not n and not note and effect_release.can_withdraw(c,j):
+                # Some deliveries may already be in flight. Void only obligations
+                # still in the host's hands and preserve the issuance history.
+                return s.do_cancel(c,m)
             if n or note:
                 reason='Note approval withdrawn. Archive was already verified.' if note else 'Approval withdrawn before Archive.'
                 c.execute("update jobs set state='stopped',why=?,pid=0,epoch=epoch+1 where id=? and state='ready'",
@@ -223,6 +228,7 @@ class Service:
             c.execute("update jobs set state='cancelled',why='cancelled by the person',generation=generation+1 where id=?",(j['id'],))
             c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
             c.execute("update note_review set state='void' where job=? and state in ('given','offered')",(j['id'],))
+            effect_release.stop(c,j['id'])
             steps=dict(c.execute('select name,state from steps where job=?',(j['id'],)))
             message='Cancelled.'
             if steps.get('save')=='proven':
@@ -308,14 +314,20 @@ class Worker:
     def got(s,name):
         if s.weak:return None # the control: it forgets what was sent
         r=s.c.execute('select state from steps where job=? and name=?',(s.id,name)).fetchone();return r and r['state']
-    def admit(s,item,doc):
+    def admit(s,item,doc,guarded=False):
         """The last word before Archive. Everything it depends on is read, and the sending written down, in one go."""
         with Tx(s.c) as c:
             j=s.own(c)
             if s.weak:
                 c.execute("insert or replace into steps values(?,'archive','sent','',?)",(s.id,time.time()))
                 return
-            return claim(c,j,item,doc)
+            reason=claim(c,j,item,doc)
+            if not reason and guarded:
+                effect_release.prepare(c,j,'archive',digest(j,item,doc))
+            return reason
+    def permit(s,owner,name,binding,consume):
+        with Tx(s.c) as c:
+            return effect_release.check(c,owner,name,binding,consume)
     def reconcile_save(s,prior,doc,ref):
         """A prior admission consumes this write even if a later read finds no line."""
         if prior=='proven':
@@ -380,7 +392,9 @@ class Worker:
                 if s.own(c)['state']!='ready':raise Lost('superseded')
                 say(c,s.id,'Working on it.')
             bound=not s.weak and os.environ.get('CUA_BROWSER_SENDS')!='1'
-            operation=identifier(digest(j,item,g['document']))
+            owner=dict(j,epoch=s.epoch)
+            binding=digest(j,item,g['document'])
+            operation=identifier(binding)
             prior_archive=s.got('archive')
             if prior_archive not in (None,'sent','unknown','proven'):
                 # In particular a known refusal cannot turn into our archive
@@ -405,7 +419,13 @@ class Worker:
                         s.set('stopped','Archive was held. The report was not verified as open.',
                               speech='Check the report before archiving.')
                         return
-                    s.hook('before_archive');no=s.admit(item,g['document'])
+                    # The rendered adapter owns a final boundary at intercepted POST.
+                    # Older evidence-only providers have no such callback.
+                    binder=getattr(site,'bind_release',None)
+                    guarded=bound and callable(binder)
+                    if guarded:
+                        binder(lambda consume:s.permit(owner,'archive',binding,consume))
+                    s.hook('before_archive');no=s.admit(item,g['document'],guarded)
                     if no:s.set('stopped',f'Archive was not sent: {no}');return
                     s.hook('sending_archive')
                     with Tx(s.c) as c:
@@ -457,10 +477,20 @@ class Worker:
                             return
                     c.execute('insert or replace into save_contract values(?,?,?)',(s.id,*profile(doc)))
                     s.step('save','sent','admitted, not yet verified')
+                    if bound:effect_release.prepare(c,current,'save',binding)
             if prior is not None:
                 s.reconcile_save(prior,doc,item['ref'])
                 return
             s.hook('before_append')
+            if bound and not s.permit(owner,'save',binding,True):
+                with Tx(s.c) as c:
+                    current=s.own(c)
+                    if current['state']=='cancelled':return
+                    s.step('save','not done','host refused before note handoff')
+                    s.set('stopped','Archived. Note authority changed before delivery.',
+                          speech='Archived. The note was held.')
+                return
+            s.hook('released_note')
             try:result=doc.add(item['ref'])
             except PartialSave:
                 s.step('save','partial','file updated, live editor unconfirmed')

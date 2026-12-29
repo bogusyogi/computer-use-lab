@@ -37,7 +37,7 @@ DURING={
     **{'exit_'+event:(event,op) for event,op in CUTS.items()}
 }
 CASES=('ordinary','peer_front','lost_reply','meaning_changed',*DURING)
-HOOKS={'found','pressing','before_submit','after_submit',*CUTS}
+HOOKS={'found','pressing','before_submit','after_submit','released_archive','released_note',*CUTS}
 
 
 def put(wire,value):
@@ -51,11 +51,21 @@ def get(wire):
 class Bridge:
     def __init__(self,wire,url):
         self.wire=wire
+        self.release=None
         self.ask('enter',url)
+
+    def bind_release(self,fn):
+        self.release=fn
+        self.ask('host_gate',None)
 
     def ask(self,op,arg):
         put(self.wire,[op,arg])
-        return get(self.wire)
+        while True:
+            response=get(self.wire)
+            if type(response) is dict and set(response)=={'release'}:
+                if op!='archive' or not self.release:raise RuntimeError('unexpected gate request')
+                put(self.wire,self.release(response['release']))
+            else:return response
 
     def find(self,text):return self.ask('find',text)
     def bind_archive(self,operation):return self.ask('bind',operation)
@@ -153,7 +163,15 @@ class Run:
             while parent.poll(22):
                 try:op,arg=get(parent)
                 except EOFError:break
-                put(parent,self.event(arg) if op=='point' else self.catalogue.ask(op,arg))
+                if op=='host_gate' and arg is None:
+                    def release(consume):
+                        put(parent,{'release':consume})
+                        if not parent.poll(12):raise RuntimeError('release unavailable')
+                        return get(parent) is True
+                    self.catalogue.site.bind_release(release)
+                    put(parent,None)
+                else:
+                    put(parent,self.event(arg) if op=='point' else self.catalogue.ask(op,arg))
             p.join(4)
             if p.exitcode not in (0,EXIT):raise RuntimeError(('worker failed',p.exitcode))
             self.trace['workers'].append(p.exitcode)
@@ -200,6 +218,7 @@ class Run:
                 self.call('resume')
                 if self.state()['phase']=='ready':self.worker()
             self.trace.update(final=self.state(),sibling_ok=self.peer.read_text()==SIBLING,
+                              permits=dict(self.c.execute('select name,state from report_release')),
                               original_response=self.call('status')['pick']==1,
                               grant_end=[r[0] for r in self.c.execute('select state from yes')],
                               receipt_ok=[x[0]==self.catalogue.expected for x in self.c.execute('select operation from archive_proof')])

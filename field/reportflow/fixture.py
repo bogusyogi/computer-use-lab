@@ -32,13 +32,14 @@ class Intercept(SinglePost):
         if route.request.method=='GET':
             return self.lab.respond(route)
         self.lab.trace['requests']+=1
+        self.lab.event('before_submit')
         return super().__call__(route)
 
     def forward(self,route):
         f=self.lab
         if self.target not in ROWS or not valid(self.operation):
             raise ValueError('invalid report identity')
-        f.event('before_submit')
+        f.event('released_archive')
         accepted=f.receiver.submit(self.target,self.operation)
         f.trace['submitted'].append([self.target,accepted,self.operation==f.expected])
         f.event('after_submit')

@@ -47,6 +47,8 @@ class SinglePost:
         self.attempted = False
         self.pending = False
         self.error = None
+        self.release = None
+        self.held = False
 
     def __call__(self, route):
         r = route.request
@@ -59,6 +61,9 @@ class SinglePost:
             return route.abort()
         self.attempted = self.pending = True
         try:
+            if self.release is not None and self.release(True) is not True:
+                self.held = True
+                return route.abort()
             self.forward(route)
         except Exception as exc:
             self.error = type(exc).__name__
