@@ -6,6 +6,17 @@
 
 The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compare` at `ee88617`. The earlier rival and map studies were checked at `a69f9b3` and `cbf735d`. The benchmark ZIP was one comparator. This is the computer-use lane only. No release, production integration or CI run is implied.
 
+## Experiments after 859087a
+
+| Decision | What the new receipts establish |
+|---|---|
+| Separate first-turn success, wrong actions and unnecessary questions | [214 newly composed previews](PREVIEW-BENCH.md) exposed 17 shared wrong selections. All four routes completed 197. Excess questions ranged from 21 to 22, with 62 required questions asked. The comparison includes 48 process starts and 240 warm batches. |
+| Treat embeddings as a way to choose what to read | [508 picker tasks](ICON-STUDY.md) used independently published Feather search tags. Wink placed the right alias in its top three on 122/165. Guarded automatic selection sacrificed two completions. Complete capability metadata gave an exact answer under the supplied contract. |
+| Distinguish segmentation, recognition and queue admission | [148 synthetic utterances and 120 two-phrase tracks](SYNTHETIC-SPEECH.md) exposed a constrained recognizer inventing nine corrections on complete negative examples. The three recognizer policies tied on aggregate accuracy. No microphone or live listener was involved. |
+| Keep retries conditional at the destination | [Two-effect restore](JOINED-RESTORE.md) opened a copy of the pinned NOCA Store while the original runner remained active. Interrupted jobs finished on 14/14 quiet cuts with conditional delivery and 8/14 with one delivery. Across all 168 conditional cases, 78 retained an unknown. Independent receiver observation mattered for Stop. |
+
+Each study links the frozen plan, raw benign observations, denominators and reproduction commands. The older 40-program check below belongs to the previous checkpoint. It was not used as a substitute for new measurements. No shipping library, native qualification, live agent, paid inference or training is implied.
+
 ## Where the evidence changed the design
 
 | Question | Evidence | Consequence |
@@ -23,7 +34,7 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 ## What ran
 
-**Pass, current offline code.** The Python suite ran 40 of 40 listed programs. [The report contract](REPORT-VIEW.md) accepted 47 stored service snapshots and rejected 37 original plus 29 additional inconsistent variants with the semantic checks. The Node display ran on a Python pipe. A second pointing calculation checked 60 summaries over 7,200 raw and derived choices. These are deterministic tests and saved evidence. The numbers are not independent samples of ordinary users.
+**Historical offline suite at 859087a.** The Python suite ran 40 of 40 listed programs. [The report contract](REPORT-VIEW.md) accepted 47 stored service snapshots and rejected 37 original plus 29 additional inconsistent variants with the semantic checks. The Node display ran on a Python pipe. A second pointing calculation checked 60 summaries over 7,200 raw and derived choices. These are deterministic tests and saved evidence. The numbers are not independent samples of ordinary users.
 
 **Earlier measured work.** [Linux service and dispatch](CONTINUE.md), [browser and editor fixtures](FIELD.md), [synthetic speech](SEARCH-AND-QUESTIONS.md), [rival tools](Rivals.md), [old platform counts](TABLES.md) and [desktop identity](IDENTITY.md) retain their original scope. Later changes have not been run through those live clients. The [conditional provider](PROVIDER.md), [wake supervisor](WAKE.md) and main service remain distinct experiments.
 
