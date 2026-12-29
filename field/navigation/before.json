@@ -1,0 +1,276 @@
+{
+ "two": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": true
+ },
+ "second": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    1
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": true
+ },
+ "three": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "different_caller": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "unbound": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "external_stop": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "local_stop": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "newer_failed": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "newer_unknown": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "newer_stopped": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "still_running": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "old_format": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "invalid_pick": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    3
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "invalid_count": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "question": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "misheard_question": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "report_only": {
+  "queue": [],
+  "report_change": 1,
+  "accepted": true,
+  "correct": true
+ },
+ "job_approved": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "job_cancelled": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "job_and_page": {
+  "queue": [],
+  "report_change": 1,
+  "accepted": true,
+  "correct": false
+ },
+ "report_during_lookup": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "late_report": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": false
+ },
+ "page_then_report": {
+  "queue": [],
+  "report_change": 1,
+  "accepted": true,
+  "correct": false
+ }
+}
