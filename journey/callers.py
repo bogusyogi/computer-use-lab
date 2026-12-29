@@ -220,4 +220,25 @@ def selftest():
     for t in('Yes?', 'Cancel?', 'The other one?', 'Yes but not that one.','Yes, archive the sales one.','Yes, no wait.','Yesterday was better.','Cancel my gym membership.','I said yes to the dress.','Do not cancel.','Archive everything.','Okay so what about lunch?','Open the Northwind report, archive it, and delete the rest.'):
         n=[x for x in made if x[0] not in('status','hush')];r=v.hear(t);assert [x for x in made if x[0] not in('status','hush')]==n and not r['ok'],(t,made[-1])
     v.yes(None);assert made[-1][0]=='allow' and made[-1][1]['item']=='r18';print('selftest ok')
+
+
+class ReportRead:
+    """Opt-in for one dedicated report job. Do not apply to an unbound stream."""
+    def final(s,text,**k):
+        import report_status
+        if report_status.requested(text):
+            return report_status.answer(s)
+        return super().final(text,**k)
+
+
+class ReportVoice(ReportRead,Voice):
+    pass
+
+
+class ReportGuarded(ReportRead,GuardedPlanner):
+    pass
+
+
+CALLERS.update(report_voice=ReportVoice,report_guarded=ReportGuarded)
+
 if __name__=='__main__':selftest()
