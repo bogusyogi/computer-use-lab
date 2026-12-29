@@ -1,0 +1,10 @@
+{
+ "finish": {
+  "old": "report",
+  "new": "stale"
+ },
+ "cancel": {
+  "old": null,
+  "new": "stale"
+ }
+}
