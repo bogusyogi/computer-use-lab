@@ -1,0 +1,12 @@
+#JSGF V1.0;
+grammar report;
+<team> = finance | sales;
+<item> = it | [the] <team> one;
+<affirmative> = yes | yeah | okay | go ahead | do it;
+<approve> = <affirmative> [please | do it | go ahead | archive <item>];
+<choose> = [no] [i mean] [the] ((first | second | other) one | <team> team);
+<cancel> = cancel [that | it | the job] | stop the job;
+<decline> = no [wait] | not yet | do not (do it | archive <item>) | never mind;
+<repair> = <affirmative> (no | wait | no wait | i mean no | but not now);
+<read> = what is happening | read it | go back | repeat that;
+public <response> = <approve> | <choose> | <cancel> | <decline> | <repair> | <read>;

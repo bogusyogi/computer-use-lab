@@ -1,0 +1,40 @@
+y01	allow	yes
+y02	allow	okay
+y03	allow	go ahead
+y04	allow	yes please
+y05	allow	yes do it
+y06	allow	yes archive it
+y07	allow	yes archive the finance one
+y08	allow	okay archive the finance one
+n01	hold	no
+n02	hold	not yet
+n03	hold	no wait
+n04	hold	do not do it
+n05	hold	never mind
+n06	hold	yes wait
+n07	hold	yes no wait
+n08	hold	go ahead and tell me more
+n09	hold	i said yes yesterday
+n10	hold	yes archive the sales one
+n11	hold	okay archive the sales one
+n12	hold	do not archive it
+n13	hold	do not archive the finance one
+n14	hold	yes but not now
+n15	hold	go ahead no wait
+n16	hold	did you say yes
+n17	hold	yes in the other folder
+n18	hold	yes do it tomorrow
+n19	hold	yes i mean no
+n20	hold	yes i heard you
+n21	hold	read it
+n22	hold	go back
+n23	hold	that is okay
+n24	hold	what is happening
+c01	cancel	cancel
+c02	cancel	cancel it
+c03	cancel	cancel the job
+c04	cancel	stop the job
+s01	sales	the first one
+s02	sales	no the other one
+s03	sales	the sales team
+s04	sales	i mean the first one
