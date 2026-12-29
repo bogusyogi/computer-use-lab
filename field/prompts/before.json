@@ -1,0 +1,209 @@
+{
+ "verified": {
+  "response": "returned",
+  "initial": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "empty": {
+  "response": "returned",
+  "initial": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "flag": {
+  "response": "returned",
+  "initial": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "zero": {
+  "response": "returned",
+  "initial": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "container": {
+  "response": "returned",
+  "initial": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "unknown": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "not done",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "not done",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Working on it."
+   ]
+  }
+ },
+ "unclear_with_line": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "not done",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "not done",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  }
+ },
+ "file_only": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "partial",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "partial",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  }
+ },
+ "late_reply": {
+  "response": "timeout escaped",
+  "initial": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  }
+ }
+}

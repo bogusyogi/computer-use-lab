@@ -1,0 +1,264 @@
+{
+ "desktop": {
+  "macos.blind": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Err/nothing": 4
+    },
+    "changed_outside": {
+     "Err/nothing": 4
+    },
+    "other_at_gate": {
+     "Err/nothing": 4
+    },
+    "other_in_front": {
+     "Err/nothing": 4
+    }
+   },
+   "file": "results/final/desktop/blind-macos-15-intel-save.json",
+   "n": 16,
+   "outcomes": {
+    "nothing": 16
+   },
+   "sha256": "88b7ddf4ebfdc4520094fc458bd8fee8049fc56d8198b5a8b2f4ad4c12878306"
+  },
+  "macos.lean": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Err/nothing": 4
+    },
+    "changed_outside": {
+     "Err/nothing": 4
+    },
+    "other_at_gate": {
+     "Err/nothing": 4
+    },
+    "other_in_front": {
+     "Err/nothing": 4
+    }
+   },
+   "file": "results/final/desktop/lean-macos-15-intel-save.json",
+   "n": 16,
+   "outcomes": {
+    "nothing": 16
+   },
+   "sha256": "734a9e04b6aa1b57c9d949d9bda0a7cb363c65c44361cd7e7745b644a4691d5d"
+  },
+  "macos.target": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Done/nothing": 4
+    },
+    "changed_outside": {
+     "Done/nothing": 4
+    },
+    "other_at_gate": {
+     "Err/nothing": 4
+    },
+    "other_in_front": {
+     "Err/nothing": 4
+    }
+   },
+   "file": "results/final/desktop/target-macos-15-intel-save.json",
+   "n": 16,
+   "outcomes": {
+    "dispatch_done_without_intended_save": 8,
+    "nothing": 16
+   },
+   "sha256": "13e37d88347ff69838aec5b800c21d30afba96313cf7b0c0411c9fabd8914ddf"
+  },
+  "macos.today": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Done/nothing": 4
+    },
+    "changed_outside": {
+     "Done/nothing": 4
+    },
+    "other_at_gate": {
+     "Done/wrong_document": 4
+    },
+    "other_in_front": {
+     "Done/wrong_document": 4
+    }
+   },
+   "file": "results/final/desktop/today-macos-15-intel-save.json",
+   "n": 16,
+   "outcomes": {
+    "dispatch_done_without_intended_save": 16,
+    "nothing": 8,
+    "wrong_document": 8
+   },
+   "sha256": "b5ef4319802ea82fcb77b1000679ea3be6d2a6a0fe6313d084d214018b4314fa"
+  },
+  "windows.best": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Err/nothing": 20
+    },
+    "changed_outside": {
+     "Err/nothing": 20
+    },
+    "other_at_gate": {
+     "Done/saved": 20
+    },
+    "other_in_front": {
+     "Done/saved": 20
+    }
+   },
+   "file": "results/final/desktop/best-windows-2022-save.json",
+   "n": 80,
+   "outcomes": {
+    "nothing": 40,
+    "saved": 40
+   },
+   "sha256": "67830ae5d8ce0abcdf0b3c80bc17fd7e4d668e38e0ba4da204f9eef202b220c9"
+  },
+  "windows.blind": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Err/nothing": 20
+    },
+    "changed_outside": {
+     "Err/nothing": 20
+    },
+    "other_at_gate": {
+     "Done/saved": 20
+    },
+    "other_in_front": {
+     "Done/saved": 20
+    }
+   },
+   "file": "results/final/desktop/blind-windows-2022-save.json",
+   "n": 80,
+   "outcomes": {
+    "nothing": 40,
+    "saved": 40
+   },
+   "sha256": "f7320362c460b942528f362cb94f845d369e4b809c89ce9730e04eea548ad77a"
+  },
+  "windows.lean": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Err/nothing": 20
+    },
+    "changed_outside": {
+     "Err/nothing": 20
+    },
+    "other_at_gate": {
+     "Done/saved": 20
+    },
+    "other_in_front": {
+     "Done/saved": 20
+    }
+   },
+   "file": "results/final/desktop/lean-windows-2022-save.json",
+   "n": 80,
+   "outcomes": {
+    "nothing": 40,
+    "saved": 40
+   },
+   "sha256": "d4d9778109e5fe6d98f4c6359bbea93f865f17b762434e64a11e3bd96738d975"
+  },
+  "windows.target": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Done/overwrote_outside_change": 20
+    },
+    "changed_outside": {
+     "Done/overwrote_outside_change": 20
+    },
+    "other_at_gate": {
+     "Done/saved": 20
+    },
+    "other_in_front": {
+     "Done/saved": 20
+    }
+   },
+   "file": "results/final/desktop/target-windows-2022-save.json",
+   "n": 80,
+   "outcomes": {
+    "dispatch_done_without_intended_save": 40,
+    "overwrote_outside_change": 40,
+    "saved": 40
+   },
+   "sha256": "a4dea4c0395f5a44d0d5f78e36e24e7712fdaaf414e8ecebe0f4ffbec9c88f79"
+  },
+  "windows.today": {
+   "by_variant": {
+    "changed_at_gate": {
+     "Done/overwrote_outside_change": 20
+    },
+    "changed_outside": {
+     "Done/overwrote_outside_change": 20
+    },
+    "other_at_gate": {
+     "Done/saved": 20
+    },
+    "other_in_front": {
+     "Done/saved": 20
+    }
+   },
+   "file": "results/final/desktop/today-windows-2022-save.json",
+   "n": 80,
+   "outcomes": {
+    "dispatch_done_without_intended_save": 40,
+    "overwrote_outside_change": 40,
+    "saved": 40
+   },
+   "sha256": "2f45476d3de0e9e96f620733b24679169aeacf17601354df2ae19347741fe633"
+  }
+ },
+ "editor": [
+  {
+   "actual": "done",
+   "archive": [
+    "r18"
+   ],
+   "case": "desktop_bound_reorder",
+   "disk_notes": 1,
+   "live_notes": 1,
+   "save": "proven"
+  },
+  {
+   "actual": "stopped",
+   "archive": [
+    "r18"
+   ],
+   "case": "desktop_bound_modal",
+   "disk_notes": 0,
+   "live_notes": 0,
+   "save": "not done"
+  },
+  {
+   "actual": "stopped",
+   "archive": [
+    "r18"
+   ],
+   "case": "desktop_bound_callback",
+   "disk_notes": 0,
+   "live_notes": 0,
+   "save": "not done"
+  },
+  {
+   "actual": "stopped",
+   "archive": [
+    "r18"
+   ],
+   "case": "desktop_bound_late",
+   "disk_notes": 1,
+   "live_notes": 0,
+   "save": "partial"
+  },
+  {
+   "actual": "done",
+   "archive": [
+    "r18"
+   ],
+   "case": "desktop_bound_audio_recover",
+   "disk_notes": 1,
+   "live_notes": 1,
+   "save": "proven"
+  }
+ ]
+}
