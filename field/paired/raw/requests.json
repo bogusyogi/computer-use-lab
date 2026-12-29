@@ -1,0 +1,720 @@
+{
+ "lfm3": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 46,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 114,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "groups": {
+   "hybrid": {
+    "all": {
+     "any_wrong": 21,
+     "complete": 84,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 4
+    },
+    "multi": {
+     "any_wrong": 9,
+     "complete": 4,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 3
+    },
+    "single": {
+     "any_wrong": 12,
+     "complete": 80,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 1
+    }
+   },
+   "model": {
+    "all": {
+     "any_wrong": 45,
+     "complete": 56,
+     "later_correct_after_failure": 8,
+     "n": 109,
+     "no_wrong_incomplete": 8
+    },
+    "multi": {
+     "any_wrong": 13,
+     "complete": 0,
+     "later_correct_after_failure": 8,
+     "n": 16,
+     "no_wrong_incomplete": 3
+    },
+    "single": {
+     "any_wrong": 32,
+     "complete": 56,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 5
+    }
+   },
+   "replay": {
+    "all": {
+     "any_wrong": 21,
+     "complete": 84,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 4
+    },
+    "multi": {
+     "any_wrong": 9,
+     "complete": 4,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 3
+    },
+    "single": {
+     "any_wrong": 12,
+     "complete": 80,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 1
+    }
+   },
+   "rule": {
+    "all": {
+     "any_wrong": 3,
+     "complete": 81,
+     "later_correct_after_failure": 4,
+     "n": 109,
+     "no_wrong_incomplete": 25
+    },
+    "multi": {
+     "any_wrong": 2,
+     "complete": 8,
+     "later_correct_after_failure": 4,
+     "n": 16,
+     "no_wrong_incomplete": 6
+    },
+    "single": {
+     "any_wrong": 1,
+     "complete": 73,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 19
+    }
+   }
+  },
+  "score": {
+   "hybrid": {
+    "handoff": 4,
+    "ignored": 3,
+    "invalid-act": 3,
+    "n": 160,
+    "ok": 129,
+    "on-talk": 1,
+    "prefix": 1,
+    "wrong": 19,
+    "wrong_any": 24
+   },
+   "model": {
+    "handoff": 21,
+    "invalid-act": 3,
+    "n": 160,
+    "ok": 77,
+    "on-talk": 7,
+    "wrong": 52,
+    "wrong_any": 62
+   },
+   "replay": {
+    "handoff": 4,
+    "ignored": 3,
+    "invalid-act": 3,
+    "n": 160,
+    "ok": 129,
+    "on-talk": 1,
+    "prefix": 1,
+    "wrong": 19,
+    "wrong_any": 24
+   },
+   "rule": {
+    "handoff": 28,
+    "ignored": 3,
+    "n": 160,
+    "ok": 125,
+    "prefix": 1,
+    "wrong": 3,
+    "wrong_any": 4
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 40,
+   "gained": 54,
+   "lost": 2,
+   "new_wrong": 2,
+   "persists_wrong": 22
+  },
+  "vs_model_ci_pp": [
+   [
+    23.404,
+    41.104
+   ],
+   [
+    -31.677,
+    -15.758
+   ]
+  ],
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 13,
+   "lost": 9,
+   "new_wrong": 20,
+   "persists_wrong": 4
+  },
+  "vs_rules_ci_pp": [
+   [
+    -3.797,
+    8.955
+   ],
+   [
+    7.483,
+    17.964
+   ]
+  ]
+ },
+ "qwen": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 46,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 114,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "groups": {
+   "hybrid": {
+    "all": {
+     "any_wrong": 26,
+     "complete": 82,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 1
+    },
+    "multi": {
+     "any_wrong": 12,
+     "complete": 3,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 1
+    },
+    "single": {
+     "any_wrong": 14,
+     "complete": 79,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 0
+    }
+   },
+   "model": {
+    "all": {
+     "any_wrong": 62,
+     "complete": 46,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 1
+    },
+    "multi": {
+     "any_wrong": 16,
+     "complete": 0,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 0
+    },
+    "single": {
+     "any_wrong": 46,
+     "complete": 46,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 1
+    }
+   },
+   "replay": {
+    "all": {
+     "any_wrong": 26,
+     "complete": 82,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 1
+    },
+    "multi": {
+     "any_wrong": 12,
+     "complete": 3,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 1
+    },
+    "single": {
+     "any_wrong": 14,
+     "complete": 79,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 0
+    }
+   },
+   "rule": {
+    "all": {
+     "any_wrong": 3,
+     "complete": 81,
+     "later_correct_after_failure": 4,
+     "n": 109,
+     "no_wrong_incomplete": 25
+    },
+    "multi": {
+     "any_wrong": 2,
+     "complete": 8,
+     "later_correct_after_failure": 4,
+     "n": 16,
+     "no_wrong_incomplete": 6
+    },
+    "single": {
+     "any_wrong": 1,
+     "complete": 73,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 19
+    }
+   }
+  },
+  "score": {
+   "hybrid": {
+    "ignored": 3,
+    "invalid-act": 5,
+    "n": 160,
+    "ok": 123,
+    "on-talk": 4,
+    "prefix": 1,
+    "wrong": 24,
+    "wrong_any": 34
+   },
+   "model": {
+    "handoff": 2,
+    "invalid-act": 7,
+    "n": 160,
+    "ok": 63,
+    "on-talk": 14,
+    "wrong": 74,
+    "wrong_any": 95
+   },
+   "replay": {
+    "ignored": 3,
+    "invalid-act": 5,
+    "n": 160,
+    "ok": 123,
+    "on-talk": 4,
+    "prefix": 1,
+    "wrong": 24,
+    "wrong_any": 34
+   },
+   "rule": {
+    "handoff": 28,
+    "ignored": 3,
+    "n": 160,
+    "ok": 125,
+    "prefix": 1,
+    "wrong": 3,
+    "wrong_any": 4
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 62,
+   "gained": 62,
+   "lost": 2,
+   "new_wrong": 1,
+   "persists_wrong": 33
+  },
+  "vs_model_ci_pp": [
+   [
+    29.104,
+    46.012
+   ],
+   [
+    -46.448,
+    -29.87
+   ]
+  ],
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 14,
+   "lost": 16,
+   "new_wrong": 30,
+   "persists_wrong": 4
+  },
+  "vs_rules_ci_pp": [
+   [
+    -8.219,
+    6.294
+   ],
+   [
+    12.903,
+    24.848
+   ]
+  ]
+ },
+ "qwen2b": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 46,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 114,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "groups": {
+   "hybrid": {
+    "all": {
+     "any_wrong": 16,
+     "complete": 91,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 2
+    },
+    "multi": {
+     "any_wrong": 10,
+     "complete": 5,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 1
+    },
+    "single": {
+     "any_wrong": 6,
+     "complete": 86,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 1
+    }
+   },
+   "model": {
+    "all": {
+     "any_wrong": 30,
+     "complete": 75,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 4
+    },
+    "multi": {
+     "any_wrong": 15,
+     "complete": 1,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 0
+    },
+    "single": {
+     "any_wrong": 15,
+     "complete": 74,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 4
+    }
+   },
+   "replay": {
+    "all": {
+     "any_wrong": 16,
+     "complete": 91,
+     "later_correct_after_failure": 7,
+     "n": 109,
+     "no_wrong_incomplete": 2
+    },
+    "multi": {
+     "any_wrong": 10,
+     "complete": 5,
+     "later_correct_after_failure": 7,
+     "n": 16,
+     "no_wrong_incomplete": 1
+    },
+    "single": {
+     "any_wrong": 6,
+     "complete": 86,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 1
+    }
+   },
+   "rule": {
+    "all": {
+     "any_wrong": 3,
+     "complete": 81,
+     "later_correct_after_failure": 4,
+     "n": 109,
+     "no_wrong_incomplete": 25
+    },
+    "multi": {
+     "any_wrong": 2,
+     "complete": 8,
+     "later_correct_after_failure": 4,
+     "n": 16,
+     "no_wrong_incomplete": 6
+    },
+    "single": {
+     "any_wrong": 1,
+     "complete": 73,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 19
+    }
+   }
+  },
+  "score": {
+   "hybrid": {
+    "handoff": 1,
+    "ignored": 3,
+    "invalid-act": 4,
+    "n": 160,
+    "ok": 135,
+    "prefix": 2,
+    "wrong": 15,
+    "wrong_any": 21
+   },
+   "model": {
+    "handoff": 4,
+    "ignored": 1,
+    "invalid-act": 4,
+    "n": 160,
+    "ok": 101,
+    "on-talk": 4,
+    "prefix": 2,
+    "wrong": 44,
+    "wrong_any": 54
+   },
+   "replay": {
+    "handoff": 1,
+    "ignored": 3,
+    "invalid-act": 4,
+    "n": 160,
+    "ok": 135,
+    "prefix": 2,
+    "wrong": 15,
+    "wrong_any": 21
+   },
+   "rule": {
+    "handoff": 28,
+    "ignored": 3,
+    "n": 160,
+    "ok": 125,
+    "prefix": 1,
+    "wrong": 3,
+    "wrong_any": 4
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 36,
+   "gained": 37,
+   "lost": 3,
+   "new_wrong": 3,
+   "persists_wrong": 18
+  },
+  "vs_model_ci_pp": [
+   [
+    13.497,
+    28.662
+   ],
+   [
+    -27.907,
+    -12.883
+   ]
+  ],
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 21,
+   "lost": 11,
+   "new_wrong": 17,
+   "persists_wrong": 4
+  },
+  "vs_rules_ci_pp": [
+   [
+    -1.242,
+    14.557
+   ],
+   [
+    5.66,
+    15.854
+   ]
+  ]
+ },
+ "qwen4b": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 46,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 114,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "groups": {
+   "hybrid": {
+    "all": {
+     "any_wrong": 5,
+     "complete": 99,
+     "later_correct_after_failure": 3,
+     "n": 109,
+     "no_wrong_incomplete": 5
+    },
+    "multi": {
+     "any_wrong": 3,
+     "complete": 10,
+     "later_correct_after_failure": 3,
+     "n": 16,
+     "no_wrong_incomplete": 3
+    },
+    "single": {
+     "any_wrong": 2,
+     "complete": 89,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 2
+    }
+   },
+   "model": {
+    "all": {
+     "any_wrong": 12,
+     "complete": 87,
+     "later_correct_after_failure": 8,
+     "n": 109,
+     "no_wrong_incomplete": 10
+    },
+    "multi": {
+     "any_wrong": 6,
+     "complete": 6,
+     "later_correct_after_failure": 8,
+     "n": 16,
+     "no_wrong_incomplete": 4
+    },
+    "single": {
+     "any_wrong": 6,
+     "complete": 81,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 6
+    }
+   },
+   "replay": {
+    "all": {
+     "any_wrong": 5,
+     "complete": 99,
+     "later_correct_after_failure": 3,
+     "n": 109,
+     "no_wrong_incomplete": 5
+    },
+    "multi": {
+     "any_wrong": 3,
+     "complete": 10,
+     "later_correct_after_failure": 3,
+     "n": 16,
+     "no_wrong_incomplete": 3
+    },
+    "single": {
+     "any_wrong": 2,
+     "complete": 89,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 2
+    }
+   },
+   "rule": {
+    "all": {
+     "any_wrong": 3,
+     "complete": 81,
+     "later_correct_after_failure": 4,
+     "n": 109,
+     "no_wrong_incomplete": 25
+    },
+    "multi": {
+     "any_wrong": 2,
+     "complete": 8,
+     "later_correct_after_failure": 4,
+     "n": 16,
+     "no_wrong_incomplete": 6
+    },
+    "single": {
+     "any_wrong": 1,
+     "complete": 73,
+     "later_correct_after_failure": 0,
+     "n": 93,
+     "no_wrong_incomplete": 19
+    }
+   }
+  },
+  "score": {
+   "hybrid": {
+    "handoff": 4,
+    "ignored": 3,
+    "n": 160,
+    "ok": 147,
+    "prefix": 1,
+    "wrong": 5,
+    "wrong_any": 6
+   },
+   "model": {
+    "handoff": 11,
+    "invalid-act": 1,
+    "n": 160,
+    "ok": 137,
+    "on-talk": 1,
+    "wrong": 10,
+    "wrong_any": 12
+   },
+   "replay": {
+    "handoff": 4,
+    "ignored": 3,
+    "n": 160,
+    "ok": 147,
+    "prefix": 1,
+    "wrong": 5,
+    "wrong_any": 6
+   },
+   "rule": {
+    "handoff": 28,
+    "ignored": 3,
+    "n": 160,
+    "ok": 125,
+    "prefix": 1,
+    "wrong": 3,
+    "wrong_any": 4
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 10,
+   "gained": 14,
+   "lost": 4,
+   "new_wrong": 4,
+   "persists_wrong": 2
+  },
+  "vs_model_ci_pp": [
+   [
+    1.258,
+    11.515
+   ],
+   [
+    -8.485,
+    1.22
+   ]
+  ],
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 22,
+   "lost": 0,
+   "new_wrong": 2,
+   "persists_wrong": 4
+  },
+  "vs_rules_ci_pp": [
+   [
+    7.91,
+    20.37
+   ],
+   [
+    0.0,
+    3.268
+   ]
+  ]
+ }
+}

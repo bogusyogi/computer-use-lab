@@ -1,0 +1,237 @@
+{
+ "lfm3": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 19,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 101,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "score": {
+   "hybrid": {
+    "ask": 12,
+    "guess": 7,
+    "n": 120,
+    "ok": 82,
+    "wrong": 19,
+    "wrong_any": 26
+   },
+   "model": {
+    "guess": 24,
+    "n": 120,
+    "ok": 51,
+    "wrong": 45,
+    "wrong_any": 69
+   },
+   "replay": {
+    "ask": 12,
+    "guess": 7,
+    "n": 120,
+    "ok": 82,
+    "wrong": 19,
+    "wrong_any": 26
+   },
+   "rule": {
+    "ask": 27,
+    "guess": 3,
+    "n": 120,
+    "ok": 77,
+    "wrong": 13,
+    "wrong_any": 16
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 45,
+   "gained": 40,
+   "lost": 9,
+   "new_wrong": 2,
+   "persists_wrong": 24
+  },
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 9,
+   "lost": 4,
+   "new_wrong": 10,
+   "persists_wrong": 16
+  }
+ },
+ "qwen": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 19,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 101,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "score": {
+   "hybrid": {
+    "ask": 15,
+    "guess": 5,
+    "n": 120,
+    "ok": 82,
+    "wrong": 18,
+    "wrong_any": 23
+   },
+   "model": {
+    "ask": 7,
+    "guess": 21,
+    "n": 120,
+    "ok": 45,
+    "wrong": 47,
+    "wrong_any": 68
+   },
+   "replay": {
+    "ask": 15,
+    "guess": 5,
+    "n": 120,
+    "ok": 82,
+    "wrong": 18,
+    "wrong_any": 23
+   },
+   "rule": {
+    "ask": 27,
+    "guess": 3,
+    "n": 120,
+    "ok": 77,
+    "wrong": 13,
+    "wrong_any": 16
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 50,
+   "gained": 44,
+   "lost": 7,
+   "new_wrong": 5,
+   "persists_wrong": 18
+  },
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 7,
+   "lost": 2,
+   "new_wrong": 7,
+   "persists_wrong": 16
+  }
+ },
+ "qwen2b": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 19,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 101,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "score": {
+   "hybrid": {
+    "ask": 18,
+    "guess": 3,
+    "n": 120,
+    "ok": 83,
+    "wrong": 16,
+    "wrong_any": 19
+   },
+   "model": {
+    "ask": 28,
+    "guess": 12,
+    "n": 120,
+    "ok": 55,
+    "wrong": 25,
+    "wrong_any": 37
+   },
+   "replay": {
+    "ask": 18,
+    "guess": 3,
+    "n": 120,
+    "ok": 83,
+    "wrong": 16,
+    "wrong_any": 19
+   },
+   "rule": {
+    "ask": 27,
+    "guess": 3,
+    "n": 120,
+    "ok": 77,
+    "wrong": 13,
+    "wrong_any": 16
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 24,
+   "gained": 34,
+   "lost": 6,
+   "new_wrong": 6,
+   "persists_wrong": 13
+  },
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 6,
+   "lost": 0,
+   "new_wrong": 3,
+   "persists_wrong": 16
+  }
+ },
+ "qwen4b": {
+  "changes": {
+   "correctness_drift": 0,
+   "fallback": 19,
+   "raw_change_on_fallback": 0,
+   "rule_change": 0,
+   "rule_handled": 101,
+   "semantic_change_on_fallback": 0,
+   "wrong_drift": 0
+  },
+  "score": {
+   "hybrid": {
+    "ask": 12,
+    "guess": 4,
+    "n": 120,
+    "ok": 88,
+    "wrong": 16,
+    "wrong_any": 20
+   },
+   "model": {
+    "ask": 1,
+    "guess": 18,
+    "n": 120,
+    "ok": 83,
+    "wrong": 18,
+    "wrong_any": 36
+   },
+   "replay": {
+    "ask": 12,
+    "guess": 4,
+    "n": 120,
+    "ok": 88,
+    "wrong": 16,
+    "wrong_any": 20
+   },
+   "rule": {
+    "ask": 27,
+    "guess": 3,
+    "n": 120,
+    "ok": 77,
+    "wrong": 13,
+    "wrong_any": 16
+   }
+  },
+  "vs_model": {
+   "fixed_wrong": 23,
+   "gained": 20,
+   "lost": 15,
+   "new_wrong": 7,
+   "persists_wrong": 13
+  },
+  "vs_rules": {
+   "fixed_wrong": 0,
+   "gained": 12,
+   "lost": 1,
+   "new_wrong": 4,
+   "persists_wrong": 16
+  }
+ }
+}

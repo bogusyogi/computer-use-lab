@@ -1,0 +1,94 @@
+{
+ "lfm3": {
+  "counts": {
+   "both_miss": 2,
+   "first_same": 0,
+   "mixed_archive_only": 6,
+   "mixed_both": 14,
+   "mixed_calls": 104,
+   "mixed_exact": 30,
+   "mixed_extra_note": 0,
+   "mixed_goals": 14,
+   "mixed_success": 12,
+   "mixed_unnecessary": 0,
+   "only_mixed": 30,
+   "pairs": 32,
+   "planner_archive_only": 0,
+   "planner_both": 0,
+   "planner_calls": 126,
+   "planner_exact": 0,
+   "planner_extra_note": 0,
+   "planner_goals": 14,
+   "planner_success": 0,
+   "planner_unnecessary": 0,
+   "wording_equal": 0
+  },
+  "median_job_seconds": {
+   "mixed": 14.350000000000001,
+   "planner": 29.45
+  }
+ },
+ "qwen2b": {
+  "counts": {
+   "both_correct": 30,
+   "both_miss": 2,
+   "first_same": 0,
+   "mixed_archive_only": 6,
+   "mixed_both": 14,
+   "mixed_calls": 104,
+   "mixed_exact": 30,
+   "mixed_extra_note": 0,
+   "mixed_goals": 14,
+   "mixed_success": 12,
+   "mixed_unnecessary": 2,
+   "pairs": 32,
+   "planner_archive_only": 6,
+   "planner_both": 14,
+   "planner_calls": 136,
+   "planner_exact": 30,
+   "planner_extra_note": 0,
+   "planner_goals": 14,
+   "planner_success": 12,
+   "planner_unnecessary": 2,
+   "wording_equal": 0
+  },
+  "median_job_seconds": {
+   "mixed": 14.1,
+   "mixed_same_success": 13.45,
+   "planner": 19.0,
+   "planner_same_success": 18.75
+  }
+ },
+ "qwen4b": {
+  "counts": {
+   "both_correct": 2,
+   "both_miss": 6,
+   "first_same": 0,
+   "mixed_archive_only": 4,
+   "mixed_both": 16,
+   "mixed_calls": 104,
+   "mixed_exact": 26,
+   "mixed_extra_note": 2,
+   "mixed_goals": 14,
+   "mixed_success": 12,
+   "mixed_unnecessary": 2,
+   "only_mixed": 24,
+   "pairs": 32,
+   "planner_archive_only": 0,
+   "planner_both": 0,
+   "planner_calls": 126,
+   "planner_exact": 2,
+   "planner_extra_note": 0,
+   "planner_goals": 14,
+   "planner_success": 0,
+   "planner_unnecessary": 30,
+   "wording_equal": 0
+  },
+  "median_job_seconds": {
+   "mixed": 35.650000000000006,
+   "mixed_same_success": 33.6,
+   "planner": 39.25,
+   "planner_same_success": 14.15
+  }
+ }
+}
