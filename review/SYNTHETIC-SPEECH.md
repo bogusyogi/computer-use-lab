@@ -2,7 +2,7 @@
 
 **Do not let a constrained decoder move the selection by itself.** Every voice rendered “the other one was blue”. The small grammar returned “the other one please” all four times. The current page listener queued a return and a selection of preview two. Both the listener and its one-use protection behaved consistently with the words received. The words were wrong.
 
-[Precommitment](../field/spoken/PLAN.md) · [scripts and expected behavior](../field/spoken/scripts.tsv) · [single-phrase results](../field/spoken/results.json) · [timing](../field/spoken/timing.json) · [continuous recognition](../field/spoken/continuous.json) · [raw directory](../field/spoken/raw)
+[Precommitment](../field/spoken/PLAN.md) · [scripts and expected behavior](../field/spoken/scripts.tsv) · [single-phrase results](../field/spoken/results.json) · [timing](../field/spoken/timing.json) · [continuous recognition](../field/spoken/continuous.json) · [recorded segment intervals](../field/spoken/raw/segments.jsonl)
 
 ## Three policies tied on the headline
 
