@@ -106,10 +106,10 @@ class Observer:
         self.path=(root,docs[0],tabs[0])
         return root,docs[0][-1],tabs[0][-1],False
 
-    def read(self):
+    def read(self,*,require_titles=True):
         frame,body,bar,warm=self.locate()
         visible_frame=self.state(frame)
-        tab_rows=[x for x in self.children(bar) if self.role(x)=='page tab' and self.name(x)==TITLE]
+        tab_rows=[x for x in self.children(bar) if self.role(x)=='page tab' and (not require_titles or self.name(x)==TITLE)]
         chosen=[(i,t) for i,t in enumerate(tab_rows) if has(self.state(t),SELECTED)]
         if len(tab_rows)!=2 or len(chosen)!=1:raise Incomplete('tab count')
         index,tab=chosen[0]
