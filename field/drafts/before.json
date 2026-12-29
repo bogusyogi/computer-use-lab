@@ -1,0 +1,383 @@
+{
+ "TextEdit": {
+  "existing": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": true
+  },
+  "ordinary": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "draft_has_line": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "blank": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "crlf": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "trailing": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "absent_before": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add"
+   ],
+   "state_matches": false
+  },
+  "absent_after": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "existing_absent": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": false
+  },
+  "existing_old_live": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  },
+  "existing_extra": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  },
+  "existing_duplicate": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": false
+  },
+  "duplicate_before": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "duplicate_after": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "lost_original": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "changed_after": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "lost_reference": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "extra_newline": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "disk_replaced": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "helper_failed": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [
+    "settle"
+   ],
+   "state_matches": false
+  },
+  "invalid_reference": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "settle",
+    "add",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "disk_disagrees": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  },
+  "no_file": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  }
+ },
+ "Notepad": {
+  "existing": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": true
+  },
+  "ordinary": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "draft_has_line": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "save"
+   ],
+   "state_matches": true
+  },
+  "blank": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "crlf": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "trailing": {
+   "wanted": true,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": true
+  },
+  "absent_before": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  },
+  "absent_after": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "existing_absent": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": false
+  },
+  "existing_old_live": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": false
+  },
+  "existing_extra": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": false
+  },
+  "existing_duplicate": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [],
+   "state_matches": false
+  },
+  "duplicate_before": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "save"
+   ],
+   "state_matches": false
+  },
+  "duplicate_after": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "lost_original": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "changed_after": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "lost_reference": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "extra_newline": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "disk_replaced": {
+   "wanted": false,
+   "confirmed": true,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "helper_failed": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  },
+  "invalid_reference": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [
+    "append",
+    "save"
+   ],
+   "state_matches": false
+  },
+  "disk_disagrees": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  },
+  "no_file": {
+   "wanted": false,
+   "confirmed": false,
+   "calls": [],
+   "state_matches": false
+  }
+ }
+}
