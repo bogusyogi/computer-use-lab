@@ -1,0 +1,20 @@
+{
+  "coordinated": {
+    "busy": 8,
+    "double_reservation": 0,
+    "eligible": 6,
+    "exhausted": 0,
+    "late_after_stop": 0,
+    "n": 8,
+    "verified": 6
+  },
+  "uncoordinated": {
+    "busy": 0,
+    "double_reservation": 6,
+    "eligible": 6,
+    "exhausted": 2,
+    "late_after_stop": 0,
+    "n": 8,
+    "verified": 4
+  }
+}
