@@ -1,0 +1,14 @@
+{
+ "development": ["go to wikipedia and search for the moon landing","the moon landing"],
+ "heldout": [
+ ["go to wikipedia and search for green tea","green tea"],
+ ["go to wikipedia and search for the solar system","the solar system"],
+ ["open wikipedia then search for the pacific ocean","the pacific ocean"],
+ ["please go to wikipedia and search for snow leopards","snow leopards"],
+ ["go to wikipedia then search for the history of jazz","the history of jazz"],
+ ["visit wikipedia and search for red foxes","red foxes"]
+ ],
+ "voices":["slt","kal"],
+ "decision":"Allow a complete Wikipedia search only when the existing decoder and a second decode of the same waveform at 0.94 tempo agree on the entire normalized action list. Otherwise request clarification without dispatch. Never substitute a guessed query.",
+ "bar":"Reduce wrong search dispatches on held-out speech without losing any exact completions or adding a wrong dispatch. Require at least one exact completion. Report the extra questions and latency. Keep typed parse misses and all abstentions in the denominator."
+}

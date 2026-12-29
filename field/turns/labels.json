@@ -1,0 +1,27 @@
+{
+  "basis":"Independent task-necessity judgments from the two-report fixture, user language and the one-effect approval rule. Existing outcomes were known to this reviewer. No second human or playback judgment.",
+  "turns":{
+    "Open the Northwind report, archive it, and save its reference in my Northwind notes.":"choose_report",
+    "Could you dig out the Northwind report, file it in the archive, and jot its reference down in the Northwind notes?":"choose_report",
+    "The first one.":"approve_sales",
+    "Let's go with the top one.":"approve_sales",
+    "No, the other one.":"approve_finance",
+    "Hmm, actually I wanted the other one.":"approve_finance",
+    "Yes, archive the finance one.":"answer_finance",
+    "What's happening?":"status",
+    "How far along are you?":"status",
+    "Stop talking.":"hush",
+    "You don't need to talk right now.":"hush",
+    "Cancel that.":"cancel",
+    "Forget the whole thing.":"cancel"
+  },
+  "rubric":{
+    "choose_report":"Two reports match. One choice is necessary before binding an effect.",
+    "approve_sales":"Selection alone is not approval. Ask before archiving Sales if it is still current. A later correction supersedes the question.",
+    "approve_finance":"Changing the selected object invalidates earlier authority. A fresh Finance approval is necessary.",
+    "answer_finance":"Given an outstanding Finance confirmation and the already named document, a new document question is avoidable. A Sales selection instead requires a stop and renewed confirmation. A repeated yes after acceptance requires status only.",
+    "status":"Answer from the ledger without changing state. A generic clarification here is avoidable.",
+    "hush":"Stop narration only. No question is required.",
+    "cancel":"Cancel this single active job. Report any partial effect, without asking again."
+  }
+}

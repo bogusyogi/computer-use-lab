@@ -1,0 +1,30 @@
+{
+  "heldout": {
+    "before_exact": 1,
+    "after_exact": 1,
+    "typed_rescues": 11,
+    "before_hold": 9,
+    "after_hold": 11,
+    "before_wrong": 2,
+    "after_wrong": 0,
+    "median_extra_ms": 3607.0
+  },
+  "necessity": {
+    "jobs": 384,
+    "finished": 100,
+    "dialogues": 288,
+    "turns": 1204,
+    "finance_answers_with_matching_selection": 240,
+    "snapshots": 110,
+    "choice_prompts": 110,
+    "approval_prompts": 220,
+    "repeat_yes": 14,
+    "avoidable_status": 6,
+    "avoidable": 36,
+    "avoidable_on_finished": 6,
+    "wrong_after_correction": 32,
+    "must_reconfirm_mismatch": 30,
+    "avoidable_document": 30,
+    "no_user_turn_trace": 96
+  }
+}
