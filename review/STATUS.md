@@ -1,3 +1,5 @@
+> Object binding — [turn ownership, control identity and conditional previews](BINDING.md).
+
 > Pointing — [surface ownership, similarity and object choice](POINTING-TRANSFER.md).
 
 > New wording — [frozen dialogue comparison and local model inventory](TRANSFER.md).

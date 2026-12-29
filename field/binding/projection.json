@@ -1,0 +1,346 @@
+{
+  "point": {
+    "changes": [
+      {
+        "id": "p041",
+        "truth": 2,
+        "base": 2,
+        "role_hold": "ask",
+        "project": "ask",
+        "reason": "button"
+      }
+    ],
+    "regressions": [
+      "p041"
+    ],
+    "scores": {
+      "base": {
+        "n": 120,
+        "exact": 119,
+        "wrong": 0,
+        "target": 94,
+        "needed_ask": 25,
+        "extra_ask": 1,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "role_hold": {
+        "n": 120,
+        "exact": 118,
+        "wrong": 0,
+        "target": 93,
+        "needed_ask": 25,
+        "extra_ask": 2,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "project": {
+        "n": 120,
+        "exact": 118,
+        "wrong": 0,
+        "target": 93,
+        "needed_ask": 25,
+        "extra_ask": 2,
+        "guess": 0,
+        "wrong_target": 0
+      }
+    },
+    "undo_disabled": {
+      "base": {
+        "n": 0,
+        "exact": 0,
+        "wrong": 0,
+        "target": 0,
+        "needed_ask": 0,
+        "extra_ask": 0,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "role_hold": {
+        "n": 0,
+        "exact": 0,
+        "wrong": 0,
+        "target": 0,
+        "needed_ask": 0,
+        "extra_ask": 0,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "project": {
+        "n": 0,
+        "exact": 0,
+        "wrong": 0,
+        "target": 0,
+        "needed_ask": 0,
+        "extra_ask": 0,
+        "guess": 0,
+        "wrong_target": 0
+      }
+    }
+  },
+  "point2": {
+    "changes": [],
+    "regressions": [],
+    "scores": {
+      "base": {
+        "n": 120,
+        "exact": 109,
+        "wrong": 0,
+        "target": 84,
+        "needed_ask": 25,
+        "extra_ask": 11,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "role_hold": {
+        "n": 120,
+        "exact": 109,
+        "wrong": 0,
+        "target": 84,
+        "needed_ask": 25,
+        "extra_ask": 11,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "project": {
+        "n": 120,
+        "exact": 109,
+        "wrong": 0,
+        "target": 84,
+        "needed_ask": 25,
+        "extra_ask": 11,
+        "guess": 0,
+        "wrong_target": 0
+      }
+    },
+    "undo_disabled": {
+      "base": {
+        "n": 0,
+        "exact": 0,
+        "wrong": 0,
+        "target": 0,
+        "needed_ask": 0,
+        "extra_ask": 0,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "role_hold": {
+        "n": 0,
+        "exact": 0,
+        "wrong": 0,
+        "target": 0,
+        "needed_ask": 0,
+        "extra_ask": 0,
+        "guess": 0,
+        "wrong_target": 0
+      },
+      "project": {
+        "n": 0,
+        "exact": 0,
+        "wrong": 0,
+        "target": 0,
+        "needed_ask": 0,
+        "extra_ask": 0,
+        "guess": 0,
+        "wrong_target": 0
+      }
+    }
+  },
+  "point3": {
+    "changes": [
+      {
+        "id": "s061",
+        "truth": 2,
+        "base": "ask",
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      },
+      {
+        "id": "s062",
+        "truth": 6,
+        "base": "ask",
+        "role_hold": "ask",
+        "project": 6,
+        "reason": "project"
+      },
+      {
+        "id": "s063",
+        "truth": 6,
+        "base": "ask",
+        "role_hold": "ask",
+        "project": 6,
+        "reason": "project"
+      },
+      {
+        "id": "s064",
+        "truth": 4,
+        "base": 2,
+        "role_hold": 2,
+        "project": 4,
+        "reason": "project"
+      },
+      {
+        "id": "s065",
+        "truth": 6,
+        "base": 5,
+        "role_hold": "ask",
+        "project": 6,
+        "reason": "project"
+      },
+      {
+        "id": "s067",
+        "truth": 5,
+        "base": "ask",
+        "role_hold": "ask",
+        "project": 5,
+        "reason": "project"
+      },
+      {
+        "id": "s069",
+        "truth": 2,
+        "base": 1,
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      },
+      {
+        "id": "s071",
+        "truth": 2,
+        "base": 1,
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      },
+      {
+        "id": "s074",
+        "truth": 6,
+        "base": "ask",
+        "role_hold": "ask",
+        "project": 6,
+        "reason": "project"
+      },
+      {
+        "id": "s075",
+        "truth": 2,
+        "base": "ask",
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      },
+      {
+        "id": "s083",
+        "truth": 8,
+        "base": 6,
+        "role_hold": "ask",
+        "project": 8,
+        "reason": "project"
+      },
+      {
+        "id": "s084",
+        "truth": 2,
+        "base": 1,
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      },
+      {
+        "id": "s092",
+        "truth": 2,
+        "base": 1,
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      },
+      {
+        "id": "s095",
+        "truth": 4,
+        "base": 6,
+        "role_hold": 6,
+        "project": 4,
+        "reason": "reverse_order"
+      },
+      {
+        "id": "s096",
+        "truth": "ask",
+        "base": 2,
+        "role_hold": "ask",
+        "project": "ask",
+        "reason": "uncertain"
+      },
+      {
+        "id": "s097",
+        "truth": 2,
+        "base": 1,
+        "role_hold": "ask",
+        "project": 2,
+        "reason": "project"
+      }
+    ],
+    "regressions": [],
+    "scores": {
+      "base": {
+        "n": 120,
+        "exact": 81,
+        "wrong": 14,
+        "target": 58,
+        "needed_ask": 23,
+        "extra_ask": 25,
+        "guess": 1,
+        "wrong_target": 13
+      },
+      "role_hold": {
+        "n": 120,
+        "exact": 82,
+        "wrong": 6,
+        "target": 58,
+        "needed_ask": 24,
+        "extra_ask": 32,
+        "guess": 0,
+        "wrong_target": 6
+      },
+      "project": {
+        "n": 120,
+        "exact": 97,
+        "wrong": 4,
+        "target": 73,
+        "needed_ask": 24,
+        "extra_ask": 19,
+        "guess": 0,
+        "wrong_target": 4
+      }
+    },
+    "undo_disabled": {
+      "base": {
+        "n": 60,
+        "exact": 36,
+        "wrong": 10,
+        "target": 25,
+        "needed_ask": 11,
+        "extra_ask": 14,
+        "guess": 1,
+        "wrong_target": 9
+      },
+      "role_hold": {
+        "n": 60,
+        "exact": 37,
+        "wrong": 2,
+        "target": 25,
+        "needed_ask": 12,
+        "extra_ask": 21,
+        "guess": 0,
+        "wrong_target": 2
+      },
+      "project": {
+        "n": 60,
+        "exact": 52,
+        "wrong": 0,
+        "target": 40,
+        "needed_ask": 12,
+        "extra_ask": 8,
+        "guess": 0,
+        "wrong_target": 0
+      }
+    }
+  }
+}

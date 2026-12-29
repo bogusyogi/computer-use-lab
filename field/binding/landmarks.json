@@ -1,0 +1,86 @@
+{
+  "original_rows_repaired": [
+    [
+      "p041",
+      2,
+      "ask",
+      2
+    ]
+  ],
+  "scope_only_controls": [
+    [
+      "The one between Reply and Delete.",
+      "ask",
+      2
+    ],
+    [
+      "The button to the left of Delete.",
+      "ask",
+      2
+    ],
+    [
+      "The one next to Reply.",
+      2,
+      2
+    ],
+    [
+      "The one between Preview and Send.",
+      "ask",
+      2
+    ],
+    [
+      "The button to the left of Send.",
+      "ask",
+      2
+    ],
+    [
+      "The one next to Preview.",
+      "ask",
+      2
+    ],
+    [
+      "The one between Pay and Publish.",
+      "ask",
+      2
+    ],
+    [
+      "The button to the left of Publish.",
+      "ask",
+      2
+    ],
+    [
+      "The one next to Pay.",
+      "ask",
+      2
+    ],
+    [
+      "The one between Submit and Remove.",
+      "ask",
+      2
+    ],
+    [
+      "The button to the left of Remove.",
+      2,
+      2
+    ],
+    [
+      "The one next to Submit.",
+      "ask",
+      2
+    ]
+  ],
+  "repeated_geometry": {
+    "alignment_only": {
+      "right": 129,
+      "lost": 199,
+      "held": 240,
+      "invalid": 200,
+      "wrong_object": 72
+    },
+    "alignment_plus_conditional": {
+      "right": 113,
+      "lost": 287,
+      "held": 440
+    }
+  }
+}

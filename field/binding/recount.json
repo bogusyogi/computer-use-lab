@@ -1,0 +1,33 @@
+{
+  "n": 840,
+  "paired": {
+    "conditional_linked vs conditional_one_hint": {
+      "RR": 200,
+      "LR": 75,
+      "HH": 440,
+      "LL": 125
+    },
+    "conditional_one_hint vs declared": {
+      "RR": 275,
+      "HH": 440,
+      "LL": 40,
+      "LR": 85
+    },
+    "linked vs conditional_linked": {
+      "RR": 200,
+      "LL": 120,
+      "HH": 400,
+      "IH": 40,
+      "RL": 40,
+      "WL": 40
+    },
+    "near vs conditional_near": {
+      "RR": 210,
+      "IH": 182,
+      "HH": 258,
+      "LL": 28,
+      "RL": 27,
+      "WL": 135
+    }
+  }
+}
