@@ -3,10 +3,12 @@ Site:     find(words) -> items | open(item) | archive(item) -> (how, why) | arch
           how is delivered, partly delivered, not delivered or unknown. Only 'not delivered' means that nothing left.
 Document: optional confirm_saved(reference) checks an earlier add without writing. Only True is evidence.
           A file that no application has open. desk.py has the same for one that is open in TextEdit or Notepad.
-          add(reference) -> '' when the document holds it, else the reason. It adds one line and never writes back what it read, so it cannot undo another program's edit.
+          add(reference) -> '' on proof, Signal.REFUSED before a write, Signal.PROMPT on an observed
+          pending prompt. Other replies lack proof. It adds one line and never writes back what it read, so it cannot undo another program's edit.
 """
 import json,os,time
 from dispatch import SinglePost
+from save_evidence import Signal
 from pathlib import Path
 GUARD=Path(__file__).parent.parent/'fixes'/'guard.js'
 class Site:
@@ -233,7 +235,7 @@ class FixtureDocument(LockedDocument):
     def add(self, ref):
         import socket
         folder=Path(os.environ['CUA_QT_FIXTURE'])
-        if Path(self.path)!=folder/'notes':return 'editor path mismatch'
+        if Path(self.path)!=folder/'notes':return Signal.REFUSED
         saved=False
         try:
             with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as sock:
@@ -250,7 +252,7 @@ class FixtureDocument(LockedDocument):
                         if seen(self.path)==self.base and Path(self.path).read_text().splitlines().count(ref)==1:
                             return ''
                         return 'file identity or contents changed'
-                    if check!=b'ready\n':return 'editor needs attention'
+                    if check!=b'ready\n':return Signal.REFUSED
                     why=super().add(ref)
                     if why:return why
                     saved=True

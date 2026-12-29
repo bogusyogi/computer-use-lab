@@ -1,0 +1,113 @@
+{
+ "lost_notice": {
+  "first": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   },
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   }
+  ],
+  "ordinary": 1
+ },
+ "lost_provider": {
+  "first": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   },
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   }
+  ],
+  "ordinary": 1
+ },
+ "lost_then_clear": {
+  "first": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   },
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   }
+  ],
+  "ordinary": 1
+ }
+}

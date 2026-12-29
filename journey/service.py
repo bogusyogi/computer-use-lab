@@ -41,6 +41,7 @@ class Tx:
 class No(Exception):pass
 from dispatch import claim, digest
 from question import stamp
+from save_evidence import Signal, resolve
 def alive(pid):
     if os.name=='nt':
         # There, os.kill(pid, 0) would end the process.
@@ -159,6 +160,8 @@ class Service:
             message='Cancelled.'
             if steps.get('save')=='proven':
                 message='Cancelled. The archive and note were already completed.'
+            elif steps.get('save')=='prompt':
+                message='Cancelled. The archive was verified. A save prompt may still need attention.'
             elif steps.get('save') in ('sent','unknown','partial'):
                 message='Cancelled. Archive was completed. Check whether the note was saved.'
             elif steps.get('archive')=='proven':
@@ -196,7 +199,7 @@ class Service:
         with Tx(c):
             j=s.job(c,m)
             # Sent and not proven: look once more. That never sends anything, and a late effect may have shown itself since.
-            if j['state']=='stopped' and c.execute("select 1 from steps where job=? and name in ('archive','save') and state='unknown'",(j['id'],)).fetchone():c.execute("update jobs set state='ready',why='' where id=?",(j['id'],))
+            if j['state']=='stopped' and c.execute("select 1 from steps where job=? and ((name='archive' and state='unknown') or (name='save' and state in ('unknown','prompt')))",(j['id'],)).fetchone():c.execute("update jobs set state='ready',why='' where id=?",(j['id'],))
         return dict(ok=True,**s.report(c,j['id']))
     def report(s,c,job):
         """What is known, and how. 'unknown' stays unknown until the application itself shows otherwise."""
@@ -244,6 +247,15 @@ class Worker:
         if prior=='proven':
             # This receipt is historical. The user may have edited the note since.
             s.set('done',speech='The archive and note were already completed.')
+            return
+        if prior=='prompt':
+            j=s.own(s.c)
+            if resolve(doc,s.id,json.loads(j['goal'])['document'],j['base'],ref):
+                s.step('save','proven','the provider verified the file and live draft after review')
+                s.set('done',speech='Done.')
+            else:
+                s.set('stopped','The earlier save prompt was not resolved by current evidence.',
+                      speech='Archived. The earlier save prompt still needs checking.')
             return
         if prior not in ('sent','unknown'):
             s.set('stopped','Archived. Inspect the earlier note result before continuing.',
@@ -312,13 +324,30 @@ class Worker:
             if prior is not None:
                 s.reconcile_save(prior,doc,item['ref'])
                 return
-            try:why=doc.add(item['ref'])
-            except PartialSave as exc:
-                s.step('save','partial',str(exc))
-                s.set('stopped',f'Archived, {exc}. Check the open document before continuing.')
+            try:result=doc.add(item['ref'])
+            except PartialSave:
+                s.step('save','partial','file updated, live editor unconfirmed')
+                s.set('stopped','The file was updated but the live draft is unconfirmed.',
+                      speech='Archived. Check the open note.')
+                return
+            except OSError:
+                result=None
+            if result is Signal.PROMPT:
+                s.step('save','prompt','the provider reported an outstanding save prompt')
+                s.set('stopped','An editor prompt requires review. No dialog action was taken.',
+                      speech='Archived. A save prompt needs your attention.')
+                return
+            if result is Signal.REFUSED:
+                s.step('save','not done','the provider refused before writing')
+                s.set('stopped','Archived. The provider refused the note before writing.',
+                      speech='Archived. The note was held.')
+                return
+            if type(result) is not str or result!='':
+                s.step('save','unknown','no verified note result')
+                s.set('stopped','Archived. The note is unconfirmed. Resume can check the result.',
+                      speech='Archived. Check whether the note was saved.')
                 return
             s.hook('after_save')
-            if why:s.step('save','not done',why);s.set('stopped',f'Archived, but the reference was not saved: {why}');return
             s.step('save','proven','the reference is in the document')
             s.set('done',speech='Done.')
         except Lost as e:print('left',s.id,e,file=sys.stderr)

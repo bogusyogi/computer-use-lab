@@ -1,0 +1,209 @@
+{
+ "verified": {
+  "response": "returned",
+  "initial": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "empty": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  }
+ },
+ "flag": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  }
+ },
+ "zero": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  }
+ },
+ "container": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  }
+ },
+ "unknown": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 0,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  }
+ },
+ "unclear_with_line": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  }
+ },
+ "file_only": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "partial",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. Check the open note."
+   ]
+  },
+  "after": {
+   "state": "stopped",
+   "step": "partial",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. Check the open note."
+   ]
+  }
+ },
+ "late_reply": {
+  "response": "returned",
+  "initial": {
+   "state": "stopped",
+   "step": "unknown",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. Check whether the note was saved."
+   ]
+  },
+  "after": {
+   "state": "done",
+   "step": "proven",
+   "calls": 1,
+   "evidence": 1,
+   "lines": 1,
+   "says": [
+    "Done."
+   ]
+  }
+ }
+}

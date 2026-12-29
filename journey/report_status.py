@@ -46,6 +46,7 @@ _WORDS={
     "save":{
         "proven":"The note was verified.", "not done":"The note was not verified.",
         "partial":"The file changed. The open note needs checking.",
+        "prompt":"A save prompt was reported. The note is unconfirmed.",
         "sent":"The note is unconfirmed.", "unknown":"The note is unconfirmed.",
     }
 }
