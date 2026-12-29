@@ -1,0 +1,23 @@
+ordinary	both	clean after unsaved text
+reorder	both	other tab moved
+clip_before	clip_before	outside clipboard change before paste
+clip_after	both	outside clipboard change after paste
+same_text	both	outside MIME change retaining visible paste text
+draft_before	neither	plug-in edits draft before admission
+draft_after	disk	plug-in edits draft after file append
+dialog_before	neither	overwrite question remains unanswered
+dialog_file	disk	overwrite question blocks draft update
+review_open	pending	both observed with a pending review
+review_closed	both	independent operator closes informational review after first read
+lost_review	pending	prompt notification is lost
+lost_cleared	both	notification lost and independent operator closes review
+lost_success	both	completion reply lost, two views agree
+late_draft	pending	plug-in edits both-written draft before review
+late_file	pending	outside change on the original file after both
+closed_tab	pending	original editor tab closed despite both writes
+locked	neither	other cooperating writer holds advisory lock
+replaced	neither	different file appears at the same location
+cancel_save	neither	cancel between archive and save
+exit_after_save	both	worker exits before recording the reply
+exit_before_append	neither	worker exits after note reservation before release
+exit_after_archive	both	worker exits after archive before note
