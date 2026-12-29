@@ -1,0 +1,112 @@
+{
+  "extra": {
+    "simultaneous_launch": {
+      "foreground": {
+        "guard": false,
+        "omitted": true
+      },
+      "addressed": {
+        "guard": false,
+        "omitted": true
+      },
+      "document": {
+        "guard": true,
+        "omitted": true
+      }
+    },
+    "sibling_tab": {
+      "foreground": {
+        "guard": false,
+        "omitted": true
+      },
+      "addressed": {
+        "guard": false,
+        "omitted": true
+      },
+      "document": {
+        "guard": true,
+        "omitted": true
+      }
+    }
+  },
+  "finite_world": {
+    "foreground": {
+      "visible_at_use": {
+        "eligible": 12,
+        "unavoidably_held_when_zero_errors": 6,
+        "maximum_retained": 6,
+        "mixed_observations": 3
+      },
+      "all_at_look": {
+        "eligible": 12,
+        "unavoidably_held_when_zero_errors": 10,
+        "maximum_retained": 2,
+        "mixed_observations": 3
+      },
+      "all_at_use": {
+        "eligible": 12,
+        "unavoidably_held_when_zero_errors": 0,
+        "maximum_retained": 12,
+        "mixed_observations": 0
+      },
+      "scoped_at_use": {
+        "eligible": 12,
+        "unavoidably_held_when_zero_errors": 0,
+        "maximum_retained": 12,
+        "mixed_observations": 0
+      }
+    },
+    "addressed": {
+      "visible_at_use": {
+        "eligible": 186,
+        "unavoidably_held_when_zero_errors": 150,
+        "maximum_retained": 36,
+        "mixed_observations": 5
+      },
+      "all_at_look": {
+        "eligible": 186,
+        "unavoidably_held_when_zero_errors": 136,
+        "maximum_retained": 50,
+        "mixed_observations": 7
+      },
+      "all_at_use": {
+        "eligible": 186,
+        "unavoidably_held_when_zero_errors": 0,
+        "maximum_retained": 186,
+        "mixed_observations": 0
+      },
+      "scoped_at_use": {
+        "eligible": 186,
+        "unavoidably_held_when_zero_errors": 0,
+        "maximum_retained": 186,
+        "mixed_observations": 0
+      }
+    },
+    "document": {
+      "visible_at_use": {
+        "eligible": 496,
+        "unavoidably_held_when_zero_errors": 460,
+        "maximum_retained": 36,
+        "mixed_observations": 5
+      },
+      "all_at_look": {
+        "eligible": 496,
+        "unavoidably_held_when_zero_errors": 347,
+        "maximum_retained": 149,
+        "mixed_observations": 12
+      },
+      "all_at_use": {
+        "eligible": 496,
+        "unavoidably_held_when_zero_errors": 0,
+        "maximum_retained": 496,
+        "mixed_observations": 0
+      },
+      "scoped_at_use": {
+        "eligible": 496,
+        "unavoidably_held_when_zero_errors": 0,
+        "maximum_retained": 496,
+        "mixed_observations": 0
+      }
+    }
+  }
+}
