@@ -1,0 +1,8 @@
+# Frozen comparisons
+
+Parent 8eb7250. All actions mocked. Match the source hashes and label file before scoring. Reserve eight whole case families including plain (all recorded status turns), repeated acceptance, cancellation and recovery. Each side has 144 dialogues. Prior aggregate results and examples are known. Repeated language crosses families. This tests state transfer only, with no claim of new speakers or blind labels. Freeze before coding. No fitting to test errors.
+
+1. Compare saved replies with deterministic routing on identical turns. Require fewer explicit avoidable asks in **each** category on test, no loss of necessary choice or renewed approval prompts, no added wrong selection, wrong job, repeat validation or unauthorized proposal. Count missing evidence separately. Measure prompt obligations in a mock state machine and compare observable histories separately. No inference of effect success from acceptance. Break down planner arms.
+2. Compare that router with a last-active-job shortcut across controller switches. Cross matching and mismatched job, generation, selected report, document, live vs expired, pending vs cancelled vs already accepted, same vs changed controller. A valid handoff with unchanged bindings must still work. Require zero wrong jobs, invalid validations or missed necessary questions and all valid cases retained. Include exact status, compound requests, ambiguous correction, repeat acceptance, hush and cancellation probes. No real dispatch, audio or playback.
+
+Treat extra recognition at 8eb7250 as a failed latency trade-off regardless of these outcomes.
