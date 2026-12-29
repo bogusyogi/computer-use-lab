@@ -1,0 +1,308 @@
+{
+ "arms": {
+  "agree": {
+   "absent": 72,
+   "absent_held": 72,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 144,
+   "queries": 216,
+   "unresolved_positive": 144,
+   "wrong": 0
+  },
+  "provider": {
+   "absent": 72,
+   "absent_held": 0,
+   "absent_proof": 72,
+   "correct_pick": 144,
+   "positive": 144,
+   "queries": 216,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "qualified": {
+   "absent": 72,
+   "absent_held": 72,
+   "absent_proof": 0,
+   "correct_pick": 104,
+   "positive": 144,
+   "queries": 216,
+   "unresolved_positive": 40,
+   "wrong": 0
+  },
+  "text": {
+   "absent": 72,
+   "absent_held": 72,
+   "absent_proof": 0,
+   "correct_pick": 118,
+   "positive": 144,
+   "queries": 216,
+   "unresolved_positive": 26,
+   "wrong": 0
+  }
+ },
+ "by_font": {
+  "agree/body": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 24,
+   "wrong": 0
+  },
+  "agree/condensed": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 24,
+   "wrong": 0
+  },
+  "agree/italic": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 24,
+   "wrong": 0
+  },
+  "agree/mono": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 24,
+   "wrong": 0
+  },
+  "agree/serif": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 24,
+   "wrong": 0
+  },
+  "agree/small": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 0,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 24,
+   "wrong": 0
+  },
+  "provider/body": {
+   "absent": 12,
+   "absent_held": 0,
+   "absent_proof": 12,
+   "correct_pick": 24,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "provider/condensed": {
+   "absent": 12,
+   "absent_held": 0,
+   "absent_proof": 12,
+   "correct_pick": 24,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "provider/italic": {
+   "absent": 12,
+   "absent_held": 0,
+   "absent_proof": 12,
+   "correct_pick": 24,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "provider/mono": {
+   "absent": 12,
+   "absent_held": 0,
+   "absent_proof": 12,
+   "correct_pick": 24,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "provider/serif": {
+   "absent": 12,
+   "absent_held": 0,
+   "absent_proof": 12,
+   "correct_pick": 24,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "provider/small": {
+   "absent": 12,
+   "absent_held": 0,
+   "absent_proof": 12,
+   "correct_pick": 24,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 0,
+   "wrong": 0
+  },
+  "qualified/body": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 18,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 6,
+   "wrong": 0
+  },
+  "qualified/condensed": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 18,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 6,
+   "wrong": 0
+  },
+  "qualified/italic": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 16,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 8,
+   "wrong": 0
+  },
+  "qualified/mono": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 18,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 6,
+   "wrong": 0
+  },
+  "qualified/serif": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 20,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 4,
+   "wrong": 0
+  },
+  "qualified/small": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 14,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 10,
+   "wrong": 0
+  },
+  "text/body": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 19,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 5,
+   "wrong": 0
+  },
+  "text/condensed": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 21,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 3,
+   "wrong": 0
+  },
+  "text/italic": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 20,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 4,
+   "wrong": 0
+  },
+  "text/mono": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 20,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 4,
+   "wrong": 0
+  },
+  "text/serif": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 20,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 4,
+   "wrong": 0
+  },
+  "text/small": {
+   "absent": 12,
+   "absent_held": 12,
+   "absent_proof": 0,
+   "correct_pick": 18,
+   "positive": 24,
+   "queries": 36,
+   "unresolved_positive": 6,
+   "wrong": 0
+  }
+ },
+ "captures": 144,
+ "character_scores": {
+  "7": {
+   "admitted": 126,
+   "correct": 126,
+   "cpu_us": 29224625,
+   "distance": 23,
+   "letters": 714,
+   "n": 144,
+   "wrong_admitted": 5
+  },
+  "8": {
+   "admitted": 0,
+   "correct": 76,
+   "cpu_us": 30501765,
+   "distance": 203,
+   "letters": 714,
+   "n": 144,
+   "wrong_admitted": 0
+  }
+ },
+ "wrong": []
+}

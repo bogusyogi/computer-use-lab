@@ -1,0 +1,7 @@
+# False positive when a similar name is absent
+
+The [font trial](READBACK.md) returned five incorrect single tokens at or above 75. Its absent queries all appended a suffix. That leaves a materially different decision open. If one of two similar names really is missing, will a reader confidently choose its neighbor?
+
+This is post hoc sensitivity analysis of the same 144 tiles. Reuse each of them as a one-item complete collection. Ask for the actual label, then for its absent partner, without access to the answer at decision time. Keep the partner of every pair, including the ordinary controls. Report both halves separately. No real action. No extra image. Compare unconstrained text, the frozen 75 rule, the same threshold with two-mode agreement and an independently supplied provider label. Show sensitivity at 85, 90, 95 and 99. Do not select a new threshold from this set.
+
+Evaluate one further intervention. If the offered catalogue is known to contain similar names, refuse a pixel-only answer for *that entire pair* even when a particular screen shows just one member. Define similar without using any recognizer result as a case-insensitive edit distance of at most two. Always count the lost correct readings and any remaining false positives. Catalogue knowledge is an extra dependency. An application with no such data cannot claim that protection. Never prove absence with pixels. Count conditional scores over proposals as well as per eligible query.
