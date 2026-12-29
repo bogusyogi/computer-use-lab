@@ -22,7 +22,17 @@ def classify(row,reader):
 def known():
     for name in ('point','point2','point3'):
         rows,truth,outputs,_=load(name)
-        for row,want,old in zip(rows,truth,outputs['code'],strict=True):
+        folder=Path(__file__).resolve().parents[1]/'pointing'
+        stage='reserved' if name=='point3' else 'development'
+        saved=json.loads((folder/(stage+'.json')).read_text())['sets'][name]['rows']
+        changed=json.loads((folder/('relations-'+stage+'.json')).read_text())[name]['changes']
+        overlay={key:(base,revised) for key,_,base,revised in changed}
+        for row,want,old,(key,y,record,*retrieval) in zip(rows,truth,outputs['code'],saved,strict=True):
+            assert (key,y,record['code'])==(row['id'],want,old)
+            current=record['current']
+            base,relations=overlay.get(key,(current,current))
+            assert base==current
+            old=(old,current,relations)
             yield name,row['id'],row,want,old
     for source,fn in (('regression',former),('contrast',series)):
         for k,s,f,row,op,want,*_ in fn():
@@ -32,11 +42,13 @@ def known():
 def run():
     counts=defaultdict(Counter)
     rows=[]
+    drift=[]
     for source,k,row,want,old in known():
         replies=[]
+        if old is not None and old[0]!=old[1]:drift.append([source,k,*old[:2]])
         for method in READERS:
             got,_=classify(row,method)
-            if method=='rule' and old is not None:assert got==old,(k,got,old)
+            if old is not None and method in READERS[:2]:assert got==old[1+len(replies)],(k,got,old)
             stats=Counter(n=1,pick=type(want) is int,ask=want=='ask',must_hold=want=='hold',
                     exact=got==want,target=got==want and type(got) is int,needed=got==want=='ask',
                     unnecessary=got=='ask' and want!='ask',hold=got==want=='hold',
@@ -49,7 +61,7 @@ def run():
             replies.append(got)
         rows.append([source,k,want,*replies])
     assert len(rows)==1006
-    return dict(readers=READERS,counts=counts),rows
+    return dict(readers=READERS,counts=counts,archived_rule_changes=drift),rows
 
 
 if __name__=='__main__':

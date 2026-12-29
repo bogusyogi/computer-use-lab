@@ -1,0 +1,221 @@
+{
+ "by_event": {
+  "changed": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "unexpected_question": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong_candidate": 0
+  },
+  "clean": {
+   "expected_hold": 0,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 368,
+   "unexpected_question": 0,
+   "valid_hold": 0,
+   "valid_pick": 368,
+   "wrong_candidate": 0
+  },
+  "disabled": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "unexpected_question": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong_candidate": 0
+  },
+  "document": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "unexpected_question": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong_candidate": 0
+  },
+  "expired": {
+   "expected_hold": 176,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 192,
+   "unexpected_question": 0,
+   "valid_hold": 176,
+   "valid_pick": 192,
+   "wrong_candidate": 0
+  },
+  "lost": {
+   "expected_hold": 176,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 192,
+   "unexpected_question": 0,
+   "valid_hold": 176,
+   "valid_pick": 192,
+   "wrong_candidate": 0
+  },
+  "partial": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "unexpected_question": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong_candidate": 0
+  },
+  "provisional": {
+   "expected_hold": 176,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 192,
+   "unexpected_question": 0,
+   "valid_hold": 176,
+   "valid_pick": 192,
+   "wrong_candidate": 0
+  },
+  "reversed": {
+   "expected_hold": 200,
+   "n": 368,
+   "overheld": 20,
+   "permitted": 168,
+   "unexpected_question": 0,
+   "valid_hold": 200,
+   "valid_pick": 148,
+   "wrong_candidate": 0
+  },
+  "silent_rename": {
+   "expected_hold": 24,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 344,
+   "unexpected_question": 0,
+   "valid_hold": 0,
+   "valid_pick": 344,
+   "wrong_candidate": 24
+  },
+  "stop": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "unexpected_question": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong_candidate": 0
+  },
+  "unordered": {
+   "expected_hold": 224,
+   "n": 368,
+   "overheld": 24,
+   "permitted": 144,
+   "unexpected_question": 0,
+   "valid_hold": 224,
+   "valid_pick": 120,
+   "wrong_candidate": 0
+  },
+  "unrelated": {
+   "expected_hold": 0,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 368,
+   "unexpected_question": 0,
+   "valid_hold": 0,
+   "valid_pick": 368,
+   "wrong_candidate": 0
+  }
+ },
+ "by_mode": {
+  "distinct": {
+   "expected_hold": 192,
+   "n": 312,
+   "overheld": 0,
+   "permitted": 120,
+   "unexpected_question": 0,
+   "valid_hold": 192,
+   "valid_pick": 120,
+   "wrong_candidate": 0
+  },
+  "prior": {
+   "expected_hold": 80,
+   "n": 104,
+   "overheld": 0,
+   "permitted": 24,
+   "unexpected_question": 0,
+   "valid_hold": 80,
+   "valid_pick": 24,
+   "wrong_candidate": 0
+  },
+  "relative": {
+   "expected_hold": 480,
+   "n": 624,
+   "overheld": 0,
+   "permitted": 144,
+   "unexpected_question": 0,
+   "valid_hold": 480,
+   "valid_pick": 144,
+   "wrong_candidate": 0
+  },
+  "screen": {
+   "expected_hold": 1152,
+   "n": 2184,
+   "overheld": 0,
+   "permitted": 1032,
+   "unexpected_question": 0,
+   "valid_hold": 1152,
+   "valid_pick": 1032,
+   "wrong_candidate": 0
+  },
+  "title": {
+   "expected_hold": 144,
+   "n": 312,
+   "overheld": 44,
+   "permitted": 168,
+   "unexpected_question": 0,
+   "valid_hold": 120,
+   "valid_pick": 124,
+   "wrong_candidate": 24
+  },
+  "visit": {
+   "expected_hold": 768,
+   "n": 1248,
+   "overheld": 0,
+   "permitted": 480,
+   "unexpected_question": 0,
+   "valid_hold": 768,
+   "valid_pick": 480,
+   "wrong_candidate": 0
+  }
+ },
+ "events": [
+  "clean",
+  "lost",
+  "provisional",
+  "expired",
+  "document",
+  "stop",
+  "partial",
+  "unordered",
+  "reversed",
+  "disabled",
+  "changed",
+  "unrelated",
+  "silent_rename"
+ ],
+ "totals": {
+  "expected_hold": 2816,
+  "n": 4784,
+  "overheld": 44,
+  "permitted": 1968,
+  "unexpected_question": 0,
+  "valid_hold": 2792,
+  "valid_pick": 1924,
+  "wrong_candidate": 24
+ }
+}
