@@ -1,0 +1,10 @@
+db21d0642286677699e6dbc859d2e5395570222361999387ce60f6e1d01995d6  field/audio/pocketsphinx/model/en-us/en-us.lm.bin
+cb01cf8b6a47f5a97ed46b01e96ea8a924d07d1abfd770f787836013df8537da  field/audio/pocketsphinx/model/en-us/cmudict-en-us.dict
+8b88de980568509c646d0527b8414beef136964391903b40996d32f737bf752e  field/audio/pocketsphinx/model/en-us/en-us/README
+c982c5f75e2a30c34d2c9ef1f6b129a5a00e67e3e927565076b58664cc2404c9  field/audio/pocketsphinx/model/en-us/en-us/feat.params
+2360f9a86889c1cfee8bd618a0269387911e5fb2920a594f506b18b8c79683b0  field/audio/pocketsphinx/model/en-us/en-us/mdef
+832019e32cac12eb318964f96f469034acb12d0348eeddc3831831a100cb4dd4  field/audio/pocketsphinx/model/en-us/en-us/means
+7295b07df2c204c4f87c6782b6be1a3859d7006d4e3864181c955d6dab105a33  field/audio/pocketsphinx/model/en-us/en-us/noisedict
+8c9564c0d5bef69ca9d9bf1014abe162f071644cf02cf1fa8a483c3dc165a7a8  field/audio/pocketsphinx/model/en-us/en-us/sendump
+c1f7f28ea43177be734be1f88bd7f1b9a853d0e660f8599c67c6eaeca8bb539a  field/audio/pocketsphinx/model/en-us/en-us/transition_matrices
+b00d696f85e96834fc10f8e5f06428d8c4db6bffdbe5845b6f69bf6efbc48fa5  field/audio/pocketsphinx/model/en-us/en-us/variances

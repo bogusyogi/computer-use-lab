@@ -1,0 +1,9 @@
+#JSGF V1.0;
+grammar preview;
+<which> = first | second | other;
+<object> = one | result | preview;
+<choice> = [no] [i (mean | meant)] [the] <which> <object> [please];
+<cancel> = no | never | leave it | stop talking | do not | not [the] <which> <object>;
+<fragment> = the | no the | the <which> | zephyr | stop;
+<wake> = zephyr (stop | start | shop);
+public <message> = <choice> | <cancel> | <fragment> | <wake>;
