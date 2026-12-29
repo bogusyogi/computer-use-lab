@@ -59,11 +59,7 @@ class SinglePost:
             return route.abort()
         self.attempted = self.pending = True
         try:
-            options = {} if self.operation is None else {"headers":{HEADER:self.operation}}
-            response = route.fetch(max_redirects=0, max_retries=0, timeout=5000, **options)
-            if 300 <= response.status < 400:
-                raise RuntimeError('redirect on mutation')
-            route.fulfill(response=response)
+            self.forward(route)
         except Exception as exc:
             self.error = type(exc).__name__
             try:
@@ -72,3 +68,10 @@ class SinglePost:
                 pass
         finally:
             self.pending = False
+
+    def forward(self, route):
+        options = {} if self.operation is None else {"headers":{HEADER:self.operation}}
+        response = route.fetch(max_redirects=0, max_retries=0, timeout=5000, **options)
+        if 300 <= response.status < 400:
+            raise RuntimeError('redirect on mutation')
+        route.fulfill(response=response)

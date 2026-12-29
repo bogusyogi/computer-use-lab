@@ -288,6 +288,9 @@ class Worker:
         if r['state']=='wait':
             s.c.execute("update hooks set state='waiting' where name=?",(name,));end=time.time()+20
             while time.time()<end and s.c.execute('select state from hooks where name=?',(name,)).fetchone()['state']=='waiting':time.sleep(.02)
+    def open_site(s,url):
+        from adapters import Site
+        return Site(url)
     def own(s,c):
         j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
         if j['epoch']!=s.epoch:raise Lost('another worker has the job')
@@ -361,11 +364,11 @@ class Worker:
             j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
             if j['state'] not in('working','ready') or j['pid']!=os.getpid() and alive(j['pid']):return
             c.execute('update jobs set pid=?,epoch=epoch+1 where id=?',(os.getpid(),s.id));s.epoch=j['epoch']+1
-        from adapters import Site,document,PartialSave
+        from adapters import document,PartialSave
         g=json.loads(j['goal']);site=None
         try:
             if j['state']=='working':
-                site=Site(g['site'])
+                site=s.open_site(g['site'])
                 x=site.find(g['report']);s.hook('found')
                 if not x:s.set('stopped','no such report');return
                 # Never pick between two for the person. One is still confirmed, because Archive cannot be undone.
@@ -386,7 +389,7 @@ class Worker:
                       speech='Archive was held. No note was added.')
                 return
             if prior_archive!='proven':
-                site=Site(g['site'])
+                site=s.open_site(g['site'])
                 if bound:
                     try:site.bind_archive(operation)
                     except Exception:
@@ -457,6 +460,7 @@ class Worker:
             if prior is not None:
                 s.reconcile_save(prior,doc,item['ref'])
                 return
+            s.hook('before_append')
             try:result=doc.add(item['ref'])
             except PartialSave:
                 s.step('save','partial','file updated, live editor unconfirmed')

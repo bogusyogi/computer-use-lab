@@ -41,6 +41,8 @@ class Site:
                     continue
                 break
         finally:control.detach()
+        s.install_guard()
+    def install_guard(s):
         s.saw=[]
         # A tab of its own, held by its handle: which tab the person is looking at makes no difference.
         s.page.expose_binding('__guardSaw',lambda _,x:s.saw.append(json.loads(x)));s.page.add_init_script(path=str(GUARD));s.page.set_default_timeout(8000)
@@ -72,11 +74,13 @@ class Site:
     def right(s,item):
         x=s.page.evaluate("[document.querySelector('h1').innerText,document.querySelector('i').innerText,document.querySelector('code').innerText]")
         if x!=[item['name'],item['by'],item['ref']]:raise RuntimeError(f'the page shows {x}')
+    def post_for(s,item):
+        return SinglePost(s.url+'archive/'+item['id'],s.operation)
     def archive(s,item,between):
         s.right(item)
         if s.operation and s.page.locator('#state').inner_text()!='open':
             return 'not delivered','the report is no longer open'
-        post=SinglePost(s.url+'archive/'+item['id'],s.operation)
+        post=s.post_for(item)
         if os.environ.get('CUA_BROWSER_SENDS')!='1':
             s.page.route('**/*',post)
         result=s.press('#archive',between)
