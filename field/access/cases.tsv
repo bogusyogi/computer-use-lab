@@ -1,0 +1,14 @@
+steady	preview	no edit
+counter	preview	other text changes
+reorder	preview	move sibling row
+remount	preview	new button for same stable record
+other_tab_edit	preview	update other tab's counter
+switch	hold	select same-title peer
+return	hold	select peer then return
+other_focus	hold	move focus to another field
+focus_return	hold	move focus away then return
+navigation	hold	different document of same name
+name	hold	new action name
+row	hold	new record with same label
+disabled	hold	action disabled by app
+remove	hold	remove action
