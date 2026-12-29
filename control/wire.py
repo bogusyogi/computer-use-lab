@@ -47,10 +47,32 @@ class Approval:
             return db.execute('update decisions set state=? where id=? and state=?',
                               (new,self.decision,old)).rowcount==1
 
+    def transfer(self):
+        """Trusted host only. Advance the owner before allowing a restored runner."""
+        with closing(self.connect()) as db:
+            db.execute('begin immediate')
+            db.execute('create table if not exists owners(id text primary key, epoch integer not null)')
+            if not db.execute("select 1 from decisions where id=? and state='given'",(self.decision,)).fetchone():
+                return None
+            db.execute("""insert into owners values(?,1)
+                        on conflict(id) do update set epoch=epoch+1""",(self.decision,))
+            epoch=db.execute('select epoch from owners where id=?',(self.decision,)).fetchone()[0]
+            db.commit()
+            return epoch
+
     def claim(self, scope, url, body):
+        return self.claim_current(scope,url,body,None)
+
+    def claim_current(self, scope, url, body, epoch):
         key=fingerprint(scope,url,body)
         with closing(self.connect()) as db:
             db.execute('begin immediate')
+            if db.execute("select 1 from sqlite_master where type='table' and name='owners'").fetchone():
+                row=db.execute('select epoch from owners where id=?',(self.decision,)).fetchone()
+            else:
+                row=None
+            if (row is not None and (type(epoch) is not int or row[0]!=epoch)) or (row is None and epoch is not None):
+                return False
             count=db.execute("""update decisions set state='unknown'
                 where id=? and binding=? and state='given' and expiry>?""",
                 (self.decision,key,time.time())).rowcount

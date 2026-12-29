@@ -1,0 +1,4 @@
+{"same_store": "refused", "distinct_copies": "both active"}
+{"mode": "no_fence", "old_admitted": true, "new_admitted": false, "received": 1}
+{"mode": "fence", "old_admitted": false, "new_admitted": true, "received": 1}
+{"mode": "already_claimed", "old_admitted": true, "new_admitted": false, "received": 1}

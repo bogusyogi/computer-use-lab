@@ -1,3 +1,5 @@
+> Live-copy follow-up — [which worker may act after a restore](OWNERSHIP.md).
+
 > Latest follow-up — [Request replay, browser admission and NOCA recovery](RECOVERY.md).
 
 > On this branch, start with [the continuation and open tasks](CONTINUE.md). The status below describes the earlier checkpoint.

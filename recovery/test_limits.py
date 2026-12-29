@@ -33,6 +33,16 @@ class Limits(unittest.TestCase):
             self.grant.issue(scope,url,dict(message,body='another'),time.time()+100)
         self.assertTrue(self.grant.claim(scope,url,body))
 
+    def test_transfer(self):
+        old=self.grant.transfer()
+        new=Approval(self.path,'one').transfer()
+        self.assertGreater(new,old)
+        self.assertFalse(self.grant.claim(scope,url,body))
+        self.assertFalse(self.grant.claim_current(scope,url,body,old))
+        self.assertTrue(self.grant.claim_current(scope,url,body,new))
+        self.assertIsNone(self.grant.transfer())
+        self.assertFalse(self.grant.claim_current(scope,url,body,new))
+
     def test_many_callers(self):
         with ProcessPoolExecutor(6) as pool:
             claims,budget=zip(*pool.map(run,[self.path]*36))
