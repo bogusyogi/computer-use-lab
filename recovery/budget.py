@@ -18,5 +18,14 @@ class RequestBudget:
 
     def reserve(self):
         with closing(sqlite3.connect(self.path)) as db, db:
-            return db.execute('update budgets set remaining=remaining-1 where task=? and remaining>0',
-                              (self.task,)).rowcount == 1
+            db.execute('begin immediate')
+            if db.execute("select 1 from sqlite_master where type='table' and name='wake'").fetchone():
+                if db.execute('select 1 from wake where id=?',(self.task,)).fetchone():
+                    return False
+            return self._reserve(db)
+
+    def _reserve(self, db):
+        if not db.in_transaction:
+            raise RuntimeError('expected a host transaction')
+        return db.execute('update budgets set remaining=remaining-1 where task=? and remaining>0',
+                          (self.task,)).rowcount == 1

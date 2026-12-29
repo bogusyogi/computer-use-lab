@@ -23,6 +23,10 @@ with tempfile.TemporaryDirectory(dir='field') as td:
 
 # file, positional arguments, and byte-exact reference where applicable
 CHECKS={
+    "wake":(
+        ("field/wake/verify_store.py",(),None),
+        ("field/wake/evidence.py",(),"field/wake/evidence.json"),
+        ("field/wake/test_wake.py",(),None)),
     "channel":(
         ("field/channel/replay.py",(),"field/channel/before.json"),
         ("field/channel/paired.py",(),"field/channel/after.json"),

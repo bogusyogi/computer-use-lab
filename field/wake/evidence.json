@@ -1,0 +1,326 @@
+[
+ {
+  "cut": "wake",
+  "change": "none",
+  "issued": 2,
+  "old": "held",
+  "fresh": "accepted",
+  "observed": 1,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "missing",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "clock_unverified",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "host_boot",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "target",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "instance",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "principal",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "account",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "grant",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "surface",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "pending",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "missing_pending",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "wall_back",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "elapsed_back",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "wall_expiry",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "elapsed_expiry",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "bad_clock_type",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "wake",
+  "change": "observation_error",
+  "issued": null,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "none",
+  "issued": 2,
+  "old": "held",
+  "fresh": "accepted",
+  "observed": 1,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "missing",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "clock_unverified",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "host_boot",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "target",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "instance",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "principal",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "account",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "grant",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "surface",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "pending",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "missing_pending",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "wall_back",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "elapsed_back",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "wall_expiry",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "elapsed_expiry",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "bad_clock_type",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ },
+ {
+  "cut": "last_look",
+  "change": "observation_error",
+  "issued": 2,
+  "old": "held",
+  "fresh": "held",
+  "observed": 0,
+  "remaining": 2
+ }
+]

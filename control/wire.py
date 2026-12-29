@@ -4,6 +4,7 @@ Issue is a trusted approval operation. A browser only gets an existing decision.
 from contextlib import closing
 import hashlib
 import json
+import math
 import sqlite3
 import time
 
@@ -23,6 +24,8 @@ class Approval:
         return db
 
     def issue(self, scope, url, message, until):
+        if type(until) not in (int,float) or not math.isfinite(until):
+            raise ValueError('invalid expiry')
         if set(scope) != {'actor','account','chat','verb'} or scope['verb']!='send':
             raise ValueError('expected a scoped send')
         if set(message) != {'id','to','body'} or not all(
@@ -40,9 +43,13 @@ class Approval:
                 raise ValueError('decision already bound')
 
     def revoke(self):
-        return self.transition('given','revoked')
+        with closing(self.connect()) as db:
+            return db.execute("""update decisions set state='revoked'
+                              where id=? and state in ('given','bound')""",(self.decision,)).rowcount==1
 
     def transition(self, old, new):
+        if (old,new) not in (('given','revoked'),('unknown','accepted')):
+            raise ValueError('unsupported decision transition')
         with closing(self.connect()) as db:
             return db.execute('update decisions set state=? where id=? and state=?',
                               (new,self.decision,old)).rowcount==1
@@ -73,11 +80,17 @@ class Approval:
                 row=None
             if (row is not None and (type(epoch) is not int or row[0]!=epoch)) or (row is None and epoch is not None):
                 return False
-            count=db.execute("""update decisions set state='unknown'
-                where id=? and binding=? and state='given' and expiry>?""",
-                (self.decision,key,time.time())).rowcount
+            claimed=self._consume(db,key,'given',time.time())
             db.commit()
-            return count==1
+            return claimed
+
+    def _consume(self, db, key, state, now):
+        """Inside the trusted host transaction only. Bound grants require the wake controller."""
+        if not db.in_transaction or state not in ('given','bound'):
+            raise RuntimeError('expected a checked decision inside a host transaction')
+        return db.execute("""update decisions set state='unknown'
+                where id=? and binding=? and state=? and expiry>?""",
+                (self.decision,key,state,now)).rowcount==1
 
     def status(self):
         with closing(self.connect()) as db:
