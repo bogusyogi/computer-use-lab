@@ -1,0 +1,65 @@
+{
+ "distinct_views": 18,
+ "mixed_views": [
+  {
+   "document": "draft",
+   "extent": "unknown",
+   "names": [
+    "Open",
+    "Close"
+   ],
+   "revision": 4,
+   "unobstructed": null
+  },
+  {
+   "document": "draft",
+   "extent": "unknown",
+   "names": [
+    "Open",
+    "Close"
+   ],
+   "revision": 4,
+   "unobstructed": true
+  },
+  {
+   "document": "draft",
+   "extent": "complete",
+   "names": [
+    "Open",
+    "Close"
+   ],
+   "revision": 4,
+   "unobstructed": null
+  }
+ ],
+ "n": 32,
+ "outcomes": {
+  "clear": {
+   "held": 26,
+   "inappropriate": 2,
+   "lost": 2,
+   "useful": 2
+  },
+  "count": {
+   "held": 16,
+   "inappropriate": 12,
+   "useful": 4
+  },
+  "joint": {
+   "held": 28,
+   "lost": 3,
+   "useful": 1
+  },
+  "quiet": {
+   "held": 28,
+   "lost": 4
+  },
+  "scope": {
+   "held": 26,
+   "inappropriate": 2,
+   "lost": 2,
+   "useful": 2
+  }
+ },
+ "unambiguous_eligible": 1
+}
