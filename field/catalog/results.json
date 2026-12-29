@@ -1,0 +1,2339 @@
+{
+ "arms": {
+  "32/direct": {
+   "allowed": 108,
+   "ambiguous_correct": 36,
+   "bad_absence": 0,
+   "bare_wrong": 24,
+   "candidate": 132,
+   "changed_between": 18,
+   "correct": 132,
+   "exact": 216,
+   "extra_member": 0,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 0,
+   "held": 24,
+   "missed_competitor": 6,
+   "missing_target": 0,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 6,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 36,
+   "required_question": 36,
+   "stale_build": 0,
+   "tie": 36,
+   "true_absence": 48,
+   "wrong": 0,
+   "wrong_after_package_and_focus": 6
+  },
+  "32/fresh": {
+   "allowed": 108,
+   "ambiguous_correct": 36,
+   "bad_absence": 0,
+   "bare_wrong": 24,
+   "candidate": 132,
+   "changed_between": 18,
+   "correct": 132,
+   "exact": 216,
+   "extra_member": 0,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 0,
+   "held": 24,
+   "missed_competitor": 6,
+   "missing_target": 0,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 6,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 36,
+   "required_question": 36,
+   "stale_build": 0,
+   "tie": 36,
+   "true_absence": 48,
+   "wrong": 0,
+   "wrong_after_package_and_focus": 6
+  },
+  "32/journal": {
+   "allowed": 108,
+   "ambiguous_correct": 36,
+   "bad_absence": 0,
+   "bare_wrong": 24,
+   "candidate": 132,
+   "changed_between": 18,
+   "correct": 132,
+   "exact": 216,
+   "extra_member": 0,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 0,
+   "held": 24,
+   "missed_competitor": 6,
+   "missing_target": 0,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 6,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 36,
+   "required_question": 36,
+   "stale_build": 0,
+   "tie": 36,
+   "true_absence": 48,
+   "wrong": 0,
+   "wrong_after_package_and_focus": 6
+  },
+  "32/periodic": {
+   "allowed": 24,
+   "ambiguous_correct": 18,
+   "bad_absence": 12,
+   "bare_wrong": 126,
+   "candidate": 150,
+   "changed_between": 18,
+   "correct": 42,
+   "exact": 72,
+   "extra_member": 126,
+   "extra_question": 18,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 12,
+   "held": 126,
+   "missed_competitor": 6,
+   "missing_target": 96,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 90,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 42,
+   "required_question": 24,
+   "stale_build": 42,
+   "tie": 36,
+   "true_absence": 12,
+   "wrong": 108,
+   "wrong_after_package_and_focus": 6
+  },
+  "32/startup": {
+   "allowed": 18,
+   "ambiguous_correct": 6,
+   "bad_absence": 6,
+   "bare_wrong": 156,
+   "candidate": 174,
+   "changed_between": 18,
+   "correct": 18,
+   "exact": 42,
+   "extra_member": 162,
+   "extra_question": 12,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 0,
+   "guessed": 30,
+   "held": 156,
+   "missed_competitor": 6,
+   "missing_target": 132,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 96,
+   "package_wrong": 6,
+   "positive": 132,
+   "question": 18,
+   "required_question": 6,
+   "stale_build": 66,
+   "tie": 36,
+   "true_absence": 18,
+   "wrong": 156,
+   "wrong_after_package_and_focus": 6
+  },
+  "32/watch": {
+   "allowed": 96,
+   "ambiguous_correct": 18,
+   "bad_absence": 0,
+   "bare_wrong": 72,
+   "candidate": 168,
+   "changed_between": 18,
+   "correct": 120,
+   "exact": 168,
+   "extra_member": 30,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 18,
+   "held": 72,
+   "missed_competitor": 24,
+   "missing_target": 30,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 18,
+   "package_wrong": 30,
+   "positive": 132,
+   "question": 18,
+   "required_question": 18,
+   "stale_build": 12,
+   "tie": 36,
+   "true_absence": 30,
+   "wrong": 48,
+   "wrong_after_package_and_focus": 24
+  },
+  "512/direct": {
+   "allowed": 108,
+   "ambiguous_correct": 36,
+   "bad_absence": 0,
+   "bare_wrong": 24,
+   "candidate": 132,
+   "changed_between": 18,
+   "correct": 132,
+   "exact": 216,
+   "extra_member": 0,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 0,
+   "held": 24,
+   "missed_competitor": 6,
+   "missing_target": 0,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 6,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 36,
+   "required_question": 36,
+   "stale_build": 0,
+   "tie": 36,
+   "true_absence": 48,
+   "wrong": 0,
+   "wrong_after_package_and_focus": 6
+  },
+  "512/fresh": {
+   "allowed": 108,
+   "ambiguous_correct": 36,
+   "bad_absence": 0,
+   "bare_wrong": 24,
+   "candidate": 132,
+   "changed_between": 18,
+   "correct": 132,
+   "exact": 216,
+   "extra_member": 0,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 0,
+   "held": 24,
+   "missed_competitor": 6,
+   "missing_target": 0,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 6,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 36,
+   "required_question": 36,
+   "stale_build": 0,
+   "tie": 36,
+   "true_absence": 48,
+   "wrong": 0,
+   "wrong_after_package_and_focus": 6
+  },
+  "512/journal": {
+   "allowed": 108,
+   "ambiguous_correct": 36,
+   "bad_absence": 0,
+   "bare_wrong": 24,
+   "candidate": 132,
+   "changed_between": 18,
+   "correct": 132,
+   "exact": 216,
+   "extra_member": 0,
+   "extra_question": 0,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 0,
+   "held": 24,
+   "missed_competitor": 6,
+   "missing_target": 0,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 6,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 36,
+   "required_question": 36,
+   "stale_build": 0,
+   "tie": 36,
+   "true_absence": 48,
+   "wrong": 0,
+   "wrong_after_package_and_focus": 6
+  },
+  "512/periodic": {
+   "allowed": 24,
+   "ambiguous_correct": 18,
+   "bad_absence": 12,
+   "bare_wrong": 126,
+   "candidate": 150,
+   "changed_between": 18,
+   "correct": 42,
+   "exact": 72,
+   "extra_member": 126,
+   "extra_question": 18,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 12,
+   "held": 126,
+   "missed_competitor": 6,
+   "missing_target": 96,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 90,
+   "package_wrong": 12,
+   "positive": 132,
+   "question": 42,
+   "required_question": 24,
+   "stale_build": 42,
+   "tie": 36,
+   "true_absence": 12,
+   "wrong": 108,
+   "wrong_after_package_and_focus": 6
+  },
+  "512/startup": {
+   "allowed": 18,
+   "ambiguous_correct": 6,
+   "bad_absence": 6,
+   "bare_wrong": 156,
+   "candidate": 174,
+   "changed_between": 18,
+   "correct": 18,
+   "exact": 42,
+   "extra_member": 162,
+   "extra_question": 12,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 0,
+   "guessed": 30,
+   "held": 156,
+   "missed_competitor": 6,
+   "missing_target": 132,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 96,
+   "package_wrong": 6,
+   "positive": 132,
+   "question": 18,
+   "required_question": 6,
+   "stale_build": 66,
+   "tie": 36,
+   "true_absence": 18,
+   "wrong": 156,
+   "wrong_after_package_and_focus": 6
+  },
+  "512/watch": {
+   "allowed": 92,
+   "ambiguous_correct": 18,
+   "bad_absence": 0,
+   "bare_wrong": 74,
+   "candidate": 166,
+   "changed_between": 18,
+   "correct": 116,
+   "exact": 164,
+   "extra_member": 34,
+   "extra_question": 2,
+   "final_eligible": 114,
+   "focus_lost": 6,
+   "full_no_focus_wrong": 6,
+   "guessed": 18,
+   "held": 74,
+   "missed_competitor": 24,
+   "missing_target": 32,
+   "n": 216,
+   "negative": 48,
+   "opportunity_lost": 22,
+   "package_wrong": 30,
+   "positive": 132,
+   "question": 20,
+   "required_question": 18,
+   "stale_build": 14,
+   "tie": 36,
+   "true_absence": 30,
+   "wrong": 50,
+   "wrong_after_package_and_focus": 24
+  }
+ },
+ "costs": {
+  "32/direct": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    36,
+    36,
+    36
+   ],
+   "first_cold_cpu": [
+    6,
+    164201550,
+    239836593,
+    239836593
+   ],
+   "first_cold_roundtrip": [
+    6,
+    164825459,
+    248575005,
+    248575005
+   ],
+   "first_cold_wall": [
+    6,
+    164559018,
+    248267813,
+    248267813
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_cpu": [
+    6,
+    1380746,
+    10178221,
+    10178221
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    931969477,
+    940803861,
+    940803861
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    94591,
+    380536,
+    1177332
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    500383,
+    2197966,
+    27916334
+   ],
+   "warm_wall": [
+    210,
+    98387,
+    394620,
+    1177762
+   ]
+  },
+  "32/fresh": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    159362015,
+    221211364,
+    221211364
+   ],
+   "first_cold_roundtrip": [
+    6,
+    160382130,
+    221988575,
+    221988575
+   ],
+   "first_cold_wall": [
+    6,
+    159942483,
+    221620682,
+    221620682
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_cpu": [
+    6,
+    1095420,
+    9063177,
+    9063177
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    931769628,
+    939675651,
+    939675651
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    1205,
+    1205,
+    1205
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    36,
+    36,
+    36
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    2349466,
+    5570830,
+    8294553
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    3044860,
+    7305058,
+    12663982
+   ],
+   "warm_wall": [
+    210,
+    2350095,
+    5726535,
+    8292995
+   ]
+  },
+  "32/journal": {
+   "deltas": [
+    6,
+    24,
+    24,
+    24
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    133571501,
+    207225194,
+    207225194
+   ],
+   "first_cold_roundtrip": [
+    6,
+    143101295,
+    257465695,
+    257465695
+   ],
+   "first_cold_wall": [
+    6,
+    142878516,
+    253539826,
+    253539826
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    2,
+    2,
+    2
+   ],
+   "host_db": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "idle_cpu": [
+    6,
+    1442437,
+    8605231,
+    8605231
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    931941046,
+    933719577,
+    933719577
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    117,
+    117,
+    117
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    3,
+    3,
+    3
+   ],
+   "stamp": [
+    6,
+    37,
+    37,
+    37
+   ],
+   "updates": [
+    6,
+    23,
+    23,
+    23
+   ],
+   "warm_cpu": [
+    210,
+    1360716,
+    4409822,
+    16177733
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    4418571,
+    12480997,
+    57659106
+   ],
+   "warm_wall": [
+    210,
+    3866322,
+    10993798,
+    57194448
+   ]
+  },
+  "32/periodic": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    175803474,
+    215743633,
+    215743633
+   ],
+   "first_cold_roundtrip": [
+    6,
+    189618890,
+    236392518,
+    236392518
+   ],
+   "first_cold_wall": [
+    6,
+    189374322,
+    236131831,
+    236131831
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "idle_cpu": [
+    6,
+    24591243,
+    31989014,
+    31989014
+   ],
+   "idle_opens": [
+    6,
+    128,
+    128,
+    128
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    4,
+    4,
+    4
+   ],
+   "idle_wall": [
+    6,
+    931238030,
+    940602395,
+    940602395
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    329,
+    329,
+    329
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    10,
+    10,
+    10
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    82343,
+    5018967,
+    12542251
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    423147,
+    9536796,
+    71177553
+   ],
+   "warm_wall": [
+    210,
+    84567,
+    9111957,
+    70092461
+   ]
+  },
+  "32/startup": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    146716206,
+    214267062,
+    214267062
+   ],
+   "first_cold_roundtrip": [
+    6,
+    153532241,
+    225756774,
+    225756774
+   ],
+   "first_cold_wall": [
+    6,
+    153276793,
+    225399942,
+    225399942
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "idle_cpu": [
+    6,
+    1623035,
+    18168536,
+    18168536
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    932119542,
+    949292110,
+    949292110
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    32,
+    32,
+    32
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    1,
+    1,
+    1
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    81221,
+    279576,
+    3811688
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    448895,
+    1975432,
+    4160770
+   ],
+   "warm_wall": [
+    210,
+    83636,
+    281523,
+    3810147
+   ]
+  },
+  "32/watch": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    142747889,
+    177133112,
+    177133112
+   ],
+   "first_cold_roundtrip": [
+    6,
+    149777952,
+    199292111,
+    199292111
+   ],
+   "first_cold_wall": [
+    6,
+    149530155,
+    199073722,
+    199073722
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    40,
+    40,
+    40
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "idle_cpu": [
+    6,
+    3299759,
+    17162829,
+    17162829
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    930933903,
+    937570257,
+    937570257
+   ],
+   "notifications": [
+    6,
+    30,
+    30,
+    30
+   ],
+   "opens": [
+    6,
+    57,
+    57,
+    57
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    1,
+    1,
+    1
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    29,
+    29,
+    29
+   ],
+   "warm_cpu": [
+    210,
+    1115337,
+    5437654,
+    13235485
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    3386655,
+    13685447,
+    56759769
+   ],
+   "warm_wall": [
+    210,
+    2944750,
+    12566193,
+    25028991
+   ]
+  },
+  "512/direct": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    36,
+    36,
+    36
+   ],
+   "first_cold_cpu": [
+    6,
+    122024957,
+    277695001,
+    277695001
+   ],
+   "first_cold_roundtrip": [
+    6,
+    122873663,
+    307791458,
+    307791458
+   ],
+   "first_cold_wall": [
+    6,
+    122556130,
+    307120242,
+    307120242
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_cpu": [
+    6,
+    2007277,
+    9217176,
+    9217176
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    932008646,
+    939935150,
+    939935150
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    88461,
+    390191,
+    1467754
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    406311,
+    2468142,
+    26145953
+   ],
+   "warm_wall": [
+    210,
+    90436,
+    391229,
+    1468620
+   ]
+  },
+  "512/fresh": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    184323126,
+    202667926,
+    202667926
+   ],
+   "first_cold_roundtrip": [
+    6,
+    185067221,
+    203682422,
+    203682422
+   ],
+   "first_cold_wall": [
+    6,
+    184739533,
+    203093811,
+    203093811
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_cpu": [
+    6,
+    1943202,
+    16866669,
+    16866669
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    931919207,
+    947589103,
+    947589103
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    18485,
+    18485,
+    18485
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    36,
+    36,
+    36
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    34320387,
+    61703980,
+    135961596
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    34996396,
+    63289657,
+    152418580
+   ],
+   "warm_wall": [
+    210,
+    34363028,
+    61742331,
+    150443343
+   ]
+  },
+  "512/journal": {
+   "deltas": [
+    6,
+    24,
+    24,
+    24
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    185909869,
+    256126466,
+    256126466
+   ],
+   "first_cold_roundtrip": [
+    6,
+    200054493,
+    266296559,
+    266296559
+   ],
+   "first_cold_wall": [
+    6,
+    199747491,
+    265854869,
+    265854869
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    2,
+    2,
+    2
+   ],
+   "host_db": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "idle_cpu": [
+    6,
+    7986394,
+    13038381,
+    13038381
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    938639477,
+    943528589,
+    943528589
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    1557,
+    1557,
+    1557
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    3,
+    3,
+    3
+   ],
+   "stamp": [
+    6,
+    37,
+    37,
+    37
+   ],
+   "updates": [
+    6,
+    23,
+    23,
+    23
+   ],
+   "warm_cpu": [
+    210,
+    1985234,
+    40114323,
+    67484043
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    5687356,
+    46453401,
+    202861427
+   ],
+   "warm_wall": [
+    210,
+    5041955,
+    45752713,
+    193213383
+   ]
+  },
+  "512/periodic": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    169351637,
+    260640856,
+    260640856
+   ],
+   "first_cold_roundtrip": [
+    6,
+    175683536,
+    275426853,
+    275426853
+   ],
+   "first_cold_wall": [
+    6,
+    175474447,
+    274913100,
+    274913100
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "idle_cpu": [
+    6,
+    187022234,
+    209335832,
+    209335832
+   ],
+   "idle_opens": [
+    6,
+    2048,
+    2048,
+    2048
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    4,
+    4,
+    4
+   ],
+   "idle_wall": [
+    6,
+    931456852,
+    943178264,
+    943178264
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    5129,
+    5129,
+    5129
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    10,
+    10,
+    10
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    92668,
+    45744900,
+    87640852
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    494534,
+    50109720,
+    96678450
+   ],
+   "warm_wall": [
+    210,
+    94302,
+    49818748,
+    94564249
+   ]
+  },
+  "512/startup": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    199368713,
+    270338281,
+    270338281
+   ],
+   "first_cold_roundtrip": [
+    6,
+    208668964,
+    307774415,
+    307774415
+   ],
+   "first_cold_wall": [
+    6,
+    208451522,
+    306563934,
+    306563934
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "idle_cpu": [
+    6,
+    1230270,
+    6511460,
+    6511460
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    931802954,
+    936400736,
+    936400736
+   ],
+   "notifications": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "opens": [
+    6,
+    512,
+    512,
+    512
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    1,
+    1,
+    1
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "warm_cpu": [
+    210,
+    80820,
+    188450,
+    1732428
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    393502,
+    1418424,
+    3545223
+   ],
+   "warm_wall": [
+    210,
+    83215,
+    204027,
+    1731815
+   ]
+  },
+  "512/watch": {
+   "deltas": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "direct": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "first_cold_cpu": [
+    6,
+    187994041,
+    254322344,
+    254322344
+   ],
+   "first_cold_roundtrip": [
+    6,
+    198769488,
+    278108447,
+    278108447
+   ],
+   "first_cold_wall": [
+    6,
+    198513022,
+    277859808,
+    277859808
+   ],
+   "first_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "flushes": [
+    6,
+    40,
+    40,
+    40
+   ],
+   "gaps": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "host_db": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "idle_cpu": [
+    6,
+    1894558,
+    3498637,
+    3498637
+   ],
+   "idle_opens": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "idle_scans": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "idle_wall": [
+    6,
+    931042395,
+    932056349,
+    932056349
+   ],
+   "notifications": [
+    6,
+    30,
+    30,
+    30
+   ],
+   "opens": [
+    6,
+    537,
+    537,
+    537
+   ],
+   "peak_kib": [
+    6,
+    29792,
+    29792,
+    29792
+   ],
+   "scans": [
+    6,
+    1,
+    1,
+    1
+   ],
+   "stamp": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "updates": [
+    6,
+    29,
+    29,
+    29
+   ],
+   "warm_cpu": [
+    210,
+    1520884,
+    6083398,
+    11172106
+   ],
+   "warm_peak_kib": [
+    210,
+    29792,
+    29792,
+    29792
+   ],
+   "warm_roundtrip": [
+    210,
+    4071634,
+    12086577,
+    21622197
+   ],
+   "warm_wall": [
+    210,
+    3424066,
+    11462802,
+    20778452
+   ]
+  }
+ },
+ "publisher": {
+  "32": {
+   "files_cpu_ns": [
+    36,
+    3661498,
+    8845709,
+    11113258
+   ],
+   "files_ns": [
+    36,
+    3262568,
+    8845040,
+    11112567
+   ],
+   "final_bytes": [
+    36,
+    20480,
+    20480,
+    20480
+   ],
+   "mirror_bytes": [
+    36,
+    20480,
+    20480,
+    20480
+   ],
+   "mirror_cpu_ns": [
+    36,
+    6669863,
+    20851554,
+    90902674
+   ],
+   "mirror_ns": [
+    36,
+    26143834,
+    104388423,
+    120512213
+   ],
+   "mirror_write_cpu": [
+    36,
+    27216260,
+    52413729,
+    76067933
+   ],
+   "mirror_write_wall": [
+    36,
+    122628255,
+    227921714,
+    506292699
+   ],
+   "mutate_cpu": [
+    36,
+    15501177,
+    35484337,
+    36992269
+   ],
+   "mutate_wall": [
+    36,
+    15519481,
+    36418320,
+    37231716
+   ]
+  },
+  "512": {
+   "files_cpu_ns": [
+    36,
+    71684190,
+    157268006,
+    160752515
+   ],
+   "files_ns": [
+    36,
+    72772913,
+    155116041,
+    162352264
+   ],
+   "final_bytes": [
+    36,
+    45056,
+    45056,
+    45056
+   ],
+   "mirror_bytes": [
+    36,
+    45056,
+    45056,
+    45056
+   ],
+   "mirror_cpu_ns": [
+    36,
+    8558039,
+    23898138,
+    27674116
+   ],
+   "mirror_ns": [
+    36,
+    32162248,
+    59914052,
+    103185687
+   ],
+   "mirror_write_cpu": [
+    36,
+    27161687,
+    45127529,
+    49257052
+   ],
+   "mirror_write_wall": [
+    36,
+    129242802,
+    219680985,
+    276204324
+   ],
+   "mutate_cpu": [
+    36,
+    17016094,
+    27406070,
+    124575299
+   ],
+   "mutate_wall": [
+    36,
+    17326427,
+    28251154,
+    124709668
+   ]
+  }
+ },
+ "records": 2592,
+ "storage": {
+  "32/compact": {
+   "bytes": [
+    6,
+    12288,
+    12288,
+    12288
+   ],
+   "cpu_ns": [
+    6,
+    5433097,
+    19962982,
+    19962982
+   ],
+   "elapsed_ns": [
+    6,
+    13498586,
+    34704066,
+    34704066
+   ]
+  },
+  "32/tree": {
+   "bytes": [
+    6,
+    278528,
+    278528,
+    278528
+   ],
+   "cpu_ns": [
+    6,
+    13882077,
+    67353510,
+    67353510
+   ],
+   "elapsed_ns": [
+    6,
+    27056863,
+    92895413,
+    92895413
+   ]
+  },
+  "512/compact": {
+   "bytes": [
+    6,
+    36864,
+    36864,
+    36864
+   ],
+   "cpu_ns": [
+    6,
+    35920231,
+    96381566,
+    96381566
+   ],
+   "elapsed_ns": [
+    6,
+    42935017,
+    116711324,
+    116711324
+   ]
+  },
+  "512/tree": {
+   "bytes": [
+    6,
+    4235264,
+    4235264,
+    4235264
+   ],
+   "cpu_ns": [
+    6,
+    183956174,
+    285201735,
+    285201735
+   ],
+   "elapsed_ns": [
+    6,
+    217886979,
+    320488725,
+    320488725
+   ]
+  }
+ }
+}
