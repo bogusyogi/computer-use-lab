@@ -183,6 +183,8 @@ class Run:
             self.catalogue.leave()
         self.trace['timeline'].append(self.state())
 
+    def approval_seconds(self):return 2.5 if self.case=='expiry_press' else 60
+
     def approve(self):
         first=self.call('choose','one',which=0,generation=1)
         assert first['ok'] and first['item']==ITEMS[0]
@@ -192,7 +194,7 @@ class Run:
         self.catalogue.expected=identifier(digest(self.c.execute('select * from jobs').fetchone(),ITEMS[1],str(self.note)))
         def request(i):
             return self.call('allow',f'allow-{i}',generation=3,item='r18',
-                             seconds=2.5 if self.case=='expiry_press' else 60)
+                             seconds=self.approval_seconds())
         launch=Barrier(4)
         def race(i):
             launch.wait(10)
