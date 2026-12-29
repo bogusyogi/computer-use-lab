@@ -34,8 +34,8 @@ def requested(words):
 
 
 _STATES={
-    "working":"Looking for the report.", "choose":"Waiting for a selection.",
-    "confirm":"Waiting for approval.", "ready":"The job is active.",
+    "working":"The report search is pending.", "choose":"Waiting for a selection.",
+    "confirm":"Waiting for approval.", "ready":"The job has pending work.",
     "done":"The job completed.", "cancelled":"The job was cancelled.", "stopped":"The job stopped."
 }
 _WORDS={
@@ -76,6 +76,10 @@ def project(job,view):
     if phase in ("working","choose","confirm") and states:
         return None
     parts=[_STATES[phase]]
+    if "worker" in view and type(view["worker"]) is not bool:
+        return None
+    if phase in ("working","ready") and view.get("worker") is False:
+        parts.append("No active worker was observed.")
     for operation in ("archive","save"):
         if operation in states:
             parts.append(_WORDS[operation][states[operation]])

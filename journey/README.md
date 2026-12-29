@@ -17,7 +17,7 @@ A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use 
 - `generation` on any call ties it to the question it answers. An old one is refused.
 - Voice callers include a `basis` on choose and allow to compare the full observed choice, question state and generation in the service transaction. It is a concurrency condition. Approval and worker ownership are checked separately. The legacy script interface can omit it.
 - A successful choice includes the job ID. A replacement voice caller can inherit that choice for correction only. The receiving caller must ask a new question before accepting an affirmative. A job ID alone cannot transfer the correction context. See [handoff checks](../review/HANDOFF.md).
-- An admission can be `sent` before the adapter actually starts. `unknown` preserves uncertainty, including a missing confirmation after interruption. Other outcomes include `proven`, `not sent`, `not done` and `partial`. After an interrupted note, only the [read-only check](../review/NOTE-RECOVERY.md) can close the pending step. A provider without that check holds.
+- An admission can be `sent` before the adapter actually starts. `unknown` preserves uncertainty, including a missing confirmation after interruption. Other outcomes include `proven`, `not sent`, `not done`, `prompt` and `partial`. After an interrupted note, only the [read-only check](../review/NOTE-RECOVERY.md) can close the pending step. A provider without that check holds. Prompt-aware providers require the original [review evidence](../review/SAVE-PROMPTS.md), including after an interrupted reply.
 
 `adapters.py` states what a place to act in must offer. An adapter reads, acts and checks. It decides nothing and holds no yes.
 

@@ -42,3 +42,13 @@ def resolve(doc,job,document,identity,ref):
             and reply.prompt_cleared is True and reply.draft_preserved is True
             and type(reply.disk_count) is int and reply.disk_count==1
             and type(reply.live_count) is int and reply.live_count==1)
+
+
+def profile(doc):
+    """Pin a provider's evidence contract at admission. A weaker reader cannot replace it."""
+    family=getattr(doc,"save_profile",None)
+    if family is None:
+        family=type(doc).__module__+"."+type(doc).__qualname__
+    if type(family) is not str or not family:
+        raise ValueError("missing provider profile")
+    return family,int(callable(getattr(doc,"inspect_prompt",None)))

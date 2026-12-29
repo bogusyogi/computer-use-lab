@@ -151,6 +151,7 @@ class Document:
 
 class LockedDocument:
     """Linux closed-file route. flock coordinates only with cooperating writers."""
+    save_profile="linux-closed-v1"
     def __init__(self, path, base):
         self.path = path
         self.base = base
@@ -213,6 +214,7 @@ class PartialSave(Exception):
 
 class FixtureDocument(LockedDocument):
     """Opt-in lab adapter. The host starts an editor in the same disposable directory."""
+    save_profile="linux-editor-v1"
     def confirm_saved(self, ref):
         """Disk evidence alone does not settle a live editor. Never request a merge here."""
         import socket

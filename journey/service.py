@@ -16,6 +16,7 @@ H=Path(__file__).parent
 TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0,base text default '');
 create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));
 create table if not exists steps(job text,name text,state text,note text,at real,primary key(job,name));
+create table if not exists save_contract(job text primary key,provider text not null,inspect integer not null);
 create table if not exists request_identity(request text primary key,fingerprint text not null);
 create table if not exists calls(request text primary key,answer text);
 create table if not exists speech(id integer primary key,job text,text text,state text);
@@ -41,7 +42,7 @@ class Tx:
 class No(Exception):pass
 from dispatch import claim, digest
 from question import stamp
-from save_evidence import Signal, resolve
+from save_evidence import Signal, resolve, profile
 def alive(pid):
     if os.name=='nt':
         # There, os.kill(pid, 0) would end the process.
@@ -248,14 +249,25 @@ class Worker:
             # This receipt is historical. The user may have edited the note since.
             s.set('done',speech='The archive and note were already completed.')
             return
-        if prior=='prompt':
+        contract=s.c.execute('select provider,inspect from save_contract where job=?',(s.id,)).fetchone()
+        if prior in ('sent','unknown','prompt') and (not contract or tuple(contract)!=profile(doc)):
+            if prior!='prompt':
+                s.step('save','unknown','the original provider contract is unavailable')
+            s.set('stopped','The original note evidence is unavailable.',
+                  speech='Archived. Check the original document and any open prompt.')
+            return
+        if prior=='prompt' or (prior in ('sent','unknown') and contract['inspect']):
             j=s.own(s.c)
             if resolve(doc,s.id,json.loads(j['goal'])['document'],j['base'],ref):
                 s.step('save','proven','the provider verified the file and live draft after review')
                 s.set('done',speech='Done.')
-            else:
+            elif prior=='prompt':
                 s.set('stopped','The earlier save prompt was not resolved by current evidence.',
                       speech='Archived. The earlier save prompt still needs checking.')
+            else:
+                s.step('save','unknown','no bound file and editor proof')
+                s.set('stopped','The editor and file could not be verified together.',
+                      speech='Archived. Check whether the note was saved.')
             return
         if prior not in ('sent','unknown'):
             s.set('stopped','Archived. Inspect the earlier note result before continuing.',
@@ -320,6 +332,7 @@ class Worker:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
                 prior=s.got('save')
                 if prior is None:
+                    c.execute('insert or replace into save_contract values(?,?,?)',(s.id,*profile(doc)))
                     s.step('save','sent','admitted, not yet verified')
             if prior is not None:
                 s.reconcile_save(prior,doc,item['ref'])

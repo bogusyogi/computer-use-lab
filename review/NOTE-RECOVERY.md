@@ -1,3 +1,5 @@
+> Later [save-prompt checks](SAVE-PROMPTS.md) also pin the required reader at admission.
+
 # A note is a second effect
 
 **One Archive and one visible note can hide two calls to append.** Reopening the lab worker used to enter the document writer again after an interrupted save. A provider that skipped an existing line concealed this on unchanged documents. A later removal made the same provider put it back. Even a recorded successful save could be replayed if the worker stopped before updating the job.

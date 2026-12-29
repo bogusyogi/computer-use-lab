@@ -28,6 +28,14 @@ class Status(unittest.TestCase):
                 return dict(ok=True,job=job,generation=1,state="choose",steps={})
         self.assertFalse(answer(Client())["ok"])
 
+    def test_no_running_claim_on_interruption(self):
+        v=dict(ok=True,job="a",generation=3,state="ready",worker=False,
+               steps=dict(archive=dict(state="proven"),save=dict(state="sent")))
+        reply=project("a",v)
+        self.assertIn("No active worker",reply["answer"])
+        self.assertIn("note is unconfirmed",reply["answer"])
+        self.assertIsNone(project("a",dict(v,worker="yes")))
+
     def test_no_untrusted_text(self):
         p=project("a",dict(ok=True,job="a",generation=3,state="cancelled",
                            steps=dict(archive=dict(state="proven",note="private"),

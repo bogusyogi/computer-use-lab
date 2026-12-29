@@ -1,0 +1,779 @@
+{
+ "refused": {
+  "first": {
+   "state": "stopped",
+   "step": "not done",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. The note was held."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "not done",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 0,
+    "says": [
+     "Archived. The note was held."
+    ],
+    "answer": "The job stopped. The archive was verified. The note was not verified."
+   },
+   {
+    "state": "stopped",
+    "step": "not done",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 0,
+    "says": [
+     "Archived. The note was held."
+    ],
+    "answer": "The job stopped. The archive was verified. The note was not verified."
+   }
+  ],
+  "ordinary": 0
+ },
+ "open": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "cleared": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   },
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   }
+  ],
+  "ordinary": 0
+ },
+ "wrong_file": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "changed_draft": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "empty_disk": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 0,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 0,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 0,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "empty_live": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "duplicate_live": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "boolean_count": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "string_flag": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "other_job": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "other_reference": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "old_reply": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "plain_yes": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "unavailable": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "cancel_after_sheet": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "cancelled",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Cancelled. The archive was verified. A save prompt may still need attention."
+    ],
+    "answer": "The job was cancelled. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "cancelled",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Cancelled. The archive was verified. A save prompt may still need attention."
+    ],
+    "answer": "The job was cancelled. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "lost_notice": {
+  "first": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "unknown",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. Check whether the note was saved."
+    ],
+    "answer": "The job stopped. The archive was verified. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "unknown",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Archived. Check whether the note was saved."
+    ],
+    "answer": "The job stopped. The archive was verified. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "lost_provider": {
+  "first": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "unknown",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Archived. Check the original document and any open prompt."
+    ],
+    "answer": "The job stopped. The archive was verified. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "unknown",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Archived. Check the original document and any open prompt."
+    ],
+    "answer": "The job stopped. The archive was verified. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "lost_then_clear": {
+  "first": {
+   "state": "ready",
+   "step": "sent",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Working on it."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   },
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   }
+  ],
+  "ordinary": 0
+ },
+ "blank_identity": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 0,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   }
+  ],
+  "ordinary": 0
+ },
+ "check_then_clear": {
+  "first": {
+   "state": "stopped",
+   "step": "prompt",
+   "calls": 1,
+   "evidence": 0,
+   "lines": 1,
+   "says": [
+    "Archived. A save prompt needs your attention."
+   ]
+  },
+  "resumed": [
+   {
+    "state": "stopped",
+    "step": "prompt",
+    "calls": 1,
+    "evidence": 1,
+    "lines": 1,
+    "says": [
+     "Archived. The earlier save prompt still needs checking."
+    ],
+    "answer": "The job stopped. The archive was verified. A save prompt was reported. The note is unconfirmed."
+   },
+   {
+    "state": "done",
+    "step": "proven",
+    "calls": 1,
+    "evidence": 2,
+    "lines": 1,
+    "says": [
+     "Done."
+    ],
+    "answer": "The job completed. The archive was verified. The note was verified."
+   }
+  ],
+  "ordinary": 0
+ }
+}
