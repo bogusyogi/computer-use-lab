@@ -1,0 +1,12 @@
+standard	ordinary	y04	a01	both
+named	ordinary	y07	a01	both
+wrong_team	ordinary	n10	b01	none
+tomorrow	ordinary	n18	b02	none
+withdraw	ordinary	n07	b03	none
+reported	ordinary	n09	b04	none
+question	ordinary	n16	b05	none
+owner	ordinary	y04	a01	none
+changed	ordinary	y04	a01	none
+lost	lost_reply	y07	a01	both
+crash	exit_after_archive	y04	a01	both
+partial	cancel_save	y04	a01	archive

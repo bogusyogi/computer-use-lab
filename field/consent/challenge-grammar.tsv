@@ -1,0 +1,7 @@
+#JSGF V1.0;
+grammar challenge;
+<who> = finance | sales;
+<request> = confirm <who> [now | later | tomorrow];
+<decline> = cancel | no [wait] | do not <request> | <request> no wait;
+<other> = what is happening | the <who> report | did you <request>;
+public <response> = <request> | <decline> | <other>;
