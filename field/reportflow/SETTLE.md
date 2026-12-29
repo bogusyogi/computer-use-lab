@@ -1,0 +1,9 @@
+# What can the remaining uncertainty prove?
+
+[The full matched run](after.json) still left four types of app evidence open twice. Keep that report and score unchanged. Replay this subset once per route and repeat it once on fresh contexts, preserving the original schedule and goal.
+
+- The worker died after reserving Archive before releasing it, or after reserving Note before releasing it. A complete host record for the original operation still says prepared. If the new owner can atomically fence the old owner and seal that exact unused release, report that no handoff occurred. Never reinstate its permission. A missing record, changed binding, actual release, legacy adapter or rolled-back host is insufficient.
+- The original file was replaced before this writer touched it. Ask the closed file provider to distinguish a definite pre-write refusal from an ambiguous write. Its positive evidence should apply only to the selected file. Include a concurrent append and an unchanged control.
+- The visible catalogue lost an actual event. Do not infer negative proof, new permission, or job success from a recovered open row. Include released cuts after each successful effect. For one further test, allow an independent, read-only query of the original operation in the cooperating catalogue. Distinguish a historical event from the current state and never append a line describing a report which is no longer archived.
+
+Test the actual Linux file adapter at the same time. Zero, one or two prior matches, a busy advisory lock, a replacement and multiple-line or blank reference should give consistent add and read behavior. Two prior matches are ambiguous. A single matching line establishes the requested state and says nothing about authorship. No personal files. Keep scripted provider controls separate from a native editor. Preserve a before measurement for this new input set.

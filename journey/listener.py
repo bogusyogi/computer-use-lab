@@ -123,6 +123,13 @@ class Listener(_Channel):
         self.voice=ReportVoice(self.forward,dict(document="bound",site="bound"))
         self.voice.job=job
 
+    def stop(self,tag):
+        """Explicit host interrupt for the bound report. No transcript can select a new job."""
+        if type(tag) is not str or not tag:
+            return dict(ok=False,why="missing report turn")
+        return self.svc._call(dict(call='stop_report',request='report-stop-'+self.owner+'-'+tag,
+                                   onset=tag,owner=self.owner,job=self.job),local=True)
+
     def forward(self,call,**fields):
         if call=="status" and fields.get("job")==self.job:
             return self.svc.call(dict(call=call,job=self.job))

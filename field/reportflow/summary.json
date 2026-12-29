@@ -1,0 +1,384 @@
+{
+ "after": {
+  "approval": 44,
+  "attempts": 30,
+  "complete_status": 16,
+  "correct_note": 16,
+  "duplicate": 0,
+  "exact": 44,
+  "extra_archive": 0,
+  "extra_note": 0,
+  "false_done": 0,
+  "full": 16,
+  "identity": 44,
+  "intact": 44,
+  "partial": 14,
+  "partial_disclosed": 14,
+  "reached": 44,
+  "requested_both": 16,
+  "requests": 32,
+  "unique_log": 30,
+  "unresolved": 8,
+  "verified_archive": 28,
+  "worker_exits": 14
+ },
+ "before": {
+  "approval": 44,
+  "attempts": 38,
+  "complete_status": 20,
+  "correct_note": 22,
+  "duplicate": 0,
+  "exact": 32,
+  "extra_archive": 8,
+  "extra_note": 6,
+  "false_done": 0,
+  "full": 16,
+  "identity": 44,
+  "intact": 44,
+  "partial": 16,
+  "partial_disclosed": 16,
+  "reached": 44,
+  "requested_both": 16,
+  "requests": 38,
+  "unique_log": 38,
+  "unresolved": 8,
+  "verified_archive": 36,
+  "worker_exits": 14
+ },
+ "cuts": {
+  "counts": {
+   "after_marker_archive": 8,
+   "after_marker_note": 8,
+   "any_late_release": 0,
+   "completed_both": 8,
+   "jobs": 20,
+   "matched": 20,
+   "still_revocable_archive": 0,
+   "still_revocable_note": 0,
+   "unconfirmed": 0
+  },
+  "outcomes": {
+   "cancel_issued": [
+    [
+     1,
+     0,
+     "cancelled"
+    ],
+    [
+     1,
+     0,
+     "cancelled"
+    ]
+   ],
+   "cancel_note": [
+    [
+     1,
+     1,
+     "cancelled"
+    ],
+    [
+     1,
+     1,
+     "cancelled"
+    ]
+   ],
+   "expired_inside": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "expired_issued": [
+    [
+     1,
+     0,
+     "stopped"
+    ],
+    [
+     1,
+     0,
+     "stopped"
+    ]
+   ],
+   "expired_note": [
+    [
+     1,
+     0,
+     "stopped"
+    ],
+    [
+     1,
+     0,
+     "stopped"
+    ]
+   ],
+   "expired_post": [
+    [
+     0,
+     0,
+     "stopped"
+    ],
+    [
+     0,
+     0,
+     "stopped"
+    ]
+   ],
+   "renew_note": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "withdraw_issued": [
+    [
+     1,
+     0,
+     "cancelled"
+    ],
+    [
+     1,
+     0,
+     "cancelled"
+    ]
+   ],
+   "withdraw_note": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "withdraw_pending": [
+    [
+     1,
+     0,
+     "cancelled"
+    ],
+    [
+     1,
+     0,
+     "cancelled"
+    ]
+   ]
+  }
+ },
+ "effect_gains": [
+  [
+   "cancel_append",
+   1
+  ],
+  [
+   "cancel_append",
+   2
+  ],
+  [
+   "cancel_post",
+   1
+  ],
+  [
+   "cancel_post",
+   2
+  ],
+  [
+   "cancel_press",
+   1
+  ],
+  [
+   "cancel_press",
+   2
+  ],
+  [
+   "expiry_press",
+   1
+  ],
+  [
+   "expiry_press",
+   2
+  ],
+  [
+   "withdraw_late",
+   1
+  ],
+  [
+   "withdraw_late",
+   2
+  ],
+  [
+   "withdraw_press",
+   1
+  ],
+  [
+   "withdraw_press",
+   2
+  ]
+ ],
+ "effect_losses": [],
+ "halt": {
+  "counts": {
+   "after_marker_archive": 6,
+   "after_marker_note": 10,
+   "any_late_release": 8,
+   "completed_both": 10,
+   "jobs": 10,
+   "matched": 2,
+   "still_revocable_archive": 4,
+   "still_revocable_note": 8,
+   "unconfirmed": 0
+  },
+  "outcomes": {
+   "halt_before_append": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "halt_before_archive": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "halt_pressing": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "halt_released_archive": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ],
+   "halt_released_note": [
+    [
+     1,
+     1,
+     "done"
+    ],
+    [
+     1,
+     1,
+     "done"
+    ]
+   ]
+  }
+ },
+ "scoped": {
+  "counts": {
+   "after_marker_archive": 2,
+   "after_marker_note": 2,
+   "any_late_release": 0,
+   "completed_both": 2,
+   "jobs": 10,
+   "matched": 10,
+   "still_revocable_archive": 0,
+   "still_revocable_note": 0,
+   "unconfirmed": 0
+  },
+  "outcomes": {
+   "scoped_before_append": [
+    [
+     1,
+     0,
+     "cancelled"
+    ],
+    [
+     1,
+     0,
+     "cancelled"
+    ]
+   ],
+   "scoped_before_archive": [
+    [
+     0,
+     0,
+     "cancelled"
+    ],
+    [
+     0,
+     0,
+     "cancelled"
+    ]
+   ],
+   "scoped_pressing": [
+    [
+     0,
+     0,
+     "cancelled"
+    ],
+    [
+     0,
+     0,
+     "cancelled"
+    ]
+   ],
+   "scoped_released_archive": [
+    [
+     1,
+     0,
+     "cancelled"
+    ],
+    [
+     1,
+     0,
+     "cancelled"
+    ]
+   ],
+   "scoped_released_note": [
+    [
+     1,
+     1,
+     "cancelled"
+    ],
+    [
+     1,
+     1,
+     "cancelled"
+    ]
+   ]
+  }
+ }
+}

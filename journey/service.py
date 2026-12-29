@@ -118,6 +118,8 @@ class Service:
             op=m['call']
             if type(m.get('with_view',False)) is not bool or (m.get('with_view') and op not in effect_view.CHANGES):
                 return dict(ok=False,why='unsupported view request')
+            if op=='stop_report' and not local:
+                return dict(ok=False,why='use the bound report listener')
             if op=='approve_note' and not local:
                 return dict(ok=False,why='use the trusted note review')
             if 'turn' not in m and 'final' in m and type(m['final']) is not bool:
@@ -258,6 +260,26 @@ class Service:
         except ValueError as e:
             raise No(str(e)) from None
         return page_release.bind(c,answer,'turn' in m)
+    def do_stop_report(s,c,m):
+        """One local, current listening turn. Leave other jobs and page work alone."""
+        from listener import current
+        row=c.execute("select * from voice_input where one=1").fetchone()
+        if (type(m.get('onset')) is not str or not m['onset'] or
+                (s.runtime,m['owner'],m['job'],m['onset'])!=
+                (row['host'],row['owner'],row['job'],row['turn']) or
+                not current(c,row,s.turn_time())):
+            raise No('the report owner or listening turn changed')
+        job=s.job(c,m)
+        if job['state']!='ready':raise No('no active approved report')
+        c.execute("update voice_input set turn=null where one=1")
+        receipt=s.do_cancel(c,m)
+        c.execute("update speech set state='stopped' where job=? and state='playing'",(job['id'],))
+        # A prepared release was revoked in the same transaction. Anything still
+        # marked sent may finish in flight, including a legacy untracked delivery.
+        issued=[label for step,label in (('archive','archive'),('save','note'))
+                if receipt['steps'].get(step,{}).get('state')=='sent']
+        return dict(ok=True,report_stopped=True,in_flight=issued,
+                    goal=receipt['goal'],phase=receipt['state'])
     def do_halt(s,c,m):
         """The spoken stop: the voice and every waiting step. A step that has begun ends, and is reported."""
         c.execute("update voice_input set stop_epoch=stop_epoch+1,turn=null where one=1")
