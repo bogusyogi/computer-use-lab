@@ -1,0 +1,24 @@
+{
+  "ask_again": {
+    "archives": 0,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {},
+    "end": "confirm",
+    "after": {},
+    "narrating": [
+      "Archive Report, Sales team, and note it in notes?"
+    ]
+  },
+  "new_yes": {
+    "archives": 0,
+    "notes": 0,
+    "acknowledged": true,
+    "at_cancel": {},
+    "end": "ready",
+    "after": {},
+    "narrating": [
+      "Archive Report, Sales team, and note it in notes?"
+    ]
+  }
+}

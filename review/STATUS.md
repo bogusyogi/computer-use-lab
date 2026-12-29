@@ -1,3 +1,5 @@
+> Cancellation — [correct finishes, partial work and stale worker replies](OUTCOMES.md).
+
 > Object binding — [turn ownership, control identity and conditional previews](BINDING.md).
 
 > Pointing — [surface ownership, similarity and object choice](POINTING-TRANSFER.md).

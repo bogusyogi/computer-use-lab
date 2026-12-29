@@ -126,7 +126,9 @@ class Service:
             if type(w) is not int or not 0<=w<n:raise No('no such choice')
             if c.execute("select 1 from steps where job=? and name='archive'",(j['id'],)).fetchone():raise No('too late, Archive has already gone out')
             # A new choice is a new meaning: whatever was allowed before no longer counts.
-            c.execute("update jobs set pick=?,state='confirm',generation=generation+1 where id=?",(w,j['id']));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
+            # No archive is admitted yet. Detach the old worker so it cannot
+            # stop the replacement question or suppress the next wake-up.
+            c.execute("update jobs set pick=?,state='confirm',generation=generation+1,epoch=epoch+1,pid=0 where id=?",(w,j['id']));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
             x=json.loads(j['choices'])[w];say(c,j['id'],f"Archive {x['name']}, {x['by']}, and note it in {json.loads(j['goal'])['document']}?")
             return dict(ok=True,generation=j['generation']+1,item=x)
     def do_allow(s,c,m):
@@ -147,7 +149,19 @@ class Service:
         with Tx(c):
             j=s.job(c,m)
             if j['state'] in('done','cancelled'):return dict(ok=False,why=f"the job is already {j['state']}")
-            c.execute("update jobs set state='cancelled',why='cancelled by the person',generation=generation+1 where id=?",(j['id'],));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],));say(c,j['id'],'Cancelled.')
+            c.execute("update jobs set state='cancelled',why='cancelled by the person',generation=generation+1 where id=?",(j['id'],))
+            c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
+            steps=dict(c.execute('select name,state from steps where job=?',(j['id'],)))
+            message='Cancelled.'
+            if steps.get('save')=='proven':
+                message='Cancelled. The archive and note were already completed.'
+            elif steps.get('save') in ('sent','unknown','partial'):
+                message='Cancelled. Archive was completed. Check whether the note was saved.'
+            elif steps.get('archive')=='proven':
+                message='Cancelled. Archive was already completed.'
+            elif steps.get('archive') in ('sent','unknown'):
+                message='Cancelled. Check whether Archive was completed.'
+            say(c,j['id'],message)
         return dict(ok=True,**s.report(c,j['id']))
     def do_hush(s,c,m):
         """Stops the voice. It has no way to touch the job."""
@@ -200,11 +214,13 @@ class Worker:
         j=c.execute('select * from jobs where id=?',(s.id,)).fetchone()
         if j['epoch']!=s.epoch:raise Lost('another worker has the job')
         return j
-    def set(s,state,why='',**k):
+    def set(s,state,why='',speech=None,**k):
         """The end of this worker's part. It lets go of the job in the same moment, so an answer that comes at once finds nobody in the way."""
         with Tx(s.c) as c:
             j=s.own(c)
             if j['state']=='cancelled':raise Lost('cancelled')
+            if speech is not None:
+                say(c,s.id,speech)
             c.execute('update jobs set pid=0,state=?,why=?'+''.join(f',{x}=?' for x in k)+' where id=?',(state,why,*k.values(),s.id))
     def step(s,name,state,note=''):
         with Tx(s.c) as c:s.own(c);c.execute('insert into steps values(?,?,?,?,?) on conflict(job,name) do update set state=excluded.state,note=excluded.note',(s.id,name,state,note,time.time()))
@@ -231,13 +247,26 @@ class Worker:
                 x=site.find(g['report']);s.hook('found')
                 if not x:s.set('stopped','no such report');return
                 # Never pick between two for the person. One is still confirmed, because Archive cannot be undone.
-                say(s.c,s.id,f'I found {len(x)}. Which one?' if len(x)>1 else f"Archive {x[0]['name']}, {x[0]['by']}?");s.set('choose' if len(x)>1 else 'confirm',choices=json.dumps(x),pick=None if len(x)>1 else 0);return
-            item=json.loads(j['choices'])[j['pick']];say(s.c,s.id,'Working on it.')
+                prompt=f'I found {len(x)}. Which one?' if len(x)>1 else f"Archive {x[0]['name']}, {x[0]['by']}?"
+                s.set('choose' if len(x)>1 else 'confirm',speech=prompt,choices=json.dumps(x),pick=None if len(x)>1 else 0)
+                return
+            item=json.loads(j['choices'])[j['pick']]
+            with Tx(s.c) as c:
+                if s.own(c)['state']!='ready':raise Lost('superseded')
+                say(c,s.id,'Working on it.')
             if s.got('archive')!='proven':
                 if not s.got('archive'):
                     site.open(item);s.hook('before_archive');no=s.admit(item,g['document'])
                     if no:s.set('stopped',f'Archive was not sent: {no}');return
-                    s.hook('sending_archive');how,why=site.archive(item,lambda:s.hook('pressing'));s.hook('after_archive')
+                    s.hook('sending_archive')
+                    # The local runner can still abandon a claimed step before
+                    # calling the adapter. Once handed over, the outcome is open.
+                    with Tx(s.c) as c:
+                        cancelled=s.own(c)['state']=='cancelled'
+                        if cancelled:
+                            s.step('archive','not sent','cancelled before adapter handoff')
+                    if cancelled:return
+                    how,why=site.archive(item,lambda:s.hook('pressing'));s.hook('after_archive')
                     if how=='not delivered':
                         # Certain that nothing left. It is still not sent again by itself: the page is no longer what the yes was about.
                         s.step('archive','not sent',why);s.set('stopped',f'Archive was held back: {why}');return
@@ -247,6 +276,9 @@ class Worker:
             s.hook('before_save')
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
+                # Mark admission atomically with the state check. 'sent' is
+                # uncertain until the idempotent document adapter reports proof.
+                s.step('save','sent','admitted, not yet verified')
             try:why=doc.add(item['ref'])
             except PartialSave as exc:
                 s.step('save','partial',str(exc))
@@ -254,7 +286,8 @@ class Worker:
                 return
             s.hook('after_save')
             if why:s.step('save','not done',why);s.set('stopped',f'Archived, but the reference was not saved: {why}');return
-            s.step('save','proven','the reference is in the document');say(s.c,s.id,'Done.');s.set('done')
+            s.step('save','proven','the reference is in the document')
+            s.set('done',speech='Done.')
         except Lost as e:print('left',s.id,e,file=sys.stderr)
         finally:s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch));site.close()
 def hands(db):
