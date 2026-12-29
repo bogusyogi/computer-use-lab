@@ -1,0 +1,265 @@
+{
+  "files": {
+    "results/final/tabs/intel.json": "fb20919454a4256fa1dff5c0a1f51e19ab6c38160feba91c73cd01e7628ece6b",
+    "results/final/tabs/apple-m6-macos27.json": "ffa58ff766b03b453e94817b0da9e59ac6d20038a99517137d236249ab337de3",
+    "results/final/front/mac.json": "ca3a5ea94a1f4b38091d0994f0685250162cec53bba8f97f3d1e38367f35c8ca",
+    "results/final/front/windows.json": "e305cc7c338affbfd8ce8206110e527c5c6c4d4d0fb7b96f567364451c67b84a",
+    "results/final/narrow/lean-macos-15-intel-target.json": "7f84568d2465cc382a0a8a9c1493966f5f1ea4419d8ea7b1e14370a57834c0fe",
+    "results/final/narrow/lean-windows-2022-target.json": "612a8d3af464427359f9be47d71de9aa8a67dca451383a7a81c752103c86c9ef",
+    "results/final/mapstudy/mac/mac-exposure.json": "3aec26f3edc9cee459af254add3cf622c21fad75c1ad82a943c506a901452f50",
+    "results/final/mapstudy/windows/win-exposure.json": "5f363710058c5c2dc50eee1ed45e17d3aaa6562db89779addf78cd77e9938b87",
+    "field/focus-before.jsonl": "13fec1476bd389b19d24735634a451acb096471c03ae0602a2ec37dd0670ca13",
+    "field/focus-after.jsonl": "ce87984ea0d91f2eb9105b67ef8b05c7de419e97517177c1e704dcb024697017"
+  },
+  "tabs": {
+    "intel": {
+      "window/calm": {
+        "saved": 10
+      },
+      "doc/calm": {
+        "saved": 10
+      },
+      "held/calm": {
+        "saved": 10
+      },
+      "file/calm": {
+        "saved": 10
+      },
+      "asked/calm": {
+        "saved": 10
+      },
+      "window/late": {
+        "wrong_document": 10
+      },
+      "doc/late": {
+        "wrong_document": 10
+      },
+      "held/late": {
+        "wrong_document": 10
+      },
+      "file/late": {
+        "saved": 10
+      },
+      "asked/late": {
+        "saved": 10
+      },
+      "window/random": {
+        "wrong_document": 1,
+        "saved": 9
+      },
+      "doc/random": {
+        "wrong_document": 1,
+        "saved": 9
+      },
+      "held/random": {
+        "nothing": 1,
+        "saved": 9
+      },
+      "file/random": {
+        "saved": 10
+      },
+      "asked/random": {
+        "saved": 10
+      }
+    },
+    "apple-m6-macos27": {
+      "window/late": {
+        "wrong_document": 10
+      },
+      "file/late": {
+        "saved": 10
+      },
+      "asked/late": {
+        "saved": 10
+      },
+      "window/random": {
+        "wrong_document": 1,
+        "saved": 9
+      },
+      "file/random": {
+        "saved": 10
+      },
+      "asked/random": {
+        "saved": 10
+      }
+    }
+  },
+  "front": {
+    "mac": {
+      "as_is": {
+        "results": {
+          "never_moved": 8
+        },
+        "median_away_ms": 0.0,
+        "min_samples": 295
+      },
+      "given_back": {
+        "results": {
+          "never_moved": 8
+        },
+        "median_away_ms": 0.0,
+        "min_samples": 1169
+      },
+      "switch_as_is": {
+        "results": {
+          "left_with_the_person": 8
+        },
+        "median_away_ms": 1545.0,
+        "min_samples": 178
+      },
+      "switch_given_back": {
+        "results": {
+          "left_with_the_person": 8
+        },
+        "median_away_ms": 6718.0,
+        "min_samples": 883
+      }
+    },
+    "windows": {
+      "as_is": {
+        "results": {
+          "front_lost": 20
+        },
+        "median_away_ms": 712.0,
+        "min_samples": 446
+      },
+      "given_back": {
+        "results": {
+          "moved_and_returned": 20
+        },
+        "median_away_ms": 11.5,
+        "min_samples": 591
+      },
+      "switch_as_is": {
+        "results": {
+          "front_lost": 10,
+          "left_with_the_person": 10
+        },
+        "median_away_ms": 732.5,
+        "min_samples": 441
+      },
+      "switch_given_back": {
+        "results": {
+          "front_lost": 10,
+          "left_with_the_person": 10
+        },
+        "median_away_ms": 531.0,
+        "min_samples": 595
+      }
+    }
+  },
+  "narrow": {
+    "macos-15-intel": {
+      "rows_scrolled_before": {
+        "once": 24
+      },
+      "rows_scrolled_at_gate": {
+        "once": 16
+      },
+      "rows_shifted_before": {
+        "nothing": 16
+      },
+      "rows_shifted_at_gate": {
+        "nothing": 16
+      },
+      "relabelled_at_gate": {
+        "nothing": 16
+      },
+      "relabelled_before": {
+        "nothing": 16
+      },
+      "two_names": {
+        "nothing": 8
+      },
+      "no_effect": {
+        "reported_no_effect": 16
+      },
+      "two_controllers": {
+        "once": 16
+      }
+    },
+    "windows-2022": {
+      "rows_scrolled_before": {
+        "nothing": 60
+      },
+      "rows_scrolled_at_gate": {
+        "nothing": 40
+      },
+      "rows_shifted_before": {
+        "once": 40
+      },
+      "rows_shifted_at_gate": {
+        "once": 40
+      },
+      "relabelled_at_gate": {
+        "nothing": 40
+      },
+      "relabelled_before": {
+        "nothing": 40
+      },
+      "two_names": {
+        "nothing": 20
+      },
+      "no_effect": {
+        "reported_no_effect": 40
+      },
+      "two_controllers": {
+        "once": 40
+      }
+    }
+  },
+  "exposure": {
+    "mac": {
+      "False": {
+        "n": 10,
+        "found": 0,
+        "pointer_moved": 0,
+        "front_moved": 0
+      },
+      "True": {
+        "n": 10,
+        "found": 10,
+        "pointer_moved": 0,
+        "front_moved": 0
+      }
+    },
+    "windows": {
+      "False": {
+        "n": 10,
+        "found": 10,
+        "pointer_moved": 0,
+        "front_moved": 0
+      },
+      "True": {
+        "n": 10,
+        "found": 10,
+        "pointer_moved": 0,
+        "front_moved": 0
+      }
+    }
+  },
+  "focus": {
+    "before": {
+      "case": "desktop_bound_audio_restart",
+      "browser_focus": [
+        true,
+        true,
+        true
+      ],
+      "interruptions": [
+        "blur"
+      ],
+      "other_tab_focused": true
+    },
+    "after": {
+      "case": "desktop_bound_audio_restart",
+      "browser_focus": [
+        true,
+        true,
+        true
+      ],
+      "interruptions": [],
+      "other_tab_focused": true
+    }
+  }
+}

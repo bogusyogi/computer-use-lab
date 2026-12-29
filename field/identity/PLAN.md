@@ -1,0 +1,13 @@
+# Row 54. What actually needs to stay unchanged?
+
+Use a fixed audit sample of saved same-window tab trials, front-focus trials, narrow target trials, renderer exposure trials and the duplicate focus snapshots with and without a blur. Preserve platforms, modes and outcome semantics. These records do not contain a complete event stream. No claim of new device evidence.
+
+The offline reference challenge proposes a benign named-object preview. Every app write is mocked. Three routes are granted separately by the fixture, never inferred by the candidate. No fallback widens the route grant.
+
+- Foreground input is a lease on one user interaction. Require the same session, process incarnation, window incarnation, surface incarnation, active surface, foreground window and uninterrupted control. A click on the same object after a focus excursion is still a different interaction. Unresolved prompts block it.
+- Addressed accessibility is a qualified operation against the same living window, process, surface, object and operation, allowed to stay in the background. It may survive a focus excursion, active-tab move or unimportant row position change if the provider still proves that target. It cannot assume this of arbitrary AX or UIA calls.
+- A declared document preview uses a durable provider identity independent of UI lifecycle. It is available only if the mock provider independently attests to the account, user session, document, revision, record, operation, permission, draft agreement, modal state and target. The same pathname alone is insufficient. A document route may survive a process or window replacement under this contract.
+
+Register expected eligibility by event and route before running strategies. Test one event or an ordered pair, with complete callbacks, a reported event gap and no callbacks, and changes before or after the caller's last look. No action after an explicit stop. Include a visible-only control, sampled snapshots, event-only invalidation, a scoped last look and a mock conditional boundary. Evaluate denied, wrong, permitted and lost opportunities. Verify each route separately. A control that holds everything cannot pass. Missing evidence holds, including missing continuity where required. For an event gap a new authoritative read is permitted, with no implied app interaction. Keep simulated counts separate from real observations.
+
+The mock receiver must use its own current state and a pinned intent, with no scenario labels supplied. Results are about required evidence under the assumptions. A platform-specific proof of atomic handoff needs the actual OS or app. No real permission switch, device, display, camera, browser, microphone, model or OS interaction.
