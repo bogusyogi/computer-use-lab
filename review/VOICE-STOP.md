@@ -1,5 +1,7 @@
 # A delayed yes after Stop
 
+The [channel comparison](CHANNELS.md) extends the onset check to a pair of page results and a report conversation. The evidence below describes the earlier stage.
+
 The service accepted a pending affirmative after Stop. It also accepted a correction from the same stale question. A fresh report choice now earns a fresh question. The keyword and its recognizer stay unchanged.
 
 ## What changed on the existing stream

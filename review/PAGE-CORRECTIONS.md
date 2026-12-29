@@ -1,5 +1,7 @@
 # Which “other one”?
 
+The [channel comparison](CHANNELS.md) extends the onset check to a pair of page results and a report conversation. The evidence below describes the earlier stage.
+
 The old queue looked for the last successful click anywhere. A new speaker could redirect a previous caller’s page. A correction to an accepted report could become Back and a click in that page. After a failed navigation, the lookup could skip over the failure and resurrect an old choice.
 
 ## Evidence

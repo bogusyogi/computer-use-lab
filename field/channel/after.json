@@ -1,0 +1,72 @@
+{
+ "pair_replaced": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "pair_after_stop": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "page_to_report": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "report_to_page": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "job_to_job": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "same_approval": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "cancel_new_job": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "after_stop": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "new_question": {
+  "job_changes": 0,
+  "steps": 0,
+  "correct": true
+ },
+ "page": {
+  "job_changes": 0,
+  "steps": 2,
+  "correct": true
+ },
+ "report": {
+  "job_changes": 1,
+  "steps": 0,
+  "correct": true
+ },
+ "hush": {
+  "job_changes": 1,
+  "steps": 0,
+  "correct": true
+ },
+ "fresh_page": {
+  "job_changes": 0,
+  "steps": 2,
+  "correct": true
+ },
+ "fresh_report": {
+  "job_changes": 1,
+  "steps": 0,
+  "correct": true
+ }
+}

@@ -136,7 +136,7 @@ def selected(c,row_id,runtime,epoch,now):
     return row,note
 
 
-def correct(c,selection,runtime,epoch,now):
+def prior(c,selection,runtime,epoch,now):
     if not c.in_transaction:raise RuntimeError("queue transaction required")
     if not isinstance(selection,dict) or type(selection.get("id")) is not int or type(selection.get("ticket")) is not str:
         raise ValueError("which pair of results?")
@@ -146,7 +146,21 @@ def correct(c,selection,runtime,epoch,now):
     row,note=selected(c,last,runtime,epoch,now)
     if not row["ticket"] or selection["ticket"]!=row["ticket"]:
         raise ValueError("that selection belongs to a different request")
-    return enqueue(c,[["back"],["click",3-note["picked"]]],runtime,epoch,now,last)
+    return row,note
+
+
+def correction_basis(c,selection,runtime,epoch,now):
+    try:
+        row,_=prior(c,selection,runtime,epoch,now)
+    except ValueError:
+        return None
+    return digest(["result-pair-v1",runtime,epoch,row["id"],row["ticket"],
+                   row["opened"],row["step"],row["note"]])
+
+
+def correct(c,selection,runtime,epoch,now):
+    row,note=prior(c,selection,runtime,epoch,now)
+    return enqueue(c,[["back"],["click",3-note["picked"]]],runtime,epoch,now,row["id"])
 
 
 def take(c,runtime,epoch,now):
