@@ -40,6 +40,7 @@ class Tx:
         else:s.c.execute('rollback' if kind else 'commit')
 class No(Exception):pass
 from dispatch import claim, digest
+from question import stamp
 def alive(pid):
     if os.name=='nt':
         # There, os.kill(pid, 0) would end the process.
@@ -109,7 +110,10 @@ class Service:
         j=c.execute('select * from jobs where id=?',(m['job'],)).fetchone()
         if not j:raise No('no such job')
         # Something said about an earlier state of the job cannot steer the present one.
-        if 'generation' in m and m['generation']!=j['generation']:raise No(f"that was about step {m['generation']} of the conversation, and it is now {j['generation']}")
+        if 'generation' in m and (type(m['generation']) is not int or m['generation']!=j['generation']):raise No(f"that was about step {m['generation']} of the conversation, and it is now {j['generation']}")
+        if 'basis' in m:
+            expected=stamp(j['id'],j['generation'],j['state'],j['pick'],json.loads(j['choices'] or '[]'))
+            if m['basis']!=expected:raise No('the report question has changed, check status')
         return j
     def do_begin(s,c,m):
         g=m['goal'];assert set(g)=={'site','report','document'},'the goal names a site, a report and a document';job='j'+hashlib.sha256(m['request'].encode()).hexdigest()
@@ -130,7 +134,7 @@ class Service:
             # stop the replacement question or suppress the next wake-up.
             c.execute("update jobs set pick=?,state='confirm',generation=generation+1,epoch=epoch+1,pid=0 where id=?",(w,j['id']));c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
             x=json.loads(j['choices'])[w];say(c,j['id'],f"Archive {x['name']}, {x['by']}, and note it in {json.loads(j['goal'])['document']}?")
-            return dict(ok=True,generation=j['generation']+1,item=x)
+            return dict(ok=True,job=j['id'],generation=j['generation']+1,item=x)
     def do_allow(s,c,m):
         """The yes. It names the item, and holds for that item, this document and this generation, once and for a limited time."""
         with Tx(c):

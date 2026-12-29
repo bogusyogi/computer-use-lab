@@ -1,6 +1,6 @@
 # One service, any caller
 
-Any program that can post JSON to `http://127.0.0.1:PORT` can use it. Every call carries `call` and a unique `request`. The same request sent again gets the first answer and does nothing new.
+A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use it. Mutating calls carry `call` and a unique `request`. Replaying an identical request returns the original answer. Reusing the ID for changed content is refused. Use status to read newer effects. This is a lab interface. See [the latest evidence](../review/STATUS.md).
 
 | Call | With | Does |
 |---|---|---|
@@ -13,9 +13,11 @@ Any program that can post JSON to `http://127.0.0.1:PORT` can use it. Every call
 | `hush` | `job` | Stops the voice only |
 | `resume` | `job` | Carries on after a crash, from any client. Never sends an uncertain step again |
 
-- `final: false` marks an unfinished turn. Only `hush` accepts one.
+- `final: false` marks an unfinished turn. Only `hush` and the existing `halt` interrupt accept one.
 - `generation` on any call ties it to the question it answers. An old one is refused.
-- A step is `sent`, `proven`, `not sent`, `not done` or `unknown`. `unknown` means it went out and the application does not show it.
+- Voice callers include a `basis` on choose and allow to compare the full observed choice, question state and generation in the service transaction. It is a concurrency condition. Approval and worker ownership are checked separately. The legacy script interface can omit it.
+- A successful choice includes the job ID. A replacement voice caller can inherit that choice for correction only. The receiving caller must ask a new question before accepting an affirmative. A job ID alone cannot transfer the correction context. See [handoff checks](../review/HANDOFF.md).
+- An admission can be `sent` before the adapter actually starts. `unknown` preserves uncertainty, including a missing confirmation after interruption. Other outcomes include `proven`, `not sent`, `not done` and `partial`. After an interrupted note, only the [read-only check](../review/NOTE-RECOVERY.md) can close the pending step. A provider without that check holds.
 
 `adapters.py` states what a place to act in must offer. An adapter reads, acts and checks. It decides nothing and holds no yes.
 

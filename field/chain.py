@@ -41,9 +41,11 @@ def one(pw,case,audio):
             spoken=case.startswith('desktop_bound_audio')
             if spoken:
                 first=Voice(Client(p,'first',key),goal);first.job=job
-                assert first.hear(audio['the first one'])['item']['id']=='r17'
-            else:script.first()
+                prior=first.hear(audio['the first one'])
+                assert prior['item']['id']=='r17'
+            else:prior=script.first()
             speak=Voice(Client(p,'voice',key),goal);speak.job=job
+            assert speak.inherit_choice(prior)
             typed=not spoken and case.startswith(('typed','desktop'))
             phrase=lambda x:x if typed else audio[x]
             result=speak.hear(phrase('no the other one'))

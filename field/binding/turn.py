@@ -13,8 +13,9 @@ class Origin:
     question:int
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True,eq=False)
 class Ticket:
+    """An in-process handle. Never reconstruct from serial and visible fields."""
     turn:int
     origin:Origin|None
     deadline:int
@@ -35,13 +36,13 @@ class Turns:
 
     def cancel(self,ticket):
         with self.lock:
-            if ticket==self.open:
+            if ticket is self.open:
                 self.open=None
 
     def finish(self,ticket,live,now):
         """Admit for interpretation only. The application must still check before a change."""
         with self.lock:
-            if self.open!=ticket or ticket is None:
+            if self.open is not ticket or ticket is None:
                 return 'stale'
             self.open=None
             if now>=ticket.deadline:

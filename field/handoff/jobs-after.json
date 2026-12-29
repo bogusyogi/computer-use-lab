@@ -1,0 +1,580 @@
+{
+ "Voice": {
+  "local_other": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "local_yes": {
+   "a": [
+    2,
+    "ready",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "allow",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "handoff_other": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "handoff_yes": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "handoff_then_yes": {
+   "a": [
+    3,
+    "ready",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     true
+    ],
+    [
+     "allow",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "job_alone": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "old_job": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "older_generation": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "same_pick_after_edits": {
+   "a": [
+    4,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "old_yes": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "handoff_obsolete": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "job_during_read": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "pick_during_read": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     false
+    ]
+   ],
+   "response": "refused"
+  },
+  "yes_during_read": {
+   "a": [
+    2,
+    "ready",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     false
+    ]
+   ],
+   "response": "refused"
+  },
+  "answer_twice": {
+   "a": [
+    2,
+    "ready",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "status"
+  },
+  "ambiguous_team": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "question_yes": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "question_cancel": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  }
+ },
+ "Stream": {
+  "local_other": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "local_yes": {
+   "a": [
+    2,
+    "ready",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "allow",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "handoff_other": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "handoff_yes": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "handoff_then_yes": {
+   "a": [
+    3,
+    "ready",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [
+    [
+     "choose",
+     "A",
+     true
+    ],
+    [
+     "allow",
+     "A",
+     true
+    ]
+   ],
+   "response": "ack"
+  },
+  "job_alone": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "old_job": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "older_generation": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "same_pick_after_edits": {
+   "a": [
+    4,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "old_yes": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "handoff_obsolete": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "job_during_read": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "pick_during_read": {
+   "a": [
+    3,
+    "confirm",
+    1
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "yes_during_read": {
+   "a": [
+    2,
+    "ready",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "answer_twice": {
+   "a": [
+    2,
+    "ready",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "status"
+  },
+  "ambiguous_team": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "question_yes": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  },
+  "question_cancel": {
+   "a": [
+    2,
+    "confirm",
+    0
+   ],
+   "b": [
+    2,
+    "confirm",
+    0
+   ],
+   "trace": [],
+   "response": "ask"
+  }
+ }
+}

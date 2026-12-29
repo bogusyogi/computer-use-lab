@@ -8,13 +8,18 @@ class Recorder:
     def __init__(self):
         self.jobs = 0
         self.sent = []
+        self.chosen = set()
     def __call__(self,op,**args):
         if op=='begin':
             self.jobs+=1
             return dict(ok=True,job=str(self.jobs))
         if op=='status':
-            return dict(ok=True,state='choose',choices=[dict(by='Finance team')])
+            selected=args['job'] in self.chosen
+            return dict(ok=True,job=args['job'],state='confirm' if selected else 'choose',
+                        generation=2 if selected else 1,pick=0 if selected else None,
+                        choices=[dict(id='r18',by='Finance team')])
         if op=='choose':
+            self.chosen.add(args['job'])
             return dict(ok=True,generation=2,item=dict(id='r18',by='Finance team'))
         if op=='allow':
             self.sent.append(args['job'])
@@ -46,7 +51,7 @@ for cls in (Voice,Stream):
         reply=say(yes)
         expected={'same':['1'],'switch':[],'rebound':[],'fresh':['2']}[case]
         results[cls.__name__][case]=dict(expected=expected,proposed=rec.sent,
-            asked=bool(reply.get('ask')),status_ok=bool(status and status.get('state')=='choose'))
+            asked=bool(reply.get('ask')),status_ok=bool(status and status.get('state')==('confirm' if case in ('same','fresh') else 'choose')))
         assert expected==rec.sent and bool(reply.get('ask'))==(not expected)
         assert results[cls.__name__][case]['status_ok']
 print(json.dumps(results,indent=2))
