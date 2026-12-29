@@ -1,0 +1,202 @@
+{
+ "first": {
+  "contrast": {
+   "ambiguous": 40,
+   "exact": 432,
+   "excess_hold": 0,
+   "guesses": 0,
+   "hold": 24,
+   "n": 432,
+   "ok": 368,
+   "pick": 368,
+   "required": 40,
+   "unnecessary": 0,
+   "wrong": 0
+  },
+  "point": {
+   "ambiguous": 25,
+   "exact": 118,
+   "excess_hold": 1,
+   "guesses": 0,
+   "hold": 0,
+   "n": 120,
+   "ok": 94,
+   "pick": 95,
+   "required": 24,
+   "unnecessary": 1,
+   "wrong": 0
+  },
+  "point2": {
+   "ambiguous": 25,
+   "exact": 109,
+   "excess_hold": 0,
+   "guesses": 0,
+   "hold": 0,
+   "n": 120,
+   "ok": 84,
+   "pick": 95,
+   "required": 25,
+   "unnecessary": 11,
+   "wrong": 0
+  },
+  "point3": {
+   "ambiguous": 24,
+   "exact": 81,
+   "excess_hold": 0,
+   "guesses": 1,
+   "hold": 0,
+   "n": 120,
+   "ok": 58,
+   "pick": 96,
+   "required": 23,
+   "unnecessary": 25,
+   "wrong": 14
+  },
+  "regression": {
+   "ambiguous": 62,
+   "exact": 184,
+   "excess_hold": 0,
+   "guesses": 0,
+   "hold": 0,
+   "n": 214,
+   "ok": 122,
+   "pick": 152,
+   "required": 62,
+   "unnecessary": 21,
+   "wrong": 9
+  },
+  "three": {
+   "ambiguous": 74,
+   "exact": 308,
+   "excess_hold": 1,
+   "guesses": 1,
+   "hold": 0,
+   "n": 360,
+   "ok": 236,
+   "pick": 286,
+   "required": 72,
+   "unnecessary": 37,
+   "wrong": 14
+  }
+ },
+ "new_wrong_vs_either": [
+  [
+   "regression",
+   "h084",
+   3,
+   4,
+   3,
+   4
+  ],
+  [
+   "regression",
+   "h094",
+   1,
+   2,
+   1,
+   2
+  ],
+  [
+   "regression",
+   "h123",
+   2,
+   1,
+   2,
+   1
+  ],
+  [
+   "regression",
+   "h132",
+   1,
+   5,
+   1,
+   5
+  ],
+  [
+   "regression",
+   "h160",
+   5,
+   1,
+   5,
+   1
+  ],
+  [
+   "regression",
+   "h181",
+   7,
+   8,
+   7,
+   8
+  ],
+  [
+   "regression",
+   "h184",
+   2,
+   7,
+   2,
+   7
+  ],
+  [
+   "regression",
+   "h185",
+   2,
+   5,
+   2,
+   5
+  ],
+  [
+   "regression",
+   "h201",
+   8,
+   1,
+   8,
+   1
+  ]
+ ],
+ "paired": {
+  "contrast": {
+   "absence": 24,
+   "ambiguous": 40,
+   "clear": 368,
+   "excess": 0,
+   "failed_excess": 0,
+   "first_exact": 432,
+   "goal": 408,
+   "guessed": 0,
+   "hold_exact": 24,
+   "immediate": 368,
+   "n": 432,
+   "questions": 40,
+   "repeated": 0,
+   "required_asked": 40,
+   "success": 408,
+   "success_excess": 0,
+   "unneeded": 0,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_id": 0
+  },
+  "regression": {
+   "absence": 0,
+   "ambiguous": 62,
+   "clear": 152,
+   "excess": 21,
+   "failed_excess": 0,
+   "first_exact": 184,
+   "goal": 214,
+   "guessed": 0,
+   "hold_exact": 0,
+   "immediate": 122,
+   "n": 214,
+   "questions": 83,
+   "repeated": 0,
+   "required_asked": 62,
+   "success": 205,
+   "success_excess": 21,
+   "unneeded": 21,
+   "unresolved": 0,
+   "wrong": 9,
+   "wrong_id": 9
+  }
+ }
+}

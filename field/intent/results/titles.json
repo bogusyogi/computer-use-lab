@@ -1,0 +1,150 @@
+{
+ "counts": {
+  "all": {
+   "expected_hold": 2816,
+   "n": 4784,
+   "overheld": 0,
+   "permitted": 1968,
+   "valid_hold": 2816,
+   "valid_pick": 1968,
+   "wrong": 0
+  },
+  "changed": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong": 0
+  },
+  "clean": {
+   "expected_hold": 0,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 368,
+   "valid_hold": 0,
+   "valid_pick": 368,
+   "wrong": 0
+  },
+  "disabled": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong": 0
+  },
+  "document": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong": 0
+  },
+  "expired": {
+   "expected_hold": 176,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 192,
+   "valid_hold": 176,
+   "valid_pick": 192,
+   "wrong": 0
+  },
+  "lost": {
+   "expected_hold": 176,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 192,
+   "valid_hold": 176,
+   "valid_pick": 192,
+   "wrong": 0
+  },
+  "partial": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong": 0
+  },
+  "provisional": {
+   "expected_hold": 176,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 192,
+   "valid_hold": 176,
+   "valid_pick": 192,
+   "wrong": 0
+  },
+  "reversed": {
+   "expected_hold": 200,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 168,
+   "valid_hold": 200,
+   "valid_pick": 168,
+   "wrong": 0
+  },
+  "silent_rename": {
+   "expected_hold": 24,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 344,
+   "valid_hold": 24,
+   "valid_pick": 344,
+   "wrong": 0
+  },
+  "stop": {
+   "expected_hold": 368,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 0,
+   "valid_hold": 368,
+   "valid_pick": 0,
+   "wrong": 0
+  },
+  "unordered": {
+   "expected_hold": 224,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 144,
+   "valid_hold": 224,
+   "valid_pick": 144,
+   "wrong": 0
+  },
+  "unrelated": {
+   "expected_hold": 0,
+   "n": 368,
+   "overheld": 0,
+   "permitted": 368,
+   "valid_hold": 0,
+   "valid_pick": 368,
+   "wrong": 0
+  }
+ },
+ "events": [
+  "clean",
+  "lost",
+  "provisional",
+  "expired",
+  "document",
+  "stop",
+  "partial",
+  "unordered",
+  "reversed",
+  "disabled",
+  "changed",
+  "unrelated",
+  "silent_rename"
+ ],
+ "versus_frozen": {
+  "improved": 68,
+  "same": 4716,
+  "worse": 0
+ }
+}
