@@ -1,0 +1,7 @@
+# Protect the last allowed attempt
+
+Four of the 18 conditional races in [the raw release histogram](windows.json) reserved three sender slots across two successful operations. There were still only two receiver events. The scheduled experiment below asks if two processes can consume both recovery slots before either reaches its simulated app.
+
+Hold the first delivery process after it records a release. Allow a second process to drain the same queue entry. Compare the existing conditional code with a per-operation, nonblocking advisory file lock in the trusted host. A busy job may be observed again. No wait, modified grant, extra attempt or claim of distributed locking. The independent Stop controller never needs this lock.
+
+Schedule the first and second attempts to finish, the first to exit while the second would finish, both to exit immediately after their release, and Stop while the first is paused (cooperating receiver). Repeat on both stages. Recover twice after collecting every local child. Independently inspect current content, durable event, sender slots, control state, exit status and completion. Never use the lock alone to claim one effect. Any concurrent attempt and retry still require the same provider-owned receipt. Keep the hard cap of two. Include the case where both processes genuinely fail at different times, as already recorded in the budget checks. No driver or external service.

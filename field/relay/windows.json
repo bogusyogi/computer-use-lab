@@ -1,0 +1,34 @@
+{
+  "issues": [],
+  "release_histogram": {
+    "conditional archive 2": 5,
+    "conditional archive 3": 1,
+    "conditional cold 2": 4,
+    "conditional cold 3": 2,
+    "conditional note 2": 5,
+    "conditional note 3": 1,
+    "single archive 0": 6,
+    "single cold 2": 6,
+    "single note 1": 6
+  },
+  "rows": 86,
+  "scores": {
+    "budget cases": 2,
+    "budget verified": 0,
+    "conditional quota large verified": 8,
+    "conditional quota small verified": 8,
+    "incorrect_claims": 0,
+    "late host only": 2,
+    "late with receiver": 0,
+    "quota cases": 32,
+    "quota verified": 28,
+    "race cases": 36,
+    "race verified": 24,
+    "repeated_events": 0,
+    "single quota large verified": 4,
+    "single quota small verified": 8,
+    "sqlite_full": 16,
+    "stop cases": 16,
+    "stop verified": 4
+  }
+}
