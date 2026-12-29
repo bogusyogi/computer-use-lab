@@ -1,0 +1,33 @@
+{
+  "seed": 29092026,
+  "source_hash": "2f8a0dd60701105f96222ad685e0d5b8eceace851566a1792bd194174e1d9ca6",
+  "source_rows": 500,
+  "allowed": 170,
+  "excluded_duplicates": [
+    "k281"
+  ],
+  "distinct_source": 169,
+  "new_tasks": 214,
+  "unique_screens": 214,
+  "existing_screens_reused": 0,
+  "known_source_phrases": 169,
+  "overlap": {
+    "previous_pointing": 0,
+    "command_197": 1,
+    "transfer_144": 0
+  },
+  "unique": 152,
+  "must_ask": 62,
+  "by_family": {
+    "where": 14,
+    "about": 64,
+    "colour": 4,
+    "count": 47,
+    "size": 22,
+    "clicked": 22,
+    "across": 11,
+    "unsure": 5,
+    "other": 14,
+    "down": 11
+  }
+}
