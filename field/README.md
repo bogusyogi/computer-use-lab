@@ -1,5 +1,7 @@
 # Scope and next checks
 
+
+See [dialogue regressions](../review/DIALOGUE.md) for updated rows 58, 60 and 62. All actions were mocked.
 The [field report](../review/FIELD.md) separates new observations from historical scores. This register supplements [Coverage](../review/Coverage.md). Previous successes were not rerun just to refresh dates. One observation per new arm is a regression check. No release or acceptance decision follows.
 
 | Coverage | Evidence or concrete blocker | Smallest next check |

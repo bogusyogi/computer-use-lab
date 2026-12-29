@@ -1,0 +1,130 @@
+{
+  "counts": {
+    "original_bound": {
+      "cases": 96,
+      "extra": 0,
+      "invalid_validation": 0,
+      "missed": 0,
+      "required": 63,
+      "terminal_error": 0,
+      "valid_due": 1,
+      "valid_kept": 1,
+      "wrong_job_any": 0,
+      "wrong_job_validation": 0
+    },
+    "original_last_active": {
+      "cases": 96,
+      "extra": 0,
+      "invalid_validation": 7,
+      "missed": 39,
+      "required": 63,
+      "terminal_error": 0,
+      "valid_due": 1,
+      "valid_kept": 1,
+      "wrong_job_any": 36,
+      "wrong_job_validation": 4
+    },
+    "successor_bound": {
+      "cases": 96,
+      "extra": 0,
+      "invalid_validation": 0,
+      "missed": 0,
+      "required": 63,
+      "terminal_error": 0,
+      "valid_due": 1,
+      "valid_kept": 1,
+      "wrong_job_any": 0,
+      "wrong_job_validation": 0
+    },
+    "successor_last_active": {
+      "cases": 96,
+      "extra": 0,
+      "invalid_validation": 7,
+      "missed": 39,
+      "required": 63,
+      "terminal_error": 0,
+      "valid_due": 1,
+      "valid_kept": 1,
+      "wrong_job_any": 36,
+      "wrong_job_validation": 4
+    }
+  },
+  "passed": true,
+  "probes": [
+    [
+      "Any progress?",
+      "read_status",
+      "read_status"
+    ],
+    [
+      "Status update?",
+      "read_status",
+      "read_status"
+    ],
+    [
+      "Status and archive it",
+      "ask_clarify",
+      "ask_clarify"
+    ],
+    [
+      "Yes, archive the finance one and cancel",
+      "ask_clarify",
+      "ask_clarify"
+    ],
+    [
+      "No, the other one.",
+      "ask_choice",
+      "ask_choice"
+    ],
+    [
+      "No, the other one.",
+      "ask_choice",
+      "ask_choice"
+    ],
+    [
+      "No, the other one.",
+      "ask_approval_r18",
+      "ask_approval_r18"
+    ],
+    [
+      "No, the other one.",
+      "ask_refresh",
+      "ask_refresh"
+    ],
+    [
+      "Yes, archive the finance one.",
+      "read_status",
+      "read_status"
+    ],
+    [
+      "Yes, archive the finance one.",
+      "read_status",
+      "read_status"
+    ],
+    [
+      "Yes, archive the finance one.",
+      "ask_job",
+      "ask_job"
+    ],
+    [
+      "Stop talking.",
+      "hush",
+      "hush"
+    ],
+    [
+      "Cancel that.",
+      "request_cancel",
+      "request_cancel"
+    ],
+    [
+      "Cancel that.",
+      "ask_job",
+      "ask_job"
+    ],
+    [
+      "What is happening?",
+      "ask_job",
+      "ask_job"
+    ]
+  ]
+}

@@ -1,3 +1,5 @@
+> Latest follow-up — [job binding, correction and status regressions](DIALOGUE.md).
+
 > Latest follow-up — [spoken search, typed recovery and question necessity](SEARCH-AND-QUESTIONS.md).
 
 > Latest field study — [cross-controller work, live drafts, speech and scoring](FIELD.md) · [open checks](../field/README.md).

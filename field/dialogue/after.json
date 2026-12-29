@@ -1,0 +1,70 @@
+{
+  "Voice": {
+    "same": {
+      "expected": [
+        "1"
+      ],
+      "proposed": [
+        "1"
+      ],
+      "asked": false,
+      "status_ok": true
+    },
+    "switch": {
+      "expected": [],
+      "proposed": [],
+      "asked": true,
+      "status_ok": true
+    },
+    "fresh": {
+      "expected": [
+        "2"
+      ],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": true
+    },
+    "rebound": {
+      "expected": [],
+      "proposed": [],
+      "asked": true,
+      "status_ok": true
+    }
+  },
+  "Stream": {
+    "same": {
+      "expected": [
+        "1"
+      ],
+      "proposed": [
+        "1"
+      ],
+      "asked": false,
+      "status_ok": true
+    },
+    "switch": {
+      "expected": [],
+      "proposed": [],
+      "asked": true,
+      "status_ok": true
+    },
+    "fresh": {
+      "expected": [
+        "2"
+      ],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": true
+    },
+    "rebound": {
+      "expected": [],
+      "proposed": [],
+      "asked": true,
+      "status_ok": true
+    }
+  }
+}

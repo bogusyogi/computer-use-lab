@@ -1,0 +1,118 @@
+{
+  "Voice": {
+    "same": {
+      "expected": [
+        "1"
+      ],
+      "proposed": [
+        "1"
+      ],
+      "asked": false,
+      "status_ok": false
+    },
+    "switch": {
+      "expected": [],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": false
+    },
+    "fresh": {
+      "expected": [
+        "2"
+      ],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": false
+    }
+  },
+  "Stream": {
+    "same": {
+      "expected": [
+        "1"
+      ],
+      "proposed": [
+        "1"
+      ],
+      "asked": false,
+      "status_ok": false
+    },
+    "switch": {
+      "expected": [],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": false
+    },
+    "fresh": {
+      "expected": [
+        "2"
+      ],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": false
+    }
+  },
+  "V": {
+    "same": {
+      "expected": [
+        "1"
+      ],
+      "proposed": [
+        "1"
+      ],
+      "asked": false,
+      "status_ok": true
+    },
+    "switch": {
+      "expected": [],
+      "proposed": [],
+      "asked": true,
+      "status_ok": true
+    },
+    "fresh": {
+      "expected": [
+        "2"
+      ],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": true
+    }
+  },
+  "S": {
+    "same": {
+      "expected": [
+        "1"
+      ],
+      "proposed": [
+        "1"
+      ],
+      "asked": false,
+      "status_ok": true
+    },
+    "switch": {
+      "expected": [],
+      "proposed": [],
+      "asked": true,
+      "status_ok": true
+    },
+    "fresh": {
+      "expected": [
+        "2"
+      ],
+      "proposed": [
+        "2"
+      ],
+      "asked": false,
+      "status_ok": true
+    }
+  }
+}

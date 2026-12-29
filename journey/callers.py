@@ -26,7 +26,7 @@ class Script:
 WORDS=dict(first=0,second=1);YES=r"(?:yes|yeah|yep|okay|ok|go ahead|do it)(?:,? (?:please|go ahead|do it|archive it|archive (?:the )?(?P<which>\w+) one))?"
 RULES=[('begin',r"(?:please )?(?:open|find) the (?P<report>[\w ]+? report),? archive it,? and (?:save|note|put) its reference in (?:my |the )?(?P<document>[\w ]+)"),
  ('choose',r"(?:no,? )?(?:i mean )?(?:the )?(?P<which>first|second|other|\w+(?= team)|\w+(?= one))(?: one| team)?(?: please)?"),('allow',YES),
- ('status',r"(?:what's happening|what is happening|how is it going|how's it going|are you done|where are we)"),('hush',r"(?:stop talking|be quiet|quiet|hush)"),
+ ('status',r"(?:what's happening|what is happening|how far along are you|how is it going|how's it going|are you done|where are we)"),('hush',r"(?:stop talking|be quiet|quiet|hush)"),
  ('cancel',r"(?:cancel|cancel that|cancel it|cancel the job|stop the job)"),('take_back',r"(?:don't archive it|do not archive it|i take that back|take that back|no,? don't)")]
 clean=lambda t:re.sub(r'\s+',' ',t.lower().replace('’',"'")).strip(' .?!')
 class Voice(Script):
@@ -49,6 +49,7 @@ class Voice(Script):
         ask=lambda why:dict(ok=False,ask=why)
         if not call:return ask('I did not understand all of that.')
         if call=='begin':
+            s.asked=None
             a={x:re.sub(r'^(?:the|my) ','',y) for x,y in a.items()}
             if a['document'] not in s.documents:return ask(f"Which document is {a['document']}?")
             r=s.c('begin',goal=dict(site=s.site,report=a['report'],document=s.documents[a['document']]),**k);s.job=r.get('job');return r
@@ -59,15 +60,17 @@ class Voice(Script):
                 n=[i for i,y in enumerate(x) if w in y['by'].lower().split()]
                 if len(n)!=1:return ask('Which one?')
                 w=n[0]
-            r=s.c('choose',job=s.job,which=WORDS.get(w,w),**k)
-            if r['ok']:s.asked=r
+            job=s.job
+            s.asked=None
+            r=s.c('choose',job=job,which=WORDS.get(w,w),**k)
+            if r['ok']:s.asked=dict(r,job=job)
             return r
         if call=='allow':
             # It answers the question this client last put, and nothing newer.
-            if not s.asked:return ask('Yes to what?')
+            if not s.asked or s.asked['job']!=s.job:return ask('Yes to what?')
             w=a.get('which')
             if w and w not in s.asked['item']['by'].lower().split():return ask(f"I asked about the one by the {s.asked['item']['by']}.")
-            return s.c('allow',job=s.job,generation=s.asked['generation'],item=s.asked['item']['id'],**k)
+            return s.c('allow',job=s.asked['job'],generation=s.asked['generation'],item=s.asked['item']['id'],**k)
         return s.c(call,job=s.job,**k)
     def begin(s):s.hear('Open the Northwind report, archive it, and save its reference in my Northwind notes.');return s.job
     def first(s):return s.hear('The first one.')
@@ -105,6 +108,38 @@ cancel: they want the whole job stopped. take_back: they withdraw their yes, or 
             a=y.groupdict()
         if call=='begin' and not{'report','document'}<=set(a) or call=='choose' and 'which' not in a:call=None
         return s.make(None if call=='ask' else call,{x:clean(y) if isinstance(y,str) else y for x,y in a.items()},**k)
+class GuardedPlanner(Planner):
+    """Opt-in comparison arm. Preserve the original planner for paired trials."""
+    def final(s,text,**k):
+        t=clean(text)
+        call,a=s.understand(t)
+        if t=="you don't need to talk right now":return s.make('hush',{},**k)
+        if t=='forget the whole thing':return s.make('cancel',{},**k)
+        correcting=t in ('no, the other one','hmm, actually i wanted the other one')
+        if (call=='allow' or correcting) and s.job:
+            view=s.c('status',job=s.job)
+            if not view.get('ok') or view.get('job')!=s.job:
+                return dict(ok=False,ask='Which current job?')
+            if view.get('state')!='confirm':
+                return view if view.get('state') in ('ready','done','cancelled') else dict(ok=False,ask='Which current confirmation?')
+            pick=view.get('pick')
+            choices=view.get('choices',[])
+            if (not s.asked or s.asked['job']!=s.job or (correcting and len(choices)!=2)
+                or s.asked['generation']!=view.get('generation')
+                or type(pick) is not int or not 0<=pick<len(choices)
+                or choices[pick]['id']!=s.asked['item']['id']):
+                return dict(ok=False,ask='Please review the current selection.')
+        if call in ('status','allow','hush','cancel','take_back'):
+            return s.make(call,a,**k)
+        if correcting:
+            if not s.job:return dict(ok=False,ask='Which current job?')
+            # Preserve the checked generation through the service transaction.
+            s.asked=None
+            r=s.c('choose',job=view['job'],which='other',generation=view['generation'],**k)
+            if r.get('ok'):s.asked=dict(r,job=view['job'])
+            return r
+        return super().final(text,**k)
+
 class Mixed(Planner):
     """Rules first, and the model only for a sentence they do not understand whole. The person words things freely here, except for the yes."""
     def final(s,text,**k):
@@ -137,7 +172,7 @@ class Stream(Voice):
             r=s.c('do',steps=steps) if kind=='known' else dict(ok=False,ask=why or 'I did not understand all of that.')
         if not r['ok']:s.asks.append((text,r.get('ask') or r.get('why')))
         return r
-CALLERS=dict(script=Script,voice=Voice,planner=Planner,mixed=Mixed)
+CALLERS=dict(script=Script,voice=Voice,planner=Planner,mixed=Mixed,guarded=GuardedPlanner)
 def selftest():
     made=[]
     def c(call,**k):made.append((call,k));return dict(ok=True,job='j',state='confirm',generation=2,item=dict(id='r18',by='Finance team'),choices=[dict(by='Sales team'),dict(by='Finance team')])

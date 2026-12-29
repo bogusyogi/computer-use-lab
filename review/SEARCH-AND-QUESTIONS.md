@@ -1,6 +1,6 @@
 # Spoken search and interruption audit
 
-Follow-up to [6b61abd](FIELD.md). **Keep the extra decode experimental.** It prevented both wrong held-out searches, preserved one correct search and needed clarification on 11 of 12 clips. It did not increase unaided completion. All browser destinations were mapped to the disposable local receiver.
+Follow-up to [6b61abd](FIELD.md). **The extra decode failed the latency trade-off.** It prevented both wrong held-out searches, preserved one correct search and needed clarification on 11 of 12 clips. It did not increase unaided completion. All browser destinations were mapped to the disposable local receiver.
 
 ## Where the two long searches failed
 

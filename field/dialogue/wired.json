@@ -1,0 +1,21 @@
+{
+  "dev": {
+    "approve_finance": 144,
+    "answer_finance": 126,
+    "validations": 126,
+    "dialogues": 144,
+    "stale_yes_and_correction_held": 144
+  },
+  "test": {
+    "approve_finance": 144,
+    "answer_finance": 158,
+    "status": 14,
+    "hush": 14,
+    "validations": 144,
+    "dialogues": 144,
+    "stale_yes_and_correction_held": 144,
+    "repeat_read_only": 14,
+    "cancel": 28
+  },
+  "generation_changed_during_correction": "held"
+}
