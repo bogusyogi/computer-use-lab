@@ -231,6 +231,10 @@ class Document:
         finally:os.close(f)
         return '' if ref in Path(s.path).read_text().splitlines() else 'it was written, and another program replaced the file'
 
+def line_reference(ref):
+    return type(ref) is str and bool(ref.strip()) and ref.splitlines()==[ref]
+
+
 class LockedDocument:
     """Linux closed-file route. flock coordinates only with cooperating writers."""
     save_profile="linux-closed-v1"
@@ -243,7 +247,7 @@ class LockedDocument:
         import fcntl
         import stat
         from desk import identity
-        if not self.base.startswith('file:') or not ref or ref.splitlines()!=[ref]:
+        if not self.base.startswith('file:') or not line_reference(ref):
             return False
         flags=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
         try:
@@ -262,8 +266,8 @@ class LockedDocument:
         import fcntl
         import stat
         from desk import identity
-        if not self.base.startswith('file:'):
-            return 'no approved file identity'
+        if not self.base.startswith('file:') or not line_reference(ref):
+            return Signal.REFUSED
         writing = False
         try:
             flags = os.O_RDWR | os.O_APPEND | os.O_NOFOLLOW | os.O_NONBLOCK
@@ -271,13 +275,14 @@ class LockedDocument:
                 fd = f.fileno()
                 st = os.fstat(fd)
                 if not stat.S_ISREG(st.st_mode) or identity(st) != self.base:
-                    return 'the file has been replaced'
+                    return Signal.REFUSED
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 text = f.read().decode()
                 if identity(os.lstat(self.path)) != self.base:
-                    return 'the path changed'
-                if ref in text.splitlines():
-                    return ''
+                    return Signal.REFUSED
+                copies=text.splitlines().count(ref)
+                if copies:
+                    return '' if copies==1 else Signal.REFUSED
                 line = (('' if not text or text.endswith('\n') else '\n') + ref + '\n').encode()
                 writing = True
                 if f.write(line) != len(line):
@@ -288,8 +293,9 @@ class LockedDocument:
                     return 'save unconfirmed, inspect the original file'
                 return ''
         except (OSError, UnicodeError) as exc:
-            prefix = 'save unconfirmed' if writing else 'file unavailable'
-            return f'{prefix} ({type(exc).__name__})'
+            if not writing:
+                return Signal.REFUSED
+            return f'save unconfirmed ({type(exc).__name__})'
 
 class PartialSave(Exception):
     """The file was verified but the live document was not."""
@@ -319,7 +325,7 @@ class FixtureDocument(LockedDocument):
     def add(self, ref):
         import socket
         folder=Path(os.environ['CUA_QT_FIXTURE'])
-        if Path(self.path)!=folder/'notes':return Signal.REFUSED
+        if Path(self.path)!=folder/'notes' or not line_reference(ref):return Signal.REFUSED
         saved=False
         try:
             with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as sock:

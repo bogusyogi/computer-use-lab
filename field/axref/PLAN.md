@@ -1,0 +1,19 @@
+# How much of an accessible label is really there?
+
+Use static, independently annotated examples from [Web Platform Tests](https://github.com/web-platform-tests/wpt/tree/107d1ff98114c6f5ff5a643663d20630d25ce715) as read-only public research. This is a separate measurement of object evidence. It cannot qualify a native platform, live product, human task or a full WPT run. No remote code, test harness, live site, form submission, browser account or capture.
+
+## Freeze
+
+Take every top-level non-tentative HTML file in `accname/name` and `wai-aria/role` at that revision. Keep source paths, byte hashes and license. Extract the static cases carrying an explicit `data-expectedlabel` or `data-expectedrole`. Count the cases, any exclusions and all empty labels. Two representative source examples were inspected for format before this plan. This sample has independently authored expectations. It is not a concealed test of which public examples the browser developers knew.
+
+Use a conservative structural transformation. Strip scripts, test drivers, event handlers, comments, frames, remote resources, submission/fetch routes, active controls for protected input, annotations and source hints. Preserve benign semantic attributes, visible text, hidden content, local fragment references and static authored CSS where possible. Replace an external link location with a local fragment. Preserve expectation strings exactly in a distinct oracle. Attach only an opaque case index to the test element. Inventory transformations, record sources containing dynamic logic and count a missing rendered index as unavailable. Use browser offline mode, block service workers and external requests. Do not execute upstream scripts.
+
+## Test
+
+Use the sandboxed Linux Chromium renderer on each derived document. Read the same element through the real Chrome DevTools Protocol full accessibility tree, matched by its DOM backend ID, and static DOM alternatives. Resolve no action, click nothing, read no personal screen. Preserve an absent, ignored or ambiguous accessibility node separately from a literal empty accessible label. A computed empty name on a unique node can equal a supplied empty answer. Missing evidence cannot. Use exact whitespace-collapsed strings, case sensitive. Give an explicit secondary mapping only for known protocol role spelling conventions. Keep all raw roles.
+
+For labels compare visible text, attribute alone, direct referenced labels plus title and content fallbacks and the actual accessibility result. For roles compare explicit role token and accessibility. Score total coverage, correct, wrong and missing per document, including unannotated dynamic caveats and controls. Count where both disagree and where each can correct the other. No selector has access to the expected label while reading. A disagreement alone cannot tell the runtime which side was right.
+ 
+As a second check, use externally authored nonempty names to form synthetic preview queries. Ask which **of the annotated controls on that document** has that exact accessible name, specifying a source ordinal after one ambiguity question. Restrict the results to that finite set. Score direct unique picks, unsafe guesses, missed targets, correct ambiguity and avoidable questions on singles separately. Missing coverage is uncertainty. Do not infer that the rest of the screen is absent. Keep this selection task separate from a physical activation and the [read-only preview study](../../review/PREVIEW-BENCH.md).
+
+Freeze the derived data before measuring. Never select inputs because they pass. Record raw browser observations per annotated element and the analysis separately. A genuine mismatch could be a browser convention, document transformation, normative difference or missing dynamic behavior. No standards conformance or native desktop coverage percentage follows from this diagnostic.

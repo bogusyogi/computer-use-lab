@@ -418,6 +418,12 @@ class Worker:
             binding=digest(j,item,g['document'])
             operation=identifier(binding)
             prior_archive=s.got('archive')
+            if bound and prior_archive=='sent':
+                with Tx(s.c) as c:
+                    if effect_release.seal(c,owner,'archive',binding):
+                        s.set('stopped','The previous worker never released Archive.',
+                              speech='Archive was held before delivery. No note was added.')
+                        return
             if prior_archive not in (None,'sent','unknown','proven'):
                 # In particular a known refusal cannot turn into our archive
                 # because another controller later changed the same report.
@@ -481,6 +487,10 @@ class Worker:
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
                 prior=s.got('save')
+                if bound and prior=='sent' and effect_release.seal(c,owner,'save',binding):
+                    s.set('stopped','Archived. The previous worker never released the note.',
+                          speech='Archived. The note was held before delivery.')
+                    return
                 if prior is None:
                     if bound and not c.execute('select 1 from archive_proof where job=? and operation=?',
                                                (s.id,operation)).fetchone():

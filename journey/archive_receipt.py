@@ -51,3 +51,12 @@ class Receiver:
     def restore_view(self):
         with self.lock:
             self.visible.clear()
+
+
+    def history(self,item,operation):
+        """Read the independent event and current projection under the same receiver lock."""
+        if not valid(operation):raise ValueError("invalid operation identity")
+        with self.lock:
+            recorded=item in self.log and self.effects.get(item)==operation
+            visible=item in self.visible
+            return dict(recorded=recorded,visible=visible,same_operation=visible and recorded)

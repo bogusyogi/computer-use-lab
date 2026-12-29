@@ -79,3 +79,28 @@ def stop(c,job):
                         where job=? and name=? and state='prepared'""",(job,name)).rowcount:
             c.execute("""update steps set state=?,note='withdrawn before host release'
                          where job=? and name=? and state='sent'""",(held,job,name))
+
+
+def seal(c,owner,name,binding):
+    """Retire one previous epoch's unused handoff. Never infer from a missing row."""
+    if not c.in_transaction:raise RuntimeError('fence the old worker in a transaction')
+    if name not in ('archive','save'):return False
+    job=c.execute("select * from jobs where id=? and state='ready'",(owner['id'],)).fetchone()
+    if not job or any(job[k]!=owner[k] for k in ('epoch','generation','base','goal','pick','choices')):
+        return False
+    key=(job['id'],name)
+    row=c.execute("""select * from report_release where job=? and name=?
+                     and state='prepared' and epoch<?""",(*key,job['epoch'])).fetchone()
+    if not row or row['binding']!=binding or row['generation']!=job['generation'] or row['base']!=job['base']:
+        return False
+    pick=job['pick']
+    choices=json.loads(job['choices'] or '[]')
+    if type(pick) is not int or not 0<=pick<len(choices):return False
+    if digest(job,choices[pick],json.loads(job['goal'])['document'])!=binding:return False
+    if authority(c,job,name,binding)!=(row['review'],row['until']):return False
+    if not c.execute("select 1 from steps where job=? and name=? and state='sent'",key).fetchone():return False
+    c.execute("update report_release set state='sealed' where job=? and name=?",key)
+    held='not sent' if name=='archive' else 'not done'
+    c.execute("update steps set state=?,note='the earlier worker never released this delivery' where job=? and name=?",
+              (held,*key))
+    return True
