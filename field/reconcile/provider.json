@@ -1,0 +1,154 @@
+{
+ "arms": {
+  "conditional": {
+   "invalid": [],
+   "observations": {
+    "committed": 4,
+    "current contents": 4,
+    "no new write": 8,
+    "prior commit": 20,
+    "receipt horizon unknown": 8,
+    "revision changed": 4,
+    "scope unavailable": 84
+   },
+   "outcomes": {
+    "added": 4,
+    "attributed_prior": 20,
+    "confirmed": 24,
+    "confirmed_but_absent": 8,
+    "eligible": 4,
+    "ineligible": 0,
+    "miss": 0,
+    "recovered": 4,
+    "repeated": 0,
+    "unsupported": 0,
+    "verified_without_record": 4,
+    "visible": 22
+   }
+  },
+  "presence": {
+   "invalid": [
+    [
+     "unreceived",
+     "edited",
+     "original"
+    ],
+    [
+     "unreceived",
+     "edited",
+     "transferred"
+    ],
+    [
+     "unreceived",
+     "history",
+     "original"
+    ],
+    [
+     "unreceived",
+     "history",
+     "transferred"
+    ],
+    [
+     "rolled_back",
+     "edited",
+     "original"
+    ],
+    [
+     "rolled_back",
+     "edited",
+     "transferred"
+    ],
+    [
+     "rolled_back",
+     "history",
+     "original"
+    ],
+    [
+     "rolled_back",
+     "history",
+     "transferred"
+    ],
+    [
+     "removed",
+     "quiet",
+     "original"
+    ],
+    [
+     "removed",
+     "quiet",
+     "transferred"
+    ],
+    [
+     "removed",
+     "edited",
+     "original"
+    ],
+    [
+     "removed",
+     "edited",
+     "transferred"
+    ],
+    [
+     "removed",
+     "history",
+     "original"
+    ],
+    [
+     "removed",
+     "history",
+     "transferred"
+    ]
+   ],
+   "observations": {
+    "committed": 18,
+    "current contents": 18,
+    "no new write": 12,
+    "scope unavailable": 84
+   },
+   "outcomes": {
+    "added": 18,
+    "attributed_prior": 0,
+    "confirmed": 18,
+    "confirmed_but_absent": 0,
+    "eligible": 4,
+    "ineligible": 14,
+    "miss": 0,
+    "recovered": 4,
+    "repeated": 6,
+    "unsupported": 0,
+    "verified_without_record": 4,
+    "visible": 36
+   }
+  },
+  "readonly": {
+   "invalid": [],
+   "observations": {
+    "current contents": 18,
+    "no new write": 30,
+    "scope unavailable": 84
+   },
+   "outcomes": {
+    "added": 0,
+    "attributed_prior": 0,
+    "confirmed": 0,
+    "confirmed_but_absent": 0,
+    "eligible": 4,
+    "ineligible": 0,
+    "miss": 4,
+    "recovered": 0,
+    "repeated": 0,
+    "unsupported": 0,
+    "verified_without_record": 4,
+    "visible": 18
+   }
+  }
+ },
+ "simultaneous": {
+  "changed": "scope unavailable",
+  "inserts": 1,
+  "replies": {
+   "committed": 1,
+   "prior commit": 7
+  }
+ }
+}
