@@ -1,0 +1,7 @@
+# What the closed palette hides
+
+The inclusive local matcher selected 174 commands that the stricter reader held because their translations have other source meanings. The extra matches came from a test that only renders eighteen command families. Those gains may disappear in a real application.
+
+Freeze the following matched-observation comparison before constructing it. Take every app/locale/command where the permissive rule was correct and the strict local reader held. Check that a published source entry outside the eighteen-command vocabulary shares the normalized token. For each, keep the entire palette, role, visible label and request fixed. In the positive world the candidate denotes the requested command. In a second synthetic world replace that card with a different command that shares its visible label. This is a test of informational sufficiency. The occurrence of those counterfactual UI states, the existence of a conflicting shortcut and any corresponding program behavior are **not** measured.
+
+Compare the stored lexical answers, a simulated unreliable accelerator hint (same evidence on both sides), an independently typed control relationship and a changed revision of that relationship. The hint may order candidates only. Matching the positive world never settles the other one. Count successful previews out of positive worlds and wrong selections out of negative worlds. Compare the two earlier menu dictionaries only where both could answer. Retain all missing observations separately. No command will run.
