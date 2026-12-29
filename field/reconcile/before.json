@@ -1,0 +1,522 @@
+{
+ "retained": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "removed": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 2,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 2,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "plain_append": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 2,
+    "calls": 2,
+    "inserts": 2,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 2,
+    "calls": 2,
+    "inserts": 2,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "before": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 0,
+   "calls": 1,
+   "inserts": 0,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "late_proof": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 0,
+   "calls": 1,
+   "inserts": 0,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "durable_proof": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "proven",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 2,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 2,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "replaced": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "two_lines": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 2,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 2,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "unreadable": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "bad_reply": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "unsupported": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ },
+ "cancel": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "cancelled",
+    "archive": "proven",
+    "save": "sent",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Cancelled. Archive was completed. Check whether the note was saved."
+    ]
+   },
+   {
+    "state": "cancelled",
+    "archive": "proven",
+    "save": "sent",
+    "visible": 1,
+    "calls": 1,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Cancelled. Archive was completed. Check whether the note was saved."
+    ]
+   }
+  ]
+ },
+ "cancel_check": {
+  "before": {
+   "state": "ready",
+   "archive": "proven",
+   "save": "sent",
+   "visible": 1,
+   "calls": 1,
+   "inserts": 1,
+   "queries": 0,
+   "narrating": [
+    "Working on it."
+   ]
+  },
+  "resumes": [
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   },
+   {
+    "state": "done",
+    "archive": "proven",
+    "save": "proven",
+    "visible": 1,
+    "calls": 2,
+    "inserts": 1,
+    "queries": 0,
+    "narrating": [
+     "Done."
+    ]
+   }
+  ]
+ }
+}
