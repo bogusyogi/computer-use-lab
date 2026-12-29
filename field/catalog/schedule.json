@@ -1,0 +1,990 @@
+[
+ [
+  {
+   "name": "cold",
+   "op": "paint",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "known_pair",
+   "op": "text",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "missing",
+   "op": "merge",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "new",
+   "op": "merge",
+   "edits": [
+    [
+     601,
+     1,
+     "merge",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    601,
+    1
+   ]
+  ],
+  [
+   [
+    601,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "new_duplicate",
+   "op": "paint",
+   "edits": [
+    [
+     602,
+     1,
+     "paint",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    0,
+    1
+   ],
+   [
+    602,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    1
+   ],
+   [
+    602,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "hidden",
+   "op": "paint",
+   "edits": [
+    [
+     602,
+     2,
+     "paint",
+     2
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "no_display",
+   "op": "read",
+   "edits": [
+    [
+     1,
+     2,
+     "read",
+     3
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "replace",
+   "op": "read",
+   "edits": [
+    [
+     1,
+     3,
+     "read",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    3
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "remove",
+   "op": "trim",
+   "edits": [
+    [
+     2,
+     0,
+     "",
+     0
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "reinstall",
+   "op": "trim",
+   "edits": [
+    [
+     2,
+     2,
+     "trim",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    2,
+    2
+   ]
+  ],
+  [
+   [
+    2,
+    2
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "sibling_only",
+   "op": "paint",
+   "edits": [
+    [
+     18,
+     3,
+     "family18",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "lost_update",
+   "op": "paint",
+   "edits": [
+    [
+     0,
+     2,
+     "paint",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": true,
+   "reboot": false
+  },
+  [
+   [
+    0,
+    2
+   ]
+  ],
+  [
+   [
+    0,
+    2
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "repeat_after_loss",
+   "op": "paint",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    0,
+    2
+   ]
+  ],
+  [
+   [
+    0,
+    2
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "same_package_different_task",
+   "op": "paint",
+   "edits": [
+    [
+     0,
+     3,
+     "draw",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "moved",
+   "op": "paint",
+   "edits": [
+    [
+     8,
+     2,
+     "paint",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    2
+   ]
+  ],
+  [
+   [
+    8,
+    2
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "late_duplicate",
+   "op": "paint",
+   "edits": [],
+   "late": [
+    [
+     603,
+     1,
+     "paint",
+     1
+    ]
+   ],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    2
+   ]
+  ],
+  [
+   [
+    8,
+    2
+   ],
+   [
+    603,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "duplicate_still",
+   "op": "paint",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    2
+   ],
+   [
+    603,
+    1
+   ]
+  ],
+  [
+   [
+    8,
+    2
+   ],
+   [
+    603,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "duplicate_removed",
+   "op": "paint",
+   "edits": [
+    [
+     603,
+     0,
+     "",
+     0
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    2
+   ]
+  ],
+  [
+   [
+    8,
+    2
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "late_revision",
+   "op": "paint",
+   "edits": [],
+   "late": [
+    [
+     8,
+     3,
+     "paint",
+     1
+    ]
+   ],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    2
+   ]
+  ],
+  [
+   [
+    8,
+    3
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "new_version",
+   "op": "paint",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    3
+   ]
+  ],
+  [
+   [
+    8,
+    3
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "batch_beyond_journal",
+   "op": "read",
+   "edits": [
+    [
+     20,
+     4,
+     "family20",
+     1
+    ],
+    [
+     21,
+     4,
+     "family21",
+     1
+    ],
+    [
+     22,
+     4,
+     "family22",
+     1
+    ],
+    [
+     23,
+     4,
+     "family23",
+     1
+    ],
+    [
+     24,
+     4,
+     "family24",
+     1
+    ],
+    [
+     25,
+     4,
+     "family25",
+     1
+    ],
+    [
+     26,
+     4,
+     "family26",
+     1
+    ],
+    [
+     27,
+     4,
+     "family27",
+     1
+    ],
+    [
+     1,
+     4,
+     "read",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "lost_remove",
+   "op": "merge",
+   "edits": [
+    [
+     601,
+     0,
+     "",
+     0
+    ]
+   ],
+   "late": [],
+   "gap": true,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "missing_after_loss",
+   "op": "merge",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "restart_publisher",
+   "op": "trim",
+   "edits": [
+    [
+     2,
+     3,
+     "trim",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": true
+  },
+  [
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    2,
+    3
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "lost_competitor",
+   "op": "trim",
+   "edits": [
+    [
+     607,
+     1,
+     "trim",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": true,
+   "reboot": false
+  },
+  [
+   [
+    2,
+    3
+   ],
+   [
+    607,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    3
+   ],
+   [
+    607,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "duplicate_after_loss",
+   "op": "trim",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    2,
+    3
+   ],
+   [
+    607,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    3
+   ],
+   [
+    607,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "self_upgrade",
+   "op": "trim",
+   "edits": [
+    [
+     2,
+     4,
+     "trim",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    2,
+    4
+   ],
+   [
+    607,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ],
+   [
+    607,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "hidden_foreign",
+   "op": "trim",
+   "edits": [
+    [
+     607,
+     2,
+     "trim",
+     2
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    2,
+    4
+   ]
+  ],
+  [
+   [
+    2,
+    4
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "late_remove",
+   "op": "read",
+   "edits": [],
+   "late": [
+    [
+     1,
+     0,
+     "",
+     0
+    ]
+   ],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    1,
+    4
+   ]
+  ],
+  []
+ ],
+ [
+  {
+   "name": "absent_read",
+   "op": "read",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "switch_focus",
+   "op": "paint",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    3
+   ]
+  ],
+  [
+   [
+    8,
+    3
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "changed_in_background",
+   "op": "paint",
+   "edits": [
+    [
+     8,
+     0,
+     "",
+     0
+    ],
+    [
+     8,
+     4,
+     "paint",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    4
+   ]
+  ],
+  [
+   [
+    8,
+    4
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "wrong_family",
+   "op": "paint",
+   "edits": [
+    [
+     8,
+     5,
+     "print",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": true,
+   "reboot": false
+  },
+  [],
+  []
+ ],
+ [
+  {
+   "name": "replacement_same_slot",
+   "op": "paint",
+   "edits": [
+    [
+     8,
+     6,
+     "paint",
+     1
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    8,
+    6
+   ]
+  ],
+  [
+   [
+    8,
+    6
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "clear_duplicate",
+   "op": "text",
+   "edits": [
+    [
+     4,
+     0,
+     "",
+     0
+    ]
+   ],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    1
+   ]
+  ]
+ ],
+ [
+  {
+   "name": "idle_query",
+   "op": "text",
+   "edits": [],
+   "late": [],
+   "gap": false,
+   "reboot": false
+  },
+  [
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    1
+   ]
+  ]
+ ]
+]
