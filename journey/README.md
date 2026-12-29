@@ -1,5 +1,7 @@
 # One service, any caller
 
+[Current draft evidence](../review/DRAFTS.md) and [ordering for read-only clients](../review/READER.md) supplement the historical service results. The latest native and browser changes have only offline coverage.
+
 A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use it. Mutating calls carry `call` and a unique `request`. Replaying an identical request returns the original answer. Reusing the ID for changed content is refused. Use status to read newer effects. This is a lab interface. See [the latest evidence](../review/STATUS.md).
 
 | Call | With | Does |

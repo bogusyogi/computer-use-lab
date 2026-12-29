@@ -1,7 +1,7 @@
 """The document as it is open in a desktop application, with text in it that the person has not saved.
 
 Mac: doc.swift. Windows: Notepad, by messages to the one process that has this path open. No key is sent and no window comes forward.
-The person's unsaved text is kept, and saved along with the added line, because the line goes into the same document.
+The requested append must preserve the observed live draft. Recheck both views before claiming success.
 """
 import ctypes,hashlib,json,os,subprocess,sys,time
 from pathlib import Path
@@ -37,6 +37,15 @@ if WIN:
                 out.append(h)
             return True
         U.EnumWindows(ctypes.WINFUNCTYPE(ctypes.c_bool,ctypes.c_size_t,ctypes.c_size_t)(each),0);return out[0] if len(out)==1 else None
+    def editor_binding(path,h):
+        # Keep the process and child editor initialised by the unique lookup.
+        # No repeated process enumeration during each desktop sample.
+        pid=T.DWORD()
+        if not U.GetWindowThreadProcessId(T.HWND(h),ctypes.byref(pid)):return None
+        e=U.FindWindowExW(h,None,'Edit',None)
+        names=(Path(path).name+' - ',Path(path).stem+' - ')
+        if not pid.value or not e or not title(h).lstrip('*').startswith(names):return None
+        return (pid.value,e)
     def windows():
         """For the test's error message."""
         out=[]
@@ -48,49 +57,85 @@ if WIN:
     def shows(h):
         e=U.FindWindowExW(h,None,'Edit',None);n=send(e,0xE)
         if n is None:return None
-        b=ctypes.create_unicode_buffer(n+1);send(e,0xD,n+1,ctypes.cast(b,ctypes.c_void_p));return b.value
+        b=ctypes.create_unicode_buffer(n+1)
+        copied=send(e,0xD,n+1,ctypes.cast(b,ctypes.c_void_p))
+        if copied is None or copied!=n or send(e,0xE)!=n:return None
+        return b.value
     def append(h,text):
-        e=U.FindWindowExW(h,None,'Edit',None);n=send(e,0xE);send(e,0xB1,n,n);b=ctypes.create_unicode_buffer(text);return send(e,0xC2,1,ctypes.cast(b,ctypes.c_void_p)) is not None
+        e=U.FindWindowExW(h,None,'Edit',None)
+        if not e:return False
+        n=send(e,0xE)
+        if n is None or send(e,0xB1,n,n) is None:return False
+        b=ctypes.create_unicode_buffer(text)
+        return send(e,0xC2,1,ctypes.cast(b,ctypes.c_void_p)) is not None
 class AppDocument:
+    """An open editor route. Missing draft evidence may never become a closed-file success."""
     def __init__(s,path,base):s.path=path;s.base=base
+    def disk(s):
+        return Path(s.path).read_bytes().decode("utf-8").replace("\r\n","\n")
+    @staticmethod
+    def expected(draft,ref):
+        if type(draft) is not str or draft.splitlines().count(ref)>1:return None
+        if ref in draft.splitlines():return draft
+        return draft+("" if not draft or draft.endswith("\n") else "\n")+ref+"\n"
+    def agrees(s,read,expected,seconds):
+        # Keep all significant whitespace. Compare the planned draft even if
+        # both sides later agree on different text. Never retry the write.
+        end=time.monotonic()+seconds
+        while True:
+            first=s.disk()
+            draft=read()
+            if draft is None:return False
+            if draft==first==expected and s.disk()==first:return True
+            if time.monotonic()>=end:return False
+            time.sleep(.1)
     def mac(s,ref):
-        """The window and the file must say the same before the line is added, and again after. Otherwise the next save loses one of them."""
-        def tool(*a):r=subprocess.run([str(H/'doc'),*a],capture_output=True,text=True,timeout=30);return r.stdout if r.returncode==0 else 'the helper failed: '+r.stderr.strip()[:150]
-        disk=lambda:Path(s.path).read_text(encoding='utf-8')
-        def agree(t):
-            """None: no window has it open. The window is asked for up to t seconds."""
-            end=time.time()+t
-            while True:
-                w=tool('shows',s.path)
-                if w=='no window':return None
-                if w.rstrip('\n')==disk().rstrip('\n'):return True
-                if time.time()>end:return False
-                time.sleep(.1)
-        try:
-            if ref not in disk().splitlines():
-                # Changed on disk since the job began, and the application did not write that: it would be overwritten by its own save.
-                if seen(s.path)!=s.base and agree(0) is False:return 'another program changed the file'
-                if why:=tool('settle',s.path):return why
-                if agree(3) is False:return 'TextEdit holds text it did not save'
-                if why:=tool('add',s.path,ref):return why
-        except FileNotFoundError:return 'the document is gone'
-        return 'the file has the line, but TextEdit still shows the older text' if agree(5) is False else ''
-    def add(s,ref):
-        if not WIN:return s.mac(ref)
-        held=lambda:ref in Path(s.path).read_text(encoding='utf-8').splitlines()
-        if not os.path.exists(s.path):return 'the document is gone'
-        if held():return ''
+        def tool(*a):
+            r=subprocess.run([str(H/'doc'),*a],capture_output=True,text=True,timeout=30)
+            return r.stdout if r.returncode==0 else None
+        def read():
+            value=tool('shows',s.path)
+            return None if value=='no window' else value
+        disk=s.disk()
+        draft=read()
+        desired=s.expected(draft,ref)
+        if desired is None:return 'TextEdit draft unavailable or ambiguous'
+        if ref in disk.splitlines():
+            return '' if draft==desired and s.agrees(read,desired,0) else 'check the existing reference in TextEdit'
+        if not s.base or seen(s.path)!=s.base or s.disk()!=disk or read()!=draft:
+            return 'the file or draft changed before coordination'
+        if tool('settle',s.path)!='':return 'cannot verify the coordinated save'
+        if not s.agrees(read,draft,3):return 'TextEdit did not confirm the original draft'
+        if desired==draft:return ''
+        if tool('add',s.path,ref)!='':return 'the coordinated append is unconfirmed'
+        return '' if s.agrees(read,desired,5) else 'cannot confirm the exact file and TextEdit draft'
+    def notepad(s,ref):
+        disk=s.disk()
         h=window(s.path)
-        if not h or not U.FindWindowExW(h,None,'Edit',None):return 'it is not open in a Notepad this can work with'
-        # Notepad does not notice another program's change, and its Save would undo it.
-        if seen(s.path)!=s.base:return 'another program changed the file'
-        t=shows(h)
-        if t is None:return 'Notepad does not answer'
-        if ref not in t.splitlines() and not append(h,('' if not t or t.endswith('\n') else '\r\n')+ref+'\r\n'):return 'Notepad did not take the text'
-        if seen(s.path)!=s.base:return 'another program changed the file. The line is in Notepad, not saved'
+        binding=editor_binding(s.path,h) if h else None
+        if not binding:return 'no unique Notepad editor'
+        def read():
+            if editor_binding(s.path,h)!=binding:return None
+            value=shows(h)
+            if type(value) is not str or editor_binding(s.path,h)!=binding:return None
+            return value.replace('\r\n','\n')
+        draft=read()
+        desired=s.expected(draft,ref)
+        if desired is None:return 'Notepad draft unavailable or ambiguous'
+        if ref in disk.splitlines():
+            return '' if draft==desired and s.agrees(read,desired,0) else 'check the existing reference in Notepad'
+        if not s.base or seen(s.path)!=s.base or s.disk()!=disk or read()!=draft:
+            return 'the file or draft changed before editing'
+        if draft!=desired and not append(h,desired[len(draft):].replace('\n','\r\n')):
+            return 'Notepad did not confirm the append'
+        if seen(s.path)!=s.base or s.disk()!=disk or read()!=desired:
+            return 'the file or draft changed before saving'
         if send(h,0x111,3) is None:return 'Notepad did not finish saving'
-        end=time.time()+3
-        while time.time()<end:
-            if held():return ''
-            time.sleep(.05)
-        return 'Notepad was told to save, and the file does not show it'
+        return '' if s.agrees(read,desired,3) else 'cannot confirm the exact file and Notepad draft'
+    def add(s,ref):
+        if type(ref) is not str or not ref.strip() or ref.splitlines()!=[ref] or "\x00" in ref:
+            return 'invalid reference'
+        try:
+            return s.notepad(ref) if WIN else s.mac(ref)
+        except (OSError,UnicodeError,subprocess.TimeoutExpired):
+            return 'cannot confirm the document and live draft'

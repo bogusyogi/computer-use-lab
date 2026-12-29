@@ -110,9 +110,9 @@ class Desktop:
             interface=dict(
                 WIN=platform=="Notepad",seen=self.basis,Path=lambda _:self,
                 os=SimpleNamespace(path=SimpleNamespace(exists=lambda _:self.case!="no_file")),
-                subprocess=SimpleNamespace(run=self.call),
+                subprocess=SimpleNamespace(run=self.call,TimeoutExpired=TimeoutError),
                 time=SimpleNamespace(time=self.now,monotonic=self.now,sleep=lambda _:None),
-                U=SimpleNamespace(FindWindowExW=lambda *args:22),
+                editor_binding=lambda path,h:None if self.live is None else (9,23 if self.phase and self.case=="switched" else 22),
                 window=lambda path:None if self.live is None else 9,
                 shows=lambda h:None if self.case=="helper_failed" else self.live,
                 append=self.append,send=lambda *a:self.save())
@@ -129,6 +129,12 @@ def replay():
 
 
 class Evidence(unittest.TestCase):
+    def test_replaced_editor(self):
+        row=Desktop("switched").run("Notepad")
+        self.assertFalse(row["confirmed"])
+        self.assertTrue(row["state_matches"])
+        self.assertEqual(row["calls"],["append","save"])
+
     def test_observations(self):
         for platform,schedules in replay().items():
             for case,row in schedules.items():

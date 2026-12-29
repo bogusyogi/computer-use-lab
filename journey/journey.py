@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from callers import CALLERS
+from draft_grade import grade as draft_grade
 from archive_receipt import HEADER, Receiver
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
 socket.getfqdn=lambda name='':name or 'localhost'
@@ -196,7 +197,13 @@ def trial(case,caller,arm,chrome):
         elif (n['r18'],noted,r['state'],told)!=want:res='not_as_wanted'
         else:res='as_wanted'
         print(f"{case} {arm} {res} {time.time()-t:.1f}s",flush=True)
-        return dict(case=case,caller=caller,arm=arm,result=res,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,talk=getattr(me,'talk',None),model_calls=getattr(me,'calls',0),document=text,other=other,shown=shown,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
+        # Record the historical task grade separately from draft coverage.
+        detail={}
+        if DESK:
+            evidence=draft_grade(case,text,other,shown)
+            detail=dict(task_result=res,draft_evidence=evidence)
+            if res=="as_wanted" and evidence!="verified":res="draft_"+evidence
+        return dict(case=case,caller=caller,arm=arm,result=res,**detail,same_press_sent=max(Counter(site.presses).values(),default=0),archives=dict(n),noted=noted,state=r['state'],archive=told,why=r.get('why'),bad=bad,talk=getattr(me,'talk',None),model_calls=getattr(me,'calls',0),document=text,other=other,shown=shown,said=said,s=round(time.time()-t,1),log='' if res=='as_wanted' or weak and res!='error' else tail)
 # browser_sends = the service, with the browser left to send the request itself
 ARMS=os.environ.get('ARMS','service weak browser_sends').split()
 def main(out,caller,n):

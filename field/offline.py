@@ -23,6 +23,11 @@ with tempfile.TemporaryDirectory(dir='field') as td:
 
 # file, positional arguments, and byte-exact reference where applicable
 CHECKS={
+    "drafts":(
+        ("field/drafts/history.py",(),"field/drafts/history.json"),
+        ("field/drafts/cases.py",(),"field/drafts/after.json"),
+        ("field/drafts/cases.py",("test",),None),
+        ("field/drafts/test_grade.py",(),None)),
     "allowance":(
         ("field/allowance/views.py",(),"field/allowance/views.json"),
         ("field/allowance/test_views.py",(),None),

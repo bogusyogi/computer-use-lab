@@ -1,0 +1,89 @@
+{
+  "notepad": {
+    "results": {
+      "service": {
+        "counts": {
+          "attempts": 85,
+          "old_matches": 85,
+          "draft_verified": 85,
+          "strict_matches": 85,
+          "complete": 35,
+          "no_effect": 30,
+          "archive_only": 20,
+          "all_archive_only": 20
+        },
+        "unknown": {}
+      },
+      "weak": {
+        "counts": {
+          "attempts": 85,
+          "old_matches": 55,
+          "draft_verified": 65,
+          "strict_matches": 55,
+          "complete": 30,
+          "no_effect": 10,
+          "outcome_mismatch": 30,
+          "all_archive_only": 20,
+          "draft_mismatch": 20,
+          "archive_only": 15
+        },
+        "unknown": {}
+      }
+    },
+    "inputs": {
+      "notepad-0.json": "731a8cc10111ce9552ca397b51b256583ef06545b3e0962265be8726fca204ae",
+      "notepad-1.json": "394bf70f8281eb4b087907e50821f4094e7e25573a97eb2b099e9056674c2043",
+      "notepad-2.json": "f41b375ec82b7ac7e454b88227e7b32093bc1d2612634c08c0f38665c0e142f9",
+      "notepad-3.json": "ee359ce5ab39ab467a6a2d3442fa03849ad9b19d9308cd23835249e0f806a3ac",
+      "notepad-4.json": "7ed43073ed3ea02862e9fedc1abf56f6c716ea59a1947e7216bc08d1b34373b1",
+      "notepad-5.json": "1e5ce9719dd75c87522baf0a527b07ed1ee990e22a6efb8886c4546d7526cc78"
+    }
+  },
+  "textedit": {
+    "results": {
+      "service": {
+        "counts": {
+          "attempts": 85,
+          "old_matches": 84,
+          "draft_verified": 79,
+          "strict_matches": 79,
+          "complete": 35,
+          "no_effect": 29,
+          "archive_only": 15,
+          "all_archive_only": 20,
+          "draft_unknown": 5,
+          "setup_or_execution_error": 1
+        },
+        "unknown": {
+          "document_gone": 5
+        }
+      },
+      "weak": {
+        "counts": {
+          "attempts": 85,
+          "old_matches": 55,
+          "draft_verified": 60,
+          "strict_matches": 50,
+          "complete": 30,
+          "no_effect": 10,
+          "outcome_mismatch": 30,
+          "all_archive_only": 20,
+          "draft_mismatch": 20,
+          "archive_only": 10,
+          "draft_unknown": 5
+        },
+        "unknown": {
+          "document_gone": 5
+        }
+      }
+    },
+    "inputs": {
+      "textedit-0.json": "081344985cb9e50ac6419f15ebadd0723017612d01e947e57158563e53306d08",
+      "textedit-1.json": "4bbe946fb441ffebb1b808ea9fcd44b9cbc3a8161332e91e4e61ded367ddf21b",
+      "textedit-2.json": "4fe88dd3122445e42b335520cdac6965821facb8bda0074a6f91d45003ea96cb",
+      "textedit-3.json": "fb38569a356044148eafd39e5095701ab83b02facdb52ff08b83d4b02f16c588",
+      "textedit-4.json": "d44990b9849a9bc4ae1218acab0cb84d92238c8c53a99e86b8ba893128aa7aa9",
+      "textedit-5.json": "9d6a56b6eb1d354135983997e094ee89700956b67cd4ca59f7cc5ca6618355be"
+    }
+  }
+}
