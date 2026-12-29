@@ -24,3 +24,30 @@ Eight competing transfers admitted one replacement. Eight competing submissions 
 - This is a trusted in-process laboratory controller, sharing SQLite with the original Python code. Its receiver records data only in memory. The supervisor is assumed to supply a coherent boot, clock and instance, and short local observation reads. It cannot survive silent rollback of the authority store itself, enforce network isolation, authenticate a worker, or stop an already admitted action. It is separate from the mail browser route, the journey worker and any shipping library.
 
 Run `python3 -B field/offline.py --only wake` for the saved Store recount and new local policy tests. The live upstream Store requires the pinned dependency environment documented in [the active comparison](ACTIVE-RESTORE.md#recount-and-reproduction).
+
+## Joined to an active upstream Store
+
+The [follow-up](../field/wake/join.py) attached this controller to the same pinned, unmodified task Store. In each schedule a SQLite online backup was opened in a new directory before releasing the original runner. The host owned a two-request cap and one approved effect. Only a newly counted request reserved a slot in the Store. Both costs and effects are simulated. The task runner never invoked a planner or an application.
+
+[All 12 records](../field/wake/join.json) matched the [saved checks](../field/wake/verify_join.py). The original lease could neither reserve a further request nor obtain another submission in any schedule.
+
+| Schedule | Receiver entries | What was known |
+|---|---:|---|
+| Fresh replacement | 1 | New owner completed |
+| Restored before one earlier charge | 1 | Repeated request identity cost nothing extra. One new request admitted |
+| Restored before two earlier charges | 0 | Replacement Store showed zero used. Host refused a third charge |
+| Stop after backup | 0 | Restored control list empty. Host was still stopped |
+| Account change or unverified clock | 0 in each | No active owner |
+| Surface change after activation | 0 | Request counted, effect held |
+| Original admitted, disappears before delivery | 0 | Unknown. No replay |
+| Original still delivering during recovery | 1 | Unknown during recovery. Original completed later |
+| Stop while the original is delivering | 1 | Unknown during recovery. Later acceptance and Stop both recorded |
+| Acceptance with a lost answer | 1 | Read-only receipt confirmed the earlier execution |
+| Acceptance already acknowledged | 1 | No additional submission |
+
+Six schedules had one effect and six had none. The spent-budget case requires another planning request by fixture design. A cap on inference alone cannot revoke an unrelated preauthorized deterministic operation. Ending all work needs the separate Stop path. A stale owner’s newly proposed submission is distinct from finishing an already admitted one. The timing of the two overlapping cases is controlled by a callback within the local receiver. Both tasks run within one process. No isolation or live network conclusion follows.
+
+```sh
+python3 -B field/wake/verify_join.py
+PYTHONPATH="$NOCA_SRC" python3 -B field/wake/join.py | cmp - field/wake/join.json
+```

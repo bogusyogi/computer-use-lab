@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory(dir='field') as td:
 CHECKS={
     "wake":(
         ("field/wake/verify_store.py",(),None),
+        ("field/wake/verify_join.py",(),None),
         ("field/wake/evidence.py",(),"field/wake/evidence.json"),
         ("field/wake/test_wake.py",(),None)),
     "channel":(
