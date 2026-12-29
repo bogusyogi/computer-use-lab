@@ -1,0 +1,13 @@
+{
+  "aliases": 165,
+  "classes": {
+    "absent": 165,
+    "alias": 165,
+    "name": 135,
+    "tie": 43
+  },
+  "source_hash": "6113b740fbbf9debf372e7df32d684cfa825bdd13026655db1e96e78ab582398",
+  "symbols": 135,
+  "tasks": 508,
+  "verified_sql": 508
+}

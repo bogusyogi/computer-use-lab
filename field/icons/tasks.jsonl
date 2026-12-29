@@ -1,0 +1,508 @@
+{"query":"statistics","items":["image","plus-square","volume-2","chevron-up","shuffle","compass","corner-up-right"],"id":"i0001"}
+{"query":"off","items":["circle","skip-forward","folder","cloud-drizzle","chevron-down","corner-down-left","play-circle"],"id":"i0002"}
+{"query":"clip","items":["box","corner-left-down","chevron-down","thumbs-up","skip-back","droplet","meh"],"id":"i0003"}
+{"query":"cloud drizzle","items":["book","cloud-drizzle","message-circle","rotate-ccw","watch","alert-triangle","filter"],"id":"i0004"}
+{"query":"life ring","items":["calendar","rotate-cw","folder","globe","percent","cloud-drizzle","cloud-lightning"],"id":"i0005"}
+{"query":"mute","items":["help-circle","hexagon","repeat","pause","sun","volume","truck"],"id":"i0006"}
+{"query":"shuffle","items":["pen-tool","search","bell","life-buoy","more-horizontal","bookmark","shuffle"],"id":"i0007"}
+{"query":"cup","items":["monitor","anchor","globe","sunset","message-square","crop","tool"],"id":"i0008"}
+{"query":"mute","items":["help-circle","hexagon","repeat","pause","sun","scissors","truck"],"id":"i0009"}
+{"query":"rain","items":["bell","video","tag","sunset","droplet","umbrella","crop"],"id":"i0010"}
+{"query":"delivery","items":["zoom-out","corner-right-down","skip-back","align-center","scissors","cloud","life-buoy"],"id":"i0011"}
+{"query":"chevron down","items":["disc","mouse-pointer","play","chevron-down","alert-circle","play-circle","image"],"id":"i0012"}
+{"query":"alarm","items":["alert-triangle","help-circle","bell-off","align-center","rss","triangle","frown"],"id":"i0013"}
+{"query":"emoji","items":["package","skip-forward","cloud-rain","star","sunrise","corner-up-left","book"],"id":"i0014"}
+{"query":"spanner","items":["corner-right-down","bell","help-circle","plus-circle","align-justify","coffee","headphones"],"id":"i0015"}
+{"query":"comment","items":["phone","pause-circle","message-circle","thumbs-down","music","plus","message-square"],"id":"i0016"}
+{"query":"plus square","items":["message-square","alert-triangle","play","plus-square","settings","smile","globe"],"id":"i0017"}
+{"query":"smile","items":["pause-circle","align-right","smile","award","thermometer","columns","percent"],"id":"i0018"}
+{"query":"logo","items":["aperture","volume","zoom-out","hexagon","briefcase","corner-down-right","cloud-lightning"],"id":"i0019"}
+{"query":"report","items":["package","life-buoy","paperclip","skip-back","flag","layers","corner-left-down"],"id":"i0020"}
+{"query":"arrows","items":["alert-circle","rotate-cw","plus","music","align-left","corner-up-right","smartphone"],"id":"i0021"}
+{"query":"corner up right","items":["corner-up-right","map","image","stop-circle","sliders","message-square","award"],"id":"i0022"}
+{"query":"corner down left","items":["activity","type","corner-down-left","smartphone","alert-triangle","frown","play"],"id":"i0023"}
+{"query":"celsius","items":["headphones","corner-down-right","percent","play-circle","bar-chart","star","image"],"id":"i0024"}
+{"query":"shower","items":["cloud","circle","corner-up-right","home","activity","tablet","monitor"],"id":"i0025"}
+{"query":"blizzard","items":["cloud-snow","pen-tool","umbrella","zap-off","film","radio","more-horizontal"],"id":"i0026"}
+{"query":"television","items":["box","image","activity","tv","package","film","thumbs-down"],"id":"i0027"}
+{"query":"marker","items":["message-square","filter","watch","life-buoy","bookmark","map-pin","cloud-lightning"],"id":"i0028"}
+{"query":"love","items":["target","umbrella","tablet","bell-off","alert-triangle","alert-octagon","thumbs-down"],"id":"i0029"}
+{"query":"movie","items":["menu","clock","alert-octagon","shuffle","briefcase","coffee","disc"],"id":"i0030"}
+{"query":"silent","items":["alert-circle","repeat","layout","headphones","home","stop-circle","list"],"id":"i0031"}
+{"query":"tea","items":["star","calendar","repeat","zap-off","message-circle","mouse-pointer","corner-down-right"],"id":"i0032"}
+{"query":"library","items":["scissors","book-open","activity","book","message-circle","volume-2","box"],"id":"i0033"}
+{"query":"off","items":["star","skip-forward","folder","cloud-drizzle","chevron-down","corner-down-left","play-circle"],"id":"i0034"}
+{"query":"sad","items":["more-vertical","plus","camera","message-circle","triangle","corner-left-down","frown"],"id":"i0035"}
+{"query":"note","items":["music","coffee","triangle","bar-chart","bell-off","aperture","corner-up-right"],"id":"i0036"}
+{"query":"dvd","items":["disc","alert-triangle","sliders","pen-tool","speaker","layers","calendar"],"id":"i0037"}
+{"query":"center","items":["bell-off","type","columns","more-horizontal","align-center","rotate-ccw","paperclip"],"id":"i0038"}
+{"query":"record","items":["battery","corner-down-right","circle","layers","zap","more-vertical","plus"],"id":"i0039"}
+{"query":"aperture","items":["heart","aperture","percent","cloud-snow","corner-right-down","paperclip","alert-triangle"],"id":"i0040"}
+{"query":"zero","items":["clock","gift","sliders","image","search","tool","zap"],"id":"i0041"}
+{"query":"briefcase","items":["bar-chart","plus-square","sliders","monitor","layers","briefcase","corner-left-up"],"id":"i0042"}
+{"query":"target","items":["target","percent","plus-circle","frown","pause","zap","scissors"],"id":"i0043"}
+{"query":"more vertical","items":["plus-circle","more-vertical","bookmark","cloud-snow","anchor","box","aperture"],"id":"i0044"}
+{"query":"happy","items":["volume-1","bell","plus","navigation","play-circle","calendar","compass"],"id":"i0045"}
+{"query":"options","items":["stop-circle","cloud-lightning","tag","filter","percent","alert-octagon","video"],"id":"i0046"}
+{"query":"octagon","items":["corner-down-left","more-vertical","octagon","battery-charging","skip-forward","sun","navigation-2"],"id":"i0047"}
+{"query":"radio","items":["corner-right-up","camera","skip-forward","clock","radio","corner-up-right","cloud"],"id":"i0048"}
+{"query":"heart","items":["life-buoy","pause","heart","flag","tag","chevron-up","layout"],"id":"i0049"}
+{"query":"volume 1","items":["mouse-pointer","headphones","volume-1","bell-off","target","rss","book-open"],"id":"i0050"}
+{"query":"arrow","items":["award","align-right","pen-tool","image","help-circle","corner-down-right","film"],"id":"i0051"}
+{"query":"battery charging","items":["battery-charging","award","corner-left-up","wind","headphones","menu","volume-2"],"id":"i0052"}
+{"query":"graph","items":["octagon","plus","cloud","bar-chart","percent","clock","align-center"],"id":"i0053"}
+{"query":"arrow","items":["award","align-right","pen-tool","image","help-circle","message-square","film"],"id":"i0054"}
+{"query":"hot","items":["zoom-out","coffee","plus","aperture","rotate-cw","clock","sunset"],"id":"i0055"}
+{"query":"subscribe","items":["bell","map","clock","camera","sliders","align-left","chevron-up"],"id":"i0056"}
+{"query":"start","items":["message-circle","speaker","sunrise","bar-chart","play-circle","corner-right-down","corner-right-up"],"id":"i0057"}
+{"query":"lorry","items":["chevron-down","gift","plus","book-open","wind","video","align-center"],"id":"i0058"}
+{"query":"feed","items":["bar-chart-2","percent","corner-right-up","columns","map","sunset","pie-chart"],"id":"i0059"}
+{"query":"transport","items":["cloud","coffee","align-center","truck","message-square","corner-right-down","radio"],"id":"i0060"}
+{"query":"present","items":["moon","life-buoy","cloud-lightning","rss","stop-circle","camera","plus-square"],"id":"i0061"}
+{"query":"controls","items":["meh","activity","repeat","chevron-down","bar-chart-2","align-left","help-circle"],"id":"i0062"}
+{"query":"logo","items":["aperture","volume","zoom-out","hexagon","briefcase","corner-down-right","target"],"id":"i0063"}
+{"query":"work","items":["align-right","moon","crop","volume-2","video","briefcase","settings"],"id":"i0064"}
+{"query":"booklet","items":["plus","message-square","film","corner-down-left","volume","smile","book"],"id":"i0065"}
+{"query":"stack","items":["pen-tool","smile","headphones","layers","rotate-ccw","star","pie-chart"],"id":"i0066"}
+{"query":"direction","items":["bookmark","paperclip","alert-octagon","layout","percent","headphones","pause"],"id":"i0067"}
+{"query":"corner down right","items":["tag","thermometer","corner-down-right","pause","film","home","pause-circle"],"id":"i0068"}
+{"query":"device","items":["monitor","thumbs-down","radio","flag","umbrella","triangle","rss"],"id":"i0069"}
+{"query":"play circle","items":["play-circle","home","disc","phone","corner-right-down","thermometer","book"],"id":"i0070"}
+{"query":"tool","items":["briefcase","message-square","tool","columns","navigation-2","plus-square","smile"],"id":"i0071"}
+{"query":"delivery","items":["zoom-out","corner-right-down","skip-back","align-center","scissors","cloud","truck"],"id":"i0072"}
+{"query":"right","items":["stop-circle","scissors","plus-square","type","triangle","briefcase","cloud-rain"],"id":"i0073"}
+{"query":"shipping","items":["sun","coffee","align-center","headphones","battery-charging","skip-forward","truck"],"id":"i0074"}
+{"query":"zero","items":["clock","gift","sliders","image","circle","tool","zap"],"id":"i0075"}
+{"query":"magnifying glass","items":["image","play-circle","volume","battery","zoom-out","mouse-pointer","filter"],"id":"i0076"}
+{"query":"watch","items":["thermometer","align-right","battery-charging","watch","volume","chevron-up","octagon"],"id":"i0077"}
+{"query":"cellphone","items":["corner-up-right","hexagon","corner-down-right","crop","alert-circle","smartphone","chevron-down"],"id":"i0078"}
+{"query":"new","items":["alert-circle","meh","volume-1","coffee","scissors","battery","play"],"id":"i0079"}
+{"query":"cellphone","items":["corner-up-right","hexagon","corner-down-right","crop","alert-circle","volume-2","chevron-down"],"id":"i0080"}
+{"query":"justified","items":["frown","tablet","droplet","align-justify","coffee","briefcase","box"],"id":"i0081"}
+{"query":"clock","items":["folder","clock","corner-down-right","bar-chart-2","play-circle","smile","volume-x"],"id":"i0082"}
+{"query":"cog","items":["flag","award","book-open","tool","bell","percent","map"],"id":"i0083"}
+{"query":"cube","items":["box","cloud-snow","calendar","zap","bookmark","plus-circle","navigation"],"id":"i0084"}
+{"query":"living","items":["book-open","thermometer","cloud-rain","camera","corner-left-down","zap-off","more-vertical"],"id":"i0085"}
+{"query":"lorry","items":["truck","gift","plus","book-open","wind","video","align-center"],"id":"i0086"}
+{"query":"time","items":["scissors","paperclip","skip-back","frown","watch","plus","video"],"id":"i0087"}
+{"query":"message square","items":["briefcase","mouse-pointer","message-square","smile","layout","octagon","sunset"],"id":"i0088"}
+{"query":"delta","items":["disc","home","plus-circle","life-buoy","align-right","triangle","corner-up-left"],"id":"i0089"}
+{"query":"stop","items":["pause","cloud-lightning","droplet","frown","message-square","smartphone","layers"],"id":"i0090"}
+{"query":"good","items":["navigation","type","corner-down-left","tool","alert-triangle","wind","smile"],"id":"i0091"}
+{"query":"celsius","items":["headphones","corner-down-right","percent","play-circle","bar-chart","thermometer","image"],"id":"i0092"}
+{"query":"health","items":["menu","cloud","droplet","activity","bar-chart-2","help-circle","heart"],"id":"i0093"}
+{"query":"compass","items":["bar-chart-2","compass","pause-circle","shuffle","corner-left-down","menu","triangle"],"id":"i0094"}
+{"query":"weather","items":["sliders","sun","pause","truck","book","speaker","thumbs-down"],"id":"i0095"}
+{"query":"speaker","items":["tool","paperclip","speaker","activity","repeat","frown","thumbs-up"],"id":"i0096"}
+{"query":"favorite","items":["navigation-2","music","thumbs-up","pen-tool","camera","more-horizontal","volume-1"],"id":"i0097"}
+{"query":"text alignment","items":["sliders","clock","bar-chart","compass","align-right","align-left","zoom-in"],"id":"i0098"}
+{"query":"warning","items":["volume-1","filter","alert-octagon","plus-square","corner-right-up","help-circle","paperclip"],"id":"i0099"}
+{"query":"more horizontal","items":["sunset","more-horizontal","align-left","thermometer","paperclip","navigation","pen-tool"],"id":"i0100"}
+{"query":"map pin","items":["bell","phone","wind","radio","crop","activity","map-pin"],"id":"i0101"}
+{"query":"truck","items":["aperture","crop","award","volume-x","plus","film","truck"],"id":"i0102"}
+{"query":"temperature","items":["zoom-in","rotate-ccw","calendar","list","zap","thermometer","bookmark"],"id":"i0103"}
+{"query":"navigation","items":["tv","book-open","frown","navigation","stop-circle","book","life-buoy"],"id":"i0104"}
+{"query":"baggage","items":["umbrella","briefcase","cloud-snow","alert-triangle","pause-circle","bar-chart-2","cloud"],"id":"i0105"}
+{"query":"alert octagon","items":["headphones","calendar","alert-octagon","anchor","aperture","thumbs-down","bell-off"],"id":"i0106"}
+{"query":"dislike","items":["moon","align-left","thumbs-down","navigation","layers","sun","navigation-2"],"id":"i0107"}
+{"query":"skip forward","items":["skip-forward","cloud-snow","image","play","bar-chart","corner-right-down","corner-up-right"],"id":"i0108"}
+{"query":"chat","items":["plus-circle","corner-up-right","scissors","corner-right-up","bar-chart","cloud-drizzle","repeat"],"id":"i0109"}
+{"query":"cd","items":["disc","mouse-pointer","alert-circle","cloud-snow","star","navigation-2","corner-left-up"],"id":"i0110"}
+{"query":"drawing","items":["battery","cloud-snow","plus-square","percent","triangle","tag","chevron-down"],"id":"i0111"}
+{"query":"vector","items":["music","corner-down-left","rotate-ccw","align-center","corner-up-right","alert-octagon","film"],"id":"i0112"}
+{"query":"hexagon","items":["frown","stop-circle","disc","hexagon","bookmark","circle","award"],"id":"i0113"}
+{"query":"time","items":["clock","paperclip","skip-back","frown","watch","plus","video"],"id":"i0114"}
+{"query":"tv","items":["type","triangle","cloud-drizzle","box","tv","anchor","battery-charging"],"id":"i0115"}
+{"query":"node.js","items":["life-buoy","align-left","phone","tool","pause","alert-triangle","disc"],"id":"i0116"}
+{"query":"moon","items":["package","crop","cloud-drizzle","alert-triangle","anchor","moon","sunrise"],"id":"i0117"}
+{"query":"window","items":["package","rotate-cw","meh","gift","alert-octagon","hexagon","pen-tool"],"id":"i0118"}
+{"query":"align justify","items":["crop","scissors","activity","skip-back","mouse-pointer","zap","align-justify"],"id":"i0119"}
+{"query":"cloud","items":["sunrise","shuffle","align-left","align-right","cloud","rss","plus"],"id":"i0120"}
+{"query":"face","items":["box","gift","package","thumbs-down","meh","star","pen-tool"],"id":"i0121"}
+{"query":"achievement","items":["align-right","corner-left-up","pause","layers","thumbs-down","volume-1","bar-chart-2"],"id":"i0122"}
+{"query":"columns","items":["menu","gift","book-open","skip-forward","columns","cloud-lightning","repeat"],"id":"i0123"}
+{"query":"align center","items":["bar-chart","package","align-center","rotate-ccw","alert-octagon","briefcase","repeat"],"id":"i0124"}
+{"query":"movie","items":["film","video","alert-octagon","shuffle","briefcase","coffee","disc"],"id":"i0125"}
+{"query":"brightness","items":["crop","hexagon","gift","filter","circle","disc","sun"],"id":"i0126"}
+{"query":"cloud lightning","items":["award","video","camera","moon","pen-tool","calendar","cloud-lightning"],"id":"i0127"}
+{"query":"like","items":["more-vertical","moon","folder","star","paperclip","battery","thumbs-down"],"id":"i0128"}
+{"query":"library","items":["scissors","volume-x","activity","calendar","message-circle","volume-2","box"],"id":"i0129"}
+{"query":"magazine","items":["life-buoy","map","stop-circle","filter","speaker","box","shuffle"],"id":"i0130"}
+{"query":"help","items":["target","tool","package","octagon","bar-chart-2","volume","alert-circle"],"id":"i0131"}
+{"query":"tag","items":["bar-chart","volume","chevron-down","tag","home","thumbs-down","list"],"id":"i0132"}
+{"query":"diagram","items":["alert-triangle","settings","folder","bar-chart","more-horizontal","cloud-snow","navigation-2"],"id":"i0133"}
+{"query":"cloud snow","items":["globe","chevron-down","video","tag","bell-off","layout","cloud-snow"],"id":"i0134"}
+{"query":"scissors","items":["truck","tag","hexagon","globe","scissors","align-justify","settings"],"id":"i0135"}
+{"query":"zap","items":["zap","cloud-drizzle","volume-x","shuffle","navigation-2","sliders","layers"],"id":"i0136"}
+{"query":"question mark","items":["zoom-in","package","box","repeat","bar-chart-2","bell","help-circle"],"id":"i0137"}
+{"query":"pulse","items":["octagon","briefcase","message-square","zap-off","speaker","align-justify","help-circle"],"id":"i0138"}
+{"query":"mug","items":["rotate-cw","coffee","volume-x","pause","plus-square","repeat","layers"],"id":"i0139"}
+{"query":"date","items":["award","frown","chevron-down","message-square","more-vertical","calendar","chevron-up"],"id":"i0140"}
+{"query":"paperclip","items":["paperclip","music","crop","frown","watch","play-circle","cloud"],"id":"i0141"}
+{"query":"house","items":["zap-off","layers","book","corner-left-up","aperture","battery","navigation"],"id":"i0142"}
+{"query":"safari","items":["battery","bell","compass","corner-right-down","triangle","tv","volume"],"id":"i0143"}
+{"query":"rotate cw","items":["music","cloud-drizzle","octagon","type","sun","columns","rotate-cw"],"id":"i0144"}
+{"query":"emotion","items":["thermometer","chevron-up","bell-off","map","volume-x","meh","sunrise"],"id":"i0145"}
+{"query":"help","items":["target","tool","package","octagon","bar-chart-2","volume","life-buoy"],"id":"i0146"}
+{"query":"zap off","items":["triangle","briefcase","package","zap-off","video","list","volume-2"],"id":"i0147"}
+{"query":"beverage","items":["smartphone","coffee","corner-right-down","corner-right-up","plus","book","frown"],"id":"i0148"}
+{"query":"dvd","items":["video","alert-triangle","sliders","pen-tool","speaker","layers","calendar"],"id":"i0149"}
+{"query":"add","items":["align-left","globe","corner-down-left","corner-left-up","umbrella","cloud-lightning","corner-up-right"],"id":"i0150"}
+{"query":"night","items":["filter","monitor","layers","map","settings","box","mouse-pointer"],"id":"i0151"}
+{"query":"love","items":["target","umbrella","tablet","bell-off","alert-triangle","alert-octagon","heart"],"id":"i0152"}
+{"query":"clip","items":["box","corner-left-down","chevron-down","thumbs-up","bookmark","droplet","meh"],"id":"i0153"}
+{"query":"stream","items":["corner-up-right","target","wind","cloud-rain","volume-x","folder","cloud-lightning"],"id":"i0154"}
+{"query":"webpage","items":["pause-circle","rotate-cw","layout","align-right","more-horizontal","sun","volume-x"],"id":"i0155"}
+{"query":"notification","items":["volume","thermometer","droplet","disc","pie-chart","play","skip-forward"],"id":"i0156"}
+{"query":"bars","items":["speaker","align-right","menu","box","layout","chevron-down","repeat"],"id":"i0157"}
+{"query":"power","items":["pause","battery-charging","bar-chart","target","clock","package","coffee"],"id":"i0158"}
+{"query":"media","items":["heart","disc","stop-circle","align-left","bell-off","headphones","briefcase"],"id":"i0159"}
+{"query":"feed","items":["bar-chart-2","percent","corner-right-up","columns","map","rss","pie-chart"],"id":"i0160"}
+{"query":"electricity","items":["award","battery","speaker","video","truck","battery-charging","corner-left-down"],"id":"i0161"}
+{"query":"layout","items":["speaker","corner-down-right","smile","align-left","cloud-snow","corner-right-down","layout"],"id":"i0162"}
+{"query":"water","items":["octagon","droplet","mouse-pointer","moon","bell-off","align-left","skip-back"],"id":"i0163"}
+{"query":"travel","items":["truck","play","tool","bell","sunset","pen-tool","octagon"],"id":"i0164"}
+{"query":"spanner","items":["tool","bell","help-circle","plus-circle","align-justify","coffee","headphones"],"id":"i0165"}
+{"query":"bullseye","items":["navigation","package","cloud","book","target","triangle","box"],"id":"i0166"}
+{"query":"start","items":["message-circle","speaker","sunrise","bar-chart","sun","corner-right-down","corner-right-up"],"id":"i0167"}
+{"query":"ellipsis","items":["phone","shuffle","speaker","volume-1","pause","cloud-drizzle","corner-left-up"],"id":"i0168"}
+{"query":"language","items":["wind","home","shuffle","thumbs-down","align-center","align-right","hexagon"],"id":"i0169"}
+{"query":"image","items":["mouse-pointer","battery-charging","type","image","sunrise","alert-octagon","truck"],"id":"i0170"}
+{"query":"justified","items":["frown","tablet","droplet","cloud-lightning","coffee","briefcase","box"],"id":"i0171"}
+{"query":"pause circle","items":["box","pause-circle","list","compass","home","pie-chart","percent"],"id":"i0172"}
+{"query":"expand","items":["bell-off","droplet","moon","battery","sunset","volume-1","chevron-down"],"id":"i0173"}
+{"query":"morning","items":["monitor","mouse-pointer","layout","sliders","sunrise","frown","tag"],"id":"i0174"}
+{"query":"activity","items":["crop","plus-square","map-pin","sliders","battery-charging","zap","activity"],"id":"i0175"}
+{"query":"sad","items":["more-vertical","plus","camera","message-circle","triangle","corner-left-down","map-pin"],"id":"i0176"}
+{"query":"bad","items":["image","rotate-ccw","type","thermometer","scissors","thumbs-down","frown"],"id":"i0177"}
+{"query":"pause","items":["sliders","compass","bell-off","pause","volume-x","align-left","plus-circle"],"id":"i0178"}
+{"query":"birthday","items":["zap-off","cloud-drizzle","coffee","menu","tv","volume","align-justify"],"id":"i0179"}
+{"query":"sound","items":["alert-circle","volume","headphones","cloud-lightning","truck","corner-up-right","layout"],"id":"i0180"}
+{"query":"warning","items":["volume-1","alert-triangle","alert-octagon","plus-square","corner-right-up","help-circle","paperclip"],"id":"i0181"}
+{"query":"pie chart","items":["volume","smartphone","more-vertical","pie-chart","book-open","columns","calendar"],"id":"i0182"}
+{"query":"date","items":["award","frown","chevron-down","message-square","more-vertical","battery","chevron-up"],"id":"i0183"}
+{"query":"preferences","items":["cloud","bar-chart","briefcase","settings","anchor","video","alert-circle"],"id":"i0184"}
+{"query":"birthday","items":["zap-off","cloud-drizzle","coffee","menu","tv","volume","gift"],"id":"i0185"}
+{"query":"face","items":["box","gift","package","thumbs-down","chevron-up","star","pen-tool"],"id":"i0186"}
+{"query":"van","items":["gift","pause","tv","activity","stop-circle","plus-circle","map-pin"],"id":"i0187"}
+{"query":"album","items":["disc","frown","meh","pie-chart","volume-x","navigation","truck"],"id":"i0188"}
+{"query":"chat","items":["plus-circle","message-square","scissors","corner-right-up","bar-chart","cloud-drizzle","repeat"],"id":"i0189"}
+{"query":"help circle","items":["corner-left-down","chevron-up","tool","list","crop","help-circle","music"],"id":"i0190"}
+{"query":"find","items":["chevron-up","corner-right-down","droplet","more-horizontal","triangle","circle","hexagon"],"id":"i0191"}
+{"query":"read","items":["headphones","bell","rss","triangle","heart","type","plus"],"id":"i0192"}
+{"query":"text alignment","items":["sliders","clock","bar-chart","compass","message-circle","help-circle","zoom-in"],"id":"i0193"}
+{"query":"diagram","items":["alert-triangle","settings","folder","corner-up-left","more-horizontal","cloud-snow","navigation-2"],"id":"i0194"}
+{"query":"globe","items":["triangle","percent","globe","mouse-pointer","zoom-out","help-circle","box"],"id":"i0195"}
+{"query":"dictionary","items":["skip-forward","zap-off","more-vertical","rotate-cw","book","mouse-pointer","plus-square"],"id":"i0196"}
+{"query":"danger","items":["alert-triangle","bookmark","tv","alert-octagon","package","bar-chart-2","truck"],"id":"i0197"}
+{"query":"cut","items":["camera","film","map","video","bookmark","scissors","cloud-drizzle"],"id":"i0198"}
+{"query":"mug","items":["rotate-cw","rss","volume-x","pause","plus-square","repeat","layers"],"id":"i0199"}
+{"query":"filter","items":["thermometer","align-center","watch","flag","tool","filter","corner-left-down"],"id":"i0200"}
+{"query":"sound","items":["alert-circle","volume","home","cloud-lightning","truck","corner-up-right","layout"],"id":"i0201"}
+{"query":"edit","items":["corner-down-right","radio","crop","heart","sliders","sunset","tv"],"id":"i0202"}
+{"query":"health","items":["menu","cloud","droplet","disc","bar-chart-2","help-circle","heart"],"id":"i0203"}
+{"query":"arrow","items":["award","align-right","corner-up-left","image","help-circle","corner-down-right","film"],"id":"i0204"}
+{"query":"settings","items":["anchor","map","settings","more-vertical","search","tag","navigation-2"],"id":"i0205"}
+{"query":"headphones","items":["map","smartphone","volume","octagon","zoom-out","headphones","disc"],"id":"i0206"}
+{"query":"like","items":["more-vertical","moon","heart","star","paperclip","battery","thumbs-down"],"id":"i0207"}
+{"query":"rss","items":["zap-off","tool","rss","columns","clock","bar-chart-2","home"],"id":"i0208"}
+{"query":"sunset","items":["sunset","zoom-out","filter","rss","zoom-in","more-vertical","type"],"id":"i0209"}
+{"query":"window","items":["package","layout","meh","gift","alert-octagon","hexagon","pen-tool"],"id":"i0210"}
+{"query":"tea","items":["star","calendar","repeat","zap-off","coffee","mouse-pointer","corner-down-right"],"id":"i0211"}
+{"query":"browser","items":["sunset","columns","globe","home","plus","align-left","compass"],"id":"i0212"}
+{"query":"location","items":["help-circle","corner-right-down","award","activity","volume-1","zap","smile"],"id":"i0213"}
+{"query":"library","items":["scissors","volume-x","activity","book","message-circle","volume-2","box"],"id":"i0214"}
+{"query":"marker","items":["message-square","filter","watch","life-buoy","bookmark","corner-down-right","cloud-lightning"],"id":"i0215"}
+{"query":"subscribe","items":["bell","rss","clock","camera","sliders","align-left","chevron-up"],"id":"i0216"}
+{"query":"day","items":["play","monitor","coffee","more-horizontal","package","umbrella","octagon"],"id":"i0217"}
+{"query":"world","items":["pause-circle","type","corner-up-right","home","navigation","tablet","navigation-2"],"id":"i0218"}
+{"query":"dark","items":["circle","map","corner-down-right","repeat","message-circle","target","plus-square"],"id":"i0219"}
+{"query":"tablet","items":["map","settings","home","globe","tablet","aperture","coffee"],"id":"i0220"}
+{"query":"photo","items":["help-circle","clock","play","message-square","align-center","book-open","sliders"],"id":"i0221"}
+{"query":"funnel","items":["battery","corner-right-down","filter","pie-chart","shuffle","book","navigation"],"id":"i0222"}
+{"query":"browser","items":["sunset","columns","bell","home","plus","align-left","compass"],"id":"i0223"}
+{"query":"alert","items":["play-circle","tag","settings","rotate-cw","truck","align-left","list"],"id":"i0224"}
+{"query":"badge","items":["zoom-out","alert-triangle","navigation","briefcase","battery","droplet","thermometer"],"id":"i0225"}
+{"query":"marker","items":["message-square","filter","watch","life-buoy","bar-chart","corner-down-right","cloud-lightning"],"id":"i0226"}
+{"query":"emoji","items":["meh","skip-forward","cloud-rain","star","frown","corner-up-left","book"],"id":"i0227"}
+{"query":"star","items":["watch","target","star","award","film","pause-circle","corner-up-left"],"id":"i0228"}
+{"query":"thumbs up","items":["thumbs-up","smile","truck","stop-circle","percent","sliders","corner-right-up"],"id":"i0229"}
+{"query":"life buoy","items":["camera","life-buoy","bell","percent","layout","umbrella","paperclip"],"id":"i0230"}
+{"query":"motion","items":["menu","settings","bar-chart","moon","alert-circle","thumbs-down","activity"],"id":"i0231"}
+{"query":"stop","items":["tv","cloud-lightning","droplet","frown","message-square","smartphone","layers"],"id":"i0232"}
+{"query":"corner up left","items":["repeat","play-circle","corner-up-left","type","tablet","tv","heart"],"id":"i0233"}
+{"query":"flash","items":["thumbs-up","moon","globe","crop","play","zap-off","zoom-in"],"id":"i0234"}
+{"query":"circle","items":["corner-up-left","circle","sliders","corner-left-down","box","pause-circle","moon"],"id":"i0235"}
+{"query":"badge","items":["zoom-out","alert-triangle","award","briefcase","battery","droplet","thermometer"],"id":"i0236"}
+{"query":"cog","items":["flag","award","book-open","tool","bell","settings","map"],"id":"i0237"}
+{"query":"morning","items":["monitor","mouse-pointer","layout","sliders","columns","frown","tag"],"id":"i0238"}
+{"query":"text","items":["chevron-up","map","plus","volume","play-circle","headphones","bell-off"],"id":"i0239"}
+{"query":"present","items":["moon","life-buoy","cloud-lightning","rss","stop-circle","gift","plus-square"],"id":"i0240"}
+{"query":"sound","items":["alert-circle","sliders","home","cloud-lightning","truck","corner-up-right","layout"],"id":"i0241"}
+{"query":"neutral","items":["stop-circle","tablet","gift","meh","corner-left-down","smartphone","cloud-lightning"],"id":"i0242"}
+{"query":"graph","items":["octagon","plus","cloud","bar-chart","percent","bar-chart-2","align-center"],"id":"i0243"}
+{"query":"emotion","items":["thermometer","chevron-up","bell-off","map","volume-x","briefcase","sunrise"],"id":"i0244"}
+{"query":"left","items":["volume-2","triangle","map-pin","align-justify","coffee","alert-triangle","cloud"],"id":"i0245"}
+{"query":"skip back","items":["skip-back","sunset","corner-up-right","tag","navigation-2","smile","sliders"],"id":"i0246"}
+{"query":"gear","items":["camera","settings","paperclip","corner-right-up","meh","bar-chart-2","columns"],"id":"i0247"}
+{"query":"evening","items":["percent","cloud-lightning","message-square","briefcase","music","map","repeat"],"id":"i0248"}
+{"query":"air","items":["repeat","gift","layout","frown","columns","wind","message-square"],"id":"i0249"}
+{"query":"graph","items":["octagon","plus","cloud","music","percent","clock","align-center"],"id":"i0250"}
+{"query":"play","items":["play-circle","corner-right-up","message-square","rss","truck","corner-left-up","play"],"id":"i0251"}
+{"query":"cloud rain","items":["phone","thumbs-up","package","pause","coffee","cloud-rain","paperclip"],"id":"i0252"}
+{"query":"pen tool","items":["package","search","aperture","pen-tool","compass","truck","corner-up-right"],"id":"i0253"}
+{"query":"delta","items":["disc","home","plus-circle","life-buoy","align-right","settings","corner-up-left"],"id":"i0254"}
+{"query":"flag","items":["list","film","mouse-pointer","zoom-out","map-pin","flag","rss"],"id":"i0255"}
+{"query":"camera","items":["book","map-pin","crop","star","repeat","camera","thermometer"],"id":"i0256"}
+{"query":"support","items":["smile","pause-circle","heart","box","triangle","alert-circle","pen-tool"],"id":"i0257"}
+{"query":"photo","items":["help-circle","clock","crop","aperture","align-center","book-open","sliders"],"id":"i0258"}
+{"query":"living","items":["book-open","thermometer","cloud-rain","camera","corner-left-down","zap-off","home"],"id":"i0259"}
+{"query":"like","items":["more-vertical","moon","folder","package","paperclip","battery","thumbs-down"],"id":"i0260"}
+{"query":"corner left down","items":["umbrella","align-justify","compass","corner-left-down","watch","bar-chart","globe"],"id":"i0261"}
+{"query":"device","items":["monitor","tablet","radio","smartphone","umbrella","triangle","rss"],"id":"i0262"}
+{"query":"bolt","items":["cloud-lightning","radio","book-open","paperclip","life-buoy","crop","award"],"id":"i0263"}
+{"query":"lightning","items":["corner-down-right","crop","smartphone","zap","cloud-lightning","play","zap-off"],"id":"i0264"}
+{"query":"signal","items":["sunset","plus-circle","circle","corner-left-up","octagon","clock","gift"],"id":"i0265"}
+{"query":"label","items":["plus-square","corner-left-up","chevron-up","map","triangle","sunset","paperclip"],"id":"i0266"}
+{"query":"thermometer","items":["smile","thermometer","truck","book","rss","rotate-cw","map"],"id":"i0267"}
+{"query":"chat","items":["message-circle","message-square","scissors","corner-right-up","bar-chart","cloud-drizzle","repeat"],"id":"i0268"}
+{"query":"travel","items":["truck","play","tool","bell","sunset","navigation-2","navigation"],"id":"i0269"}
+{"query":"picture","items":["settings","list","more-horizontal","image","pause-circle","corner-right-up","globe"],"id":"i0270"}
+{"query":"triangle","items":["triangle","layers","tool","bar-chart-2","home","disc","more-vertical"],"id":"i0271"}
+{"query":"life ring","items":["calendar","rotate-cw","folder","globe","life-buoy","cloud-drizzle","cloud-lightning"],"id":"i0272"}
+{"query":"funnel","items":["battery","corner-right-down","globe","pie-chart","shuffle","book","navigation"],"id":"i0273"}
+{"query":"party","items":["columns","pie-chart","monitor","gift","shuffle","sun","play"],"id":"i0274"}
+{"query":"shower","items":["cloud","cloud-drizzle","corner-up-right","home","activity","tablet","monitor"],"id":"i0275"}
+{"query":"stop","items":["pause","cloud-lightning","droplet","frown","message-square","smartphone","pause-circle"],"id":"i0276"}
+{"query":"report","items":["package","life-buoy","paperclip","skip-back","message-square","layers","corner-left-down"],"id":"i0277"}
+{"query":"film","items":["mouse-pointer","folder","film","speaker","align-left","corner-left-up","align-justify"],"id":"i0278"}
+{"query":"fahrenheit","items":["disc","briefcase","radio","anchor","folder","frown","repeat"],"id":"i0279"}
+{"query":"weather","items":["sliders","book-open","pause","truck","book","speaker","thumbs-down"],"id":"i0280"}
+{"query":"rain","items":["bell","video","tag","sunset","droplet","plus-square","crop"],"id":"i0281"}
+{"query":"flash","items":["thumbs-up","moon","globe","crop","play","smile","zoom-in"],"id":"i0282"}
+{"query":"shipping","items":["sun","coffee","align-center","headphones","battery-charging","skip-forward","zap"],"id":"i0283"}
+{"query":"menu","items":["film","moon","truck","briefcase","menu","wind","play"],"id":"i0284"}
+{"query":"favorite","items":["star","music","thumbs-up","pen-tool","camera","more-horizontal","volume-1"],"id":"i0285"}
+{"query":"stack","items":["pen-tool","smile","headphones","watch","rotate-ccw","star","pie-chart"],"id":"i0286"}
+{"query":"drawing","items":["pen-tool","cloud-snow","plus-square","percent","triangle","tag","chevron-down"],"id":"i0287"}
+{"query":"bolt","items":["bar-chart-2","radio","book-open","paperclip","life-buoy","crop","award"],"id":"i0288"}
+{"query":"percent","items":["life-buoy","pause-circle","cloud","percent","corner-right-up","more-vertical","sunrise"],"id":"i0289"}
+{"query":"box","items":["paperclip","box","rotate-ccw","image","message-circle","droplet","zoom-in"],"id":"i0290"}
+{"query":"sliders","items":["wind","sunrise","zap","sliders","repeat","globe","type"],"id":"i0291"}
+{"query":"read","items":["headphones","bell","rss","book-open","heart","type","plus"],"id":"i0292"}
+{"query":"hamburger","items":["chevron-up","search","calendar","message-square","anchor","menu","crop"],"id":"i0293"}
+{"query":"fahrenheit","items":["disc","briefcase","thermometer","anchor","folder","frown","repeat"],"id":"i0294"}
+{"query":"pulse","items":["octagon","briefcase","activity","zap-off","speaker","align-justify","help-circle"],"id":"i0295"}
+{"query":"comment","items":["phone","pause-circle","skip-back","thumbs-down","music","plus","pie-chart"],"id":"i0296"}
+{"query":"type","items":["type","sunset","monitor","gift","skip-back","star","corner-left-up"],"id":"i0297"}
+{"query":"night","items":["filter","monitor","sunset","map","settings","box","mouse-pointer"],"id":"i0298"}
+{"query":"lightning","items":["corner-down-right","crop","smartphone","life-buoy","cloud-lightning","play","corner-right-up"],"id":"i0299"}
+{"query":"navigation 2","items":["navigation-2","help-circle","corner-right-down","moon","truck","aperture","corner-up-right"],"id":"i0300"}
+{"query":"alarm","items":["alert-triangle","bell","bell-off","align-center","rss","triangle","frown"],"id":"i0301"}
+{"query":"cd","items":["clock","mouse-pointer","alert-circle","cloud-snow","star","navigation-2","corner-left-up"],"id":"i0302"}
+{"query":"battery","items":["volume-2","corner-down-right","cloud-lightning","battery","rotate-ccw","zoom-out","play"],"id":"i0303"}
+{"query":"danger","items":["scissors","bookmark","tv","navigation-2","package","bar-chart-2","truck"],"id":"i0304"}
+{"query":"attachment","items":["paperclip","skip-forward","aperture","radio","type","octagon","plus"],"id":"i0305"}
+{"query":"translate","items":["home","monitor","globe","message-square","layout","heart","sunrise"],"id":"i0306"}
+{"query":"support","items":["smile","pause-circle","life-buoy","box","triangle","alert-circle","pen-tool"],"id":"i0307"}
+{"query":"home","items":["tag","home","corner-left-down","pie-chart","align-left","tablet","scissors"],"id":"i0308"}
+{"query":"electricity","items":["award","rotate-cw","speaker","video","truck","thermometer","corner-left-down"],"id":"i0309"}
+{"query":"gift","items":["thumbs-down","thumbs-up","tv","bar-chart","wind","target","gift"],"id":"i0310"}
+{"query":"cube","items":["alert-triangle","cloud-snow","calendar","zap","bookmark","plus-circle","navigation"],"id":"i0311"}
+{"query":"good","items":["navigation","type","corner-down-left","tool","thumbs-up","wind","smile"],"id":"i0312"}
+{"query":"bag","items":["shuffle","columns","aperture","list","alert-octagon","type","radio"],"id":"i0313"}
+{"query":"bookmark","items":["corner-down-right","octagon","life-buoy","disc","zap","plus","bookmark"],"id":"i0314"}
+{"query":"dictionary","items":["skip-forward","zap-off","more-vertical","rotate-cw","sunset","mouse-pointer","plus-square"],"id":"i0315"}
+{"query":"find","items":["chevron-up","corner-right-down","droplet","more-horizontal","triangle","circle","search"],"id":"i0316"}
+{"query":"display","items":["zoom-in","moon","thermometer","circle","tv","corner-left-up","monitor"],"id":"i0317"}
+{"query":"time","items":["scissors","paperclip","skip-back","frown","shuffle","plus","video"],"id":"i0318"}
+{"query":"good","items":["navigation","type","corner-down-left","tool","alert-triangle","wind","target"],"id":"i0319"}
+{"query":"wind","items":["triangle","wind","speaker","rotate-cw","target","play-circle","book"],"id":"i0320"}
+{"query":"collapse","items":["folder","sun","sunset","corner-right-down","cloud-lightning","moon","book-open"],"id":"i0321"}
+{"query":"comment","items":["phone","pause-circle","skip-back","thumbs-down","music","plus","message-square"],"id":"i0322"}
+{"query":"flash","items":["thumbs-up","moon","zap","crop","play","zap-off","zoom-in"],"id":"i0323"}
+{"query":"sunrise","items":["sunrise","tool","package","stop-circle","chevron-up","frown","cloud"],"id":"i0324"}
+{"query":"night","items":["filter","monitor","sunset","map","settings","box","moon"],"id":"i0325"}
+{"query":"alert","items":["play-circle","tag","alert-triangle","alert-circle","truck","align-left","list"],"id":"i0326"}
+{"query":"beverage","items":["smartphone","package","corner-right-down","corner-right-up","plus","book","frown"],"id":"i0327"}
+{"query":"map","items":["map","pie-chart","pause","thumbs-down","droplet","tool","smartphone"],"id":"i0328"}
+{"query":"water","items":["octagon","align-right","mouse-pointer","moon","bell-off","align-left","skip-back"],"id":"i0329"}
+{"query":"party","items":["columns","pie-chart","monitor","map-pin","shuffle","sun","play"],"id":"i0330"}
+{"query":"directory","items":["scissors","skip-forward","align-right","folder","plus","battery","monitor"],"id":"i0331"}
+{"query":"left","items":["align-left","triangle","map-pin","align-justify","coffee","alert-triangle","cloud"],"id":"i0332"}
+{"query":"light","items":["frown","disc","smile","speaker","navigation","plus-square","plus-circle"],"id":"i0333"}
+{"query":"magnifying glass","items":["image","zoom-in","volume","battery","zoom-out","mouse-pointer","filter"],"id":"i0334"}
+{"query":"transport","items":["cloud","coffee","align-center","corner-left-down","message-square","corner-right-down","radio"],"id":"i0335"}
+{"query":"return","items":["thermometer","cloud","battery-charging","thumbs-down","list","scissors","chevron-up"],"id":"i0336"}
+{"query":"folder","items":["folder","map-pin","anchor","clock","play","wind","droplet"],"id":"i0337"}
+{"query":"baggage","items":["umbrella","more-horizontal","cloud-snow","alert-triangle","pause-circle","bar-chart-2","cloud"],"id":"i0338"}
+{"query":"booklet","items":["plus","message-square","film","corner-down-left","volume","smile","video"],"id":"i0339"}
+{"query":"album","items":["plus","frown","meh","pie-chart","volume-x","navigation","truck"],"id":"i0340"}
+{"query":"bad","items":["image","rotate-ccw","type","thermometer","scissors","anchor","life-buoy"],"id":"i0341"}
+{"query":"label","items":["plus-square","tag","chevron-up","map","triangle","sunset","paperclip"],"id":"i0342"}
+{"query":"travel","items":["truck","play","tool","bell","sunset","navigation-2","octagon"],"id":"i0343"}
+{"query":"danger","items":["alert-triangle","bookmark","tv","navigation-2","package","bar-chart-2","truck"],"id":"i0344"}
+{"query":"bar chart","items":["tv","layers","help-circle","cloud-snow","battery","play","bar-chart"],"id":"i0345"}
+{"query":"collapse","items":["folder","chevron-up","sunset","corner-right-down","cloud-lightning","moon","book-open"],"id":"i0346"}
+{"query":"notification","items":["volume","thermometer","droplet","bell-off","pie-chart","bell","skip-forward"],"id":"i0347"}
+{"query":"day","items":["play","monitor","coffee","more-horizontal","sunrise","umbrella","octagon"],"id":"i0348"}
+{"query":"location","items":["help-circle","corner-right-down","award","activity","volume-1","zap","map-pin"],"id":"i0349"}
+{"query":"chevron up","items":["chevron-up","volume","zoom-in","truck","skip-back","star","thumbs-down"],"id":"i0350"}
+{"query":"hamburger","items":["chevron-up","search","calendar","message-square","anchor","corner-right-up","crop"],"id":"i0351"}
+{"query":"sun","items":["life-buoy","sun","aperture","tablet","filter","cloud-rain","corner-left-down"],"id":"i0352"}
+{"query":"mute","items":["volume-x","hexagon","repeat","pause","sun","volume","truck"],"id":"i0353"}
+{"query":"light","items":["frown","disc","sun","speaker","navigation","plus-square","plus-circle"],"id":"i0354"}
+{"query":"calendar","items":["clock","calendar","volume-1","image","anchor","pie-chart","meh"],"id":"i0355"}
+{"query":"disc","items":["tag","play","disc","bar-chart-2","bell","heart","percent"],"id":"i0356"}
+{"query":"shape","items":["skip-back","repeat","watch","music","rss","volume","tablet"],"id":"i0357"}
+{"query":"alarm","items":["alert-triangle","help-circle","corner-up-right","align-center","rss","triangle","frown"],"id":"i0358"}
+{"query":"align right","items":["octagon","rotate-ccw","monitor","skip-forward","zap","film","align-right"],"id":"i0359"}
+{"query":"return","items":["thermometer","cloud","battery-charging","thumbs-down","list","corner-down-left","chevron-up"],"id":"i0360"}
+{"query":"electricity","items":["award","rotate-cw","speaker","video","truck","battery-charging","corner-left-down"],"id":"i0361"}
+{"query":"bag","items":["shuffle","briefcase","aperture","list","alert-octagon","type","radio"],"id":"i0362"}
+{"query":"power","items":["pause","smartphone","bar-chart","target","clock","package","coffee"],"id":"i0363"}
+{"query":"face","items":["box","gift","package","frown","meh","star","pen-tool"],"id":"i0364"}
+{"query":"bell off","items":["coffee","tablet","align-right","bell-off","cloud-rain","cloud","skip-forward"],"id":"i0365"}
+{"query":"discount","items":["monitor","camera","corner-down-left","bar-chart","cloud-lightning","percent","filter"],"id":"i0366"}
+{"query":"device","items":["monitor","thumbs-down","radio","smartphone","umbrella","triangle","rss"],"id":"i0367"}
+{"query":"magazine","items":["life-buoy","map","stop-circle","filter","book","box","shuffle"],"id":"i0368"}
+{"query":"audio","items":["cloud-snow","droplet","rotate-ccw","tool","headphones","columns","map"],"id":"i0369"}
+{"query":"logo","items":["aperture","volume","zoom-out","volume-1","briefcase","corner-down-right","cloud-lightning"],"id":"i0370"}
+{"query":"cursor","items":["mouse-pointer","camera","compass","umbrella","tag","battery","package"],"id":"i0371"}
+{"query":"magnifier","items":["cloud-rain","briefcase","frown","more-horizontal","aperture","message-square","watch"],"id":"i0372"}
+{"query":"start","items":["message-circle","play","sunrise","bar-chart","play-circle","corner-right-down","corner-right-up"],"id":"i0373"}
+{"query":"thumbs down","items":["circle","pause","corner-up-left","mouse-pointer","help-circle","thumbs-down","octagon"],"id":"i0374"}
+{"query":"hopper","items":["stop-circle","zap","battery-charging","layers","radio","box","skip-back"],"id":"i0375"}
+{"query":"corner right up","items":["more-vertical","battery","flag","corner-right-up","calendar","film","briefcase"],"id":"i0376"}
+{"query":"volume x","items":["bell-off","volume-x","meh","video","message-circle","volume-1","tag"],"id":"i0377"}
+{"query":"corner left up","items":["life-buoy","stop-circle","corner-up-right","corner-left-up","repeat","scissors","more-vertical"],"id":"i0378"}
+{"query":"stop circle","items":["book","monitor","columns","align-justify","stop-circle","tool","frown"],"id":"i0379"}
+{"query":"magnifier","items":["search","briefcase","frown","more-horizontal","aperture","message-square","watch"],"id":"i0380"}
+{"query":"screen","items":["zap-off","cloud-drizzle","flag","zoom-in","paperclip","book","corner-right-up"],"id":"i0381"}
+{"query":"search","items":["image","life-buoy","align-justify","meh","search","music","bar-chart-2"],"id":"i0382"}
+{"query":"smartphone","items":["tablet","filter","phone","smartphone","alert-circle","more-horizontal","aperture"],"id":"i0383"}
+{"query":"center","items":["bell-off","type","columns","more-horizontal","disc","rotate-ccw","paperclip"],"id":"i0384"}
+{"query":"award","items":["pie-chart","disc","alert-octagon","target","plus-circle","help-circle","award"],"id":"i0385"}
+{"query":"loop","items":["zoom-in","zap","package","play-circle","battery","truck","type"],"id":"i0386"}
+{"query":"weather","items":["sliders","sun","pause","cloud-drizzle","book","speaker","thumbs-down"],"id":"i0387"}
+{"query":"movie","items":["film","clock","alert-octagon","shuffle","briefcase","coffee","disc"],"id":"i0388"}
+{"query":"statistics","items":["image","plus-square","volume-2","bar-chart-2","shuffle","compass","corner-up-right"],"id":"i0389"}
+{"query":"language","items":["wind","globe","shuffle","thumbs-down","align-center","align-right","hexagon"],"id":"i0390"}
+{"query":"align left","items":["cloud-snow","video","clock","align-left","life-buoy","camera","thumbs-up"],"id":"i0391"}
+{"query":"display","items":["zoom-in","moon","thermometer","circle","tv","corner-left-up","volume-x"],"id":"i0392"}
+{"query":"add","items":["align-left","plus-circle","corner-down-left","plus","umbrella","cloud-lightning","corner-up-right"],"id":"i0393"}
+{"query":"list","items":["shuffle","corner-down-left","sunset","smartphone","compass","activity","list"],"id":"i0394"}
+{"query":"meh","items":["meh","volume-x","repeat","corner-left-up","tag","zoom-in","headphones"],"id":"i0395"}
+{"query":"blizzard","items":["box","pen-tool","umbrella","zap-off","film","radio","more-horizontal"],"id":"i0396"}
+{"query":"safari","items":["battery","bell","star","corner-right-down","triangle","tv","volume"],"id":"i0397"}
+{"query":"emoji","items":["package","skip-forward","cloud-rain","star","frown","corner-up-left","book"],"id":"i0398"}
+{"query":"audio","items":["cloud-snow","droplet","rotate-ccw","tool","corner-down-right","columns","map"],"id":"i0399"}
+{"query":"plus","items":["radio","more-vertical","alert-triangle","plus","cloud","corner-up-right","camera"],"id":"i0400"}
+{"query":"magnifying glass","items":["image","play-circle","volume","battery","stop-circle","mouse-pointer","filter"],"id":"i0401"}
+{"query":"cup","items":["monitor","coffee","globe","sunset","message-square","crop","tool"],"id":"i0402"}
+{"query":"note","items":["zoom-in","coffee","triangle","bar-chart","bell-off","aperture","corner-up-right"],"id":"i0403"}
+{"query":"layers","items":["music","pause","tag","layers","cloud","corner-left-up","chevron-up"],"id":"i0404"}
+{"query":"monitor","items":["align-center","navigation","map-pin","bell","octagon","monitor","help-circle"],"id":"i0405"}
+{"query":"options","items":["list","cloud-lightning","tag","filter","percent","alert-octagon","video"],"id":"i0406"}
+{"query":"warning","items":["volume-1","filter","more-vertical","plus-square","corner-right-up","help-circle","paperclip"],"id":"i0407"}
+{"query":"temperature","items":["zoom-in","rotate-ccw","calendar","list","zap","message-square","bookmark"],"id":"i0408"}
+{"query":"loop","items":["zoom-in","zap","package","play-circle","battery","repeat","type"],"id":"i0409"}
+{"query":"drink","items":["corner-left-down","folder","home","book","coffee","plus-circle","heart"],"id":"i0410"}
+{"query":"text","items":["type","map","plus","volume","play-circle","headphones","bell-off"],"id":"i0411"}
+{"query":"van","items":["gift","pause","tv","activity","stop-circle","truck","map-pin"],"id":"i0412"}
+{"query":"happy","items":["volume-1","bell","plus","navigation","play-circle","smile","compass"],"id":"i0413"}
+{"query":"alert","items":["play-circle","tag","settings","alert-circle","truck","align-left","list"],"id":"i0414"}
+{"query":"new","items":["alert-circle","meh","volume-1","plus","scissors","battery","plus-square"],"id":"i0415"}
+{"query":"zoom out","items":["headphones","zoom-out","repeat","cloud-snow","heart","chevron-up","bar-chart-2"],"id":"i0416"}
+{"query":"direction","items":["bookmark","paperclip","alert-octagon","layout","percent","compass","pause"],"id":"i0417"}
+{"query":"plus circle","items":["book","sunset","umbrella","headphones","bell","plus-circle","corner-down-left"],"id":"i0418"}
+{"query":"video","items":["moon","tv","tool","heart","box","video","tag"],"id":"i0419"}
+{"query":"brightness","items":["crop","hexagon","gift","filter","circle","disc","watch"],"id":"i0420"}
+{"query":"gear","items":["camera","globe","paperclip","corner-right-up","meh","bar-chart-2","columns"],"id":"i0421"}
+{"query":"call","items":["corner-down-left","zoom-in","clock","alert-circle","navigation-2","phone","moon"],"id":"i0422"}
+{"query":"vector","items":["pen-tool","corner-down-left","rotate-ccw","align-center","corner-up-right","alert-octagon","film"],"id":"i0423"}
+{"query":"house","items":["home","layers","book","corner-left-up","aperture","battery","navigation"],"id":"i0424"}
+{"query":"coffee","items":["coffee","corner-right-down","play","corner-down-left","pie-chart","tag","align-justify"],"id":"i0425"}
+{"query":"anchor","items":["percent","repeat","film","anchor","columns","camera","paperclip"],"id":"i0426"}
+{"query":"controls","items":["meh","sliders","repeat","chevron-down","bar-chart-2","align-left","help-circle"],"id":"i0427"}
+{"query":"text alignment","items":["sliders","clock","bar-chart","compass","align-right","help-circle","zoom-in"],"id":"i0428"}
+{"query":"call","items":["corner-down-left","zoom-in","clock","alert-circle","navigation-2","pause","moon"],"id":"i0429"}
+{"query":"achievement","items":["align-right","award","pause","layers","thumbs-down","volume-1","bar-chart-2"],"id":"i0430"}
+{"query":"cafe","items":["target","rss","message-square","bell","bar-chart","disc","sunset"],"id":"i0431"}
+{"query":"add","items":["align-left","globe","corner-down-left","plus","umbrella","cloud-lightning","corner-up-right"],"id":"i0432"}
+{"query":"shape","items":["hexagon","repeat","watch","music","rss","volume","tablet"],"id":"i0433"}
+{"query":"attachment","items":["zap-off","skip-forward","aperture","radio","type","octagon","plus"],"id":"i0434"}
+{"query":"container","items":["package","repeat","navigation","play-circle","watch","align-center","volume-2"],"id":"i0435"}
+{"query":"statistics","items":["image","plus-square","volume-2","bar-chart-2","shuffle","compass","pie-chart"],"id":"i0436"}
+{"query":"corner right down","items":["plus-circle","frown","corner-left-down","rotate-cw","corner-right-down","thumbs-up","skip-back"],"id":"i0437"}
+{"query":"book open","items":["heart","scissors","bar-chart-2","volume-x","alert-circle","meh","book-open"],"id":"i0438"}
+{"query":"stream","items":["corner-up-right","target","wind","cloud-rain","volume-x","folder","tv"],"id":"i0439"}
+{"query":"volume 2","items":["layout","droplet","umbrella","volume-2","corner-right-down","heart","corner-up-right"],"id":"i0440"}
+{"query":"record","items":["battery","corner-down-right","wind","layers","zap","more-vertical","plus"],"id":"i0441"}
+{"query":"umbrella","items":["umbrella","corner-up-right","heart","camera","hexagon","book-open","align-center"],"id":"i0442"}
+{"query":"alert circle","items":["thermometer","phone","home","play-circle","cloud-snow","rotate-cw","alert-circle"],"id":"i0443"}
+{"query":"motion","items":["menu","settings","bar-chart","moon","alert-circle","thumbs-down","watch"],"id":"i0444"}
+{"query":"directory","items":["scissors","skip-forward","align-right","thumbs-up","plus","battery","monitor"],"id":"i0445"}
+{"query":"photo","items":["help-circle","clock","crop","message-square","align-center","book-open","sliders"],"id":"i0446"}
+{"query":"location","items":["help-circle","corner-right-down","award","map","volume-1","zap","map-pin"],"id":"i0447"}
+{"query":"media","items":["heart","disc","speaker","align-left","bell-off","headphones","briefcase"],"id":"i0448"}
+{"query":"phone","items":["frown","percent","rss","rotate-cw","message-square","phone","menu"],"id":"i0449"}
+{"query":"drink","items":["corner-left-down","folder","home","book","corner-right-down","plus-circle","heart"],"id":"i0450"}
+{"query":"hot","items":["zoom-out","plus-circle","plus","aperture","rotate-cw","clock","sunset"],"id":"i0451"}
+{"query":"dislike","items":["moon","align-left","scissors","navigation","layers","sun","navigation-2"],"id":"i0452"}
+{"query":"crop","items":["plus-circle","cloud","alert-triangle","rotate-cw","align-right","crop","scissors"],"id":"i0453"}
+{"query":"repeat","items":["frown","repeat","cloud-lightning","truck","briefcase","cloud-rain","meh"],"id":"i0454"}
+{"query":"power","items":["pause","battery-charging","battery","target","clock","package","coffee"],"id":"i0455"}
+{"query":"music","items":["crop","triangle","zap-off","music","camera","target","globe"],"id":"i0456"}
+{"query":"right","items":["stop-circle","scissors","plus-square","type","triangle","briefcase","align-right"],"id":"i0457"}
+{"query":"translate","items":["home","monitor","navigation","message-square","layout","heart","sunrise"],"id":"i0458"}
+{"query":"preferences","items":["cloud","bar-chart","briefcase","filter","anchor","video","alert-circle"],"id":"i0459"}
+{"query":"audio","items":["cloud-snow","droplet","rotate-ccw","tool","headphones","columns","speaker"],"id":"i0460"}
+{"query":"alert triangle","items":["bar-chart-2","bell","map-pin","compass","alert-triangle","corner-right-down","columns"],"id":"i0461"}
+{"query":"rotate ccw","items":["disc","plus-square","sunset","battery","alert-octagon","rotate-ccw","film"],"id":"i0462"}
+{"query":"world","items":["pause-circle","type","corner-up-right","home","globe","tablet","navigation-2"],"id":"i0463"}
+{"query":"bullseye","items":["navigation","package","cloud","book","battery","triangle","box"],"id":"i0464"}
+{"query":"bell","items":["tablet","menu","zoom-out","book","bell","tool","life-buoy"],"id":"i0465"}
+{"query":"picture","items":["settings","list","more-horizontal","flag","pause-circle","corner-right-up","globe"],"id":"i0466"}
+{"query":"cafe","items":["coffee","rss","message-square","bell","bar-chart","disc","sunset"],"id":"i0467"}
+{"query":"neutral","items":["stop-circle","tablet","gift","align-right","corner-left-down","smartphone","cloud-lightning"],"id":"i0468"}
+{"query":"discount","items":["monitor","camera","corner-down-left","bar-chart","cloud-lightning","corner-right-down","filter"],"id":"i0469"}
+{"query":"bars","items":["speaker","align-right","pause","box","layout","chevron-down","repeat"],"id":"i0470"}
+{"query":"bad","items":["image","rotate-ccw","type","thermometer","scissors","thumbs-down","life-buoy"],"id":"i0471"}
+{"query":"read","items":["headphones","bell","rss","book-open","heart","bookmark","plus"],"id":"i0472"}
+{"query":"webpage","items":["pause-circle","rotate-cw","cloud","align-right","more-horizontal","sun","volume-x"],"id":"i0473"}
+{"query":"question mark","items":["zoom-in","package","box","repeat","bar-chart-2","bell","thumbs-down"],"id":"i0474"}
+{"query":"work","items":["align-right","moon","crop","volume-2","video","watch","settings"],"id":"i0475"}
+{"query":"message circle","items":["target","radio","circle","smartphone","sun","message-circle","thumbs-down"],"id":"i0476"}
+{"query":"action","items":["plus","clock","activity","thermometer","droplet","watch","cloud-lightning"],"id":"i0477"}
+{"query":"mouse pointer","items":["stop-circle","corner-down-right","camera","truck","mouse-pointer","rotate-ccw","tablet"],"id":"i0478"}
+{"query":"edit","items":["corner-down-right","settings","crop","heart","sliders","sunset","tv"],"id":"i0479"}
+{"query":"container","items":["star","repeat","navigation","play-circle","watch","align-center","volume-2"],"id":"i0480"}
+{"query":"expand","items":["bell-off","droplet","moon","battery","sunset","volume-1","search"],"id":"i0481"}
+{"query":"dark","items":["moon","map","corner-down-right","repeat","message-circle","target","plus-square"],"id":"i0482"}
+{"query":"lightning","items":["corner-down-right","crop","smartphone","life-buoy","cloud-lightning","play","zap-off"],"id":"i0483"}
+{"query":"ellipsis","items":["more-vertical","shuffle","speaker","more-horizontal","pause","cloud-drizzle","corner-left-up"],"id":"i0484"}
+{"query":"evening","items":["percent","cloud-lightning","message-square","briefcase","music","map","sunset"],"id":"i0485"}
+{"query":"silent","items":["bell-off","repeat","layout","headphones","home","stop-circle","list"],"id":"i0486"}
+{"query":"droplet","items":["gift","pie-chart","shuffle","corner-left-down","help-circle","filter","droplet"],"id":"i0487"}
+{"query":"zoom in","items":["zoom-in","repeat","camera","shuffle","menu","cloud-snow","thermometer"],"id":"i0488"}
+{"query":"air","items":["repeat","gift","layout","frown","columns","camera","message-square"],"id":"i0489"}
+{"query":"book","items":["volume-x","frown","speaker","message-square","book","navigation","clock"],"id":"i0490"}
+{"query":"package","items":["package","pause-circle","chevron-up","cloud-lightning","radio","message-circle","flag"],"id":"i0491"}
+{"query":"ellipsis","items":["more-vertical","shuffle","speaker","volume-1","pause","cloud-drizzle","corner-left-up"],"id":"i0492"}
+{"query":"emotion","items":["thermometer","chevron-up","bell-off","map","thumbs-up","meh","sunrise"],"id":"i0493"}
+{"query":"node.js","items":["life-buoy","hexagon","phone","tool","pause","alert-triangle","disc"],"id":"i0494"}
+{"query":"bar chart 2","items":["corner-up-right","anchor","bar-chart-2","corner-left-down","octagon","wind","filter"],"id":"i0495"}
+{"query":"new","items":["alert-circle","meh","volume-1","coffee","scissors","battery","plus-square"],"id":"i0496"}
+{"query":"action","items":["plus","clock","umbrella","thermometer","droplet","watch","cloud-lightning"],"id":"i0497"}
+{"query":"volume","items":["volume","stop-circle","crop","moon","rss","shuffle","pie-chart"],"id":"i0498"}
+{"query":"arrows","items":["alert-circle","rotate-cw","plus","music","align-left","corner-up-right","repeat"],"id":"i0499"}
+{"query":"cursor","items":["paperclip","camera","compass","umbrella","tag","battery","package"],"id":"i0500"}
+{"query":"notification","items":["volume","thermometer","droplet","disc","pie-chart","bell","skip-forward"],"id":"i0501"}
+{"query":"hopper","items":["stop-circle","zap","filter","layers","radio","box","skip-back"],"id":"i0502"}
+{"query":"signal","items":["radio","plus-circle","circle","corner-left-up","octagon","clock","gift"],"id":"i0503"}
+{"query":"cut","items":["camera","film","map","video","bookmark","watch","cloud-drizzle"],"id":"i0504"}
+{"query":"frown","items":["type","plus-square","monitor","alert-octagon","play-circle","coffee","frown"],"id":"i0505"}
+{"query":"screen","items":["zap-off","cloud-drizzle","flag","zoom-in","monitor","book","corner-right-up"],"id":"i0506"}
+{"query":"diagram","items":["alert-triangle","pie-chart","folder","bar-chart","more-horizontal","cloud-snow","navigation-2"],"id":"i0507"}
+{"query":"television","items":["box","image","activity","corner-down-left","package","film","thumbs-down"],"id":"i0508"}
