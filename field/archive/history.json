@@ -1,0 +1,35 @@
+{
+ "same": {
+  "state": "done",
+  "archive": "proven",
+  "ours": 1,
+  "dispatches": 1,
+  "notes": 1,
+  "reads": 1,
+  "speech": [
+   "Done."
+  ]
+ },
+ "legacy": {
+  "state": "stopped",
+  "archive": "unknown",
+  "ours": 1,
+  "dispatches": 1,
+  "notes": 0,
+  "reads": 1,
+  "speech": [
+   "The archive is unconfirmed. No note was added."
+  ]
+ },
+ "mismatch": {
+  "state": "stopped",
+  "archive": "unknown",
+  "ours": 1,
+  "dispatches": 1,
+  "notes": 0,
+  "reads": 1,
+  "speech": [
+   "The archive is unconfirmed. No note was added."
+  ]
+ }
+}

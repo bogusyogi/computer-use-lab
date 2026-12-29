@@ -21,6 +21,8 @@ A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use 
 
 `adapters.py` states what a place to act in must offer. An adapter reads, acts and checks. It decides nothing and holds no yes.
 
+The normal archive path uses a [cooperating receipt](../review/ARCHIVE-EVIDENCE.md). The weak and browser-direct controls deliberately omit it. Pinned lab approval, receipt attribution and user-visible state are distinct checks. Old positive steps without matching proof cannot initiate a new note.
+
 ## With the document open in an application
 `CUA_DESK=1`, `desk.py`. The person's unsaved text is saved along with the added line, because it is the same document.
 - **Notepad:** the line goes into the one process that has this path open, by messages. If another program changed the file since the job began, nothing is written.

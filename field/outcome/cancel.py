@@ -47,14 +47,17 @@ class Scenario:
 
     def find(self,name):
         return ITEMS
+    def bind_archive(self,operation):
+        self.operation=operation
     def open(self,item):
-        pass
+        return item["id"] not in self.archives
     def archive(self,item,notify):
         notify()
         self.archives.append(item['id'])
+        self.confirmed=self.operation
         return 'delivered',''
     def archived(self,item):
-        return item['id'] in self.archives
+        return item['id'] in self.archives and self.operation==self.confirmed
     def close(self):
         pass
     def add(self,ref):

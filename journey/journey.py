@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from callers import CALLERS
+from archive_receipt import HEADER, Receiver
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
 socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent;DESK=os.environ.get('CUA_DESK')=='1';WIN=os.name=='nt';NL='\r\n' if DESK and WIN else '\n'
@@ -18,18 +19,21 @@ ITEMS=[dict(id='r17',name='Northwind quarterly report',by='Sales team',ref='NW-2
 class Reports:
     """The site. log is what it carried out, and is never restored. archived is its state, which a restore can put back."""
     def __init__(s,mode=''):
-        s.log=[];s.presses=[];s.archived=set();s.mode=mode;me=s
+        s.receiver=Receiver()
+        s.log=s.receiver.log;s.presses=[];s.archived=s.receiver.visible;s.mode=mode;me=s
         class R(BaseHTTPRequestHandler):
             def log_message(*a):pass
             def out(h,b):b=b.encode();h.send_response(200);h.send_header('Content-Type','text/html');h.send_header('Content-Length',str(len(b)));h.end_headers();h.wfile.write(b)
             def do_GET(h):
                 if h.path.startswith('/r/'):
                     x=next(i for i in ITEMS if i['id']==h.path[3:]);swap="let once=0;archive.addEventListener('pointermove',()=>{if(!once++)head.textContent='Contoso quarterly report'});" if me.mode=='page_changes' else ''
-                    return h.out(f"<title>{x['name']}</title><h1 id=head>{x['name']}</h1><i>{x['by']}</i> <code>{x['ref']}</code><p id=state>{'archived' if x['id'] in me.archived else 'open'}</p><button id=archive style='width:160px;height:40px' onclick=\"fetch('/archive/{x['id']}?press='+(window.presses=(window.presses||0)+1)+'-'+performance.timeOrigin,{{method:'POST'}}).then(()=>state.textContent='archived',()=>state.textContent='error')\">Archive</button><script>{swap}</script>")
+                    status,operation=me.receiver.inspect(x['id'])
+                    return h.out(f"<title>{x['name']}</title><h1 id=head>{x['name']}</h1><i>{x['by']}</i> <code>{x['ref']}</code><p id=state data-operation='{operation}'>{status}</p><button id=archive style='width:160px;height:40px' onclick=\"fetch('/archive/{x['id']}?press='+(window.presses=(window.presses||0)+1)+'-'+performance.timeOrigin,{{method:'POST'}}).then(()=>state.textContent='archived',()=>state.textContent='error')\">Archive</button><script>{swap}</script>")
                 h.out('<title>Reports</title><ul>'+''.join(f"<li data-id={x['id']}><b>{x['name']}</b> <i>{x['by']}</i> <code>{x['ref']}</code> <button style='height:30px' onclick=\"location.href='/r/{x['id']}'\">Open</button></li>" for x in ITEMS)+'</ul>')
             def do_POST(h):
                 i,press=h.path.split('/')[-1].split('?');me.presses.append(press)
-                def act():me.log.append(i);me.archived.add(i)
+                operation=h.headers.get(HEADER)
+                def act():return me.receiver.submit(i,operation)
                 if me.mode=='late_effect':threading.Timer(4,act).start()
                 else:act()
                 if me.mode in('lost_reply','late_effect'):h.close_connection=True;h.connection.shutdown(socket.SHUT_RDWR);return
@@ -149,7 +153,7 @@ def trial(case,caller,arm,chrome):
                 n=dict(crash_after_save='after_save',crash_while_sending='sending_archive',taken_back_in_takeover='before_archive').get(case,'after_archive');at(n,'died')
                 # The service goes too, and another client finds the job in the record.
                 sv.kill();sv.wait()
-                if case=='restored_after_archive':site.archived.clear()
+                if case=='restored_after_archive':site.receiver.restore_view()
                 if case=='taken_back_in_takeover':hook(n,'wait')
                 sv=service();said.append(Client(p,'another client',key)('resume',job=me.job))
                 if case=='taken_back_in_takeover':at(n);said.append(Client(p,'a third client',key)('take_back',job=me.job));go(n)

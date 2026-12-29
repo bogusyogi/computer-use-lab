@@ -1,0 +1,457 @@
+{
+ "clean": [
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "preexisting": [
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Check the report before archiving."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Check the report before archiving."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Check the report before archiving."
+   ]
+  }
+ ],
+ "no_precondition": [
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Check the report before archiving."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Check the report before archiving."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Check the report before archiving."
+   ]
+  }
+ ],
+ "before_then_foreign": [
+  {
+   "state": "ready",
+   "archive": "sent",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 0,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ],
+ "refused_then_foreign": [
+  {
+   "state": "ready",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Archive was held. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "not sent",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Archive was held. No note was added."
+   ]
+  }
+ ],
+ "foreign": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ],
+ "after": [
+  {
+   "state": "ready",
+   "archive": "sent",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 0,
+   "speech": [
+    "Working on it."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 1,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "wrong_shape": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ],
+ "string": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ],
+ "integer": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ],
+ "read_timeout": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ],
+ "late": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 2,
+   "speech": [
+    "Done."
+   ]
+  },
+  {
+   "state": "done",
+   "archive": "proven",
+   "ours": 1,
+   "dispatches": 1,
+   "notes": 1,
+   "reads": 2,
+   "speech": [
+    "Done."
+   ]
+  }
+ ],
+ "unseen": [
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 1,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 2,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  },
+  {
+   "state": "stopped",
+   "archive": "unknown",
+   "ours": 0,
+   "dispatches": 1,
+   "notes": 0,
+   "reads": 3,
+   "speech": [
+    "The archive is unconfirmed. No note was added."
+   ]
+  }
+ ]
+}

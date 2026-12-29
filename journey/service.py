@@ -16,6 +16,7 @@ H=Path(__file__).parent
 TABLES='''create table if not exists jobs(id text primary key,request text unique,goal text,state text,why text default '',choices text,pick integer,generation integer default 1,epoch integer default 0,pid integer default 0,base text default '');
 create table if not exists yes(job text,generation integer,content text,until real,state text,primary key(job,generation));
 create table if not exists steps(job text,name text,state text,note text,at real,primary key(job,name));
+create table if not exists archive_proof(job text primary key,operation text not null);
 create table if not exists save_contract(job text primary key,provider text not null,inspect integer not null);
 create table if not exists request_identity(request text primary key,fingerprint text not null);
 create table if not exists calls(request text primary key,answer text);
@@ -41,6 +42,7 @@ class Tx:
         else:s.c.execute('rollback' if kind else 'commit')
 class No(Exception):pass
 from dispatch import claim, digest
+from archive_receipt import identifier
 from question import stamp
 from save_evidence import Signal, resolve, profile
 def alive(pid):
@@ -306,32 +308,73 @@ class Worker:
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('superseded')
                 say(c,s.id,'Working on it.')
-            if s.got('archive')!='proven':
+            bound=not s.weak and os.environ.get('CUA_BROWSER_SENDS')!='1'
+            operation=identifier(digest(j,item,g['document']))
+            prior_archive=s.got('archive')
+            if prior_archive not in (None,'sent','unknown','proven'):
+                # In particular a known refusal cannot turn into our archive
+                # because another controller later changed the same report.
+                s.set('stopped','The earlier archive was held. No note was added.',
+                      speech='Archive was held. No note was added.')
+                return
+            if prior_archive!='proven':
                 site=Site(g['site'])
-                if not s.got('archive'):
-                    site.open(item);s.hook('before_archive');no=s.admit(item,g['document'])
+                if bound:
+                    try:site.bind_archive(operation)
+                    except Exception:
+                        if prior_archive:s.step('archive','unknown','the original receipt provider is unavailable')
+                        s.set('stopped','The archive receipt provider is unavailable.',
+                              speech='The archive could not be verified.')
+                        return
+                if not prior_archive:
+                    try:ready=site.open(item)
+                    except Exception:ready=None
+                    if ready is not True and (not s.weak or ready is not False):
+                        s.step('archive','not sent','no verified open report')
+                        s.set('stopped','Archive was held. The report was not verified as open.',
+                              speech='Check the report before archiving.')
+                        return
+                    s.hook('before_archive');no=s.admit(item,g['document'])
                     if no:s.set('stopped',f'Archive was not sent: {no}');return
                     s.hook('sending_archive')
-                    # The local runner can still abandon a claimed step before
-                    # calling the adapter. Once handed over, the outcome is open.
                     with Tx(s.c) as c:
                         cancelled=s.own(c)['state']=='cancelled'
                         if cancelled:
                             s.step('archive','not sent','cancelled before adapter handoff')
                     if cancelled:return
-                    how,why=site.archive(item,lambda:s.hook('pressing'));s.hook('after_archive')
-                    if how=='not delivered':
-                        # Certain that nothing left. It is still not sent again by itself: the page is no longer what the yes was about.
-                        s.step('archive','not sent',why);s.set('stopped',f'Archive was held back: {why}');return
-                # Sent, by this worker or by one that is gone. Only the application can say whether it arrived.
-                if not site.archived(item):s.step('archive','unknown','sent, and the site does not show it');s.set('stopped','Archive was sent, but nothing shows that it arrived. It is not sent again');return
-                s.step('archive','proven','the site shows it as archived')
+                    try:outcome=site.archive(item,lambda:s.hook('pressing'))
+                    except OSError:outcome=None
+                    s.hook('after_archive')
+                    if type(outcome) is tuple and len(outcome)==2 and outcome[0]=='not delivered':
+                        s.step('archive','not sent','the provider refused delivery')
+                        s.set('stopped','The archive was held back.',speech='Archive was held.')
+                        return
+                # A successful dispatch does not prove a commit. The bound provider
+                # checks the current object and a receipt for this operation.
+                try:confirmed=site.archived(item) is True
+                except Exception:confirmed=False
+                if not confirmed:
+                    s.step('archive','unknown','no matching archive receipt')
+                    s.set('stopped','Archive is unconfirmed. Resume may check without sending again.',
+                          speech='The archive is unconfirmed. No note was added.')
+                    return
+                with Tx(s.c) as c:
+                    s.step('archive','proven','the provider verified this report and operation' if bound else
+                           'weak comparison control, only report state observed')
+                    if bound:
+                        c.execute('insert or replace into archive_proof values(?,?)',(s.id,operation))
             doc=document(g['document'],j['base'])
             s.hook('before_save')
             with Tx(s.c) as c:
                 if s.own(c)['state']!='ready':raise Lost('cancelled')
                 prior=s.got('save')
                 if prior is None:
+                    if bound and not c.execute('select 1 from archive_proof where job=? and operation=?',
+                                               (s.id,operation)).fetchone():
+                        s.step('archive','unknown','no durable receipt for this operation')
+                        s.set('stopped','Earlier evidence cannot identify this archive.',
+                              speech='The archive is unconfirmed. No note was added.')
+                        return
                     c.execute('insert or replace into save_contract values(?,?,?)',(s.id,*profile(doc)))
                     s.step('save','sent','admitted, not yet verified')
             if prior is not None:

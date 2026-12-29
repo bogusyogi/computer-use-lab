@@ -1,5 +1,5 @@
 """What the service needs from a place it acts in. Each adapter reads, acts and checks in its own application, and decides nothing.
-Site:     find(words) -> items | open(item) | archive(item) -> (how, why) | archived(item) -> bool | close()
+Site:     find(words) -> items | bind_archive(operation) | open(item) -> bool | archive(item) -> (how, why) | archived(item) -> bool | close()
           how is delivered, partly delivered, not delivered or unknown. Only 'not delivered' means that nothing left.
 Document: optional confirm_saved(reference) checks an earlier add without writing. Only True is evidence.
           A file that no application has open. desk.py has the same for one that is open in TextEdit or Notepad.
@@ -8,12 +8,14 @@ Document: optional confirm_saved(reference) checks an earlier add without writin
 """
 import json,os,time
 from dispatch import SinglePost
+from archive_receipt import matches,valid
 from save_evidence import Signal
 from pathlib import Path
 GUARD=Path(__file__).parent.parent/'fixes'/'guard.js'
 class Site:
     def __init__(s,url):
         from playwright.sync_api import sync_playwright
+        s.operation=None
         s.url=url;s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER'])
         # A foreground tab for verification alone can interrupt the person's typing.
         # Bind by the returned target ID even if another tab opens concurrently.
@@ -60,14 +62,20 @@ class Site:
         try:r=p.evaluate('window.__guard?__guard.free():null')
         except Exception:r=None
         r=r or (s.saw[-1] if s.saw else dict(how='unknown',why='the page went away'));return r['how'],r['why']
+    def bind_archive(s,operation):
+        if not valid(operation):raise ValueError("invalid operation")
+        s.operation=operation
     def open(s,item):
         s.page.goto(s.url);s.press(f"li[data-id='{item['id']}'] button");s.page.wait_for_url(f"**/r/{item['id']}");s.right(item)
+        return s.page.locator('#state').inner_text()=='open'
     def right(s,item):
         x=s.page.evaluate("[document.querySelector('h1').innerText,document.querySelector('i').innerText,document.querySelector('code').innerText]")
         if x!=[item['name'],item['by'],item['ref']]:raise RuntimeError(f'the page shows {x}')
     def archive(s,item,between):
         s.right(item)
-        post=SinglePost(s.url+'archive/'+item['id'])
+        if s.operation and s.page.locator('#state').inner_text()!='open':
+            return 'not delivered','the report is no longer open'
+        post=SinglePost(s.url+'archive/'+item['id'],s.operation)
         if os.environ.get('CUA_BROWSER_SENDS')!='1':
             s.page.route('**/*',post)
         result=s.press('#archive',between)
@@ -81,7 +89,10 @@ class Site:
         end=time.time()+2
         while True:
             s.page.goto(f"{s.url}r/{item['id']}");s.right(item)
-            if s.page.locator('#state').inner_text()=='archived':return True
+            state=s.page.locator('#state')
+            if state.inner_text()=='archived':
+                return (s.operation is None or
+                        matches('archived',state.get_attribute('data-operation'),s.operation))
             if time.time()>end:return False
             time.sleep(.2)
 class Tab:

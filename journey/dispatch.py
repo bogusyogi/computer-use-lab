@@ -6,6 +6,7 @@ import json
 import re
 import time
 from urllib.parse import urlsplit
+from archive_receipt import HEADER, valid
 
 
 def digest(job, item, document):
@@ -38,7 +39,10 @@ def claim(db, job, item, document):
 
 class SinglePost:
     """One instance per effect on a dedicated page. Only supports the lab's empty POST."""
-    def __init__(self, endpoint):
+    def __init__(self, endpoint, operation=None):
+        if operation is not None and not valid(operation):
+            raise ValueError("invalid operation identity")
+        self.operation = operation
         self.endpoint = endpoint
         self.attempted = False
         self.pending = False
@@ -55,7 +59,8 @@ class SinglePost:
             return route.abort()
         self.attempted = self.pending = True
         try:
-            response = route.fetch(max_redirects=0, max_retries=0, timeout=5000)
+            options = {} if self.operation is None else {"headers":{HEADER:self.operation}}
+            response = route.fetch(max_redirects=0, max_retries=0, timeout=5000, **options)
             if 300 <= response.status < 400:
                 raise RuntimeError('redirect on mutation')
             route.fulfill(response=response)
