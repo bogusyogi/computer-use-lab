@@ -1,3 +1,10 @@
+# Where to look, 29 December 2026
+Newest results: [review/STATUS.md](review/STATUS.md), counted in [review/TABLES.md](review/TABLES.md). The service: [journey/README.md](journey/README.md). Rival tools: [review/Rivals.md](review/Rivals.md). Saved maps: [review/Map.md](review/Map.md).
+
+Open, in order: send a changing request once inside the library (nothing written yet), the approval claim inside the library, NOCA restore, three Mac map tasks, focus and a second desktop application, real speech, and the rows still marked Missing in [review/Coverage.md](review/Coverage.md).
+
+What follows is the older log, kept as it was.
+
 # State, 28 December 2026
 Finished and filed under results/final: record, point, guard, tabs (Intel), front, winfocus, requests.
 NOCA on Windows: results/final/noca. Rounds 2 and 3 under pilots chose the wrong window entry.
