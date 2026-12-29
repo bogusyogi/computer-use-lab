@@ -27,3 +27,25 @@ python3 -B field/status/score.py | cmp - field/status/results.json
 ~~~
 
 A [follow-up comparison](../field/status/RETRIEVAL.md) uses the same words after disclosure. Preserve the read-only route’s separation from the general stream.
+
+## Did similarity fix the misses?
+
+**Keep semantic retrieval out of routing for this task.** [Method](../field/status/RETRIEVAL.md) fixed at acbf0da after seeing the 22 misses. [Scores and row IDs](../field/status/retrieval.json) from [the helper comparison](../field/status/retrieval.py). The 144 A/B examples supplied read and competing prototypes. Calibration applied a strict lower bound on similarity margin, chosen by scoring each disclosed half against the other. All new rows retained their prior rule decisions before trying retrieval.
+
+| Additional route | Reads recovered / 22 | False reads / 48 close alternatives | False reads / 897 competing requests |
+|---|---:|---:|---:|
+| Positive word margin | 12 | 26 | 54 |
+| Positive character margin | 11 | 30 | 72 |
+| Positive vector margin | 14 | 28 | 112 |
+| Calibrated words | 1 | 3 | 0 |
+| Calibrated characters | 1 | 1 | 0 |
+| Calibrated vectors | 0 | 0 | 0 |
+| All three calibrated | 0 | 0 | 0 |
+
+The word route confused questions about weather, the other person’s day and an audiobook with job status. The character route promoted “I didn't say how is it going.” A model order based on unguarded recall would put vectors first. That arm also caused the most diversions. No arm recovered an additional request while avoiding new diversions on these inputs.
+
+The 897 rows include 37 development commands, 360 pointing examples and 500 earlier clue training utterances. They contain 890 normalized phrases, with no exact normalized overlap with the prototypes or challenge. The local static vector file covered 844 of 858 token types. It was neither included in this repository nor used as a planner. To reproduce, supply the existing Wink 100d file whose digest appears in the receipt.
+
+~~~sh
+python3 -B field/status/retrieval.py /path/to/wink-embeddings-sg-100d.json
+~~~
