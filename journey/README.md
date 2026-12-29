@@ -11,6 +11,9 @@ A trusted lab client authorized to post JSON to `http://127.0.0.1:PORT` can use 
 | `cancel` | `job` | Ends the job, and returns what had already happened |
 | `status` | `job` | What is known, and how. Changes nothing |
 | `hush` | `job` | Stops the voice only |
+| `do` | `steps` | Queue lab page moves. If the last is a click the caller receives a selection reference |
+| `other` | `selection` | Queue Back and the sole alternative only for the current [two-result receipt](../review/PAGE-CORRECTIONS.md) |
+| `doing` | No job required | Read queue state. An earlier Back can complete while a later click is held |
 | `halt` | No job required | Stops speech and waiting commands, expires the listening turn and advances the shared Stop counter. Running work may finish |
 | `resume` | `job` | Carries on after a crash, from any client. Never sends an uncertain step again |
 

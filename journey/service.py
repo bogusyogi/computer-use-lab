@@ -10,6 +10,7 @@ import hashlib,hmac,json,os,secrets,signal,socket,sqlite3,subprocess,sys,threadi
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from desk import seen
+import navigation
 # Python's web server asks the network for this computer's name when it starts. On some Macs that takes longer than anything here waits for.
 socket.getfqdn=lambda name='':name or 'localhost'
 H=Path(__file__).parent
@@ -26,8 +27,7 @@ create table if not exists speech(id integer primary key,job text,text text,stat
 create table if not exists hooks(name text primary key,state text);
 create table if not exists doing(id integer primary key,step text,state text,note text default '');
 create table if not exists hands(one integer primary key check(one=1),pid integer,page text);'''
-# Steps that only look or move. They need no yes. Everything else has a route of its own, or is asked about.
-HARMLESS={'open_browser','go','search','click','back','forward','reload','scroll','new_tab'}
+TABLES+=navigation.TABLE
 def record(db):
     c=sqlite3.connect(db,timeout=20,isolation_level=None);c.row_factory=sqlite3.Row;c.execute('pragma journal_mode=wal');c.execute('pragma synchronous=full');c.executescript(TABLES)
     if c.execute('select one from voice_input where one=1').fetchone() is None:
@@ -197,18 +197,15 @@ class Service:
         return dict(ok=bool(c.execute("update speech set state='stopped' where job=? and state='playing'",(m['job'],)).rowcount))
     def do_do(s,c,m):
         """Ordinary browser steps, one after another. More can be added while earlier ones run."""
-        for x in m['steps']:
-            if x[0] not in HARMLESS:raise No(f'{x[0]} is not something this does without asking')
-        with Tx(c):ids=[c.execute("insert into doing(step,state) values(?,'waiting')",(json.dumps(x),)).lastrowid for x in m['steps']]
-        return dict(ok=True,ids=ids)
+        if not navigation.supported(m.get('steps')):
+            raise No('unsupported browser request')
+        return navigation.enqueue(c,m['steps'],s.runtime,stop_epoch(c),s.turn_time())
     def do_other(s,c,m):
-        """'No, the other one', about the last thing opened. Only where there were two."""
-        if c.execute("select 1 from doing where state in('waiting','running')").fetchone():raise No('the last step is still running')
-        r=c.execute("select * from doing where state='done' order by id desc limit 1").fetchone();x=json.loads(r['step']) if r else ['']
-        if x[0]!='click':raise No('there is nothing to correct')
-        n=json.loads(r['note'])
-        if n['of']!=2:raise No(f"there were {n['of']} to choose from. Which one?")
-        return s.do_do(c,dict(steps=[['back'],['click',3-n['picked']]]))
+        """Only for the original stream's current two-result selection."""
+        try:
+            return navigation.correct(c,m.get('selection'),s.runtime,stop_epoch(c),s.turn_time())
+        except ValueError as e:
+            raise No(str(e)) from None
     def do_halt(s,c,m):
         """The spoken stop: the voice and every waiting step. A step that has begun ends, and is reported."""
         c.execute("update voice_input set stop_epoch=stop_epoch+1,turn=null where one=1")
@@ -216,7 +213,7 @@ class Service:
     def do_doing(s,c,m):return dict(ok=True,steps=[dict(id=x['id'],step=json.loads(x['step']),state=x['state'],note=x['note']) for x in c.execute('select * from doing order by id')],speech=c.execute("select count(*) from speech where state='playing'").fetchone()[0])
     def hands(s,c):
         r=c.execute('select pid from hands').fetchone()
-        if not r or not alive(r['pid']):s.start('hands',s.db)
+        if not r or not alive(r['pid']):s.start('hands',s.db,s.runtime)
     def do_status(s,c,m):s.job(c,m);return dict(ok=True,**s.report(c,m['job']))
     def do_resume(s,c,m):
         with Tx(c):
@@ -430,32 +427,39 @@ class Worker:
         finally:
             s.c.execute('update jobs set pid=0 where id=? and epoch=?',(s.id,s.epoch))
             if site is not None:site.close()
-def hands(db):
+def hands(db,runtime=None):
     """Does the waiting steps in order, in one tab that stays. Ends after a quiet second, and the next step starts it again."""
     c=record(db)
     with Tx(c):
         r=c.execute('select * from hands').fetchone()
         if r and r['pid']!=os.getpid() and alive(r['pid']):return
         c.execute('insert or replace into hands values(1,?,?)',(os.getpid(),r['page'] if r else ''))
-        # What a dead worker had begun may or may not have happened. It only looked or moved, so it is said and not repeated.
+        # A dead worker may have navigated or submitted a search. Never infer non-delivery.
         c.execute("update doing set state='unknown',note='the program doing it ended' where state='running'")
     from adapters import Tab
-    tab=Tab(r['page'] if r else '',json.loads(os.environ.get('CUA_PLACES','{}')));c.execute('update hands set page=?',(tab.id,));quiet=time.time()+1
+    tab=None
+    page=r['page'] if r else ''
+    quiet=time.time()+1
     try:
         while True:
             with Tx(c):
-                x=c.execute("select * from doing where state='waiting' order by id limit 1").fetchone()
-                if x:c.execute("update doing set state='running' where id=?",(x['id'],))
-                elif time.time()>quiet:c.execute('update hands set pid=0');return
-            if not x:time.sleep(.03);continue
-            try:state,note='done',tab.do(json.loads(x['step']))
-            except Exception as e:state,note='not done',(str(e) or type(e).__name__).split('\n')[0][:200]
+                work=navigation.take(c,runtime,stop_epoch(c),time.monotonic_ns())
+                if not work and time.time()>quiet:c.execute('update hands set pid=0');return
+            if not work:time.sleep(.03);continue
+            x,route=work
+            try:
+                if not tab:
+                    tab=Tab(page,json.loads(os.environ.get('CUA_PLACES','{}')),strict=route is not None)
+                state,note='done',tab.do(json.loads(x['step']),route)
+            except navigation.Hold as e:state,note='not done',str(e)
+            except Exception as e:state,note='unknown',type(e).__name__
             with Tx(c):
                 c.execute('update doing set state=?,note=? where id=?',(state,note,x['id']))
-                # The rest of a chain made sense only after this step.
-                if state!='done':c.execute("update doing set state='dropped',note='an earlier step did not work' where state='waiting'")
+                if tab:c.execute('update hands set page=?',(tab.id,))
             quiet=time.time()+1
-    finally:tab.close()
+    finally:
+        if tab:tab.close()
+        c.close()
 def key_of(db):
     """The key is a file beside the record that only this user can read. Whoever can read it may call. It stays the same when the service restarts."""
     try:
@@ -473,4 +477,4 @@ def serve(db,port):
             except Exception as e:a=dict(ok=False,why=f'bad call: {type(e).__name__} {e}')
             b=json.dumps(a).encode();h.send_response(200);h.send_header('Content-Length',str(len(b)));h.end_headers();h.wfile.write(b)
     ThreadingHTTPServer(('127.0.0.1',int(port)),R).serve_forever()
-if __name__=='__main__':serve(*sys.argv[2:]) if sys.argv[1]=='serve' else hands(sys.argv[2]) if sys.argv[1]=='hands' else Worker(*sys.argv[2:]).run()
+if __name__=='__main__':serve(*sys.argv[2:]) if sys.argv[1]=='serve' else hands(*sys.argv[2:]) if sys.argv[1]=='hands' else Worker(*sys.argv[2:]).run()

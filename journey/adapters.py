@@ -7,6 +7,7 @@ Document: optional confirm_saved(reference) checks an earlier add without writin
           pending prompt. Other replies lack proof. It adds one line and never writes back what it read, so it cannot undo another program's edit.
 """
 import json,os,time
+import navigation
 from dispatch import SinglePost
 from archive_receipt import matches,valid
 from save_evidence import Signal
@@ -97,29 +98,68 @@ class Site:
             time.sleep(.2)
 class Tab:
     """One browser tab for ordinary steps. It outlives the program that drives it."""
-    LINKS="[...document.querySelectorAll('main a[href],[role=main] a[href]')].filter(e=>e.offsetParent)"
-    def __init__(s,id,places):
-        s.places=places;s.attach(id)
-    def attach(s,id):
+    # Derive the list and compare it again in the same page task as the invocation.
+    LINKS="""args => {
+        const links = [...document.querySelectorAll('main a[href],[role=main] a[href]')]
+          .filter(e => e.offsetParent);
+        const items = links.map(e => [e.href, e.innerText, e.getAttribute('aria-label'),
+          e.target, e.hasAttribute('download'), e.getAttribute('aria-disabled'), e.title]);
+        if (!args) return items;
+        if (location.href !== args.page || JSON.stringify(items) !== JSON.stringify(args.items))
+          throw new Error('results changed');
+        const e = links[args.index];
+        if (!e || (e.target && e.target !== '_self') || e.hasAttribute('download') ||
+            e.getAttribute('aria-disabled') === 'true' || !['http:', 'https:'].includes(e.protocol))
+          throw new Error('unsupported result');
+        e.click();
+    }"""
+    def __init__(s,id,places,strict=False):
+        s.places=places;s.attach(id,strict)
+    def attach(s,id,strict=False):
         from playwright.sync_api import sync_playwright
-        s.play=sync_playwright().start();s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER']);k=s.browser.contexts[0];s.page=next((p for p in k.pages if s.name(p)==id),None) if id else None;s.page=s.page or k.new_page();s.id=s.name(s.page);s.page.set_default_timeout(8000)
-    def name(s,p):c=p.context.new_cdp_session(p);i=c.send('Target.getTargetInfo')['targetInfo']['targetId'];c.detach();return i
+        s.play=sync_playwright().start()
+        try:
+            s.browser=s.play.chromium.connect_over_cdp(os.environ['CUA_BROWSER'])
+            k=s.browser.contexts[0]
+            s.page=next((p for p in k.pages if s.name(p)==id),None) if id else None
+            if not s.page and strict:raise navigation.Hold('the selected tab is gone')
+            s.page=s.page or k.new_page();s.id=s.name(s.page);s.page.set_default_timeout(8000)
+        except Exception:
+            s.play.stop()
+            raise
+    def name(s,p):
+        c=p.context.new_cdp_session(p)
+        try:return c.send('Target.getTargetInfo')['targetInfo']['targetId']
+        finally:c.detach()
     def close(s):s.play.stop() # the tab stays
-    def history(s,by):
-        """Chrome may bring the earlier page back whole, from memory. No page load happens then, and a driver waiting for one waits in vain.
-        So the browser's own list says when it is there, and the driver attaches to the tab afresh."""
-        c=s.page.context.new_cdp_session(s.page);h=c.send('Page.getNavigationHistory');i=h['currentIndex']+by
-        if not 0<=i<len(h['entries']) or h['entries'][i]['url']=='about:blank':raise RuntimeError('nowhere to go '+('back' if by<0 else 'forward'))
-        want=h['entries'][i]['url'];c.send('Page.navigateToHistoryEntry',dict(entryId=h['entries'][i]['id']));end=time.time()+8
-        while c.send('Page.getNavigationHistory')['currentIndex']!=i:
-            if time.time()>end:raise RuntimeError('the browser did not go there')
-            time.sleep(.03)
-        s.play.stop();s.attach(s.id);s.page.wait_for_load_state('domcontentloaded')
-        if s.page.url!=want:raise RuntimeError(f'the tab shows {s.page.url}')
+    def entries(s):
+        c=s.page.context.new_cdp_session(s.page)
+        try:return c.send('Page.getNavigationHistory')
+        finally:c.detach()
+    def history(s,by,route=None):
+        """Use browser history IDs, including when the browser restores a cached page."""
+        c=s.page.context.new_cdp_session(s.page)
+        try:
+            h=c.send('Page.getNavigationHistory');i=h['currentIndex']+by
+            if route is not None:navigation.check(route,s.name(s.page),h)
+            if not 0<=i<len(h['entries']) or h['entries'][i]['url']=='about:blank':raise RuntimeError('no such page')
+            want=h['entries'][i]['url']
+            c.send('Page.navigateToHistoryEntry',dict(entryId=h['entries'][i]['id']))
+            end=time.time()+8
+            while c.send('Page.getNavigationHistory')['currentIndex']!=i:
+                if time.time()>end:raise RuntimeError('the browser did not go there')
+                time.sleep(.03)
+        finally:c.detach()
+        s.play.stop()
+        try:s.attach(s.id,strict=True)
+        except navigation.Hold as e:raise RuntimeError('lost tab after navigation') from e
+        s.page.wait_for_load_state('domcontentloaded')
+        if s.page.url!=want:raise RuntimeError('unexpected history destination')
         return want
-    def do(s,step):
-        """Returns what is worth remembering. Raises when it did not work."""
+    def do(s,step,route=None):
+        """Only a bound correction can supply a route."""
         v,a=step[0],(step[1:]+[None])[0];p=s.page
+        if route is not None and v not in ('back','click'):raise RuntimeError('unexpected correction')
         if v=='open_browser':return ''
         if v=='go':h,_,rest=a.partition('/');p.goto(s.places.get(h,f'https://{h}')+('/'+rest if rest else ''),wait_until='domcontentloaded');return p.url
         if v=='search':
@@ -129,13 +169,20 @@ class Tab:
             with p.expect_navigation(wait_until='domcontentloaded'):b.press('Enter')
             return p.url
         if v=='click':
-            # Only a link among the page's own results. A button may do something that cannot be undone, so that is never pressed from here.
-            n=p.evaluate(s.LINKS+'.length');i=n if a==-1 else a
-            if not 1<=i<=n:raise RuntimeError(f'there are {n} here')
-            with p.expect_navigation(wait_until='domcontentloaded'):p.evaluate(f'{s.LINKS}[{i-1}].click()')
-            return json.dumps(dict(picked=i,of=n,at=p.url))
+            before=s.entries()
+            options=p.evaluate(s.LINKS,None)
+            if route is not None:navigation.check(route,s.name(p),before,options)
+            n=len(options);i=n if a==-1 else a
+            if not 1<=i<=n:raise navigation.Hold(f'there are {n} here')
+            url=before['entries'][before['currentIndex']]['url']
+            with p.expect_navigation(wait_until='domcontentloaded'):
+                p.evaluate(s.LINKS,dict(page=url,items=options,index=i-1))
+            at=p.url
+            if at!=options[i-1][0]:raise RuntimeError('unexpected result destination')
+            route=navigation.receipt(s.name(p),before,s.entries(),options,i,at)
+            return json.dumps(dict(picked=i,of=n,at=at,route=route))
         if v=='reload':p.reload(wait_until='domcontentloaded');return p.url
-        if v in('back','forward'):return s.history(-1 if v=='back' else 1)
+        if v in('back','forward'):return s.history(-1 if v=='back' else 1,route)
         if v=='scroll':p.mouse.wheel(0,600 if a=='down' else -600);return ''
         if v=='new_tab':s.page=p.context.new_page();s.page.set_default_timeout(8000);s.id=s.name(s.page);return ''
         raise RuntimeError(f'{v} is not known')

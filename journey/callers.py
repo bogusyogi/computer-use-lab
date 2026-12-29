@@ -178,28 +178,45 @@ class Mixed(Planner):
     def cancel(s):return s.hear('Forget the whole thing.')
 class Stream(Voice):
     """The microphone stays on. Takes the events of a listening front end one by one and never waits for the work: draft, final, interrupt, kws."""
-    def __init__(s,c,goal):super().__init__(c,goal);s.asks=[]
+    def __init__(s,c,goal):super().__init__(c,goal);s.asks=[];s.selection=None
     def event(s,e):
         k=e['kind']
         if k=='interrupt':return s.c('hush',job=s.job or '',final=False) # the person talks over the voice
         if k=='kws':
             # HeardRight's own listener. It works on sound, before any sentence is finished.
+            if e['word'] in ('ZEPHYR_STOP','ZEPHYR_CANCEL'):s.selection=None
             if e['word']=='ZEPHYR_STOP':return s.c('halt',final=False)
             if e['word']=='ZEPHYR_CANCEL':s.c('halt',final=False);return s.c('cancel',job=s.job) if s.job else None
         if k=='final':return s.sentence(e['text'])
     def sentence(s,text):
         call,a=s.understand(clean(text))
+        if re.fullmatch(r'(?:no,? )?(?:i meant? )?the other one',clean(text)):
+            call,a='choose',dict(which='other')
         if uncertain(text,call):
             r=clarify()
-            s.asks.append((text,r['ask']))
-            return r
-        # "The first one" belongs to the job only while the job asks. Otherwise it is about the page.
-        if call and (s.job or call=='begin') and not(call=='choose' and s.c('status',job=s.job)['state'] not in('choose','confirm')):r=s.make(call,a)
-        elif re.fullmatch(r'(?:no,? )?(?:i meant? )?the other one',clean(text)):r=s.c('other')
+        elif call=='choose' and s.job:
+            # A stale or completed report must never silently redirect a correction to a page.
+            if s.selection and a.get('which') in ('first','second','other'):
+                r=dict(ok=False,ask='Do you mean the report or a search result?')
+            else:
+                r=s.make(call,a)
+        elif call=='choose' and a.get('which')=='other':
+            if not s.selection:r=dict(ok=False,ask='Which two results do you mean?')
+            else:
+                r=s.c('other',selection=s.selection)
+                s.selection=r.get('selection') if r.get('ok') else None
+        elif call and (s.job or call=='begin'):
+            r=s.make(call,a)
         else:
             steps,kind,why=checked(text)
             if kind=='talk':return None
-            r=s.c('do',steps=steps) if kind=='known' else dict(ok=False,ask=why or 'I did not understand all of that.')
+            if kind=='known' and any(mark in text for mark in '?？؟'):
+                r=dict(ok=False,ask='Do you want me to carry out this browser command?')
+            elif kind=='known':
+                r=s.c('do',steps=steps)
+                s.selection=r.get('selection') if r.get('ok') else None
+            else:
+                r=dict(ok=False,ask=why or 'I did not understand all of that.')
         if not r['ok']:s.asks.append((text,r.get('ask') or r.get('why')))
         return r
 CALLERS=dict(script=Script,voice=Voice,planner=Planner,mixed=Mixed,guarded=GuardedPlanner)

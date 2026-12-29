@@ -1,6 +1,7 @@
 """No browser. Simulate prior receipts in the real task queue and observe new admissions."""
 from contextlib import closing
 import json
+import hashlib
 from pathlib import Path
 import sys
 HERE=Path(__file__).resolve().parent
@@ -21,7 +22,7 @@ CASES=("two","second","three","different_caller","unbound","external_stop","loca
 def receipt(picked=1,count=2):
     return dict(picked=picked,of=count,at="https://example.test/to"+str(picked),
                 route=dict(version=1,target="target-1",origin=101,landed=103,
-                           before="1"*64,after="2"*64,options="3"*64))
+                           before="1"*64,after=hashlib.sha256(json.dumps("https://example.test/to"+str(picked)).encode()).hexdigest(),options="3"*64))
 
 
 class Quiet(Manual):

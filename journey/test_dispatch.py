@@ -10,7 +10,6 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from playwright.sync_api import sync_playwright
 
 from dispatch import SinglePost, claim, digest
 from journey import Reports
@@ -91,6 +90,7 @@ class Checks(unittest.TestCase):
         target.mkdir()
         ledger = (self.root if outside else target)/'ledger'
         job = seed(ledger,site.url)
+        from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             def launch():
                 return pw.chromium.launch_persistent_context(

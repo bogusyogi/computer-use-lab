@@ -1,0 +1,92 @@
+{
+ "rows": [
+  {
+   "words": "Click the first one.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Don't go to YouTube.",
+   "plain": "ignore",
+   "question": "ignore"
+  },
+  {
+   "words": "Go to Wikipedia and search for cheap tents.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to Wikipedia and search for the moon landing and open the first result.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to Wikipedia and search for three wise men and open the first result.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to Wikipedia.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to YouTube and then go to Wikipedia and search for cheap tents.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to YouTube and then go to Wikipedia.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to YouTube no wait go to Wikipedia",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to YouTube, no wait, go to Wikipedia.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Go to YouTube.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "I'll call you when I get home.",
+   "plain": "ignore",
+   "question": "ignore"
+  },
+  {
+   "words": "It's far too loud in here.",
+   "plain": "ignore",
+   "question": "ignore"
+  },
+  {
+   "words": "Open the browser and go to Wikipedia.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Open the first result.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Search for cheap tents.",
+   "plain": "queued",
+   "question": "ask"
+  },
+  {
+   "words": "Search for the moon landing.",
+   "plain": "queued",
+   "question": "ask"
+  }
+ ],
+ "question_as_search_text": {
+  "ask": 3
+ }
+}

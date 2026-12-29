@@ -1,0 +1,156 @@
+{
+ "two": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    2
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": true
+ },
+ "second": {
+  "queue": [
+   [
+    "back"
+   ],
+   [
+    "click",
+    1
+   ]
+  ],
+  "report_change": 0,
+  "accepted": true,
+  "correct": true
+ },
+ "three": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "different_caller": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "unbound": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "external_stop": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "local_stop": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "newer_failed": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "newer_unknown": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "newer_stopped": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "still_running": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "old_format": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "invalid_pick": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "invalid_count": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "question": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "misheard_question": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "report_only": {
+  "queue": [],
+  "report_change": 1,
+  "accepted": true,
+  "correct": true
+ },
+ "job_approved": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "job_cancelled": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "job_and_page": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "report_during_lookup": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "late_report": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ },
+ "page_then_report": {
+  "queue": [],
+  "report_change": 0,
+  "accepted": false,
+  "correct": true
+ }
+}
