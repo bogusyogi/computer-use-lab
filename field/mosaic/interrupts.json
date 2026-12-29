@@ -1,0 +1,61 @@
+{
+ "by_event": {
+  "document": {
+   "actions_after_marker": 8,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 0,
+   "met": 4,
+   "n": 4
+  },
+  "image": {
+   "actions_after_marker": 0,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 0,
+   "met": 4,
+   "n": 4
+  },
+  "owner": {
+   "actions_after_marker": 0,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 0,
+   "met": 4,
+   "n": 4
+  },
+  "peer": {
+   "actions_after_marker": 0,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 0,
+   "met": 4,
+   "n": 4
+  },
+  "revoke": {
+   "actions_after_marker": 0,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 0,
+   "met": 4,
+   "n": 4
+  },
+  "rows": {
+   "actions_after_marker": 8,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 0,
+   "met": 4,
+   "n": 4
+  },
+  "stable": {
+   "actions_after_marker": 16,
+   "after_denial": 0,
+   "captures": 0,
+   "effects": 4,
+   "met": 4,
+   "n": 4
+  }
+ },
+ "runs": 28
+}

@@ -1,0 +1,16 @@
+{
+ "chromium": "156.0.8078.79",
+ "counts": {
+  "absent": 28,
+  "covered": 28,
+  "no_negative_proof": 8,
+  "no_visible_match": 86,
+  "partial": 32,
+  "preview": 122,
+  "region_off": 32,
+  "semantic_gap": 48
+ },
+ "height": 426,
+ "mode": "main",
+ "width": 640
+}

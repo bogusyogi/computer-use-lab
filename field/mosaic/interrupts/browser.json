@@ -1,0 +1,14 @@
+{
+ "chromium": "156.0.8078.79",
+ "counts": {
+  "image": 4,
+  "owner": 4,
+  "peer": 4,
+  "preview": 4,
+  "revision": 8,
+  "revoke": 4
+ },
+ "height": 426,
+ "mode": "interrupts",
+ "width": 640
+}
