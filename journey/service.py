@@ -525,7 +525,9 @@ class Worker:
                                   'Archived. The original note approval could not be verified.')
                             s.set('stopped',text,speech=text)
                             return
-                    c.execute('insert or replace into save_contract values(?,?,?)',(s.id,*profile(doc)))
+                    provider=profile(doc)
+                    readback=bool(provider[1]) or callable(getattr(doc,'confirm_saved',None))
+                    c.execute('insert or replace into save_contract values(?,?,?)',(s.id,*provider))
                     s.step('save','sent','admitted, not yet verified')
                     if bound:effect_release.prepare(c,current,'save',binding)
             if prior is not None:
@@ -565,6 +567,11 @@ class Worker:
                       speech='Archived. Check whether the note was saved.')
                 return
             s.hook('after_save')
+            # Keep the admission-time evidence requirement even if the provider
+            # changes while the write is outstanding. Never issue another append.
+            if readback:
+                s.reconcile_save('sent',doc,item['ref'])
+                return
             s.step('save','proven','the reference is in the document')
             s.set('done',speech='Done.')
         except Lost as e:print('left',s.id,e,file=sys.stderr)
