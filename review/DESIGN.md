@@ -152,6 +152,8 @@ In the [earlier journey](STATUS-ee88617.md) the browser repeated eight of 12 cha
 
 ## 8. Save without erasing someone else's work
 
+Prefer a scoped editor insertion that leaves the clipboard alone. [The offscreen Qt comparison](EDITOR.md) found that unconditional restoration overwrote all six intervening clipboard edits, including replacements with identical visible text. When paste is explicitly allowed, verify the complete expected payload before use and require unchanged ownership and generation before restoring. If either check fails, preserve the newer edit and disclose any partial file effect. A compare followed by a separate write still has a race on an uncooperative system. Keep operator review outside the worker. Reconcile through fresh, typed observations of the file, draft and actual prompt.
+
 First identify what the user requested. Replacing a closed artifact, saving the active draft and appending a reference to a specific document have different preconditions. A path does not identify a live buffer. Verify document identity, version, unsaved edits, intended reference, relevant application state and the effect of any save prompt. Reject a newly appearing overwrite dialog. Do not choose its default.
 
 | Situation | What to report | Permitted next step |

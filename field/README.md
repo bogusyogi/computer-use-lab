@@ -1,6 +1,6 @@
 # Offline entry point
 
-Run `python3 -B field/offline.py` from the lab root with Python 3.11 or later. All 40 listed programs passed on the lab checkout. The runner disables ordinary process, socket and browser launches inside each test. This protects against accidents in the listed programs. It is not an isolation boundary. The optional [schema](../review/REPORT-VIEW.md) and [second client](../review/READER.md) checks have extra dependencies.
+Run `python3 -B field/offline.py` from the lab root with Python 3.11 or later. The 40-program result belongs to the earlier 859087a checkpoint. For the later scoped runs and read-only recount commands see [tab identity](../review/SAME-WINDOW.md), [editor recovery](../review/EDITOR.md) and [spoken consent](../review/SPOKEN-APPROVAL.md). The runner disables ordinary process, socket and browser launches inside each test. This protects against accidents in the listed programs. It is not an isolation boundary. The optional [schema](../review/REPORT-VIEW.md) and [second client](../review/READER.md) checks have extra dependencies.
 
 [Findings](../review/STATUS.md) · [current tests and blockers](../review/TRACKER.md) · [design](../review/DESIGN.md)
 

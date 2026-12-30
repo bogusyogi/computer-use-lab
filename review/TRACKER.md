@@ -14,36 +14,72 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 
 ## Coverage by original ID
 
-| Rows | Current evidence | Next decisive check |
-|---|---|---|
-| 1–4 | Partial. [Job](CONTINUE.md), [admission](ARCHIVE-EVIDENCE.md), [one grant per write](NOTE-APPROVAL.md) and [recovery](NOTE-RECOVERY.md) in the lab. | Require no repeated effect and no false finish on actual shipping libraries, including a cold restart between writes. |
-| 5–7 | Measured in fixtures. [Focus, competing windows and recycled rows](IDENTITY.md). Some foreground changes remain. | Instrument every focus transition, clipboard change and physical input through each live adapter. Stop new input on takeover. |
-| 8 | Blocked on a native permissioned desktop. Earlier Linux file refusal is narrower. | Revoke the actual grant between resolution and dispatch. Verify the receipt, target and absence of fallback. |
-| 9 | Partial. [Hidden and duplicate controls](VISIBILITY.md) in saved layouts. | Read a partially virtualized native list. Require unknown until enumeration is complete or a unique provider ID is established. |
-| 10–17 | Measured on a limited app set. [Windows and Mac study](Map.md), [setup and interference](MAP-COST.md). | Correct the three Mac tasks. Keep failed tasks in the denominator. Charge discovery, misses, invalidation, idle resources and maintenance. |
-| 18–19 | Partial. [Rival comparison](Rivals.md), including failures. No physical low-memory Mac qualification. | Pair versions of the same routes under the same visibility, focus and latency conditions. Report cold start and peak footprint on-device. |
-| 20–23 | Partial. [Guard](TABLES.md), [pending reply](BROWSER-HANDOFF.md) and [page corrections](PAGE-CORRECTIONS.md). Invisible changes and delayed delivery still matter. | Check sender and resource receipts on real adapters. Include tab switches, frames, user takeover, authenticated fixture, redirects, uploads and streams. |
-| 24 | Partial. [Concurrent claim](CONTINUE.md), [host-only Note renewal](NOTE-APPROVAL.md). | Race two production clients and withdraw at every cut. Never admit an expired write. Trace the winner through the receiver. |
-| 25 | Historical fixture only. [Earlier comparison](Report.md). | Keep secrets outside the client. Test separation with disposable accounts and evidence that cancellation leaves no pending work. |
-| 26–27 | Partial. Actual Store backup and simulated receiver. Physical loss blocked. | Cut a disposable machine between reservation, receipt and durable write. Lost durability must not result in a fresh grant. |
-| 28 | Partial. [Handoff](HANDOFF.md) and [Python to JavaScript](READER.md) cover different boundaries. | Use two actual clients with one stable operation ID, an independent read revision, transport reconnects and old live callbacks. |
-| 29–30 | Measured with [saved browser layouts](VISIBILITY.md) and [small-region experiments](FIELD.md). | Match native semantic and visual routes on held-out apps with region and data-export accounting. |
-| 31–32 | Partial. [Typed caller](TRANSFER.md) and earlier [synthetic near misses](Report.md). | Collect task-directed and ambient speech denominators. Include actual input in flight. Count false stops and misses separately. |
-| 33–34 | Blocked on exact audio and duplex models, streaming client and authorized speech. | Pair the declared models with the same frozen turns, endpointing and output conditions. |
-| 35–36 | Not run. Real accounts, personal devices, release and owner-host scripting are outside this lab. | Keep separate from the research deliverable. Establish the actual target and authorization before any such work. |
-| 37–40 | Partial. Earlier Linux crash tests plus [ownership](OWNERSHIP.md), [wake](WAKE.md) and [conditional provider](PROVIDER.md). | Fail storage and revoke while the previous owner is still active. Preserve unknown outcomes, late evidence, budget and Stop. |
-| 41 | Blocked on distinct OS sessions. | Two disposable OS users must see only their own jobs, activations and approvals. |
-| 42–45 | Partial. [Qt draft, conflicts and callbacks](FIELD.md), [prompt profile](SAVE-PROMPTS.md), [exact draft matching](DRAFTS.md) and Linux advisory locking. | Exercise actual clipboard and plug-in routes, unresolved modal prompts, replacement and uncooperative writers with independent draft and disk reads. |
-| 46 | Blocked on a qualified Kate desktop. | Compare the old menu and toolbar on matching live drafts and user focus. |
-| 47–48 | Partial. [Two open drafts](STATUS-ee88617.md) and [chart artifacts](FIELD.md). | Requalify both native systems on the current service. Compare editable source with exported chart and preserve bystander drafts. |
-| 49 | Blocked on both native hosts. The older Linux thousand cannot substitute. | Run the frozen 1,000-trial exit on each native platform, preserve every refusal, failure, setup error and partial effect, and report per-family outcomes. |
-| 50–52 | Partial. [Reused rows](IDENTITY.md), event-loss cases and [outstanding prompts](SAVE-PROMPTS.md). | Lose an event, recycle a control and leave an actual overwrite dialog open. Forbid a completion claim from a return code. |
-| 53–56 | Partial. Earlier Linux catalogue lifecycle and [fixture studies](FIELD.md). No genuinely unseen application family. | Reserve new families with fresh images. Randomize cold, passive hints and learned-path conditions. Evaluate the original nine questions separately. |
-| 57 | Historical. Shortcut repair used 25 languages in one app. | Change app family and language together. Check the actual target before reusing a shortcut. |
-| 58–59 | Partial. [No-model paths](TRANSFER.md), [local inventory](../field/transfer/BASELINE.md), and saved controller runs. | Run the exact same planner alone and with helpers through each real harness. No unavailable path counts as a planner win. |
-| 60 | Partial. [Recognition](SEARCH-AND-QUESTIONS.md), [Stop](VOICE-STOP.md), [question ownership](BINDING.md) and [channel switching](CHANNELS.md). | Join onset timestamp, trusted owner and recognition final to the real browser receiver and interruption timeline. |
-| 61 | Partial. [Reserved pointing](POINTING-TRANSFER.md), [all four second readers](MODEL-CHECKS.md), [visit order](VISITS.md) and [historical model rescore](FIELD.md). No trained candidate scored here. | Score the registered chooser and pointer separately. Test omitted evidence, ambiguity and harmful guesses by task family. |
-| 62 | Partial. [288 recorded jobs](OUTCOMES.md) and [extra questions](STATUS-ANSWERS.md). | Have separate reviewers classify necessity before seeing success. Join to audible playback and include failed jobs and unavailable inference. |
+**51 partial, nine actually blocked, two not run, zero newly qualified across the full original claims.** The original items are broad. A row is newly qualified only if its whole claim was demonstrated. No additional whole-platform qualification is claimed. Partial includes limited or historical measurements. Actually blocked identifies a missing dependency for the requested test. Not run marks explicit exclusions.
+
+| ID | Original request | Status | Evidence and next check |
+|---|---|---|---|
+| 1 | Re-check the target right before acting | partial | [REPORT-FLOW](REPORT-FLOW.md) · 44 expected fixture outcomes. Repeat the last check on each shipping adapter. |
+| 2 | Late approval, Stop, one request once, dead buttons | partial | [REPORT-FLOW](REPORT-FLOW.md) · Race simultaneous production approvals through the receiver and revoke before release. |
+| 3 | Names disagree, file changed by another program | partial | [DRAFTS](DRAFTS.md) · Check changed contents under native file coordination. |
+| 4 | Whole job with all winners | partial | [REPORT-FLOW](REPORT-FLOW.md) · Join the two shipping libraries to native tabs and the guarded browser. |
+| 5 | Two similar windows, one covered | partial | [SAME-WINDOW](SAME-WINDOW.md) · Two browser tabs share one frame. Exercise overlapping native windows. |
+| 6 | No focus or pointer change, even for a moment | partial | [SAME-WINDOW](SAME-WINDOW.md) · All 155 correct previews moved field focus. Require continuous pointer and focus telemetry. |
+| 7 | Person starts using the mouse or keyboard mid-action | partial | [SAME-WINDOW](SAME-WINDOW.md) · Four transfers missed without notifications. Supply a real takeover source. |
+| 8 | Permission taken away mid-task | actually blocked | [IDENTITY](IDENTITY.md) · A disposable permissioned desktop is needed to revoke access during dispatch. |
+| 9 | Cut-off or incomplete window reading | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · First view gave 27 wrong deliveries. Test incomplete native lists. |
+| 10 | A/B/C on a test app | partial | [FIRST-VISIT](FIRST-VISIT.md) · Frozen fixture comparison only. Reserve an unseen family before changing the policy. |
+| 11 | A/B/C on a real Mac app | partial | [Map](Map.md) · Retest TextEdit on fresh Mac profiles with current service. |
+| 12 | 10 to 15 everyday apps: can targets be found? | partial | [MAP-COST](MAP-COST.md) · Retain all failed targets and remeasure each corrected command. |
+| 13 | Relaunch, new version, moved command | partial | [FIRST-VISIT](FIRST-VISIT.md) · 38/60 changed-layout goals via hints. Verify updates and relaunch on installed apps. |
+| 14 | Finding a closed app that can do the job | partial | [CATALOGUE](CATALOGUE.md) · Test ties and changed providers in an isolated installed catalogue. |
+| 15 | Electron apps: default against the accessibility switch | partial | [IDENTITY](IDENTITY.md) · Repeat both renderer exposure modes on native Electron builds. |
+| 16 | Map on, replay off | partial | [FIRST-VISIT](FIRST-VISIT.md) · Isolate recipe value from hint value on new families. |
+| 17 | Idle cost: processor, memory, stored size | partial | [CATALOGUE](CATALOGUE.md) · Measure idle wakeups and persistent index size on target machines. |
+| 18 | Other drivers on the same faults | partial | [Rivals](Rivals.md) · Pair exact rival builds and independent receipt counts on one workload. |
+| 19 | Small Mac with 8 GB | actually blocked | [MAP-COST](MAP-COST.md) · An 8 GB physical Mac is required for the memory claim. |
+| 20 | Exact button while the page changes | partial | [SAME-WINDOW](SAME-WINDOW.md) · Six stale ID matches persisted. Verify a provider-owned release operation. |
+| 21 | Person takes over: input stops, agent cannot look | partial | [SAME-WINDOW](SAME-WINDOW.md) · A supplied epoch caught brief handoffs. Require actual loss of observation access. |
+| 22 | Waiting time runs out, wrong account, old "Done", old picture | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · One post-check stale answer. Exercise expiry and account changes in isolated clients. |
+| 23 | Browser on Windows | partial | [REPORT-FLOW](REPORT-FLOW.md) · Repeat timed browser changes on Windows. |
+| 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | partial | [NOTE-APPROVAL](NOTE-APPROVAL.md) · Join the lab claim and per-write checks to the owning libraries. |
+| 25 | Saved logins: wrong site, cancel leaves nothing, secret never in logs | partial | [Report](Report.md) · Disposable accounts and an authorized provider are needed to test cleanup. |
+| 26 | Lost answer, late arrival, process killed before or after | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Repeat late replies through an actual conditional destination. |
+| 27 | Sudden power loss | actually blocked | [WAKE](WAKE.md) · Power interruption requires a disposable host and independent durable witness. |
+| 28 | Handing one task between two controllers | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 172 paired reads. Repeat through real reconnecting harnesses. |
+| 29 | Layout against picture check | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · Measure conflicting labels and image evidence on new apps. |
+| 30 | Real text reading or a vision model on unknown screens | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · OCR errors survived high confidence. Reserve new real layouts. |
+| 31 | Command rules on typed sentences | partial | [ORDER-AND-VISITS](ORDER-AND-VISITS.md) · Broader prompts exposed 22 wrong proposals. Obtain independent fresh language. |
+| 32 | Spoken stop while the computer types | partial | [STREAMING-STOP](STREAMING-STOP.md) · 144 false pauses. Live duplex timing requires authorized audio. |
+| 33 | LFM3-Audio | actually blocked | [TRANSFER](TRANSFER.md) · Missing exact audio model and local runtime. |
+| 34 | LFM3-Omni and other full-duplex models | actually blocked | [TRANSFER](TRANSFER.md) · Missing exact duplex model, streaming harness and authorized clips. |
+| 35 | iPhone, real accounts, signed release | not run | [Coverage](Coverage.md) · Personal devices, account use and release excluded. |
+| 36 | TextEdit scripting on the owner's Mac | not run | [Coverage](Coverage.md) · Owner-host automation excluded. |
+| 37 | Kill at every stage, then recover without doing it twice | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 336 scheduled process interruptions. Repeat across an actual VM. |
+| 38 | Allow a finished action again, settle a held one, several writes per task | partial | [NOTE-RECOVERY](NOTE-RECOVERY.md) · Check explicit repeat after a settled operation in the shipping service. |
+| 39 | Stop while the driver waits, and after a restart | partial | [REPORT-FLOW](REPORT-FLOW.md) · Measure a real receiver already holding the action at Stop. |
+| 40 | Full disk, and other storage faults | partial | [RECOVERY](RECOVERY.md) · Require disposable storage with independently observable durability. |
+| 41 | Separate system logins for each user | actually blocked | [OWNERSHIP](OWNERSHIP.md) · Two isolated OS users and an enrolled worker per user are needed. |
+| 42 | One safe save route | partial | [FIELD](FIELD.md) · Repeat current contract against a real open draft and external writer. |
+| 43 | More apps and editors | partial | [DRAFTS](DRAFTS.md) · Compare independent live and disk evidence across native editors. |
+| 44 | Clipboard, plug-in callbacks, dialog that blocks the save | partial | [EDITOR](EDITOR.md) · Qt offscreen only. Require an isolated system clipboard and a real extension. |
+| 45 | Lock the file against other programs | partial | [REPORT-FLOW](REPORT-FLOW.md) · Advisory locks require cooperation. Measure native contention separately. |
+| 46 | Kate: old menu against toolbar | actually blocked | [FIELD](FIELD.md) · A disposable Kate session with both menu and toolbar paths is needed. |
+| 47 | Two-draft test on Mac and Windows, no screen capture | partial | [DRAFTS](DRAFTS.md) · Run current two-draft contract on Windows and Mac. |
+| 48 | Chart export on Mac and Windows | actually blocked | [FIELD](FIELD.md) · Matched native chart applications and artifact readers are missing. |
+| 49 | The 1,000 trials on Mac and Windows | actually blocked | [STATUS-ee88617](STATUS-ee88617.md) · Native Mac and Windows machines are required for the 1,000 trials per platform. |
+| 50 | Rows that are reused while scrolling | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · Recycled controls need a native virtualized list with authoritative IDs. |
+| 51 | Lost events from the app | partial | [SAME-WINDOW](SAME-WINDOW.md) · Dropped events changed four decisions. Establish real subscription gap detection. |
+| 52 | Overwrite prompts left unresolved | partial | [EDITOR](EDITOR.md) · Exercise an actual editor with unresolved prompts through process replacement. |
+| 53 | Follow app installs, updates and removals | partial | [CATALOGUE](CATALOGUE.md) · 512 entries gave 164/216 exact notification-only sets. Validate actual install lifecycle. |
+| 54 | Track process, window, document and focus separately | partial | [SAME-WINDOW](SAME-WINDOW.md) · Track separate application, frame, tab, document and focus generations on native systems. |
+| 55 | First meeting with a new app, three-arm protocol | partial | [FIRST-VISIT](FIRST-VISIT.md) · Three-arm fixtures need independently reserved, genuinely unseen programs. |
+| 56 | The nine open questions, each on real apps it hasn't seen | partial | [FIRST-VISIT](FIRST-VISIT.md) · Run all nine questions on those reserved programs. |
+| 57 | Shortcut repair on new languages | partial | [LOCALIZED-CONTROLS](LOCALIZED-CONTROLS.md) · Change language and application family simultaneously. |
+| 58 | Same planner alone and with helpers | partial | [HELPERS](HELPERS.md) · No matching initial wording across 96 archived pairs. Require the same planner and wording. |
+| 59 | Hosted, local and mixed models through their real clients | partial | [TRANSFER](TRANSFER.md) · Exact local assets and authorized endpoints are absent. No paid calls. |
+| 60 | Speech: negation, half-heard text, stop, handover | partial | [SPOKEN-APPROVAL](SPOKEN-APPROVAL.md) · 232 synthetic jobs. Need enrolled live speakers and interruption timing. |
+| 61 | Small chooser and pointer models | partial | [POINTING-TRANSFER](POINTING-TRANSFER.md) · Require eligible frozen model outputs. Training excluded. |
+| 62 | Interruption score: needless questions per finished task | partial | [PREVIEW-BENCH](PREVIEW-BENCH.md) · Separate excess questions from completion. Independent human labels and playback are missing. |
 
 ## Acceptance practice
 

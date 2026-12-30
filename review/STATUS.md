@@ -10,6 +10,7 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 | Decision | What the new receipts establish |
 |---|---|
+| Preserve intervening edits | [Qt draft and clipboard jobs](EDITOR.md) exposed six losses when restoring unconditionally. Count transient clipboard changes even when final contents match. |
 | Check tab history and record identity separately | [Same-window results](SAME-WINDOW.md) show 78 unwanted jobs across 448 decisions. A second 112-job comparison exposed four missed transfers. |
 | Treat spoken consent as a proposal | [232 fresh worker jobs](SPOKEN-APPROVAL.md) exposed seven unwanted jobs on one reply and one further error after a named second confirmation. All eight jobs correctly delivered the wrong intent. The structured host control required additional scripted input. |
 | Recheck a status answer when releasing it | [Two Node clients and a replacement reader](OBSERVED-STATUS.md) recorded 172 observation pairs. A last read caught 66 intervening changes. One later change still passed. Label answers by the observation they describe. |
