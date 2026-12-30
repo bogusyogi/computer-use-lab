@@ -1,0 +1,1 @@
+{"archive": 10, "both_unconfirmed": 0, "clipboard_loss": 0, "correct": 10, "crashes": 2, "cursor_changed": 0, "dialog_ok": 10, "disk_only": 2, "done": 6, "duplicate": 0, "expected_done": 6, "false_done": 0, "focus_moves": 2, "including_clipboard": 10, "n": 10, "peer": 10, "prompts": 2, "reads": 8, "temporary": 0, "write_disk": 8, "write_draft": 6}

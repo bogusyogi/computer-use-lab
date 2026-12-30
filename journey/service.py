@@ -75,6 +75,21 @@ def alive(pid):
     except OSError:return True
 def stop_epoch(c):
     return c.execute('select stop_epoch from voice_input where one=1').fetchone()[0]
+def cancel_message(c,job):
+    steps=dict(c.execute('select name,state from steps where job=?',(job,)))
+    message='Cancelled.'
+    if steps.get('save')=='proven':
+        message='Cancelled. The archive and note were already completed.'
+    elif steps.get('save')=='prompt':
+        message='Cancelled. The archive was verified. A save prompt may still need attention.'
+    elif steps.get('save') in ('sent','unknown','partial'):
+        message='Cancelled. Archive was completed. Check whether the note was saved.'
+    elif steps.get('archive')=='proven':
+        message='Cancelled. Archive was already completed.'
+    elif steps.get('archive') in ('sent','unknown'):
+        message='Cancelled. Check whether Archive was completed.'
+    return message
+
 def say(c,job,text):c.execute("update speech set state='stopped' where job=? and state='playing'",(job,));c.execute("insert into speech(job,text,state) values(?,?,'playing')",(job,text))
 class Service:
     def __init__(s,db):
@@ -231,18 +246,7 @@ class Service:
             c.execute("update yes set state='void' where job=? and state='given'",(j['id'],))
             c.execute("update note_review set state='void' where job=? and state in ('given','offered')",(j['id'],))
             effect_release.stop(c,j['id'])
-            steps=dict(c.execute('select name,state from steps where job=?',(j['id'],)))
-            message='Cancelled.'
-            if steps.get('save')=='proven':
-                message='Cancelled. The archive and note were already completed.'
-            elif steps.get('save')=='prompt':
-                message='Cancelled. The archive was verified. A save prompt may still need attention.'
-            elif steps.get('save') in ('sent','unknown','partial'):
-                message='Cancelled. Archive was completed. Check whether the note was saved.'
-            elif steps.get('archive')=='proven':
-                message='Cancelled. Archive was already completed.'
-            elif steps.get('archive') in ('sent','unknown'):
-                message='Cancelled. Check whether Archive was completed.'
+            message=cancel_message(c,j['id'])
             say(c,j['id'],message)
         return dict(ok=True,**s.report(c,j['id']))
     def do_hush(s,c,m):
@@ -336,7 +340,17 @@ class Worker:
                 say(c,s.id,speech)
             c.execute('update jobs set pid=0,state=?,why=?'+''.join(f',{x}=?' for x in k)+' where id=?',(state,why,*k.values(),s.id))
     def step(s,name,state,note=''):
-        with Tx(s.c) as c:s.own(c);c.execute('insert into steps values(?,?,?,?,?) on conflict(job,name) do update set state=excluded.state,note=excluded.note',(s.id,name,state,note,time.time()))
+        with Tx(s.c) as c:
+            job=s.own(c)
+            cancelled=job['state']=='cancelled'
+            prior=cancel_message(c,s.id) if cancelled else None
+            c.execute('insert into steps values(?,?,?,?,?) on conflict(job,name) do update set state=excluded.state,note=excluded.note',(s.id,name,state,note,time.time()))
+            if cancelled:
+                current=cancel_message(c,s.id)
+                if current!=prior:
+                    # Refresh an outstanding reply only. Hush and voice Stop remain silent.
+                    c.execute("update speech set text=? where job=? and state='playing' and text=?",
+                              (current,s.id,prior))
     def got(s,name):
         if s.weak:return None # the control: it forgets what was sent
         r=s.c.execute('select state from steps where job=? and name=?',(s.id,name)).fetchone();return r and r['state']
