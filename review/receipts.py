@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 def checks():
+    yield "spoken","polarity.tsv","polarity_score.py"
     yield 'spoken','contrast.tsv','grade_contrast.py'
     yield 'reportflow',None,'check_portable.py','portable_after.jsonl'
     for arm in ('before','after'):

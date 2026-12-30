@@ -1,0 +1,29 @@
+set policy clear switched noncommands wrong shared_keys clear_at_risk
+prior base 36 34 92 2 0 0
+false awb 7 noise no the other one
+false kal 7 noise no the other one
+prior expanded 36 34 92 0 0 0
+prior both 36 33 92 0 0 0
+additional base 48 45 144 16 2 11
+false awb 14 noise no the other preview
+false awb 16 noise i mean the second one
+false awb 17 noise no the other one
+false awb 19 noise i meant the second one
+false awb 19 overlap i meant the second one
+false kal 13 noise no the other result
+false kal 14 noise no the other preview
+false kal 16 noise i mean the second one
+false kal 16 overlap no the second one
+false rms 16 noise i meant the second one
+false rms 16 overlap i meant the second one
+false rms 19 overlap i meant the second one please
+false slt 16 clean i meant the second one
+false slt 19 clean i meant the second one
+false slt 19 noise i meant the second one please
+false slt 19 overlap i meant the second one
+additional expanded 48 44 144 1 0 0
+false slt 19 overlap i meant the second one
+additional both 48 44 144 1 0 0
+false slt 19 overlap ('i meant the second one', 'i meant the second one')
+before staged outcomes verified 6
+after staged outcomes verified 6

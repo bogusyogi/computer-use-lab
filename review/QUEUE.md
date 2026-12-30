@@ -4,6 +4,7 @@ This file records the next executable checks separately from the [62 qualificati
 
 | State | Work | Exit evidence |
 |---|---|---|
+| Measured | 31. Negation and preview staging | [320 paired recordings and six browser cases](VOICE-CONTRAST.md). Both grammars agreed on one false proposal. Separate speakers and independently authored language remain open. |
 | Measured | 31. Competing speech and incomplete corrections | [544 offline Chromium outcomes](VOICE-CONTRAST.md). Two wrong switches remain under the exploratory filter. |
 | Measured | 4, 26, 37. Join the receiver process cuts to the offline Chromium job with a missing reply | [Six complete, two Archive-only, eight without effects](JOINED-CUTS.md) |
 | Measured | 2, 24, 39. Check four concurrent approvals, replay, withdrawal or cancellation timing and sibling state | One admission per job, no duplicate Archive, no note without a recorded Archive, explicit counts for events never reached |

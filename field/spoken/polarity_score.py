@@ -30,3 +30,9 @@ for (bucket,policy),rows in groups.items():
     for key,_,accepted,v,i,c in no:
         if accepted:
             print('false',v,i,c,key)
+for phase in ['before','after']:
+    actual=list(map(json.loads,(HERE/f'stage_{phase}.jsonl').read_text().splitlines()))
+    assert actual==[['unchanged','Gold',False],['replacement','Blue',False],
+       ['away_back','Blue',False],['selection','Red',False],
+       ['dismiss','Blue',phase=='before'],['relabel','Gold' if phase=='before' else 'Blue',False]]
+    print(phase,'staged outcomes verified',len(actual))

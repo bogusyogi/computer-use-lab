@@ -46,3 +46,33 @@ The repair filter passed all 32 clean trials. With noise, “do not open the oth
 [AWB audio receipts](../field/spoken/contrast-awb.jsonl) · [KAL](../field/spoken/contrast-kal.jsonl) · [RMS](../field/spoken/contrast-rms.jsonl) · [SLT](../field/spoken/contrast-slt.jsonl)
 
 [AWB browser receipts](../field/spoken/page-awb.jsonl) · [KAL](../field/spoken/page-kal.jsonl) · [RMS](../field/spoken/page-rms.jsonl) · [SLT](../field/spoken/page-slt.jsonl)
+
+## Follow-up on negation
+
+[Paired audio](../field/spoken/polarity.py) · [Scorer](../field/spoken/polarity_score.py) · [False proposals and counts](../field/spoken/polarity.tsv) · [Staging fixture](../field/spoken/staged_pair.py)
+
+Compare the same repair rule after two grammars, then require exact agreement between them. Both use a warm decoder per voice in fixed order. Earlier cold timings and decisions are separate. All 128 original waveform digests must match. Twelve additional authored phrases contribute 192 more recordings. They informed the expanded grammar, so this is a diagnostic. Each row is voice, phrase index, condition, PCM digest, original transcript and expanded transcript. The scorer's switched column counts proposals. No acoustic proposal in this follow-up was sent to a page. Shared keys are transcripts or pairs with both positive and negative labels, including empty transcripts. A deterministic policy operating on that key alone must lose every positive in that group if it requires zero false proposals.
+
+For independent UI evidence, a separate offline Chromium document stages the alternate preview without changing selection. The [first run](../field/spoken/stage_before.jsonl) left an ignored offer visible and opened Gold via a button relabelled Green. The [second run](../field/spoken/stage_after.jsonl) explicitly dismissed the offer and checked button text again. All six final cases matched. Only an unchanged explicit click switched the selection. Target replacement, a round trip to another target, selection change, dismissal and a changed label preserved the current selection. This tests the fixture's own revision and text checks. It cannot establish arbitrary page semantics or real human confirmation rates.
+
+From field/spoken with the same dependencies, run the following. The final command also works from the extracted archive.
+
+```sh
+for v in awb kal rms slt; do python3 -B polarity.py "$v" >"polarity-$v.jsonl" & done
+wait
+python3 -B staged_pair.py >stage_after.jsonl
+python3 -S -B polarity_score.py
+```
+
+| Recordings | Grammar | Correct proposals | False proposals |
+|---|---|---:|---:|
+| Original | Base | 34/36 | 2/92 |
+| Original | Expanded | 34/36 | 0/92 |
+| Original | Both | 33/36 | 0/92 |
+| Additional | Base | 45/48 | 16/144 |
+| Additional | Expanded | 44/48 | 1/144 |
+| Additional | Both | 44/48 | 1/144 |
+
+Both original noisy negatives decoded verbatim under the expanded grammar. On the additional set the base transcripts had two conflicting keys covering 11 clear corrections. The expanded transcripts had no collisions within that set, but both decoders turned “I said the second one yesterday” into “I meant the second one” under overlapping speech in SLT. Keep alternatives staged. Requiring both grammars sacrificed a valid correction without removing the last error. For a new generalization claim, reserve speaker-authored corrections and independent competing speech before tuning again.
+
+Raw paired decodes for [AWB](../field/spoken/polarity-awb.jsonl), [KAL](../field/spoken/polarity-kal.jsonl), [RMS](../field/spoken/polarity-rms.jsonl) and [SLT](../field/spoken/polarity-slt.jsonl).
