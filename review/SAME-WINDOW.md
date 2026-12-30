@@ -55,3 +55,21 @@ python3 -B "$d/joined.py" fresh-tabs/rechecks
 ~~~
 
 Use fresh-tabs for each receipt path in the first block to score regenerated data. Keep the source scripts under field/access.
+
+## What if the record changes after the read?
+
+[Experiment](../field/access/keycheck.py) · [54 local receipts](../field/access/keycheck.jsonl)
+
+Requiring the current DOM key, label and enabled state alongside the accessibility reading retained all 12 valid recorded candidates and held the other 30, including six stale IDs. This retrospective check uses known cases. The two observations were taken at different times.
+
+A new headless Chromium experiment changed a fictional record before or after the caller read it. Each of three policies had six permitted and twelve disallowed previews. All delivered the six permitted previews. A snapshot alone delivered nine unwanted previews. Checking the current key, name and enabled state inside the receiver reduced that to six. Matching the original revision and ownership as well delivered zero unwanted previews. All 54 final field checks found the editor focused.
+
+The app itself supplied the revision and ownership counter and compared them in the same synchronous operation as recording the preview. This is a cooperating provider contract. A generic external click cannot assume it. The controls deliberately reuse the same ID across a replacement, a round trip and a handoff.
+
+The initial harness failed its isolation assertion because replacing markup retained JavaScript state. Its results are excluded. Each scored case navigates to a fresh document before loading markup. Reproduce from the lab root with the same Chromium environment as above.
+
+~~~sh
+python3 -B field/access/keycheck.py --check
+python3 -B field/access/keycheck.py > fresh-keys.jsonl
+cmp fresh-keys.jsonl field/access/keycheck.jsonl
+~~~
