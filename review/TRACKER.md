@@ -55,8 +55,8 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 35 | iPhone, real accounts, signed release | not run | [Coverage](Coverage.md) · Personal devices, account use and release excluded. |
 | 36 | TextEdit scripting on the owner's Mac | not run | [Coverage](Coverage.md) · Owner-host automation excluded. |
 | 37 | Kill at every stage, then recover without doing it twice | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Three receiver cuts reopened with 0, 0 and 1 records. Require VM restore with a live old generation. |
-| 38 | Allow a finished action again, settle a held one, several writes per task | partial | [NOTE-RECOVERY](NOTE-RECOVERY.md) · Check explicit repeat after a settled operation in the shipping service. |
-| 39 | Stop while the driver waits, and after a restart | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Queued and pending transactions differed in four local schedules. Require the actual destination to acknowledge Stop and isolate jobs. |
+| 38 | Allow a finished action again, settle a held one, several writes per task | partial | [NOTE-RECOVERY](NOTE-RECOVERY.md) · [Six local schedules](JOINED-RESTORE.md) distinguished repeat and replay. Require actual repeat authorization in the shipping service. |
+| 39 | Stop while the driver waits, and after a restart | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Two job roles isolated locally. Verify durable generations, receiver acknowledgment and recovery in the shipping service. |
 | 40 | Full disk, and other storage faults | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 12 SQLite page limits preserved earlier entries. Require disposable filesystem exhaustion and external durability evidence. |
 | 41 | Separate system logins for each user | actually blocked | [OWNERSHIP](OWNERSHIP.md) · Two isolated OS users and an enrolled worker per user are needed. |
 | 42 | One safe save route | partial | [FIELD](FIELD.md) · Repeat current contract against a real open draft and external writer. |

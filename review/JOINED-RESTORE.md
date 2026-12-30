@@ -106,3 +106,22 @@ Run `python3 -B field/reportflow/stop_order.py > fresh-stop.jsonl` and compare [
 | Same database with receiver check | Refused | Stop initially busy, original committed first | Refused 2/2 |
 
 Immediately freeze new work locally. Show **Stop requested, one operation unresolved** until the destination can order Stop against the outstanding operation. On busy, retain the local freeze, reconcile the outstanding effect, commit the destination fence and confirm its scope. Reopening a client cannot clear it. A refusal and a uniqueness conflict both produce false in this fixture. Production receipts must distinguish those reasons. The experiment uses a single job per database and one sticky stop flag. Multiple jobs require an explicit job and generation on every check. This is a storage ordering result. It gives no timing guarantee for speech, an OS input queue or an external service.
+
+## Two notebooks, a restart and a deliberate resume
+
+A single active flag admitted a delayed note in **2/2** races after resume. Requiring the job's current generation admitted **0/2**. In both arms the new note and the other job's note appeared once each in both races. Each race released four callers together, including a duplicate of the new note. Both jobs took a turn as the stopped job. The race starts after resume and the two roles share one fixture family. These are counterexamples to the flag policy, not population estimates.
+
+[Restart receipts](../field/reportflow/job_stop.jsonl) cover both jobs across ordinary Stop and receiver exits on either side of commit. Each of 78 commands ran in a fresh Python process. Precommit exits left 2/2 jobs active. Postcommit exits left 2/2 stopped despite the missing answer. After reconciliation, all six schedules held the queued write, accepted an explicit resume, rejected the old resume, Stop and append, retained the settled operation once and accepted a distinct repeat. All 12 peer appends succeeded. Another job claiming the original operation received a conflict in 6/6. The fixed note model identifies one note by operation. A real provider must also bind object, payload, recipient and allowance, and independently authorize repeats.
+
+[Recovery receipts](../field/reportflow/stop_recover.jsonl) pair an outstanding delivery with a quiet control under three cuts. The supervisor first commits requested in its own database. The receiver gets no request, exits before commit or exits after commit. The first two allowed an outstanding note before recovery. The supervisor reopened its record, settled Stop at the destination and read back the notes. It reported two stops with a prior effect and four empty stops. All six later writes were held. Reissuing Stop for the same job generation is idempotent here. An ambiguous append must still be reconciled separately.
+
+[Four race logs](../field/reportflow/resume_race.jsonl) include actual commit outcomes for each caller. The duplicate winner can vary. Run from the root with Python 3 and SQLite.
+
+```sh
+d=field/reportflow
+python3 -B "$d/job_stop.py" > fresh-job-stop.jsonl
+python3 -B "$d/resume_race.py" > fresh-resume-race.jsonl
+python3 -B "$d/stop_recover.py" > fresh-stop-recover.jsonl
+```
+
+This fixture assumes a single authority for resume and a trusted destination whose ledger survives restarts. The supervisor reopens connections in one process. No network partition, whole-machine rollback, live voice interruption or production integration was measured.

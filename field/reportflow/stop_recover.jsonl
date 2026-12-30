@@ -1,0 +1,6 @@
+{"cut": "offline", "queued": false, "outcome": "none", "stop": "ok", "log": [], "state": "stopped empty"}
+{"cut": "offline", "queued": true, "outcome": "ok", "stop": "ok", "log": [["outstanding"]], "state": "stopped with effect"}
+{"cut": "before", "queued": false, "outcome": "none", "stop": "ok", "log": [], "state": "stopped empty"}
+{"cut": "before", "queued": true, "outcome": "ok", "stop": "ok", "log": [["outstanding"]], "state": "stopped with effect"}
+{"cut": "after", "queued": false, "outcome": "none", "stop": "already stopped", "log": [], "state": "stopped empty"}
+{"cut": "after", "queued": true, "outcome": "held", "stop": "already stopped", "log": [], "state": "stopped empty"}

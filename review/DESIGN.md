@@ -193,6 +193,8 @@ The [joined experiment](WAKE.md) used 12 controlled schedules, six with one effe
 
 **Distinguish requested from confirmed Stop.** Freeze the caller immediately. A [receiver transaction](JOINED-RESTORE.md) already holding the write lock finished before Stop could commit. Show the unresolved operation until reconciliation. Require the receiver to durably reject older job generations before promising cancellation.
 
+Persist Stop requested before contacting the receiver. On restart settle that request before dispatch. Report effects that already landed. Resume advances the job generation exactly once and retains the operation history. In [two notebook races](JOINED-RESTORE.md) a plain active flag admitted both late writes. Checking the generation inside the destination transaction rejected both and let the other notebook continue.
+
 A second spoken yes can repeat the first recognition error. In [a two-client trial](SPOKEN-APPROVAL.md), the recognizer dropped the negation from a named refusal and both intended mechanisms carried out an unwanted job. Use an independently authenticated confirmation surface for consequential changes. Keep the recognition final a proposal until then.
 
 The microphone, speech recognizer, language model and dispatcher run on different timelines. On speech onset, bind a recording to the trusted client, job, active question, surface, focused object list, current Stop count and deadline. Retain that tag through recognition. A final arriving after a switch must use its original tag. Drop a superseded reply and obtain a new turn. A partial transcript can prefetch permitted observations. It cannot authorize a write.
