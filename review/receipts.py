@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 def checks():
+    yield 'reportflow',None,'check_portable.py','portable_after.jsonl'
     for arm in ('before','after'):
         yield 'editor',f'post_{arm}.json','post_score.py',f'post_{arm}.jsonl',f'../reportflow/post_{arm}.jsonl'
     yield 'panels',None,'check_post.py','post_status.jsonl'

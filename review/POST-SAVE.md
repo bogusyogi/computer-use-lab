@@ -47,3 +47,18 @@ The run needs Node with permission support and Python jsonschema. The receipt ch
 In Qt, the two stable and two reordered drafts completed. The eight remaining jobs held for both starting positions after a disk change, plug-in edit, tab removal or newly visible overwrite question. The editor counted 28 inspections. Each completion took one inspection. Each hold took one plus two resume checks. The original caller never asked for a second append. The observer checked exact file and live contents against the external changes and verified the peer tab, sibling file and clipboard. A modal can still move focus. The worker does not dismiss it.
 
 The suite initially passed 38 of 40 programs. Two stored outputs differed only in the number of evidence reads on the verified and durable-proof controls. Each now requires one read before proof. Comparing every other field and rerunning the two comparisons passed. The separate recovery test now asserts both the initial extra read and zero further reads after durable proof. Its changed assertion passed, as did the saved prompt checks. These outcomes do not measure a native editor or a noncooperating external application.
+
+## Generic file confirmation on Linux
+
+[Before](../field/reportflow/portable_before.jsonl) · [After](../field/reportflow/portable_after.jsonl) · [Baseline source](https://github.com/bogusyogi/computer-use-lab/tree/b61f87c41b4fd880ae02ff78017e8bb9dde1b7ac)
+
+The generic adapter previously accepted seven unsupported outcomes. A malformed multiline reference also changed the file before failing. The revised adapter verified five supported cases, refused four invalid or stale inputs without writing and withheld confirmation after four later changes, including replacement with identical bytes. All 13 matched the expected decision.
+
+This exercise selected Document directly on Linux. The normal Linux route uses a separate lock. Identity and expected bytes live in the current instance. A fresh instance lacks that proof. External edits can still race the write. Mac and Windows filesystem behavior and live drafts remain unmeasured by this test.
+
+Run from the repository root on Linux.
+
+```sh
+python3 -B field/reportflow/portable_file.py >fresh-portable.jsonl
+python3 -S -B field/reportflow/check_portable.py fresh-portable.jsonl
+```

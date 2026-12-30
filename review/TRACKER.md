@@ -59,7 +59,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 39 | Stop while the driver waits, and after a restart | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Two job roles isolated locally. Verify durable generations, receiver acknowledgment and recovery in the shipping service. |
 | 40 | Full disk, and other storage faults | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 12 SQLite limits and eight Linux I/O errors preserved earlier entries. Require disposable filesystem exhaustion and external durability evidence. |
 | 41 | Separate system logins for each user | actually blocked | [OWNERSHIP](OWNERSHIP.md) · Two isolated OS users and an enrolled worker per user are needed. |
-| 42 | One safe save route | partial | [FIELD](FIELD.md) · Repeat [initial verification](POST-SAVE.md) against a real open draft and external writer. |
+| 42 | One safe save route | partial | [FIELD](FIELD.md) · Generic files matched 13/13 decisions on Linux. Repeat [initial verification](POST-SAVE.md) against a real open draft and external writer. |
 | 43 | More apps and editors | partial | [DRAFTS](DRAFTS.md) · Compare independent live and disk evidence across native editors. |
 | 44 | Clipboard, plug-in callbacks, dialog that blocks the save | partial | [EDITOR](EDITOR.md) · Qt offscreen only. Require an isolated system clipboard and a real extension. |
 | 45 | Lock the file against other programs | partial | [REPORT-FLOW](REPORT-FLOW.md) · Advisory locks require cooperation. Measure native contention separately. |
