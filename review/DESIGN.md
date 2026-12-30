@@ -108,6 +108,8 @@ Keep a hint when its measured setup plus expected verification, repair, invalida
 
 ## 6. Choose semantic evidence or vision
 
+**Separate ambiguity from reachability.** In [paired replies](VIRTUAL-LISTS.md), skipping clarification when one candidate was covered lost all four reachable previews. Ask about both identities. Report questions that led to blocked work separately from redundant questions.
+
 Use structured application state or a typed API when it covers the requested effect. Otherwise query native accessibility or browser semantics. Use a visual region only for an identified gap. A general shell can change much more than a typed operation. Grant it only as a separately scoped tool.
 
 | Evidence state | Example | Response |
@@ -133,6 +135,8 @@ Start with capture off. A configured app-specific region grant can reduce repeat
 When a mixed layout exposed only one of two matching controls, the role route guessed on all 18 such layouts. Adding OCR reduced that error but left ten of those guesses and one more in another duplicate group. These are browser fixture observations. They cannot estimate the pixel-free fraction of macOS AX, Windows UIA or a person's actual workload. Measure it by task family including failed jobs, explicitly granted capture area and visual data sent remotely.
 
 ## 7. Treat a press and a delivery separately
+
+**Check continuity independently.** The [browser active-tab sample](SAME-WINDOW.md) missed one of sixteen immediate returns even with a 10 ms delay. A matching final tab cannot renew a foreground grant after a gap.
 
 For a foreground-only job, bind an uninterrupted grant. In [112 additional previews](SAME-WINDOW.md), paired page and system reads missed four temporary takeovers when notices disappeared. Require a supervisor that can attest continuity or pause and reacquire permission. A successful preview moved focus in every positive case here. Never advertise this press as background-safe.
 
@@ -172,6 +176,8 @@ The lab checks [expiry at each admission](NOTE-APPROVAL.md). This is a design ch
 
 ## 9. Keep authority outside restore
 
+**Reconcile against the destination.** [Eight jobs](JOINED-RESTORE.md) each issued one Archive request. Refresh only a known disposable display after matching the ledger by operation and object. With no such proof, show the recorded effect and unresolved work separately. Preserve uncertainty after a storage error until a fresh read settles it.
+
 Use a trusted host for approvals, operation identity, budgets, client enrollment, durable evidence and the stop control. Treat the planner runtime and target computer as separate replaceable components. For unattended work a dedicated target with a limited account is preferable when it can reach the authorized data. A personal desktop needs live consent for disruptive routes. Never clone the user's profile into an agent image.
 
 - On the host, enforce decisions independently of the planner. Keep provider credentials in a host broker, give each instance its own revocable identity and grant narrow operations. Do not pass secrets or ambient permissions to a model.
@@ -184,6 +190,8 @@ Use a trusted host for approvals, operation identity, budgets, client enrollment
 The [joined experiment](WAKE.md) used 12 controlled schedules, six with one effect and six with none. In the earlier evidence check, both valid replacements were admitted and 34 changed observations were held. These trials did not restore a live VM, exercise policy isolation or cut physical power. They are evidence for where to put the decision. A real guest and an external receiver remain mandatory for a VM claim.
 
 ## 10. Let voice interrupt without changing the wrong job
+
+**Distinguish requested from confirmed Stop.** Freeze the caller immediately. A [receiver transaction](JOINED-RESTORE.md) already holding the write lock finished before Stop could commit. Show the unresolved operation until reconciliation. Require the receiver to durably reject older job generations before promising cancellation.
 
 A second spoken yes can repeat the first recognition error. In [a two-client trial](SPOKEN-APPROVAL.md), the recognizer dropped the negation from a named refusal and both intended mechanisms carried out an unwanted job. Use an independently authenticated confirmation surface for consequential changes. Keep the recognition final a proposal until then.
 

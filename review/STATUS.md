@@ -6,6 +6,12 @@
 
 The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compare` at `ee88617`. The earlier rival and map studies were checked at `a69f9b3` and `cbf735d`. The benchmark ZIP was one comparator. This is the computer-use lane only. No release, production integration or CI run is implied.
 
+## Latest offline findings
+
+[Receiver ordering and restore](JOINED-RESTORE.md) shows when Stop can be acknowledged and why one of eight jobs held after Archive. [Browser timing](SAME-WINDOW.md) found missed switches at both polling delays. [Paired replies](VIRTUAL-LISTS.md) show that four questions followed by holds could not be removed by checking access without also losing valid work.
+
+The [register](TRACKER.md) retains 51 partial rows, nine actually blocked and two outside scope. No full row gained native or live qualification. The [214 tasks](PREVIEW-BENCH.md) use prior annotations and an independent SQL calculation. The [508 catalogue cases](ICON-STUDY.md) use externally maintained labels. Neither supplies new human judgments.
+
 ## Experiments after 859087a
 
 | Decision | What the new receipts establish |

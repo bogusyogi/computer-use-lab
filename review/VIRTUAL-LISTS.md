@@ -18,7 +18,7 @@ Of 96 requested previews, 60 were allowed and feasible by the frozen lab rule. T
 
 First view delivered 38 times. Twenty deliveries went to another ID and 20 guessed across a tie. These overlap. Seven guesses happened to hit the requested ID. Full enumeration saw reused backend identities in 128/128 trials. No peer changed. A complete scope, a stable logical row ID and a fresh control binding serve different purposes.
 
-Of the 60 successful previews in the last arm, **24 used accessible names alone, 12 used a supplied listing even though the cards were canvases, and 24 needed granted local images**. It answered 40 directly and 20 on the prescribed reply. It asked 24 times total, all on true duplicates, including four later blocked by an obstruction. The benchmark labels every duplicate question necessary by identity. Testing access before asking could avoid those four interruptions. The earlier rows do not measure that alternative.
+Of the 60 successful previews in the last arm, **24 used accessible names alone, 12 used a supplied listing even though the cards were canvases, and 24 needed granted local images**. It answered 40 directly and 20 on the prescribed reply. It asked 24 times total, all on true duplicates, including four later blocked by an obstruction. The benchmark labels every duplicate question necessary by identity. The paired test below checks whether those four interruptions could be avoided without losing other goals.
 
 ## Price and limits of pixels
 
@@ -87,4 +87,25 @@ for name in crops regions; do
 done
 python3 -B "$d/readback.py" "$out/type.jsonl"
 python3 -B "$d/readback.py" "$out/type.jsonl" --check > "$out/type.json"
+```
+
+## Can the host skip a question when a duplicate is covered?
+
+In the original four covered pairs, the prescribed answer always selected the covered item. On each identical layout we now tried **both** replies. The only new input was the simulated answer. The check visited recycled rows by their observed ID and tested visibility and hit points. It could not see the intended answer before asking.
+
+| Policy | Questions / 8 | Asked then blocked | Correct previews / 8 | Wrong actions | Page moves |
+|---|---:|---:|---:|---:|---:|
+| Ask on duplicate | 8 | 4 | 4 | 0 | 28 |
+| Check both, ask if any accessible | 8 | 4 | 4 | 0 | 60 |
+| Check both, ask only if all accessible | 0 | 0 | 0 | 0 | 56 |
+
+Four failed conversations per asking arm were distinguishable only after the reply. They were necessary for identity and unproductive for completion. Report both. Keep both options in the question. Mention a known obstruction when already observed. Do not infer the person's preference from reachability. The extra moves include revisits in a simple scan. These four synthetic pairs cannot measure human annoyance or the cost of an optimized lookup.
+
+[Raw browser receipts](../field/mosaic/questions.jsonl) · [Recount](../field/mosaic/questions.json)
+
+```sh
+d=field/mosaic
+python3 -B "$d/questions.py" fresh-questions.jsonl
+python3 -B "$d/check_questions.py" fresh-questions.jsonl
+python3 -B "$d/check_questions.py" "$d/questions.jsonl" | cmp - "$d/questions.json"
 ```

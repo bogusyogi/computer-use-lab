@@ -1,0 +1,29 @@
+{
+ "ask": {
+  "n": 8,
+  "questions": 8,
+  "blocked_questions": 4,
+  "complete": 4,
+  "wrong": 0,
+  "moves": 28,
+  "missed_open": 0
+ },
+ "any": {
+  "n": 8,
+  "questions": 8,
+  "blocked_questions": 4,
+  "complete": 4,
+  "wrong": 0,
+  "moves": 60,
+  "missed_open": 0
+ },
+ "all": {
+  "n": 8,
+  "questions": 0,
+  "blocked_questions": 0,
+  "complete": 0,
+  "wrong": 0,
+  "moves": 56,
+  "missed_open": 4
+ }
+}
