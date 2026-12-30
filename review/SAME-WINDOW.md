@@ -73,3 +73,26 @@ python3 -B field/access/keycheck.py --check
 python3 -B field/access/keycheck.py > fresh-keys.jsonl
 cmp fresh-keys.jsonl field/access/keycheck.jsonl
 ~~~
+
+## Can the browser itself detect a handoff?
+
+[44 observation pairs](../field/access/continuity.jsonl) · [Scorer](../field/access/continuity.py) · [Counts](../field/access/continuity.json)
+
+With two creation orders, each setting covered eight allowed controls and fourteen interruptions. The reader had no scripted epoch. It observed focus, continuity of the original document and event types in that document. Navigation included a reload at the same URL. The input tests used synthetic typing and an End key in the existing field. No preview was dispatched. These are hypothetical admissions.
+
+| Evidence at 100 ms | False allows / 14 default | False allows / 14 calibrated |
+|---|---:|---:|
+| Present focus and field | 12 | 10 |
+| Also require original document listener | 10 | 8 |
+| Also reject focus loss or visibility changes | 8 | 4 |
+| Also reject keyboard, beforeinput and pointerdown events | 4 | 0 |
+
+Every rule retained all eight controls in both settings. The default missed both one-way tab switches and both returns even with input history. Calibration requested focus emulation off after each load. Same-field input required a separate signal even then. A pointer listener was installed but pointer input was not exercised.
+
+Use these notices to withdraw pending work. A page can fail to report events. Silence cannot supply a trusted grant. Bind observations to a document lifetime and retain an independent owner for foreground-only operations. Physical input, background OS changes and other harnesses remain unmeasured.
+
+~~~sh
+python3 -B field/access/continuity.py --check field/access/continuity.jsonl | cmp - field/access/continuity.json
+python3 -B field/access/continuity.py fresh-continuity.jsonl
+python3 -B field/access/continuity.py --check fresh-continuity.jsonl
+~~~

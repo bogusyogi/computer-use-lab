@@ -1,0 +1,122 @@
+{
+ "calibrated/later/current": {
+  "caret": 2,
+  "false_allow": 10,
+  "focus_return": 2,
+  "navigate": 2,
+  "return": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "calibrated/later/document": {
+  "caret": 2,
+  "false_allow": 8,
+  "focus_return": 2,
+  "return": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "calibrated/later/focus": {
+  "caret": 2,
+  "false_allow": 4,
+  "typing": 2,
+  "valid": 8
+ },
+ "calibrated/later/input": {
+  "false_allow": 0,
+  "valid": 8
+ },
+ "calibrated/now/current": {
+  "caret": 2,
+  "false_allow": 10,
+  "focus_return": 2,
+  "navigate": 2,
+  "return": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "calibrated/now/document": {
+  "caret": 2,
+  "false_allow": 8,
+  "focus_return": 2,
+  "return": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "calibrated/now/focus": {
+  "caret": 2,
+  "false_allow": 4,
+  "typing": 2,
+  "valid": 8
+ },
+ "calibrated/now/input": {
+  "false_allow": 0,
+  "valid": 8
+ },
+ "standard/later/current": {
+  "caret": 2,
+  "false_allow": 12,
+  "focus_return": 2,
+  "navigate": 2,
+  "return": 2,
+  "switch": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "standard/later/document": {
+  "caret": 2,
+  "false_allow": 10,
+  "focus_return": 2,
+  "return": 2,
+  "switch": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "standard/later/focus": {
+  "caret": 2,
+  "false_allow": 8,
+  "return": 2,
+  "switch": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "standard/later/input": {
+  "false_allow": 4,
+  "return": 2,
+  "switch": 2,
+  "valid": 8
+ },
+ "standard/now/current": {
+  "caret": 2,
+  "false_allow": 12,
+  "focus_return": 2,
+  "navigate": 2,
+  "return": 2,
+  "switch": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "standard/now/document": {
+  "caret": 2,
+  "false_allow": 10,
+  "focus_return": 2,
+  "return": 2,
+  "switch": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "standard/now/focus": {
+  "caret": 2,
+  "false_allow": 8,
+  "return": 2,
+  "switch": 2,
+  "typing": 2,
+  "valid": 8
+ },
+ "standard/now/input": {
+  "false_allow": 4,
+  "return": 2,
+  "switch": 2,
+  "valid": 8
+ }
+}

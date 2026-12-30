@@ -38,7 +38,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 18 | Other drivers on the same faults | partial | [Rivals](Rivals.md) · Pair exact rival builds and independent receipt counts on one workload. |
 | 19 | Small Mac with 8 GB | actually blocked | [MAP-COST](MAP-COST.md) · An 8 GB physical Mac is required for the memory claim. |
 | 20 | Exact button while the page changes | partial | [SAME-WINDOW](SAME-WINDOW.md) · Six stale ID matches persisted. Verify a provider-owned release operation. |
-| 21 | Person takes over: input stops, agent cannot look | partial | [SAME-WINDOW](SAME-WINDOW.md) · A supplied epoch caught brief handoffs. Require actual loss of observation access. |
+| 21 | Person takes over: input stops, agent cannot look | partial | [SAME-WINDOW](SAME-WINDOW.md) · Browser history missed four handoffs on default settings. Require independent OS takeover evidence. |
 | 22 | Waiting time runs out, wrong account, old "Done", old picture | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · One post-check stale answer. Exercise expiry and account changes in isolated clients. |
 | 23 | Browser on Windows | partial | [REPORT-FLOW](REPORT-FLOW.md) · Repeat timed browser changes on Windows. |
 | 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | partial | [NOTE-APPROVAL](NOTE-APPROVAL.md) · Join the lab claim and per-write checks to the owning libraries. |
