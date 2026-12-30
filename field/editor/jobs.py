@@ -18,6 +18,7 @@ class Study(Run):
             return json.loads(proc.stdout.readline())
         lock=None
         try:
+            self.observe_editor=read
             initial=read(None)
             self.worker()
             self.approve()

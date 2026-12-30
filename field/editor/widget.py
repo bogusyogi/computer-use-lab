@@ -124,6 +124,15 @@ def operator(*_):
     if cmd=='close-review':
         assert case in ('review_closed','lost_cleared') and dialog.standardButtons()==QMessageBox.Close
         dialog.close()
+    elif cmd=='after-reply':
+        assert case.startswith('post_') and calls==['append']
+        if case=='post_edit':plugin()
+        elif case=='post_dialog':modal(True)
+        elif case=='post_close':tabs.removeTab(tabs.indexOf(a))
+        elif case=='post_reorder':tabs.tabBar().moveTab(0,1)
+        elif case=='post_disk':path.write_text('Outside edit\n')
+        else:assert case=='post_stable'
+        app.processEvents()
     elif cmd!='read':return app.quit()
     send()
 listeners=[]
