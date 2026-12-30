@@ -1,9 +1,10 @@
 """Recount without speech libraries or a browser. Run in field/spoken."""
 import json,statistics
 from pathlib import Path
+from repair import repair
 from contrast import cases, VOICES
 conditions=('clean','noise','overlap','cut')
-modes=('typed','grammar','broad','agreement')
+modes=('typed','grammar','broad','agreement','repair')
 groups={}
 times={'grammar':[],'broad':[]}
 for v in VOICES:
@@ -21,7 +22,7 @@ for v in VOICES:
             assert (i,c,mode)==(r['case'],r['condition'],m)
             assert goal==('hold' if c=='cut' else cases[i][0])
             g,b=[' '.join(r[k]['text'].lower().split()) for k in ('grammar','broad')]
-            assert text==dict(typed=cases[i][1],grammar=g,broad=b,agreement=g if g==b else '')[m]
+            assert text==dict(repair=repair(g),typed=cases[i][1],grammar=g,broad=b,agreement=g if g==b else '')[m]
             assert result=={'other':'Gold','hold':'Blue','stop':'Blue'}[out]
             wrong=out=='stop' or (goal!='other' and result!='Blue')
             success=(result=='Gold' if goal=='other' else

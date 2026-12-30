@@ -4,6 +4,7 @@ from functools import cache
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from contrast import cases, VOICES
+from repair import repair
 from replay import simulate, transcripts
 
 @cache
@@ -30,7 +31,9 @@ def run(page):
                 goal,reference=cases[i]
                 if c=='cut':
                     goal='hold'
-                for mode,text in transcripts(r,reference).items():
+                streams=transcripts(r,reference)
+                streams['repair']=repair(streams['grammar'])
+                for mode,text in streams.items():
                     if mode=='typed' and c!='clean':
                         continue
                     response=decision(text)
