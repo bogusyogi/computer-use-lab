@@ -2,6 +2,16 @@ from pathlib import Path
 from collections import Counter
 from statistics import median
 import sys,json
+from quality import marks
+from bench import rows,stimuli
+if not __debug__:raise RuntimeError()
+stimuli()
+keys={('preview',x['id']):x for x in rows('answers')}
+for suffix in ('','2','3'):
+    path=Path(__file__).resolve().parents[2]/'requests'/('pointing'+suffix+'.jsonl')
+    for x in map(json.loads,path.read_text().splitlines()):
+        keys['point'+suffix,x['id']]=dict(first=x['want'],target=x['want'])
+assert len(keys)==574
 d=Path(sys.argv[1])
 read=lambda p:list(map(json.loads,(d/p).read_text().splitlines()))
 passes=read('passes.jsonl')
@@ -14,9 +24,9 @@ for arm in ('rules','trigram','wink'):
         c=Counter()
         for name,key,a,b,first,target in records:
             if name!=family:continue
-            result=b if b!=None else a
-            c.update(n=1,exact=int(a==first),success=int(result==target),
-                     wrong=int(result not in ('ask',target)),excess=int(a=='ask' and first!='ask'))
+            truth=keys[name,key]
+            assert (first,target)==(truth['first'],truth['target'])
+            c.update(marks(name,a,b,truth))
         assert c==counts[arm][family]
     total=Counter()
     for name in ('point','point2','point3'):total.update(counts[arm][name])

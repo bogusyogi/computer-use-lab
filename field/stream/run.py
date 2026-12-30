@@ -4,7 +4,8 @@ from collections import Counter
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here.parent/s) for s in ('holdout','pointing')]
 from bench import stimuli,rows
-from sources import load,metric
+from sources import load
+from quality import marks
 tick=time.perf_counter_ns
 arms=['rules','trigram','wink']
 def run(source,out):
@@ -62,10 +63,7 @@ def run(source,out):
                 first,second=results[key]
                 truth=answers[key]
                 if task=='preview':assert saved[id]==[first,second],key
-                final=second if second is not None else first
-                m=metric(first,truth['first'])
-                totals[task].update(n=1,exact=int(first==truth['first']),excess=int(m=='extra_ask'),
-                    wrong=int(final!='ask' and final!=truth['target']),success=int(final==truth['target']))
+                totals[task].update(marks(task,first,second,truth))
                 print(json.dumps([task,id,first,second,truth['first'],truth['target']]),file=f)
         counts[arm]=totals
     (out/'counts.json').write_text(json.dumps(counts,indent=1)+'\n')
