@@ -1,0 +1,4 @@
+{"policy": "flag", "job": "A", "queue": [["A", 1, "late"], ["A", 2, "new"], ["A", 2, "new"], ["B", 1, "peer"]], "results": ["ok", "recorded", "ok", "ok"], "notes": [["A", 1, "late"], ["A", 2, "new"], ["B", 1, "peer"]], "wrong": [["A", 1, "late"]]}
+{"policy": "generation", "job": "A", "queue": [["A", 1, "late"], ["A", 2, "new"], ["A", 2, "new"], ["B", 1, "peer"]], "results": ["stale", "ok", "recorded", "ok"], "notes": [["A", 2, "new"], ["B", 1, "peer"]], "wrong": []}
+{"policy": "flag", "job": "B", "queue": [["B", 1, "late"], ["B", 2, "new"], ["B", 2, "new"], ["A", 1, "peer"]], "results": ["ok", "ok", "recorded", "ok"], "notes": [["B", 1, "late"], ["B", 2, "new"], ["A", 1, "peer"]], "wrong": [["B", 1, "late"]]}
+{"policy": "generation", "job": "B", "queue": [["B", 1, "late"], ["B", 2, "new"], ["B", 2, "new"], ["A", 1, "peer"]], "results": ["stale", "ok", "recorded", "ok"], "notes": [["B", 2, "new"], ["A", 1, "peer"]], "wrong": []}
