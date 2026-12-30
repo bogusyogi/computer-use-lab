@@ -95,3 +95,14 @@ python3 -B "$d/check_durable.py"
 ```
 
 The checker reads the stored job receipts. The other probes assert their invariants during collection. Inspect [jobs](../field/reportflow/durable.jsonl), [cuts](../field/reportflow/receiver_cuts.jsonl) and [page limits](../field/reportflow/quota.jsonl). Race ordering and capacity can vary.
+
+## When can Stop be acknowledged?
+
+Run `python3 -B field/reportflow/stop_order.py > fresh-stop.jsonl` and compare [four receipts](../field/reportflow/stop_order.jsonl). An already authorized client waits either before submission or inside the receiver transaction after insertion. A second connection attempts Stop. After reopening, a stale client attempts a distinct item. No fresh host dispatch is involved.
+
+| Stop record | Waiting before submission | Waiting before commit | Stale request after reopening |
+|---|---|---|---|
+| Independent host only | Accepted after Stop | Committed after Stop | Accepted 2/2 |
+| Same database with receiver check | Refused | Stop initially busy, original committed first | Refused 2/2 |
+
+Immediately freeze new work locally. Show **Stop requested, one operation unresolved** until the destination can order Stop against the outstanding operation. On busy, retain the local freeze, reconcile the outstanding effect, commit the destination fence and confirm its scope. Reopening a client cannot clear it. A refusal and a uniqueness conflict both produce false in this fixture. Production receipts must distinguish those reasons. The experiment uses a single job per database and one sticky stop flag. Multiple jobs require an explicit job and generation on every check. This is a storage ordering result. It gives no timing guarantee for speech, an OS input queue or an external service.

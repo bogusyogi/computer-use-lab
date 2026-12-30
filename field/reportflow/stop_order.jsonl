@@ -1,0 +1,4 @@
+{"shared": false, "stage": "queued", "initial_stop": "committed", "final_stop": "committed", "original": true, "stale_after_restart": true, "log": ["r18", "r17"]}
+{"shared": false, "stage": "pending", "initial_stop": "committed", "final_stop": "committed", "original": true, "stale_after_restart": true, "log": ["r18", "r17"]}
+{"shared": true, "stage": "queued", "initial_stop": "committed", "final_stop": "committed", "original": false, "stale_after_restart": false, "log": []}
+{"shared": true, "stage": "pending", "initial_stop": "busy", "final_stop": "committed", "original": true, "stale_after_restart": false, "log": ["r18"]}
