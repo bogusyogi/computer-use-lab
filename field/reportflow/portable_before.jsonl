@@ -1,0 +1,13 @@
+{"case": "ordinary", "ack": true, "refused": false, "verified": true, "before": "Agenda\n", "written": "Agenda\nNW-2042\n", "final": "Agenda\nNW-2042\n"}
+{"case": "existing", "ack": true, "refused": false, "verified": true, "before": "Agenda\nNW-2042\n", "written": "Agenda\nNW-2042\n", "final": "Agenda\nNW-2042\n"}
+{"case": "duplicate", "ack": true, "refused": false, "verified": true, "before": "Agenda\nNW-2042\nNW-2042\n", "written": "Agenda\nNW-2042\nNW-2042\n", "final": "Agenda\nNW-2042\nNW-2042\n"}
+{"case": "unterminated", "ack": true, "refused": false, "verified": true, "before": "Agenda", "written": "Agenda\nNW-2042\n", "final": "Agenda\nNW-2042\n"}
+{"case": "empty", "ack": true, "refused": false, "verified": true, "before": "", "written": "NW-2042\n", "final": "NW-2042\n"}
+{"case": "crlf", "ack": true, "refused": false, "verified": true, "before": "Agenda\r\n", "written": "Agenda\r\nNW-2042\n", "final": "Agenda\r\nNW-2042\n"}
+{"case": "early_change", "ack": true, "refused": false, "verified": true, "before": "Edited\n", "written": "Edited\nNW-2042\n", "final": "Edited\nNW-2042\n"}
+{"case": "invalid", "ack": false, "refused": false, "verified": false, "before": "Agenda\n", "written": "Agenda\nTwo\nlines\n", "final": "Agenda\nTwo\nlines\n"}
+{"case": "blank", "ack": true, "refused": false, "verified": true, "before": "Agenda\n", "written": "Agenda\n  \n", "final": "Agenda\n  \n"}
+{"case": "later_change", "ack": true, "refused": false, "verified": true, "before": "Agenda\n", "written": "Agenda\nNW-2042\n", "final": "Changed\nNW-2042\n"}
+{"case": "later_removal", "ack": true, "refused": false, "verified": true, "before": "Agenda\n", "written": "Agenda\nNW-2042\n", "final": "Agenda\n"}
+{"case": "later_duplicate", "ack": true, "refused": false, "verified": true, "before": "Agenda\n", "written": "Agenda\nNW-2042\n", "final": "Agenda\nNW-2042\nNW-2042\n"}
+{"case": "later_replacement", "ack": true, "refused": false, "verified": true, "before": "Agenda\n", "written": "Agenda\nNW-2042\n", "final": "Agenda\nNW-2042\n"}

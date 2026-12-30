@@ -12,6 +12,7 @@ This file records the next executable checks separately from the [62 qualificati
 | Corrected | 3, 42, 43, 52. Check what changes after a successful editor acknowledgment but before the service records completion | [Eight unsupported editor completions became holds. All four valid controls completed.](POST-SAVE.md) |
 | Measured | 22, 28. Confirm the displayed job state follows evidence on the initial call and on recovery | Both verifying clients rejected stale holds after unlock. A client relying on notifications missed the transition. |
 | Measured | Four unsupported completions in six closed-file controls. Check the fix | [Two supported completions and four holds](POST-SAVE.md). One release per job. |
+| Running | 3, 42. Test generic closed-file confirmation independently of Linux flock | Require valid references, prior content, one line and current identity. Compare 13 local files. |
 | Blocked | Validate native save and prompt behavior | Dedicated Mac and Windows editor targets, external writer and independent draft evidence. Qt cannot provide those. |
 | Blocked | Reconnect independently authenticated clients | Two permissioned client installations and a real destination. Local Node pipes do not provide independent identities. |
 | Blocked | Other outstanding claims | [Inputs mapped by original ID](BOUNDARIES.md). The [register](TRACKER.md) separates exclusions from incomplete and unavailable targets. |
