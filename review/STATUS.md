@@ -1,5 +1,7 @@
 # Computer Use Lab · 29 December 2026
 
+[Speech under competing voices](VOICE-CONTRAST.md) tests the decision to change previews in an offline browser.
+
 **Build a host that remembers the job when the caller, application or machine changes.** Let a model, a script or voice propose the next step. Keep the job, approval, one-use allowance, Stop and proof of each effect in host code. Use an app's structured operations and accessibility data first. A tree, stored route or picture can identify a candidate. The provider must still establish the intended effect.
 
 [Visual guide for offline reading](guide.html) · [Design for implementers](DESIGN.md) · [62-row register](TRACKER.md) · [Test entry point](../field/README.md) · [Earlier handoff](STATUS-ee88617.md)
@@ -14,7 +16,7 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 The 16 receiver jobs and ten editor jobs exposed partial work after cancellation and a stale cancellation message. Four new browser jobs verified the correction and silence after hush. The ten editor jobs included two disk-only writes. None claimed completion for those writes.
 
-The [portable receipt check](BOUNDARIES.md) covers 32 comparisons and assertions. The streaming scorer now checks the source keys and requires clarification on ambiguous previews. The correction left all three route totals unchanged.
+The [portable receipt check](BOUNDARIES.md) covers 33 comparisons and assertions. The streaming scorer now checks the source keys and requires clarification on ambiguous previews. The correction left all three route totals unchanged.
 
 [What would change the decision](BOUNDARIES.md) groups all 62 rows by missing input. [Streaming lookup](PREVIEW-BENCH.md) removed future vocabulary access. It gained two correct decisions over rules on 360 archived tasks, with 29 wrong selections in both. [Kernel storage limits](JOINED-RESTORE.md) exposed eight I/O failures and preserved all eight unspent grants.
 

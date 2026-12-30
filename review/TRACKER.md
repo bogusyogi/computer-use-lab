@@ -48,7 +48,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 28 | Handing one task between two controllers | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 172 paired reads plus [two lock transitions](POST-SAVE.md). Repeat through real reconnecting harnesses. |
 | 29 | Layout against picture check | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · Measure conflicting labels and image evidence on new apps. |
 | 30 | Real text reading or a vision model on unknown screens | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · OCR errors survived high confidence. Reserve new real layouts. |
-| 31 | Command rules on typed sentences | partial | [ORDER-AND-VISITS](ORDER-AND-VISITS.md) · Broader prompts exposed 22 wrong proposals. Obtain independent fresh language. |
+| 31 | Command rules on typed sentences | partial | [ORDER-AND-VISITS](ORDER-AND-VISITS.md) · Broader prompts exposed 22 wrong proposals. [Typed and acoustic corrections](VOICE-CONTRAST.md) were compared on a fixed pair. Obtain independent fresh language. |
 | 32 | Spoken stop while the computer types | partial | [STREAMING-STOP](STREAMING-STOP.md) · 144 false pauses. Live duplex timing requires authorized audio. |
 | 33 | LFM3-Audio | actually blocked | [TRANSFER](TRANSFER.md) · Missing exact audio model and local runtime. |
 | 34 | LFM3-Omni and other full-duplex models | actually blocked | [TRANSFER](TRANSFER.md) · Missing exact duplex model, streaming harness and authorized clips. |

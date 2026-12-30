@@ -4,6 +4,7 @@ This file records the next executable checks separately from the [62 qualificati
 
 | State | Work | Exit evidence |
 |---|---|---|
+| Measured | 31. Competing speech and incomplete corrections | [544 offline Chromium outcomes](VOICE-CONTRAST.md). Two wrong switches remain under the exploratory filter. |
 | Measured | 4, 26, 37. Join the receiver process cuts to the offline Chromium job with a missing reply | [Six complete, two Archive-only, eight without effects](JOINED-CUTS.md) |
 | Measured | 2, 24, 39. Check four concurrent approvals, replay, withdrawal or cancellation timing and sibling state | One admission per job, no duplicate Archive, no note without a recorded Archive, explicit counts for events never reached |
 | Measured | 3, 42. Check user edits during recovery | Both reached edits survived. Ten editor cases included two disk-only outcomes and two focus movements. |

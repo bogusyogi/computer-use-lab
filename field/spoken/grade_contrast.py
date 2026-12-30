@@ -4,14 +4,14 @@ from pathlib import Path
 from repair import repair
 from contrast import cases, VOICES
 conditions=('clean','noise','overlap','cut')
-modes=('typed','grammar','broad','agreement','repair')
+modes=('typed','broad','grammar','agreement','repair')
 groups={}
 times={'grammar':[],'broad':[]}
 for v in VOICES:
-    rows=list(map(json.loads,Path(f'contrast-{v}.jsonl').read_text().splitlines()))
+    rows=list(map(json.loads,(Path(__file__).parent/f'contrast-{v}.jsonl').read_text().splitlines()))
     assert [(r['voice'],r['case'],r['condition']) for r in rows]==[
         (v,i,c) for i in range(len(cases)) for c in conditions]
-    pages=iter(map(json.loads,Path(f'page-{v}.jsonl').read_text().splitlines()))
+    pages=iter(map(json.loads,(Path(__file__).parent/f'page-{v}.jsonl').read_text().splitlines()))
     for r in rows:
         for m in times:
             times[m].append((r[m]['ready_ns']+r[m]['decode_ns'])/1e6)
