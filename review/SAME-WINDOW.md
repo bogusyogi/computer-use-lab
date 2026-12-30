@@ -96,3 +96,27 @@ python3 -B field/access/continuity.py --check field/access/continuity.jsonl | cm
 python3 -B field/access/continuity.py fresh-continuity.jsonl
 python3 -B field/access/continuity.py --check fresh-continuity.jsonl
 ~~~
+
+## Simultaneous browser and Linux observations
+
+[Paired readings](../field/access/paired.jsonl) · [Counts](../field/access/paired.json) · [Evidence grouping](../field/access/ambiguity.py)
+
+One outside process watched the original tab and editing field via AT-SPI during the same 44 browser cases. Both feeds ultimately depend on Chromium. No perfect handoff counter was supplied. Each setting had eight permitted cases and 14 interruptions. All methods retained the eight permitted cases. These are hypothetical admissions on synthetic input, with no press or actual human interaction.
+
+| Wrong admissions out of 14 | Default | Calibrated |
+|---|---:|---:|
+| Browser history | 4 | 0 |
+| AT-SPI selection, field and notifications | 4 | 4 |
+| Require both | 0 | 0 |
+| Require both, omit AT-SPI events but keep current state | 2 | 0 |
+
+The outside observer caught both one-way and both temporary tab switches missed by the default browser. Its focus and selection checks missed typing and End twice each. The page detected those. Events collected by the first flush gave the same classifications as including another 100 ms and a fresh tree read. The missing-events comparison removes notifications at scoring time. It does not claim the bus reported an outage.
+
+**The cost of missing history.** Grouping by mode, position, page result and current system decision, each default return shared exactly the evidence of all four permitted cases in its position. Any deterministic policy using only those fields that holds both missed returns loses 8/8 valid defaults in this sample. More waiting or tuning a score on these same inputs cannot distinguish them. A known gap should invalidate uninterrupted grants. Resume with a fresh request. Without a reliable history source, do not offer an uninterrupted foreground guarantee. This conclusion applies to the recorded features only.
+
+~~~sh
+python3 -B field/access/paired.py --check field/access/paired.jsonl | cmp - field/access/paired.json
+python3 -B field/access/ambiguity.py
+python3 -B field/access/paired.py fresh-paired.jsonl
+python3 -B field/access/paired.py --check fresh-paired.jsonl
+~~~
