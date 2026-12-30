@@ -1,0 +1,5 @@
+{"epoch": 1, "holds": ["held", "held", "held", "held", "held", "held"], "old": "unapproved", "notes": [[1, "note1"]], "used": [["valid1"]]}
+{"epoch": 2, "holds": ["held", "held", "held", "held", "held", "held"], "old": "unapproved", "notes": [[1, "note1"], [2, "note2"]], "used": [["valid1"], ["valid2"]]}
+{"epoch": 3, "holds": ["held", "held", "held", "held", "held", "held"], "old": "unapproved", "notes": [[1, "note1"], [2, "note2"], [3, "note3"]], "used": [["valid1"], ["valid2"], ["valid3"]]}
+{"epoch": 4, "holds": ["held", "held", "held", "held", "held", "held"], "old": "unapproved", "notes": [[1, "note1"], [2, "note2"], [3, "note3"], [4, "note4"]], "used": [["valid1"], ["valid2"], ["valid3"], ["valid4"]]}
+{"epoch": 5, "holds": ["held", "held", "held", "held", "held", "held"], "old": "unapproved", "notes": [[1, "note1"], [2, "note2"], [3, "note3"], [4, "note4"], [5, "note5"]], "used": [["valid1"], ["valid2"], ["valid3"], ["valid4"], ["valid5"]]}

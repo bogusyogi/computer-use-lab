@@ -1,0 +1,3 @@
+# How quickly does a map recover from relocation?
+
+Use the 176 existing complete searches once in manifest order. Compare no memory, frozen practice hint, last successful location across versions, and last successful location within each version initialized from practice. Measure first and second read coverage, total discovery reads and misses from retaining only the original location. Require exact agreement of every reference location with its full browser trace. Update only after a complete lookup, including when the effect itself is held. Count setup separately. No new effect or generalization claim. Secondary sensitivity check groups releases chronologically, preserving order within release. The same data appear in both schedules.

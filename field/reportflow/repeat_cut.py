@@ -15,14 +15,14 @@ def test(path,stage):
         if stage!='reply':
             event={'grant':'after update on grants','note':'after insert on notes'}[stage]
             c.execute("create trigger fault "+event+" begin select raise(abort,'storage interruption'); end")
-    try:admit(path,'A','second','valid',NOTE,10)
+    try:admit(path,'A','second','valid',NOTE,10,expected_epoch=2)
     except sqlite3.IntegrityError as e:assert stage!='reply' and str(e)=='storage interruption'
     else:assert stage=='reply'
     with closing(sqlite3.connect(path)) as c,c:
         before=c.execute('select used,(select count(*) from notes) from grants').fetchone()
         assert before==((1,2) if stage=='reply' else (0,1))
         c.execute('drop trigger if exists fault')
-    result=admit(path,'A','second','valid',NOTE,10)
+    result=admit(path,'A','second','valid',NOTE,10,expected_epoch=2)
     assert result==('recorded' if stage=='reply' else 'ok')
     with closing(sqlite3.connect(path)) as c:
         after=c.execute('select used,(select count(*) from notes) from grants').fetchone()

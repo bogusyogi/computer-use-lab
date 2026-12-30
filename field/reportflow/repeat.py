@@ -6,11 +6,12 @@ from pathlib import Path
 from job_stop import command
 
 NOTE=('agenda','team','Meeting at noon')
-def admit(path,job,op,grant,note,now):
+def admit(path,job,op,grant,note,now,*,expected_epoch):
     with closing(sqlite3.connect(path)) as c,c:
         c.execute('begin immediate')
-        epoch,active=c.execute('select epoch,active from jobs where job=?',(job,)).fetchone()
-        if not active or epoch!=2:return 'held'
+        row=c.execute('select epoch,active from jobs where job=?',(job,)).fetchone()
+        if type(expected_epoch) is not int or expected_epoch<1 or row!=(expected_epoch,1):return 'held'
+        epoch=expected_epoch
         prior=c.execute('select job,doc,recipient,body from notes where op=?',(op,)).fetchone()
         if prior:return 'recorded' if prior==(job,*note) else 'conflict'
         row=c.execute('select job,epoch,doc,recipient,body,expiry,revoked,used from grants where id=?',(grant,)).fetchone()
@@ -38,7 +39,7 @@ def trial(path,job,exact):
     assert command(path,job,1,'stop')=='ok'
     assert command(path,job,1,'resume')=='ok'
     def run(op,grant,note):
-        reply=admit(path,job,op,grant,note,10) if exact else command(path,job,2,'append',op)
+        reply=admit(path,job,op,grant,note,10,expected_epoch=2) if exact else command(path,job,2,'append',op)
         return dict(op=op,grant=grant,note=note,reply=reply)
     calls=[run('original','none',NOTE)]
     for i,value in enumerate(('minutes','other','Meeting at one')):
