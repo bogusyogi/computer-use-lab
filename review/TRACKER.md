@@ -33,7 +33,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 13 | Relaunch, new version, moved command | partial | [FIRST-VISIT](FIRST-VISIT.md) · 38/60 changed-layout goals via hints. Verify updates and relaunch on installed apps. |
 | 14 | Finding a closed app that can do the job | partial | [CATALOGUE](CATALOGUE.md) · Test ties and changed providers in an isolated installed catalogue. |
 | 15 | Electron apps: default against the accessibility switch | partial | [IDENTITY](IDENTITY.md) · Repeat both renderer exposure modes on native Electron builds. |
-| 16 | Map on, replay off | partial | [FIRST-VISIT](FIRST-VISIT.md) · Isolate recipe value from hint value on new families. |
+| 16 | Map on, replay off | partial | [FIRST-VISIT](FIRST-VISIT.md) · 176 archived lookups isolated build interference. Require new independent families for recipe versus hint effects. |
 | 17 | Idle cost: processor, memory, stored size | partial | [CATALOGUE](CATALOGUE.md) · Measure idle wakeups and persistent index size on target machines. |
 | 18 | Other drivers on the same faults | partial | [Rivals](Rivals.md) · Pair exact rival builds and independent receipt counts on one workload. |
 | 19 | Small Mac with 8 GB | actually blocked | [MAP-COST](MAP-COST.md) · An 8 GB physical Mac is required for the memory claim. |
@@ -55,7 +55,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 35 | iPhone, real accounts, signed release | not run | [Coverage](Coverage.md) · Personal devices, account use and release excluded. |
 | 36 | TextEdit scripting on the owner's Mac | not run | [Coverage](Coverage.md) · Owner-host automation excluded. |
 | 37 | Kill at every stage, then recover without doing it twice | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Three receiver cuts reopened with 0, 0 and 1 records. Require VM restore with a live old generation. |
-| 38 | Allow a finished action again, settle a held one, several writes per task | partial | [NOTE-RECOVERY](NOTE-RECOVERY.md) · [Six local schedules](JOINED-RESTORE.md) distinguished repeat and replay. Require actual repeat authorization in the shipping service. |
+| 38 | Allow a finished action again, settle a held one, several writes per task | partial | [NOTE-RECOVERY](NOTE-RECOVERY.md) · [Six local schedules](JOINED-RESTORE.md) distinguished repeat and replay. Five generations checked locally. Require actual repeat authorization in the shipping service. |
 | 39 | Stop while the driver waits, and after a restart | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Two job roles isolated locally. Verify durable generations, receiver acknowledgment and recovery in the shipping service. |
 | 40 | Full disk, and other storage faults | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 12 SQLite page limits preserved earlier entries. Require disposable filesystem exhaustion and external durability evidence. |
 | 41 | Separate system logins for each user | actually blocked | [OWNERSHIP](OWNERSHIP.md) · Two isolated OS users and an enrolled worker per user are needed. |
@@ -74,7 +74,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 54 | Track process, window, document and focus separately | partial | [SAME-WINDOW](SAME-WINDOW.md) · Both tab orders ended at home. Require a native generation for each identity and focus source. |
 | 55 | First meeting with a new app, three-arm protocol | partial | [FIRST-VISIT](FIRST-VISIT.md) · Three-arm fixtures need independently reserved, genuinely unseen programs. |
 | 56 | The nine open questions, each on real apps it hasn't seen | partial | [FIRST-VISIT](FIRST-VISIT.md) · Run all nine questions on those reserved programs. |
-| 57 | Shortcut repair on new languages | partial | [LOCALIZED-CONTROLS](LOCALIZED-CONTROLS.md) · Change language and application family simultaneously. |
+| 57 | Shortcut repair on new languages | partial | [LOCALIZED-CONTROLS](LOCALIZED-CONTROLS.md) · Paired app and language exclusion resolved 385/3,125 present commands. Need independent native shortcut outcomes on unseen combinations. |
 | 58 | Same planner alone and with helpers | partial | [HELPERS](HELPERS.md) · No matching initial wording across 96 archived pairs. Require the same planner and wording. |
 | 59 | Hosted, local and mixed models through their real clients | partial | [TRANSFER](TRANSFER.md) · Exact local assets and authorized endpoints are absent. No paid calls. |
 | 60 | Speech: negation, half-heard text, stop, handover | partial | [SPOKEN-APPROVAL](SPOKEN-APPROVAL.md) · 232 synthetic jobs. Need enrolled live speakers and interruption timing. |

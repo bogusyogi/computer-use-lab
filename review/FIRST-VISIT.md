@@ -68,3 +68,28 @@ python3 -B field/studio/repair.py fresh-retained --check
 ~~~
 
 The last comparison fixes the original archived controls. Regeneration times vary. These are new observations on the same tasks. Only the initial four-way comparison was counterbalanced.
+
+## How much memory should two builds share?
+
+[Plan](../field/studio/ONLINE.md) · [per lookup](../field/studio/online.jsonl) · [totals](../field/studio/online.json) · [bounded paths](../field/studio/budget.jsonl) · [bounded totals](../field/studio/budget.json)
+
+All 176 complete discovery paths agreed with the layout key. The replay changes the order of inspection within the same four sections. It stops when it reaches the previously observed target. This assumes inspection order has no effect. No additional browser actions ran.
+
+| Mixed versions | First read hits | Within two | Total reads with complete fallback |
+|---|---:|---:|---:|
+| Cold | 44 | 92 | 430 |
+| Static practice hint | 128 | 146 | 274 |
+| Last location shared by versions | 116 | 138 | 296 |
+| Last location per version | 156 | 165 | 215 |
+
+All methods found 176 with full fallback. Add 16 practice reads to each warm method. Grouping the same rows by release brought shared memory to 215 reads too. The value of keeping separate locations came from switching back and forth. Directly retaining only the original location misses 48/176 in either order.
+
+A follow-up actually capped learning at two reads per visit. Starting again on each visit found 146/176 in 215 reads. Continuing from the two previously uninspected sections found 165/176 in 204 reads. Allowing full fallback found 176/176 in 215 reads. Spending the extra reads early prevented later misses at the same aggregate cost as restarting. Individual visits could still cost four reads. Continue only if layout and permission scope remain stable. Never carry a previous press or approval forward.
+
+```sh
+cd field/studio
+python3 -B online.py > fresh-online.jsonl 2> fresh-online.json
+python3 -B budget.py > fresh-budget.jsonl 2> fresh-budget.json
+```
+
+The second command reads the committed mixed trace. Both schedules share the same layouts and author. These are lookup counts, with no independent evidence of action success or latency.

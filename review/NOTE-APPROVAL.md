@@ -35,3 +35,7 @@ Two SQLite statement interruptions after grant update or note insertion rolled b
 python3 -B field/reportflow/repeat.py > fresh-repeat.jsonl
 python3 -B field/reportflow/repeat_cut.py > fresh-repeat-cut.jsonl
 ```
+
+## Beyond the second generation
+
+The paired experiment supplied a fixed generation of two. The receiver now requires the caller's expected generation and compares it to the active job inside the write transaction. Over [five successive generations](../field/reportflow/generations.jsonl) it recorded five distinct notes once each, recognized each exact replay and held 30 invalid requests including unknown jobs. An absent grant and four unused grants from earlier generations were refused. Each stopped job held a further request. Run `python3 -B field/reportflow/generations.py > fresh-generations.jsonl`. This is one notebook across four resumes, with no competing user or external provider.

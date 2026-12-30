@@ -8,6 +8,8 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 ## Latest offline findings
 
+[Map replay](FIRST-VISIT.md) isolated interference between versions. [Translation coverage](LOCALIZED-CONTROLS.md) fell to 385 of 3,125 when both app and language were withheld. [Repeat admissions](NOTE-APPROVAL.md) now span five generations.
+
 [Repeat approval](NOTE-APPROVAL.md) eliminated six false replay confirmations in two simulated job roles. [Account lifetime](OBSERVED-STATUS.md) retained six eligible displays and held 21 stale or mismatched responses. Both are local comparisons.
 
 [Stop and resume](JOINED-RESTORE.md) now covers two jobs, six restart schedules, four races and six recovery schedules. The flag admitted two stale writes. The generation check admitted zero. Two stops still had earlier effects to report.

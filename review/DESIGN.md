@@ -94,6 +94,8 @@ For every route declare effects on foreground app, focus, pointer, scroll, selec
 
 ## 5. Learn small, useful paths
 
+Keep navigation hints separate by app build when versions alternate. [Replaying 176 searches](FIRST-VISIT.md), full fallback used the same 215 reads as restarting a capped search and found 30 more targets. If a visit has a hard cap, remember the remaining search only within an unchanged layout. [Withholding both app and language](LOCALIZED-CONTROLS.md) left only 385 of 3,125 available commands identifiable by donated translations. Prefer an app command ID and verify its current destination.
+
 A changed set of competing handlers can invalidate a route even if the preferred program remains identical. Use [generation plus a bounded journal](CATALOGUE.md) where an owner supplies it. Re-enumerate after gaps. Keep discovery passive and measure scan, query, miss and idle cost separately.
 
 The useful part of a machine-wide map is an index of capabilities and a small number of successful routes. A permanent copy of every application's accessibility tree would contain changing user data and still omit closed, hidden and virtualized states.

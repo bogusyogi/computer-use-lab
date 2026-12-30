@@ -58,3 +58,9 @@ python3 -B field/locale/contrast.py field/locale/raw | cmp - field/locale/contra
 ~~~
 
 To verify the projections themselves, the original authorized input layout is required. The command `python3 -B field/locale/extract.py ..` verifies all ten digests before reading the six packages and four earlier lab JSON files. The paired command study stores the five text outputs then the ID control in each `choices-N.json` file. Each query result is a zero-based row, or −1 for a hold. In the catalogue mapping −1 denotes a source meaning outside the goal set. In the contrast projection the fields are app, locale, requested command index, matched position, shared label code and per-method positive/negative choices. The [extractor](../field/locale/extract.py), [scorer](../field/locale/evaluate.py) and [second reader](../field/locale/contrast.py) are separate.
+
+## Exclude both the target editor and its language
+
+Across the same 266 palettes, remove all dictionary entries from the target app and all entries sharing the leading language code, including regional variants. Require exactly one label with exactly one known meaning. This left **385/3,125 present commands** resolved, down from 1,973 with other apps in the same locale. The remaining 2,740 present and 1,663 absent queries held. No wrong selection appeared. The corpus shares normalized strings, and related languages or editors may share translations. This measures dictionary coverage on existing palettes. It cannot establish the identity or effect of a live shortcut.
+
+[Decisions](../field/locale/cross.jsonl) store app, locale and zero-based palette picks in source command order, with −1 for hold. [Counts](../field/locale/cross.json) include each editor. Run from the root with `python3 -B field/locale/cross.py > fresh-cross.jsonl 2> fresh-cross.json`.

@@ -1,0 +1,32 @@
+{
+ "all": {
+  "right": 385,
+  "hold": 2740,
+  "absent_hold": 1663
+ },
+ "geany": {
+  "right": 97,
+  "hold": 723,
+  "absent_hold": 26
+ },
+ "l3afpad": {
+  "right": 60,
+  "hold": 447,
+  "absent_hold": 195
+ },
+ "mousepad": {
+  "right": 107,
+  "hold": 608,
+  "absent_hold": 239
+ },
+ "featherpad": {
+  "absent_hold": 230,
+  "right": 45,
+  "hold": 409
+ },
+ "kate": {
+  "absent_hold": 973,
+  "hold": 553,
+  "right": 76
+ }
+}
