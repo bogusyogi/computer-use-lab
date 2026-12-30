@@ -69,6 +69,8 @@ Measure class-1 false admissions and over-holds on unseen families. Count a miss
 
 ## 4. What the operating system can tell us
 
+Bind the application incarnation, window, selected tab, document revision and focused editor separately. Treat a caption as a discovery clue. In [42 delayed reads](SAME-WINDOW.md), a memory annotation changed the tab caption 27 times. Following the original identity recovered the scope, yet six record IDs remained stale. Verify the record with its owner.
+
 An installed application, a running process, a frontmost app, a focused window, a selected tab and an editable document are different objects. Maintain separate identities and connect them using current provider evidence. The [platform notes](../research/os-capabilities.md) are research leads. The following are candidate interfaces to qualify per OS version.
 
 | Surface | Discover and observe | Resolve and verify |
@@ -89,6 +91,8 @@ After observing a candidate, carry its app and process incarnation, window, docu
 For every route declare effects on foreground app, focus, pointer, scroll, selection, clipboard, unsaved work, dialogs and outside connections. Measure the whole interval. Windows trials in the same [recount](IDENTITY.md) recorded interruption in 20 of 20 ordinary attempts even when focus was restored. If background is required, reject a foreground-only route. Otherwise offer an isolated session with the right data or an explicit short foreground lease. On human input stop further synthetic events, release owned keys and report any in-flight operation separately.
 
 ## 5. Learn small, useful paths
+
+A changed set of competing handlers can invalidate a route even if the preferred program remains identical. Use [generation plus a bounded journal](CATALOGUE.md) where an owner supplies it. Re-enumerate after gaps. Keep discovery passive and measure scan, query, miss and idle cost separately.
 
 The useful part of a machine-wide map is an index of capabilities and a small number of successful routes. A permanent copy of every application's accessibility tree would contain changing user data and still omit closed, hidden and virtualized states.
 
@@ -129,6 +133,8 @@ Start with capture off. A configured app-specific region grant can reduce repeat
 When a mixed layout exposed only one of two matching controls, the role route guessed on all 18 such layouts. Adding OCR reduced that error but left ten of those guesses and one more in another duplicate group. These are browser fixture observations. They cannot estimate the pixel-free fraction of macOS AX, Windows UIA or a person's actual workload. Measure it by task family including failed jobs, explicitly granted capture area and visual data sent remotely.
 
 ## 7. Treat a press and a delivery separately
+
+For a foreground-only job, bind an uninterrupted grant. In [112 additional previews](SAME-WINDOW.md), paired page and system reads missed four temporary takeovers when notices disappeared. Require a supervisor that can attest continuity or pause and reacquire permission. A successful preview moved focus in every positive case here. Never advertise this press as background-safe.
 
 The browser route must bind the actual frame and document, intended account, control, row, enclosing form, normalized labels, destination, relevant values, target state and operation. Re-resolve the same object if the layout moves before delivery. Detect replacement, overlays, frame navigation and human input. A label change or recycled row invalidates the choice even if the same element object survives.
 
@@ -177,6 +183,8 @@ The [joined experiment](WAKE.md) used 12 controlled schedules, six with one effe
 
 ## 10. Let voice interrupt without changing the wrong job
 
+A second spoken yes can repeat the first recognition error. In [a two-client trial](SPOKEN-APPROVAL.md), the recognizer dropped the negation from a named refusal and both intended mechanisms carried out an unwanted job. Use an independently authenticated confirmation surface for consequential changes. Keep the recognition final a proposal until then.
+
 The microphone, speech recognizer, language model and dispatcher run on different timelines. On speech onset, bind a recording to the trusted client, job, active question, surface, focused object list, current Stop count and deadline. Retain that tag through recognition. A final arriving after a switch must use its original tag. Drop a superseded reply and obtain a new turn. A partial transcript can prefetch permitted observations. It cannot authorize a write.
 
 | Utterance or event | Meaning for the host |
@@ -195,6 +203,8 @@ The [original stop measurements](Report.md) include seven of eight synthetic “
 [Speech search](SEARCH-AND-QUESTIONS.md) identified two distinct failures. One synthetic voice produced “the new landing” instead of “the moon landing”. The other produced no navigation. A second decoding pass on 12 additional clips prevented two wrong searches at the cost of 11 holds and 3,607 ms median extra process time. That is poor coverage. Ask to confirm the uncertain argument when it matters. Preserve negation, proper names and short replies. Evaluate recognition, intent, routing, authorization and delivery separately.
 
 ## 11. Plug in a model without coupling it to a harness
+
+Use [semantic retrieval](ICON-STUDY.md) to shortlist what to read. Preserve exact labels, keys and ambiguity checks. Compare [the same goals](PREVIEW-BENCH.md) across cold and warm runs. Charge missed work, wrong deliveries and unnecessary questions separately. [Historical planner comparisons](HELPERS.md) used different wording across clients.
 
 A model profile declares supported input and output forms, tool calling, languages, maximum usable context, locality, data handling, availability, cost and latency. A harness profile declares how it streams, retries, cancels, parses structured results, preserves request identity and transfers control. Qualify their pairing through the actual client.
 

@@ -10,6 +10,7 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 | Decision | What the new receipts establish |
 |---|---|
+| Check tab history and record identity separately | [Same-window results](SAME-WINDOW.md) show 78 unwanted jobs across 448 decisions. A second 112-job comparison exposed four missed transfers. |
 | Treat spoken consent as a proposal | [232 fresh worker jobs](SPOKEN-APPROVAL.md) exposed seven unwanted jobs on one reply and one further error after a named second confirmation. All eight jobs correctly delivered the wrong intent. The structured host control required additional scripted input. |
 | Recheck a status answer when releasing it | [Two Node clients and a replacement reader](OBSERVED-STATUS.md) recorded 172 observation pairs. A last read caught 66 intervening changes. One later change still passed. Label answers by the observation they describe. |
 | Catalogue the available handlers, including new rivals | [Linux app discovery](CATALOGUE.md) measured 2,592 same-workload queries. At 512 entries, watching changes alone returned 164/216 exact sets. A cooperating journal and full scans each found 216. |
