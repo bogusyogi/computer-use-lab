@@ -502,7 +502,7 @@
     "inserts": 1,
     "queries": 1,
     "narrating": [
-     "Cancelled. Archive was completed. Check whether the note was saved."
+     "Cancelled. The archive and note were already completed."
     ]
    },
    {
@@ -514,7 +514,7 @@
     "inserts": 1,
     "queries": 1,
     "narrating": [
-     "Cancelled. Archive was completed. Check whether the note was saved."
+     "Cancelled. The archive and note were already completed."
     ]
    }
   ]

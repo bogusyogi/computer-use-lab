@@ -47,7 +47,7 @@
       "archive": "not sent"
     },
     "narrating": [
-      "Cancelled. Check whether Archive was completed."
+      "Cancelled."
     ]
   },
   "pressing": {
@@ -62,7 +62,7 @@
       "archive": "proven"
     },
     "narrating": [
-      "Cancelled. Check whether Archive was completed."
+      "Cancelled. Archive was already completed."
     ]
   },
   "after_archive": {
@@ -77,7 +77,7 @@
       "archive": "proven"
     },
     "narrating": [
-      "Cancelled. Check whether Archive was completed."
+      "Cancelled. Archive was already completed."
     ]
   },
   "before_save": {
@@ -109,7 +109,7 @@
       "save": "proven"
     },
     "narrating": [
-      "Cancelled. Archive was completed. Check whether the note was saved."
+      "Cancelled. The archive and note were already completed."
     ]
   },
   "after_save": {
@@ -126,7 +126,7 @@
       "save": "proven"
     },
     "narrating": [
-      "Cancelled. Archive was completed. Check whether the note was saved."
+      "Cancelled. The archive and note were already completed."
     ]
   },
   "late": {

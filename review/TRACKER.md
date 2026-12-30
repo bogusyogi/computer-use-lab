@@ -21,7 +21,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 1 | Re-check the target right before acting | partial | [REPORT-FLOW](REPORT-FLOW.md) · 44 expected fixture outcomes. Repeat the last check on each shipping adapter. |
 | 2 | Late approval, Stop, one request once, dead buttons | partial | [REPORT-FLOW](REPORT-FLOW.md) · Race simultaneous production approvals through the receiver and revoke before release. |
 | 3 | Names disagree, file changed by another program | partial | [DRAFTS](DRAFTS.md) · Check changed contents under native file coordination. |
-| 4 | Whole job with all winners | partial | [REPORT-FLOW](REPORT-FLOW.md) · Join the two shipping libraries to native tabs and the guarded browser. |
+| 4 | Whole job with all winners | partial | [REPORT-FLOW](REPORT-FLOW.md) · [Joined lab jobs](JOINED-CUTS.md) cover receiver death and draft recovery. Join the two shipping libraries to native tabs and the guarded browser. |
 | 5 | Two similar windows, one covered | partial | [SAME-WINDOW](SAME-WINDOW.md) · Two browser tabs share one frame. Exercise overlapping native windows. |
 | 6 | No focus or pointer change, even for a moment | partial | [SAME-WINDOW](SAME-WINDOW.md) · All 155 correct previews moved field focus. Require continuous pointer and focus telemetry. |
 | 7 | Person starts using the mouse or keyboard mid-action | partial | [SAME-WINDOW](SAME-WINDOW.md) · Browser polling missed one rapid return in 16 even at 10 ms. Require independent native input history. |
@@ -39,7 +39,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 19 | Small Mac with 8 GB | actually blocked | [MAP-COST](MAP-COST.md) · An 8 GB physical Mac is required for the memory claim. |
 | 20 | Exact button while the page changes | partial | [SAME-WINDOW](SAME-WINDOW.md) · Six stale ID matches persisted. Verify a provider-owned release operation. |
 | 21 | Person takes over: input stops, agent cannot look | partial | [SAME-WINDOW](SAME-WINDOW.md) · A final active tab hid all 100 scheduled returns. Test continuous owner evidence across native takeover. |
-| 22 | Waiting time runs out, wrong account, old "Done", old picture | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 27 callback cases covered account and deadline changes. One earlier post-check stale answer remains. Exercise expiry and account changes in isolated clients. |
+| 22 | Waiting time runs out, wrong account, old "Done", old picture | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 27 callback cases covered account and deadline changes. Four [cancellation checks](JOINED-CUTS.md) passed. An unseen change after a read remains possible. Exercise expiry and account changes in isolated clients. |
 | 23 | Browser on Windows | partial | [REPORT-FLOW](REPORT-FLOW.md) · Repeat timed browser changes on Windows. |
 | 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | partial | [NOTE-APPROVAL](NOTE-APPROVAL.md) · Two repeat races and three transaction cuts passed locally. Join the claim and per-write checks to the owning libraries. |
 | 25 | Saved logins: wrong site, cancel leaves nothing, secret never in logs | partial | [Report](Report.md) · Disposable accounts and an authorized provider are needed to test cleanup. |

@@ -195,6 +195,8 @@ The [joined experiment](WAKE.md) used 12 controlled schedules, six with one effe
 
 ## 10. Let voice interrupt without changing the wrong job
 
+When the user cancels, keep the original acknowledgment as history. Refresh the current message if later evidence confirms the effect. Respect a subsequent request for silence. In [joined browser and editor jobs](JOINED-CUTS.md), two cancellations retained Archive and two dialogs left a disk change without an updated draft. Show which effects occurred even when the overall job stops.
+
 **Distinguish requested from confirmed Stop.** Freeze the caller immediately. A [receiver transaction](JOINED-RESTORE.md) already holding the write lock finished before Stop could commit. Show the unresolved operation until reconciliation. Require the receiver to durably reject older job generations before promising cancellation.
 
 Persist Stop requested before contacting the receiver. On restart settle that request before dispatch. Report effects that already landed. Resume advances the job generation exactly once and retains the operation history. In [two notebook races](JOINED-RESTORE.md) a plain active flag admitted both late writes. Checking the generation inside the destination transaction rejected both and let the other notebook continue.

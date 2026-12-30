@@ -3,6 +3,9 @@ from pathlib import Path
 import subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 def checks():
+    yield 'reportflow','join_cuts.json','check_join.py','join_cuts.jsonl'
+    yield 'editor','join_receiver.json','check_receiver.py','join_receiver.jsonl'
+    yield 'reportflow',None,'late_status.py','late_status.jsonl'
     for folder,source in [('holdout','raw'),('icons','raw'),('studio','raw'),('editor','jobs'),
                           ('relay','raw'),('spoken','raw')]:
         yield folder,'results.json','score.py' if folder!='relay' else 'audit.py',source

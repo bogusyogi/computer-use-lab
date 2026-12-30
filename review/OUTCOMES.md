@@ -34,9 +34,9 @@
 | While finding choices | Cancelled state with a new choice prompt | Cancelled, no new question |
 | Before Archive admission | Nothing sent | Nothing sent |
 | After claim but before adapter entry | Mock archive still called | Abandoned at the final local check |
-| During adapter or after Archive | Archive only | Archive only, possible completion disclosed |
+| During adapter or after Archive | Archive only | Archive only, confirmed completion disclosed when proof arrives |
 | Before note admission | Archive only | Archive only, completed Archive disclosed |
-| Inside or just after save | Receipt omits save, narration ends “Done.” | Receipt says save sent with outcome unverified. Final status records both effects and cancellation remains the last message |
+| Inside or just after save | Receipt omits save, narration ends “Done.” | Receipt says save sent with outcome unverified. Final cancellation message records both confirmed effects |
 | After completion | Cancellation refused | Completion stands |
 
 No cancellation can retract a call already admitted to an external system. A final state check reduces the window before adapter entry. It cannot make an external write atomic with cancellation. Report the effect history separately from whether remaining work was stopped.
