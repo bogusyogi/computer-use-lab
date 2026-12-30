@@ -20,3 +20,16 @@ The [register](TRACKER.md) gives the specific next check for every row. This ind
 Run `python3 -B review/recount_offline.py` at the root. [Saved recount](../field/studio/recount.json) checks the complete browser trace against recorded lookup paths, all 4,788 cross-language decisions against their original palettes, five receiver generations, ten file limits and the register IDs. Mixed-version hints keyed to build used fewer reads in all four fictional apps. Cold versus versioned was 106 versus 55 in Basin, 108 versus 54 in Sprig, 116 versus 56 in Folio and 100 versus 50 in Cairn. Practice adds 16 reads across the four apps. The recount reuses recorded outcomes and is not a new trial or independent human review.
 
 For raw stream decisions use `python3 -B field/stream/summary.py field/stream/raw`. The [stream study](PREVIEW-BENCH.md) documents worker memory, setup and timing separately. The checkout contains no redistributed vector file.
+
+## Verify the extracted evidence
+
+From the extracted CUA-Lab directory, run the following on Linux with Python 3.12.
+
+```sh
+python3 -B review/pack.py --verify
+python3 -S -B review/receipts.py
+```
+
+The first checks the manifest and navigation. The second runs 25 checks in separate interpreters with site packages disabled. It compares 22 regenerated outputs byte for byte and runs three assertion-based checks covering durable jobs, scoring controls and streaming decisions. A changed output or failed child causes a nonzero exit. The selected checks cover previews, icons, maps, editor jobs, receiver recovery, speech, browser observations, translation contrasts, duplicate prompts and the coverage register. They use stored receipts and cannot time a new model or observe a native effect.
+
+Two historical source locks deliberately predate later fixes. Follow the pinned source instructions for [the spoken experiment](SYNTHETIC-SPEECH.md) and [the browser experiment](VOICE-BROWSER.md) to reproduce those versions. The original speech model and translation archives are external inputs. The bundled decisions can be recounted without them.

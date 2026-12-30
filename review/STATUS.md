@@ -8,6 +8,8 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 ## Latest offline findings
 
+The [portable receipt check](BOUNDARIES.md) covers 25 comparisons and assertions. The streaming scorer now checks the source keys and requires clarification on ambiguous previews. The correction left all three route totals unchanged.
+
 [What would change the decision](BOUNDARIES.md) groups all 62 rows by missing input. [Streaming lookup](PREVIEW-BENCH.md) removed future vocabulary access. It gained two correct decisions over rules on 360 archived tasks, with 29 wrong selections in both. [Kernel storage limits](JOINED-RESTORE.md) exposed eight I/O failures and preserved all eight unspent grants.
 
 [Map replay](FIRST-VISIT.md) isolated interference between versions. [Translation coverage](LOCALIZED-CONTROLS.md) fell to 385 of 3,125 when both app and language were withheld. [Repeat admissions](NOTE-APPROVAL.md) now span five generations.

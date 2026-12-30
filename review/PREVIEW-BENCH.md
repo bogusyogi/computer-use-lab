@@ -98,3 +98,7 @@ python3 -B field/stream/summary.py field/stream/raw
 ```
 
 The three decision logs [rules](../field/stream/raw/rules.jsonl), [trigram](../field/stream/raw/trigram.jsonl) and [Wink](../field/stream/raw/wink.jsonl) give family, task ID, first answer, second answer or null, expected first and expected final. The timing log uses nanoseconds, cumulative process high water in KiB and cumulative cache misses. Six passes per arm were checked for identical decisions before saving one copy.
+
+### Scoring check
+
+The initial streaming summary trusted the labels in each saved record and treated final target equality as success. That shortcut could credit a guess on a required question. The [current grader](../field/stream/quality.py) reuses the frozen two-turn policy. The [summary](../field/stream/summary.py) checks the recorded keys against the source tasks and answers. Across three routes and 574 cases each, the recount changed no reported totals. Four controls cover a lucky guess, a correct clarification, a repeated unnecessary question and a justified single-turn hold.

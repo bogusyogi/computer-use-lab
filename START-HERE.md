@@ -8,13 +8,14 @@
 
 ~~~sh
 python3 -B review/pack.py --verify
+python3 -S -B review/receipts.py
 python3 -B field/offline.py
 python3 -B field/pointing/verify_models.py
 python3 -B field/visits/check.py test
 python3 -B review/tables.py
 ~~~
 
-The main suite contains 40 offline programs. The pointing check recounts archived predictions. Compare the last command's output with [the original table](review/TABLES.md). Optional checks need [jsonschema and Node](review/READER.md). Rebuild the HTML from the Markdown with `python3 -B review/guide.py` using Pandoc. The source files and expected results in the ZIP are byte-matched to the commit identified by its generated SOURCE.md. The package manifest checks accidental changes. The pinned repository is the reference for provenance.
+The [receipt check](review/receipts.py) runs 25 checks using Python 3.12 without site packages. It regrades archived outcomes without starting models or apps. The [evidence guide](review/BOUNDARIES.md) distinguishes portable checks from full experiments. The main suite contains 40 offline programs. The pointing check recounts archived predictions. Compare the last command's output with [the original table](review/TABLES.md). Optional checks need [jsonschema and Node](review/READER.md). Rebuild the HTML from the Markdown with `python3 -B review/guide.py` using Pandoc. The source files and expected results in the ZIP are byte-matched to the commit identified by its generated SOURCE.md. The package manifest checks accidental changes. The pinned repository is the reference for provenance.
 
 ## What is in scope
 
