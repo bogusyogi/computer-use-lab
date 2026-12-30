@@ -217,19 +217,55 @@ def document(path,base):
             if os.environ.get('CUA_QT_FIXTURE'):
                 return FixtureDocument(path,base)
             return LockedDocument(path,base)
-        return Document(path)
+        return Document(path,base)
     from desk import AppDocument;return AppDocument(path,base)
 class Document:
-    def __init__(s,path):s.path=path
-    def add(s,ref):
+    """Generic closed-file route. Requires a digest from the original observation."""
+    save_profile='closed-content-v2'
+    def __init__(self,path,base):
+        self.path=path
+        self.base=base
+        self.expected=None
+
+    def confirm_saved(self,ref):
+        if self.expected is None or self.expected[0]!=ref:return False
         try:
-            if ref in Path(s.path).read_text().splitlines():return ''
-            f=os.open(s.path,os.O_RDWR|os.O_APPEND)
-        except OSError as e:return f'the document cannot be opened ({e.strerror})'
+            with open(self.path,'rb') as f:
+                st=os.fstat(f.fileno())
+                return (os.path.samestat(st,self.expected[1]) and
+                        f.read()==self.expected[2] and os.path.samestat(st,os.lstat(self.path)))
+        except OSError:return False
+
+    def add(self,ref):
+        import hashlib,stat
+        self.expected=None
+        if not line_reference(ref) or '\x00' in ref or not self.base:return Signal.REFUSED
+        writing=False
         try:
-            t=Path(s.path).read_text();os.write(f,(('' if not t or t.endswith('\n') else '\n')+ref+'\n').encode());os.fsync(f)
-        finally:os.close(f)
-        return '' if ref in Path(s.path).read_text().splitlines() else 'it was written, and another program replaced the file'
+            prior=os.lstat(self.path)
+            if not stat.S_ISREG(prior.st_mode) or not prior.st_ino:return Signal.REFUSED
+            with open(self.path,'a+b',buffering=0,opener=self._existing) as f:
+                st=os.fstat(f.fileno())
+                if not os.path.samestat(prior,st):return Signal.REFUSED
+                f.seek(0)
+                original=f.read()
+                if hashlib.sha256(original).hexdigest()!=self.base:return Signal.REFUSED
+                count=original.decode('utf8').splitlines().count(ref)
+                if count>1 or not os.path.samestat(st,os.lstat(self.path)):return Signal.REFUSED
+                suffix=b''
+                if not count:
+                    suffix=(b'' if not original or original.endswith(b'\n') else b'\n')+ref.encode()+b'\n'
+                    writing=True
+                    if f.write(suffix)!=len(suffix):return 'unconfirmed short append'
+                    os.fsync(f.fileno())
+                self.expected=(ref,st,original+suffix)
+            return '' if self.confirm_saved(ref) else 'file changed during append'
+        except (OSError,UnicodeError):
+            return 'unconfirmed append' if writing else Signal.REFUSED
+
+    @staticmethod
+    def _existing(path,flags):
+        return os.open(path,(flags & ~os.O_CREAT)|getattr(os,'O_NOFOLLOW',0))
 
 def line_reference(ref):
     return type(ref) is str and bool(ref.strip()) and ref.splitlines()==[ref]
