@@ -19,7 +19,9 @@ class Evidence(unittest.TestCase):
                 self.assertEqual(r["calls"],1)
                 self.assertEqual(r["inserts"],new[case]["before"]["inserts"])
                 self.assertNotIn("Working on it.",r["narrating"])
-            self.assertEqual(old[case]["before"],new[case]["before"])
+            prior=old[case]["before"]
+            expected=dict(prior,queries=prior["queries"]+int(case=="durable_proof"))
+            self.assertEqual(expected,new[case]["before"])
         for case in ("plain_append","removed","durable_proof"):
             self.assertEqual(old[case]["resumes"][0]["inserts"],2)
             self.assertEqual(new[case]["resumes"][0]["inserts"],1)
@@ -39,7 +41,10 @@ class Evidence(unittest.TestCase):
                 else:
                     self.assertEqual((r["state"],r["save"]), ("stopped","unknown"))
         self.assertEqual(data["late_proof"]["resumes"][-1]["queries"],2)
-        self.assertEqual(data["durable_proof"]["resumes"][-1]["queries"],0)
+        durable=data["durable_proof"]
+        self.assertEqual(durable["before"]["queries"],1)
+        for state in durable["resumes"]:
+            self.assertEqual(state["queries"],durable["before"]["queries"])
 
 
 class Reply:

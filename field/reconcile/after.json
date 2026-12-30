@@ -207,7 +207,7 @@
    "visible": 1,
    "calls": 1,
    "inserts": 1,
-   "queries": 0,
+   "queries": 1,
    "narrating": [
     "Working on it."
    ]
@@ -220,7 +220,7 @@
     "visible": 0,
     "calls": 1,
     "inserts": 1,
-    "queries": 0,
+    "queries": 1,
     "narrating": [
      "The archive and note were already completed."
     ]
@@ -232,7 +232,7 @@
     "visible": 0,
     "calls": 1,
     "inserts": 1,
-    "queries": 0,
+    "queries": 1,
     "narrating": [
      "The archive and note were already completed."
     ]
