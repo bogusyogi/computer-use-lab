@@ -1,0 +1,92 @@
+{
+ "rules": {
+  "preview": {
+   "n": 214,
+   "exact": 175,
+   "excess": 22,
+   "wrong": 17,
+   "success": 197
+  },
+  "point": {
+   "n": 120,
+   "exact": 119,
+   "excess": 1,
+   "wrong": 0,
+   "success": 119
+  },
+  "point2": {
+   "n": 120,
+   "exact": 87,
+   "excess": 20,
+   "wrong": 13,
+   "success": 87
+  },
+  "point3": {
+   "n": 120,
+   "exact": 77,
+   "excess": 27,
+   "wrong": 16,
+   "success": 77
+  }
+ },
+ "trigram": {
+  "preview": {
+   "n": 214,
+   "exact": 175,
+   "excess": 22,
+   "wrong": 17,
+   "success": 197
+  },
+  "point": {
+   "n": 120,
+   "exact": 119,
+   "excess": 1,
+   "wrong": 0,
+   "success": 119
+  },
+  "point2": {
+   "n": 120,
+   "exact": 88,
+   "excess": 19,
+   "wrong": 13,
+   "success": 88
+  },
+  "point3": {
+   "n": 120,
+   "exact": 77,
+   "excess": 27,
+   "wrong": 16,
+   "success": 77
+  }
+ },
+ "wink": {
+  "preview": {
+   "n": 214,
+   "exact": 175,
+   "excess": 22,
+   "wrong": 17,
+   "success": 197
+  },
+  "point": {
+   "n": 120,
+   "exact": 119,
+   "excess": 1,
+   "wrong": 0,
+   "success": 119
+  },
+  "point2": {
+   "n": 120,
+   "exact": 89,
+   "excess": 18,
+   "wrong": 13,
+   "success": 89
+  },
+  "point3": {
+   "n": 120,
+   "exact": 77,
+   "excess": 27,
+   "wrong": 16,
+   "success": 77
+  }
+ }
+}
