@@ -23,6 +23,8 @@ Clients can be a host SDK, an MCP tool, a CLI, a local voice endpoint or a remot
 
 ## 2. Represent the work once
 
+Bind status reads to the account lifetime and a monotonic response deadline. [Three saved frames](OBSERVED-STATUS.md) illustrate why returning to the same account needs a fresh binding. Bind a [repeat](NOTE-APPROVAL.md) to an explicit new allowance. Compare the full effect on replay and consume the allowance atomically with the write where the destination supports it.
+
 These are production requirements. The [lab projection](REPORT-VIEW.md) implements the two-effect subset. Keep the following lifetimes distinct.
 
 | Name | Stays valid across | Becomes invalid when |

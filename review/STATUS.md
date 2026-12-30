@@ -8,6 +8,8 @@ The work is on `codex/cua-continuation-ee88617`, based on `claude/rightkit-compa
 
 ## Latest offline findings
 
+[Repeat approval](NOTE-APPROVAL.md) eliminated six false replay confirmations in two simulated job roles. [Account lifetime](OBSERVED-STATUS.md) retained six eligible displays and held 21 stale or mismatched responses. Both are local comparisons.
+
 [Stop and resume](JOINED-RESTORE.md) now covers two jobs, six restart schedules, four races and six recovery schedules. The flag admitted two stale writes. The generation check admitted zero. Two stops still had earlier effects to report.
 
 [Receiver ordering and restore](JOINED-RESTORE.md) shows when Stop can be acknowledged and why one of eight jobs held after Archive. [Browser timing](SAME-WINDOW.md) found missed switches at both polling delays. [Paired replies](VIRTUAL-LISTS.md) show that four questions followed by holds could not be removed by checking access without also losing valid work.

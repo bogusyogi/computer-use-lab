@@ -49,3 +49,9 @@ out=$(mktemp -d)
 python3 -B field/panels/jobs.py "$out/raw"
 python3 -B field/panels/check.py "$out/raw" > "$out/observed.json"
 ```
+
+## Account lifetime and response deadline
+
+[Paired client receipts](../field/panels/scope.jsonl) use the stored pending, verified and final frames. Run `node field/panels/scope_test.mjs > fresh-scope.jsonl` from the root. Each frame had two eligible responses and seven holds. Both readers retained 6/6 eligible displays and suppressed all three superseded observations. The original reader has no account or clock input and accepted the other 18 ineligible displays. The [wrapper](../field/panels/scope.mjs) held all 21. The six additional conditions per frame were arrival at or beyond the deadline, clock regression, mismatched response account, mismatched verification account and leaving then returning to the original account.
+
+The host must supply trusted account context on both reads and explicitly rebind on every transition. The 100 ms deadline is a test boundary only. Request duration cannot establish the age of a cached picture or detect changes after the last read. Keep the observation sequence visible. These are simulated callback decisions using three frames from one job. No account or live browser was opened.

@@ -39,9 +39,9 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 19 | Small Mac with 8 GB | actually blocked | [MAP-COST](MAP-COST.md) · An 8 GB physical Mac is required for the memory claim. |
 | 20 | Exact button while the page changes | partial | [SAME-WINDOW](SAME-WINDOW.md) · Six stale ID matches persisted. Verify a provider-owned release operation. |
 | 21 | Person takes over: input stops, agent cannot look | partial | [SAME-WINDOW](SAME-WINDOW.md) · A final active tab hid all 100 scheduled returns. Test continuous owner evidence across native takeover. |
-| 22 | Waiting time runs out, wrong account, old "Done", old picture | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · One post-check stale answer. Exercise expiry and account changes in isolated clients. |
+| 22 | Waiting time runs out, wrong account, old "Done", old picture | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 27 callback cases covered account and deadline changes. One earlier post-check stale answer remains. Exercise expiry and account changes in isolated clients. |
 | 23 | Browser on Windows | partial | [REPORT-FLOW](REPORT-FLOW.md) · Repeat timed browser changes on Windows. |
-| 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | partial | [NOTE-APPROVAL](NOTE-APPROVAL.md) · Join the lab claim and per-write checks to the owning libraries. |
+| 24 | Edited content, new recipient, expiry, other chat, two devices, taken back | partial | [NOTE-APPROVAL](NOTE-APPROVAL.md) · Two repeat races and three transaction cuts passed locally. Join the claim and per-write checks to the owning libraries. |
 | 25 | Saved logins: wrong site, cancel leaves nothing, secret never in logs | partial | [Report](Report.md) · Disposable accounts and an authorized provider are needed to test cleanup. |
 | 26 | Lost answer, late arrival, process killed before or after | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Eight conditional local jobs issued one Archive each. Verify delayed remote commits against a separate service. |
 | 27 | Sudden power loss | actually blocked | [WAKE](WAKE.md) · Power interruption requires a disposable host and independent durable witness. |

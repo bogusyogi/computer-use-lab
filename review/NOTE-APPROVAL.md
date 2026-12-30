@@ -20,3 +20,18 @@ The [worker](../journey/service.py) records the new note admission inside the sa
 The [review logic](../journey/note_authority.py) checks the challenge, original content and file basis again. A renewed approval that expires before use yields a different challenge. An unknown, attempted or already verified save gets no new write path. Missing authorization or mismatched archive proof cannot be repaired by a yes. An exact retry with the same request ID replays the answer without a second write. Cancelling the whole job and withdrawing an unused grant remain distinct. An operation already admitted may still finish.
 
 Nine [note checks](../field/allowance/test_note.py) passed, including eight competing approvals, changed targets after Archive, expiry of the replacement, cancellation, withdrawal, lost receipts and rollback. Fifteen listener tests and six outcome recovery tests passed. This is a conservative lab choice. The weak and browser-direct comparison arms are historical controls. No production approval library, native document adapter, real browser flow or hardware-backed clock was qualified.
+
+## Same operation, different note
+
+[Plan](../field/reportflow/REPEAT.md) · [paired logs](../field/reportflow/repeat.jsonl) · [transaction cuts](../field/reportflow/repeat_cut.jsonl)
+
+Across two job roles the fixed-note receiver returned recorded for 6/6 changed replays. It accepted 16 excess operations across 26 calls, counting one excess per race. It only stores IDs. These are operation counts and cannot establish the text actually delivered. It was designed for a fixed note.
+
+The comparison receiver checks the job, document, recipient and exact text before reporting a previous success. It requires a current, unexpired, unwithdrawn grant for a fresh append. It consumed the grant and inserted the note together. It reported zero false matches in six changed replays, retained both originals, accepted two exact lookups, refused 14 changed or unauthorized new operations and admitted one of two competing repeats per role. No excess notes appeared on independent reopen. All trials use generation two after one resume, a simulated clock and a one-use grant. The process creating the grant is trusted. There is no live approval interface here.
+
+Two SQLite statement interruptions after grant update or note insertion rolled back the entire transaction. Both reopens showed the original only and an unused grant. With a discarded committed reply the reopen showed two notes and a used grant. Submitting the same operation after inspection left exactly two notes in all three trials. This depends on one transactional store and cannot be inferred for a desktop click.
+
+```sh
+python3 -B field/reportflow/repeat.py > fresh-repeat.jsonl
+python3 -B field/reportflow/repeat_cut.py > fresh-repeat-cut.jsonl
+```
