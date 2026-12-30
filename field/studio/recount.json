@@ -1,0 +1,65 @@
+{
+  "discovery": {
+    "mixed_reads_per_app": {
+      "Basin": {
+        "cold": 106,
+        "static": 72,
+        "shared": 81,
+        "versioned": 55
+      },
+      "Sprig": {
+        "cold": 108,
+        "static": 68,
+        "shared": 71,
+        "versioned": 54
+      },
+      "Folio": {
+        "cold": 116,
+        "static": 74,
+        "shared": 80,
+        "versioned": 56
+      },
+      "Cairn": {
+        "cold": 100,
+        "static": 60,
+        "shared": 64,
+        "versioned": 50
+      }
+    },
+    "budget": {
+      "restart": {
+        "n": 176,
+        "found": 146,
+        "reads": 215,
+        "missed": 30
+      },
+      "continue": {
+        "n": 176,
+        "found": 165,
+        "reads": 204,
+        "missed": 11
+      },
+      "fallback": {
+        "n": 176,
+        "found": 176,
+        "reads": 215,
+        "missed": 0
+      }
+    }
+  },
+  "language": {
+    "right": 385,
+    "hold": 2740,
+    "absent_hold": 1663
+  },
+  "storage": {
+    "SQLITE_IOERR_WRITE": 6,
+    "ok": 2,
+    "SQLITE_IOERR_SHMSIZE": 2
+  },
+  "tracker": {
+    "partial": 51,
+    "actually blocked": 9,
+    "not run": 2
+  }
+}

@@ -64,3 +64,37 @@ python3 -B field/holdout/inspect_results.py field/holdout/raw field/holdout/resu
 ~~~
 
 The [controller](../field/holdout/bench.py) and [isolated worker](../field/holdout/worker.py) save an ordered ID vector per block and one canonical decision file per route. Entries are task ID, first decision, then second decision or null. Each sample's task times follow that block's ID order. The runner compares every warm and cold decision sequence byte for byte. A differing cold result would be retained as a separate file and recorded as a failure. Warm divergence fails the worker. The [scorer](../field/holdout/score.py) checks order and decision digests. Use the two public shard series `tasks-0..4` and `answers-0..4` to join visible data to labels by ID.
+
+## A live request boundary with offline inputs
+
+**Keep embeddings optional.** One extra right answer over trigrams on 360 archived tasks came from point2 q101. Both helped on q105. All other first decisions matched. No route reduced the 29 incorrect selections. The 214 preview tasks had identical outputs to the earlier batch on every turn. No new human or unseen evaluation was involved.
+
+[Plan](../field/stream/PLAN.md) · [Quality](../field/stream/raw/counts.json) · [Process timings](../field/stream/raw/passes.jsonl) · [Memory](../field/stream/raw/memory.jsonl) · [Index setup](../field/stream/raw/setup.json)
+
+| Route | Exact first / 360 | Excess asks | Wrong | Preview exact first / 214 | Preview excess | Preview final right | Preview wrong |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rules |283|48|29|175|22|197|17|
+| Trigram |284|47|29|175|22|197|17|
+| Indexed Wink |285|46|29|175|22|197|17|
+
+The Linux parent sent one JSON request at a time over pipes. Only preview questions received a second turn. A fresh worker saw neither future prompts nor answer keys. The lookup ran only after a rules question. No input was sent to an application. First-pass and warm values below are medians of three processes per route, rotated in launch order with the same seeded task permutations. Each pass included 574 tasks. CPU covers the worker. Elapsed time includes parent scheduling and serialization. Cold begins before launch, warm begins in the same process after pass one. Memory is a separate one-process-per-arm measurement in reverse pointing-set order followed by previews. All decisions matched. The original resource high-water values tracked the launcher across arms, so we read VmHWM from each running worker after exec.
+
+| Route | First reply cold / warm ms | Pass cold / warm ms | CPU cold / warm ms | Worker peak KiB |
+|---|---:|---:|---:|---:|
+| Rules |210.10 / 3.21|883.71 / 735.41|467.39 / 174.13|12,868|
+| Trigram |193.25 / 0.41|1180.76 / 854.86|410.40 / 203.17|12,904|
+| Indexed Wink |270.83 / 0.46|1097.80 / 697.16|530.88 / 218.55|13,356|
+
+Indexing the existing digest-checked JSON took 6.86 seconds wall, 5.63 seconds CPU and 313,584 KiB peak in one build. The 7,213,056-byte temporary SQLite index references 321,243 alphanumeric entries in the original file. It cannot replace the file. The worker cached up to 512 keys and incurred 129 misses including missing terms. The 574-task cold measurement starts with that index available. A fresh installation pays setup first. Three samples on a shared Linux x86-64 host with Python 3.12.14, a four-core quota, 16 GiB and one logical CPU per worker cannot resolve small latency differences. Vector lookup used more median warm worker CPU than rules. There is no evidence here for a general latency advantage.
+
+From the lab root, using the same local vector source as above, run the following. The memory probe checks the committed predictions. It builds a fresh temporary index. No vectors are distributed.
+
+```sh
+v=../work9/package/wink-embeddings-sg-100d.json
+python3 -B field/stream/run.py "$v" fresh-stream
+python3 -B field/stream/summary.py fresh-stream
+python3 -B field/stream/memory.py "$v" > fresh-memory.jsonl
+python3 -B field/stream/summary.py field/stream/raw
+```
+
+The three decision logs [rules](../field/stream/raw/rules.jsonl), [trigram](../field/stream/raw/trigram.jsonl) and [Wink](../field/stream/raw/wink.jsonl) give family, task ID, first answer, second answer or null, expected first and expected final. The timing log uses nanoseconds, cumulative process high water in KiB and cumulative cache misses. Six passes per arm were checked for identical decisions before saving one copy.

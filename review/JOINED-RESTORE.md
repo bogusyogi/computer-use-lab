@@ -125,3 +125,7 @@ python3 -B "$d/stop_recover.py" > fresh-stop-recover.jsonl
 ```
 
 This fixture assumes a single authority for resume and a trusted destination whose ledger survives restarts. The supervisor reopens connections in one process. No network partition, whole-machine rollback, live voice interruption or production integration was measured.
+
+## A kernel write error while consuming approval
+
+Run `python3 -B field/reportflow/file_limit.py > fresh-limits.jsonl` on Linux. [Ten receipts](../field/reportflow/file_limit.jsonl) compare rollback journal and WAL under five child-only file length ceilings. The child attempted a 32 KiB authorized append. The OS rejected six writes and two shared-memory resizes. All eight reopens showed only the original and an unused grant. The two 256 KiB controls showed the new note and a spent grant. After inspection the same request produced eight first commits and two existing receipts. Every final read had exactly the two expected operations and lengths. The parent checked database integrity. A length ceiling leaves free space available. Actual volume exhaustion, partial hardware persistence and loss of the independent supervisor remain open.

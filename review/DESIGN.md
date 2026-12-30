@@ -220,6 +220,8 @@ The [original stop measurements](Report.md) include seven of eight synthetic “
 
 ## 11. Plug in a model without coupling it to a harness
 
+Keep semantic lookup behind a measured need. With [one request in flight](PREVIEW-BENCH.md), a local vector index answered one more question correctly than trigrams across 360 archived tasks and left 29 wrong selections. Index construction cost 6.86 seconds here. A persistent worker can amortize setup. Keep the original vocabulary file available and invalidate offsets when its digest changes.
+
 Use [semantic retrieval](ICON-STUDY.md) to shortlist what to read. Preserve exact labels, keys and ambiguity checks. Compare [the same goals](PREVIEW-BENCH.md) across cold and warm runs. Charge missed work, wrong deliveries and unnecessary questions separately. [Historical planner comparisons](HELPERS.md) used different wording across clients.
 
 A model profile declares supported input and output forms, tool calling, languages, maximum usable context, locality, data handling, availability, cost and latency. A harness profile declares how it streams, retries, cancels, parses structured results, preserves request identity and transfers control. Qualify their pairing through the actual client.

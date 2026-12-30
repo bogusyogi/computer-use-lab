@@ -57,7 +57,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 37 | Kill at every stage, then recover without doing it twice | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Three receiver cuts reopened with 0, 0 and 1 records. Require VM restore with a live old generation. |
 | 38 | Allow a finished action again, settle a held one, several writes per task | partial | [NOTE-RECOVERY](NOTE-RECOVERY.md) · [Six local schedules](JOINED-RESTORE.md) distinguished repeat and replay. Five generations checked locally. Require actual repeat authorization in the shipping service. |
 | 39 | Stop while the driver waits, and after a restart | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Two job roles isolated locally. Verify durable generations, receiver acknowledgment and recovery in the shipping service. |
-| 40 | Full disk, and other storage faults | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 12 SQLite page limits preserved earlier entries. Require disposable filesystem exhaustion and external durability evidence. |
+| 40 | Full disk, and other storage faults | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 12 SQLite limits and eight Linux I/O errors preserved earlier entries. Require disposable filesystem exhaustion and external durability evidence. |
 | 41 | Separate system logins for each user | actually blocked | [OWNERSHIP](OWNERSHIP.md) · Two isolated OS users and an enrolled worker per user are needed. |
 | 42 | One safe save route | partial | [FIELD](FIELD.md) · Repeat current contract against a real open draft and external writer. |
 | 43 | More apps and editors | partial | [DRAFTS](DRAFTS.md) · Compare independent live and disk evidence across native editors. |

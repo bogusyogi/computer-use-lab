@@ -1,0 +1,3 @@
+{"arm": "rules", "kib": {"ready": {"VmHWM": 12820, "VmRSS": 12820}, "point3": {"VmHWM": 12864, "VmRSS": 12864}, "point2": {"VmHWM": 12868, "VmRSS": 12868}, "point": {"VmHWM": 12868, "VmRSS": 12868}, "preview": {"VmHWM": 12868, "VmRSS": 12868}}}
+{"arm": "trigram", "kib": {"ready": {"VmHWM": 12840, "VmRSS": 12840}, "point3": {"VmHWM": 12900, "VmRSS": 12900}, "point2": {"VmHWM": 12904, "VmRSS": 12904}, "point": {"VmHWM": 12904, "VmRSS": 12904}, "preview": {"VmHWM": 12904, "VmRSS": 12904}}}
+{"arm": "wink", "kib": {"ready": {"VmHWM": 12928, "VmRSS": 12928}, "point3": {"VmHWM": 13256, "VmRSS": 13256}, "point2": {"VmHWM": 13268, "VmRSS": 13268}, "point": {"VmHWM": 13268, "VmRSS": 13268}, "preview": {"VmHWM": 13356, "VmRSS": 13356}}}
