@@ -3,6 +3,9 @@ from pathlib import Path
 import subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 def checks():
+    for arm in ('before','after'):
+        yield 'editor',f'post_{arm}.json','post_score.py',f'post_{arm}.jsonl',f'../reportflow/post_{arm}.jsonl'
+    yield 'panels',None,'check_post.py','post_status.jsonl'
     yield 'reportflow','join_cuts.json','check_join.py','join_cuts.jsonl'
     yield 'editor','join_receiver.json','check_receiver.py','join_receiver.jsonl'
     yield 'reportflow',None,'late_status.py','late_status.jsonl'

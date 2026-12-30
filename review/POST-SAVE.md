@@ -34,3 +34,16 @@ python3 -S -B field/panels/check_post.py fresh-status.jsonl
 ```
 
 The run needs Node with permission support and Python jsonschema. The receipt check uses only the standard library.
+
+## Initial success and two read-only resumes
+
+[Qt baseline](../field/editor/post_before.jsonl) · [Qt after](../field/editor/post_after.jsonl) · [Baseline score](../field/editor/post_before.json) · [Revised score](../field/editor/post_after.json)
+
+| Provider | Jobs per arm | Supported completions before / after | Unsupported completions before / after | Correct holds after |
+|---|---:|---:|---:|---:|
+| Qt draft and file | 12 | 4 / 4 | 8 / 0 | 8 |
+| Linux closed file | 6 | 2 / 2 | 4 / 0 | 4 |
+
+In Qt, the two stable and two reordered drafts completed. The eight remaining jobs held for both starting positions after a disk change, plug-in edit, tab removal or newly visible overwrite question. The editor counted 28 inspections. Each completion took one inspection. Each hold took one plus two resume checks. The original caller never asked for a second append. The observer checked exact file and live contents against the external changes and verified the peer tab, sibling file and clipboard. A modal can still move focus. The worker does not dismiss it.
+
+The suite initially passed 38 of 40 programs. Two stored outputs differed only in the number of evidence reads on the verified and durable-proof controls. Each now requires one read before proof. Comparing every other field and rerunning the two comparisons passed. The separate recovery test now asserts both the initial extra read and zero further reads after durable proof. Its changed assertion passed, as did the saved prompt checks. These outcomes do not measure a native editor or a noncooperating external application.

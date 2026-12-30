@@ -20,7 +20,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 |---|---|---|---|
 | 1 | Re-check the target right before acting | partial | [REPORT-FLOW](REPORT-FLOW.md) · 44 expected fixture outcomes. Repeat the last check on each shipping adapter. |
 | 2 | Late approval, Stop, one request once, dead buttons | partial | [REPORT-FLOW](REPORT-FLOW.md) · Race simultaneous production approvals through the receiver and revoke before release. |
-| 3 | Names disagree, file changed by another program | partial | [DRAFTS](DRAFTS.md) · Check changed contents under native file coordination. |
+| 3 | Names disagree, file changed by another program | partial | [DRAFTS](DRAFTS.md) · [Closed-file changes](POST-SAVE.md) held on deletion, duplication and replacement. Require native file coordination. |
 | 4 | Whole job with all winners | partial | [REPORT-FLOW](REPORT-FLOW.md) · [Joined lab jobs](JOINED-CUTS.md) cover receiver death and draft recovery. Join the two shipping libraries to native tabs and the guarded browser. |
 | 5 | Two similar windows, one covered | partial | [SAME-WINDOW](SAME-WINDOW.md) · Two browser tabs share one frame. Exercise overlapping native windows. |
 | 6 | No focus or pointer change, even for a moment | partial | [SAME-WINDOW](SAME-WINDOW.md) · All 155 correct previews moved field focus. Require continuous pointer and focus telemetry. |
@@ -45,7 +45,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 25 | Saved logins: wrong site, cancel leaves nothing, secret never in logs | partial | [Report](Report.md) · Disposable accounts and an authorized provider are needed to test cleanup. |
 | 26 | Lost answer, late arrival, process killed before or after | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Eight conditional local jobs issued one Archive each. Verify delayed remote commits against a separate service. |
 | 27 | Sudden power loss | actually blocked | [WAKE](WAKE.md) · Power interruption requires a disposable host and independent durable witness. |
-| 28 | Handing one task between two controllers | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 172 paired reads. Repeat through real reconnecting harnesses. |
+| 28 | Handing one task between two controllers | partial | [OBSERVED-STATUS](OBSERVED-STATUS.md) · 172 paired reads plus [two lock transitions](POST-SAVE.md). Repeat through real reconnecting harnesses. |
 | 29 | Layout against picture check | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · Measure conflicting labels and image evidence on new apps. |
 | 30 | Real text reading or a vision model on unknown screens | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · OCR errors survived high confidence. Reserve new real layouts. |
 | 31 | Command rules on typed sentences | partial | [ORDER-AND-VISITS](ORDER-AND-VISITS.md) · Broader prompts exposed 22 wrong proposals. Obtain independent fresh language. |
@@ -59,7 +59,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 39 | Stop while the driver waits, and after a restart | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · Two job roles isolated locally. Verify durable generations, receiver acknowledgment and recovery in the shipping service. |
 | 40 | Full disk, and other storage faults | partial | [JOINED-RESTORE](JOINED-RESTORE.md) · 12 SQLite limits and eight Linux I/O errors preserved earlier entries. Require disposable filesystem exhaustion and external durability evidence. |
 | 41 | Separate system logins for each user | actually blocked | [OWNERSHIP](OWNERSHIP.md) · Two isolated OS users and an enrolled worker per user are needed. |
-| 42 | One safe save route | partial | [FIELD](FIELD.md) · Repeat current contract against a real open draft and external writer. |
+| 42 | One safe save route | partial | [FIELD](FIELD.md) · Repeat [initial verification](POST-SAVE.md) against a real open draft and external writer. |
 | 43 | More apps and editors | partial | [DRAFTS](DRAFTS.md) · Compare independent live and disk evidence across native editors. |
 | 44 | Clipboard, plug-in callbacks, dialog that blocks the save | partial | [EDITOR](EDITOR.md) · Qt offscreen only. Require an isolated system clipboard and a real extension. |
 | 45 | Lock the file against other programs | partial | [REPORT-FLOW](REPORT-FLOW.md) · Advisory locks require cooperation. Measure native contention separately. |
@@ -69,7 +69,7 @@ Numbers are the original row IDs. Each appears once. A measured case has a resul
 | 49 | The 1,000 trials on Mac and Windows | actually blocked | [STATUS-ee88617](STATUS-ee88617.md) · Native Mac and Windows machines are required for the 1,000 trials per platform. |
 | 50 | Rows that are reused while scrolling | partial | [VIRTUAL-LISTS](VIRTUAL-LISTS.md) · Recycled controls need a native virtualized list with authoritative IDs. |
 | 51 | Lost events from the app | partial | [SAME-WINDOW](SAME-WINDOW.md) · Zero tab change signals in 144 samples of quiet and switch schedules. Require a supported native event subscription with gap detection. |
-| 52 | Overwrite prompts left unresolved | partial | [EDITOR](EDITOR.md) · Exercise an actual editor with unresolved prompts through process replacement. |
+| 52 | Overwrite prompts left unresolved | partial | [EDITOR](EDITOR.md) · [Both late Qt prompts](POST-SAVE.md) held. Exercise a native editor with unresolved prompts through process replacement. |
 | 53 | Follow app installs, updates and removals | partial | [CATALOGUE](CATALOGUE.md) · 512 entries gave 164/216 exact notification-only sets. Validate actual install lifecycle. |
 | 54 | Track process, window, document and focus separately | partial | [SAME-WINDOW](SAME-WINDOW.md) · Both tab orders ended at home. Require a native generation for each identity and focus source. |
 | 55 | First meeting with a new app, three-arm protocol | partial | [FIRST-VISIT](FIRST-VISIT.md) · Three-arm fixtures need independently reserved, genuinely unseen programs. |
