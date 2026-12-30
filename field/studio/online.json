@@ -1,0 +1,50 @@
+{
+ "mixed/cold": {
+  "n": 176,
+  "first": 44,
+  "two": 92,
+  "reads": 430
+ },
+ "mixed/static": {
+  "n": 176,
+  "first": 128,
+  "two": 146,
+  "reads": 274
+ },
+ "mixed/shared": {
+  "n": 176,
+  "first": 116,
+  "two": 138,
+  "reads": 296
+ },
+ "mixed/versioned": {
+  "n": 176,
+  "first": 156,
+  "two": 165,
+  "reads": 215
+ },
+ "ordered/cold": {
+  "n": 176,
+  "first": 44,
+  "two": 92,
+  "reads": 430
+ },
+ "ordered/static": {
+  "n": 176,
+  "first": 128,
+  "two": 146,
+  "reads": 274
+ },
+ "ordered/shared": {
+  "n": 176,
+  "first": 156,
+  "two": 165,
+  "reads": 215
+ },
+ "ordered/versioned": {
+  "n": 176,
+  "first": 156,
+  "two": 165,
+  "reads": 215
+ }
+}
