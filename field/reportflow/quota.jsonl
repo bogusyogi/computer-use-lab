@@ -1,0 +1,12 @@
+{"page_size": 512, "extra": 0, "baseline": 6, "limit": 4, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 512, "extra": 2, "baseline": 7, "limit": 6, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 512, "extra": 8, "baseline": 24, "limit": 12, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 512, "extra": 16, "baseline": 50, "limit": 20, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 1024, "extra": 0, "baseline": 13, "limit": 4, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 1024, "extra": 2, "baseline": 14, "limit": 6, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 1024, "extra": 8, "baseline": 52, "limit": 12, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 1024, "extra": 16, "baseline": 101, "limit": 20, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 4096, "extra": 0, "baseline": 53, "limit": 4, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 4096, "extra": 2, "baseline": 56, "limit": 6, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 4096, "extra": 8, "baseline": 210, "limit": 12, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}
+{"page_size": 4096, "extra": 16, "baseline": 366, "limit": 20, "status": "full", "readback": {"recorded": false, "visible": false, "same_operation": false}, "other": "recorded"}

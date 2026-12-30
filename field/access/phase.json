@@ -1,0 +1,44 @@
+{
+ "10/-1": {
+  "cpu": 401130287,
+  "detected": 0,
+  "n": 16,
+  "samples": 106,
+  "signalled": 0
+ },
+ "10/0": {
+  "cpu": 553666341,
+  "detected": 15,
+  "n": 16,
+  "samples": 124,
+  "signalled": 0
+ },
+ "10/30": {
+  "cpu": 531399501,
+  "detected": 16,
+  "n": 16,
+  "samples": 143,
+  "signalled": 0
+ },
+ "100/-1": {
+  "cpu": 243482318,
+  "detected": 0,
+  "n": 16,
+  "samples": 31,
+  "signalled": 0
+ },
+ "100/0": {
+  "cpu": 194263160,
+  "detected": 5,
+  "n": 16,
+  "samples": 39,
+  "signalled": 0
+ },
+ "100/30": {
+  "cpu": 236715219,
+  "detected": 7,
+  "n": 16,
+  "samples": 43,
+  "signalled": 0
+ }
+}

@@ -120,3 +120,26 @@ python3 -B field/access/ambiguity.py
 python3 -B field/access/paired.py fresh-paired.jsonl
 python3 -B field/access/paired.py --check fresh-paired.jsonl
 ~~~
+
+## Does the browser remember a switch between reads?
+
+Chromium 156.0.8078.79 exposed the active tab through the browser session's Target.getTargets filtered to tab, in embedderData.tabActive. Two offline tabs shared one window. We alternated which tab was home and moved away and back between reads. Every last sample showed home. The filtered Target.targetInfoChanged listener gave zero signals across 144 trials. A separate disposable extension attempt never produced a worker here. Its event coverage remains unmeasured.
+
+| Delay after each sample | Schedule | Immediate return detected | 30 ms dwell | 180 ms dwell | Quiet false alarms |
+|---|---|---:|---:|---:|---:|
+|10 ms|8, 16, 24 ms start|6/6|6/6|6/6|0/6|
+|100 ms|same|0/6|0/6|6/6|0/6|
+|10 ms|eight offsets across delay|15/16|16/16|unmeasured|0/16|
+|100 ms|same fractions|5/16|7/16|unmeasured|0/16|
+
+The first schedule favored short delays. In the second, the switch started at nominal multiples of one eighth of the delay after the first observation. The client and switch shared an event loop. Calls take time, so an immediate return still has a measurable duration. Raw points bracket each read in microseconds, cuts bracket both switches and CPU is client process nanoseconds. These are timings on one loaded machine. No effect was dispatched. Treat a detected excursion as grounds to pause. If uninterrupted ownership matters, require independent continuity evidence or hand over.
+
+Run from the root with the Linux dependencies of the paired study. Use new output names for collection.
+
+```sh
+d=field/access
+python3 -B "$d/target_poll.py" fresh-poll.jsonl
+python3 -B "$d/target_poll.py" fresh-phase.jsonl phase
+python3 -B "$d/target_poll.py" --check "$d/target_poll.jsonl" | cmp - "$d/target_poll.json"
+python3 -B "$d/target_poll.py" --check "$d/phase.jsonl" phase | cmp - "$d/phase.json"
+```

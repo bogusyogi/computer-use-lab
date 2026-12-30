@@ -1,0 +1,58 @@
+{
+ "10/-1": {
+  "cpu": 159167915,
+  "detected": 0,
+  "n": 6,
+  "samples": 46,
+  "signalled": 0
+ },
+ "10/0": {
+  "cpu": 235222159,
+  "detected": 6,
+  "n": 6,
+  "samples": 53,
+  "signalled": 0
+ },
+ "10/180": {
+  "cpu": 391221947,
+  "detected": 6,
+  "n": 6,
+  "samples": 104,
+  "signalled": 0
+ },
+ "10/30": {
+  "cpu": 247031414,
+  "detected": 6,
+  "n": 6,
+  "samples": 60,
+  "signalled": 0
+ },
+ "100/-1": {
+  "cpu": 28751465,
+  "detected": 0,
+  "n": 6,
+  "samples": 12,
+  "signalled": 0
+ },
+ "100/0": {
+  "cpu": 60584897,
+  "detected": 0,
+  "n": 6,
+  "samples": 12,
+  "signalled": 0
+ },
+ "100/180": {
+  "cpu": 99599595,
+  "detected": 6,
+  "n": 6,
+  "samples": 24,
+  "signalled": 0
+ },
+ "100/30": {
+  "cpu": 66687401,
+  "detected": 0,
+  "n": 6,
+  "samples": 12,
+  "signalled": 0
+ }
+}

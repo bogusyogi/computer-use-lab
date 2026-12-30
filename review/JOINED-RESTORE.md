@@ -79,3 +79,19 @@ python3 -B field/relay/audit.py fresh-relay
 ~~~
 
 In `raw` each stage/cut file contains all 24 arm/condition rows. The before and after vectors are ordered Archive, Note. Each contains host state, release count or null, events, current content, exact receipt check, revision, recorded charges and remaining units. The guest vector is original, restored before, restored after. The lab grant precedes the task and is only a test fixture. Nothing here integrates a shipping approval library or authorizes a real retry.
+
+## Recover the receiver separately
+
+The worker now has a comparison with a SQLite destination. Across four conditions (ordinary, lost reply, exit after Archive, rollback of the display) with refresh off and on, **7/8 finished**. The rollback without refresh held after Archive. All eight recorded one Archive each. The destination could reconstruct a deliberately reset disposable projection from an exact operation and object match. Never apply this repair to a live deletion or a mutable document. The authoritative ledger is outside the reset. This tests neither a VM snapshot nor NOCA.
+
+Three receiver subprocess exits before insert, inside the transaction and after commit yielded 0, 0 and 1 records when reopened. Four competing clients using two operation IDs produced one commit and three refusals. A separate storage test filled a disposable SQLite page allowance at 512, 1024 and 4096 bytes per page with 0, 2, 8 and 16 extra pages. All 12 submissions returned SQLITE_FULL. Each independent reopen retained the prior log, found no new matching record and passed integrity_check. A distinct item succeeded after the limit was removed in 12/12. This does not test filesystem exhaustion, a power cut or a remote receiver.
+
+```sh
+d=field/reportflow
+python3 -B "$d/durable.py" > fresh-durable.jsonl
+python3 -B "$d/receiver_cuts.py" > fresh-cuts.jsonl
+python3 -B "$d/quota.py" > fresh-quota.jsonl
+python3 -B "$d/check_durable.py"
+```
+
+The checker reads the stored job receipts. The other probes assert their invariants during collection. Inspect [jobs](../field/reportflow/durable.jsonl), [cuts](../field/reportflow/receiver_cuts.jsonl) and [page limits](../field/reportflow/quota.jsonl). Race ordering and capacity can vary.
