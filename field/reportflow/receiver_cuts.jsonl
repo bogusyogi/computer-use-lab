@@ -1,0 +1,4 @@
+{"cut": "before", "codes": [27], "before": [], "after": [], "visible": []}
+{"cut": "pending", "codes": [27], "before": [], "after": [], "visible": []}
+{"cut": "committed", "codes": [27], "before": ["r18"], "after": ["r18"], "visible": ["r18"]}
+{"cut": "race", "codes": [1, 1, 0, 1], "before": ["r18"], "after": ["r18"], "visible": ["r18"]}
